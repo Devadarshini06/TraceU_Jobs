@@ -29,6 +29,14 @@ func SetupRoutes(app *fiber.App) {
 	api.Post("/admin/request-access", controllers.AdminRequestAccess)
 	api.Post("/admin/logout", controllers.AdminLogout)
 
+	// Employer (HR) authentication (public + protected profile)
+	api.Post("/employer/login", controllers.EmployerLogin)
+	api.Post("/employer/register", controllers.EmployerRegister)
+	api.Post("/employer/oauth/:provider", controllers.EmployerOAuthLogin)
+	api.Post("/employer/forgot-password", controllers.EmployerForgotPassword)
+	api.Post("/employer/logout", controllers.EmployerLogout)
+	api.Get("/employer/me", middleware.EmployerAuthMiddleware, controllers.GetEmployerProfile)
+
 	// Protected admin endpoints
 	admin := api.Group("/admin", middleware.AdminAuthMiddleware)
 	admin.Get("/me", controllers.GetAdminProfile)

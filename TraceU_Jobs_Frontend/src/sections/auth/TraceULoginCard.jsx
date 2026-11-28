@@ -31,6 +31,7 @@ import UserOutlined from '@ant-design/icons/UserOutlined';
 // project imports
 import { GoogleIcon, LinkedInIcon } from 'components/icons/SocialIcons';
 import { adminForgotPassword, adminLogin, adminOAuthLogin } from 'api/adminAuth';
+import { employerForgotPassword, employerLogin, employerOAuthLogin } from 'api/employerAuth';
 import { validateEmail } from 'utils/emailValidation';
 
 // ==============================|| TRACEU LOGIN CARD ||============================== //
@@ -131,6 +132,26 @@ export default function TraceULoginCard({ portalType }) {
       return;
     }
 
+    if (portalType === 'employer') {
+      setLoading(true);
+      try {
+        const res = await employerLogin({
+          email,
+          password,
+          keepSignedIn: rememberMe
+        });
+        const empName = res?.data?.employer?.name || 'HR Manager';
+        setSuccess(`Signing in as ${empName}... Redirecting to Employer Dashboard...`);
+        setTimeout(() => {
+          navigate('/hr/dashboard');
+        }, 250);
+      } catch (err) {
+        setLoading(false);
+        setError(err.message || 'Unable to sign in to Employer Portal');
+      }
+      return;
+    }
+
     // Active portal role
     const activeRole = portalType === 'employer' ? 'hr' : portalType;
     const trimmedEmail = email.trim();
@@ -189,6 +210,25 @@ export default function TraceULoginCard({ portalType }) {
       return;
     }
 
+    if (portalType === 'employer') {
+      setLoading(true);
+      try {
+        const res = await employerOAuthLogin(provider, {
+          email,
+          keepSignedIn: rememberMe
+        });
+        const empName = res?.data?.employer?.name || 'HR Manager';
+        setSuccess(`Signed in with ${provider} as ${empName}... Redirecting...`);
+        setTimeout(() => {
+          navigate('/hr/dashboard');
+        }, 250);
+      } catch (err) {
+        setLoading(false);
+        setError(err.message || `Unable to sign in with ${provider}`);
+      }
+      return;
+    }
+
     const activeRole = portalType === 'employer' ? 'hr' : portalType;
     const trimmedEmail = email.trim();
     const displayName = trimmedEmail
@@ -222,6 +262,20 @@ export default function TraceULoginCard({ portalType }) {
     e.preventDefault();
     setError('');
     setSuccess('');
+
+    if (portalType === 'employer') {
+      if (!email.trim()) {
+        setError('Please enter your work email address first.');
+        return;
+      }
+      try {
+        const res = await employerForgotPassword(email);
+        setSuccess(res?.message || 'Password reset link sent to your registered work email.');
+      } catch (err) {
+        setError(err.message || 'Failed to request password reset');
+      }
+      return;
+    }
 
     if (portalType !== 'admin') {
       setSuccess('Password reset link sent to your registered email.');

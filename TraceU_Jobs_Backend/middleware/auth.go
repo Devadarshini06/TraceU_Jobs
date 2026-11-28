@@ -71,12 +71,17 @@ func GenerateToken(admin domain.AdminUser) (string, error) {
 
 // GenerateTokenWithTTL signs an HMAC-SHA256 bearer token with a custom expiration duration.
 func GenerateTokenWithTTL(admin domain.AdminUser, ttl time.Duration) (string, int64, error) {
+	return GenerateTokenForUserWithTTL(admin.ID, admin.Email, admin.Role, ttl)
+}
+
+// GenerateTokenForUserWithTTL signs an HMAC-SHA256 bearer token for any portal user.
+func GenerateTokenForUserWithTTL(id uint, email, role string, ttl time.Duration) (string, int64, error) {
 	expiresAt := time.Now().Add(ttl).Unix()
 	headerB64 := base64.RawURLEncoding.EncodeToString([]byte(`{"alg":"HS256","typ":"JWT"}`))
 	claimsBytes, err := json.Marshal(tokenClaims{
-		Sub:   admin.ID,
-		Email: admin.Email,
-		Role:  admin.Role,
+		Sub:   id,
+		Email: email,
+		Role:  role,
 		Exp:   expiresAt,
 	})
 	if err != nil {
@@ -146,6 +151,32 @@ func AdminAuthMiddleware(c *fiber.Ctx) error {
 	c.Locals("admin_id", claims.Sub)
 	c.Locals("admin_email", claims.Email)
 	c.Locals("admin_role", claims.Role)
+	return c.Next()
+}
+
+// EmployerAuthMiddleware protects employer/HR endpoints using a Bearer token.
+func EmployerAuthMiddleware(c *fiber.Ctx) error {
+	authHeader := c.Get("Authorization")
+	if !strings.HasPrefix(authHeader, "Bearer ") {
+		return c.Status(fiber.StatusUnauthorized).JSON(model.APIResponse{
+			Success: false,
+			Message: "Missing or invalid Authorization header",
+		})
+	}
+
+	token := strings.TrimSpace(strings.TrimPrefix(authHeader, "Bearer "))
+	claims, err := ParseToken(token)
+	if err != nil {
+		return c.Status(fiber.StatusUnauthorized).JSON(model.APIResponse{
+			Success: false,
+			Message: "Unauthorized",
+			Error:   err.Error(),
+		})
+	}
+
+	c.Locals("employer_id", claims.Sub)
+	c.Locals("employer_email", claims.Email)
+	c.Locals("employer_role", claims.Role)
 	return c.Next()
 }
 

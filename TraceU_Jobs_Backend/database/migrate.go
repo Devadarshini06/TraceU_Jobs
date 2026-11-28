@@ -16,6 +16,7 @@ func AutoMigrateAndSeed() {
 	err := DB.AutoMigrate(
 		&domain.Employee{},
 		&domain.AdminUser{},
+		&domain.EmployerUser{},
 		&domain.AdminAccessRequest{},
 		&domain.PasswordResetToken{},
 		&domain.Requisition{},
@@ -30,8 +31,10 @@ func AutoMigrateAndSeed() {
 		&domain.WorkspaceMember{},
 	)
 	if err != nil {
-		log.Printf("⚠️ AutoMigrate failed: %v", err)
-		return
+		log.Printf("⚠️ AutoMigrate warning: %v", err)
+	}
+	if err := DB.AutoMigrate(&domain.EmployerUser{}); err != nil {
+		log.Printf("⚠️ EmployerUser AutoMigrate warning: %v", err)
 	}
 
 	var count int64
@@ -49,6 +52,24 @@ func AutoMigrateAndSeed() {
 			Role:         "Administrator",
 		})
 		log.Println("✅ Seeded default admin user: admin@traceu.in")
+	}
+
+	var employerCount int64
+	DB.Model(&domain.EmployerUser{}).Count(&employerCount)
+	if employerCount == 0 {
+		hash, err := middleware.HashPassword("Employer@123")
+		if err != nil {
+			log.Printf("⚠️ Failed to hash default employer password: %v", err)
+			return
+		}
+		DB.Create(&domain.EmployerUser{
+			Name:         "HR Manager",
+			Email:        "hr@traceu.in",
+			PasswordHash: hash,
+			CompanyName:  "TraceU Technologies",
+			Role:         "HR Manager",
+		})
+		log.Println("✅ Seeded default employer user: hr@traceu.in")
 	}
 
 	var syncCount int64
