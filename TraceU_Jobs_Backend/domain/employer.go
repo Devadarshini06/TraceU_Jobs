@@ -21,3 +21,18 @@ func (EmployerUser) TableName() string {
 	return "employer_users"
 }
 
+// HrTodo stores actionable HR dashboard checklist items in MySQL.
+type HrTodo struct {
+	ID        uint      `gorm:"primaryKey;autoIncrement" json:"id"`
+	Text      string    `gorm:"column:text;size:255;not null" json:"text"`
+	Checked   bool      `gorm:"column:checked;default:false;not null" json:"checked"`
+	Color     string    `gorm:"column:color;size:20;default:#8B5CF6;not null" json:"color"`
+	TargetURL string    `gorm:"column:target_url;size:120;default:/hr/applications;not null" json:"target_url"`
+	CreatedAt time.Time `gorm:"column:created_at" json:"created_at"`
+	UpdatedAt time.Time `gorm:"column:updated_at" json:"updated_at"`
+}
+
+func (HrTodo) TableName() string {
+	return "hr_todos"
+}
+

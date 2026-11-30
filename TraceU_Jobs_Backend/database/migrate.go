@@ -33,7 +33,7 @@ func AutoMigrateAndSeed() {
 	if err != nil {
 		log.Printf("⚠️ AutoMigrate warning: %v", err)
 	}
-	if err := DB.AutoMigrate(&domain.EmployerUser{}); err != nil {
+	if err := DB.AutoMigrate(&domain.EmployerUser{}, &domain.HrTodo{}); err != nil {
 		log.Printf("⚠️ EmployerUser AutoMigrate warning: %v", err)
 	}
 

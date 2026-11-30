@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
+import { getHrDashboard, toggleHrTodo } from 'api/hrDashboard';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -50,30 +51,96 @@ import avatar5 from 'assets/images/users/avatar-5.png';
 export default function HrDashboard() {
   const navigate = useNavigate();
 
-  // Selected date dropdown
-  const [selectedDate, setSelectedDate] = useState('Tue, 28 Oct 2025');
+  // Selected period dropdown
+  const [selectedPeriod, setSelectedPeriod] = useState('Last 30 days');
+  const [dashboardData, setDashboardData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   // Bottom table active tab
   const [activeTab, setActiveTab] = useState('recent');
 
   // To-Do list state
-  const [todos, setTodos] = useState([
-    { id: 1, text: 'Review 12 new applications for Software Engineer', time: '2h ago', checked: false, color: '#8B5CF6' },
-    { id: 2, text: 'Schedule interviews for shortlisted candidates', time: '5h ago', checked: false, color: '#8B5CF6' },
-    { id: 3, text: 'Approve requisition REQ-0018', time: '1d ago', checked: false, color: '#10B981' },
-    { id: 4, text: 'Review internship applications', time: '1d ago', checked: false, color: '#F59E0B' }
-  ]);
+  const [todos, setTodos] = useState([]);
 
-  const toggleTodo = (id) => {
-    setTodos(todos.map((t) => (t.id === id ? { ...t, checked: !t.checked } : t)));
+  const periodToDays = (period) => {
+    switch (period) {
+      case 'Last 7 days':
+        return 7;
+      case 'Last 90 days':
+        return 90;
+      case 'All time':
+        return 365;
+      default:
+        return 30;
+    }
   };
 
-  // Top 6 KPI stats
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    getHrDashboard(periodToDays(selectedPeriod))
+      .then((data) => {
+        if (!active) return;
+        setDashboardData(data);
+        setTodos(Array.isArray(data?.todos) ? data.todos : []);
+      })
+      .catch(() => {
+        if (!active) return;
+        setDashboardData(null);
+        setTodos([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedPeriod]);
+
+  const toggleTodo = async (id) => {
+    setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, checked: !t.checked } : t)));
+    try {
+      await toggleHrTodo(id);
+    } catch {
+      // revert if backend fails
+      setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, checked: !t.checked } : t)));
+    }
+  };
+
+  const summary = dashboardData?.summary || {};
+  const avatars = [avatar1, avatar2, avatar3, avatar4, avatar5];
+
+  const formatRelTime = (isoStr) => {
+    if (!isoStr) return '—';
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return '—';
+    const mins = Math.floor((Date.now() - d.getTime()) / 60000);
+    if (mins < 1) return 'Just now';
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    return `${Math.floor(hrs / 24)}d ago`;
+  };
+
+  const formatDate = (isoStr) => {
+    if (!isoStr) return '—';
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
+
+  const formatScheduleTime = (isoStr) => {
+    if (!isoStr) return '—';
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  };
+
+  // Top 6 KPI stats (from backend summary)
   const kpiStats = [
     {
       title: 'Open Requisitions',
-      count: '24',
-      change: '+12%',
+      count: String(summary.open_requisitions ?? 0),
       subtitle: 'Across all departments',
       icon: <FileTextOutlined style={{ fontSize: 18 }} />,
       iconColor: '#6929e2',
@@ -81,8 +148,7 @@ export default function HrDashboard() {
     },
     {
       title: 'Total Applications',
-      count: '486',
-      change: '+18%',
+      count: String(summary.total_applications ?? 0),
       subtitle: 'Applications received',
       icon: <TeamOutlined style={{ fontSize: 18 }} />,
       iconColor: '#2563eb',
@@ -90,8 +156,7 @@ export default function HrDashboard() {
     },
     {
       title: 'Shortlisted',
-      count: '73',
-      change: '+22%',
+      count: String(summary.shortlisted ?? 0),
       subtitle: 'Candidates shortlisted',
       icon: <UserOutlined style={{ fontSize: 18 }} />,
       iconColor: '#f59e0b',
@@ -99,8 +164,7 @@ export default function HrDashboard() {
     },
     {
       title: 'Interviews',
-      count: '32',
-      change: '+27%',
+      count: String(summary.interviews ?? 0),
       subtitle: 'Scheduled or in progress',
       icon: <CalendarOutlined style={{ fontSize: 18 }} />,
       iconColor: '#7c3aed',
@@ -108,8 +172,7 @@ export default function HrDashboard() {
     },
     {
       title: 'Offers',
-      count: '8',
-      change: '+14%',
+      count: String(summary.offers ?? 0),
       subtitle: 'Offers sent',
       icon: <CheckCircleOutlined style={{ fontSize: 18 }} />,
       iconColor: '#10b981',
@@ -117,8 +180,7 @@ export default function HrDashboard() {
     },
     {
       title: 'Internships',
-      count: '24',
-      change: '+33%',
+      count: String(summary.internships ?? 0),
       subtitle: 'Active internships',
       icon: <ReadOutlined style={{ fontSize: 18 }} />,
       iconColor: '#ec4899',
@@ -126,43 +188,96 @@ export default function HrDashboard() {
     }
   ];
 
-  // Hiring Funnel data
-  const funnelData = [
-    { stage: 'Applied', count: 486, pct: '100%', color: '#6929E2', width: '100%' },
-    { stage: 'Screening', count: 340, pct: '70%', color: '#3B82F6', width: '70%' },
-    { stage: 'Shortlisted', count: 187, pct: '38%', color: '#06B6D4', width: '38%' },
-    { stage: 'Interview', count: 96, pct: '20%', color: '#F59E0B', width: '20%' },
-    { stage: 'Selected', count: 42, pct: '9%', color: '#EC4899', width: '9%' },
-    { stage: 'Offered', count: 18, pct: '4%', color: '#8B5CF6', width: '4%' },
-    { stage: 'Hired', count: 5, pct: '1%', color: '#10B981', width: '2%' }
-  ];
+  // Hiring Funnel data (from backend)
+  const stageColorMap = {
+    applied: { label: 'Applied', color: '#6929E2' },
+    screening: { label: 'Screening', color: '#3B82F6' },
+    shortlisted: { label: 'Shortlisted', color: '#06B6D4' },
+    interview: { label: 'Interview', color: '#F59E0B' },
+    selected: { label: 'Selected', color: '#EC4899' },
+    offered: { label: 'Offered', color: '#8B5CF6' },
+    hired: { label: 'Hired', color: '#10B981' }
+  };
 
-  // Applications by Source
-  const sourceData = [
-    { label: 'Company Website', pct: '32%', color: '#6929E2' },
-    { label: 'LinkedIn', pct: '24%', color: '#3B82F6' },
-    { label: 'Naukri', pct: '18%', color: '#F59E0B' },
-    { label: 'Indeed', pct: '12%', color: '#06B6D4' },
-    { label: 'Employee Referrals', pct: '8%', color: '#EC4899' },
-    { label: 'Others', pct: '6%', color: '#10B981' }
-  ];
+  const funnelData = (dashboardData?.pipeline_stages || []).map((s) => {
+    const key = String(s.stage || '').toLowerCase();
+    const meta = stageColorMap[key] || { label: s.stage, color: '#6929E2' };
+    const pctNum = Math.min(100, Math.max(0, Number(s.percentage) || 0));
+    return {
+      stage: meta.label,
+      count: s.count ?? 0,
+      pct: `${pctNum}%`,
+      color: meta.color,
+      width: `${pctNum}%`
+    };
+  });
 
-  // Recent Applications
-  const recentApplications = [
-    { id: 1, name: 'Priya Sharma', email: 'priya.sharma@email.com', role: 'Software Engineer', code: 'JOB-0012', stage: 'Shortlisted', score: 92, date: 'Oct 28, 2025', avatar: avatar3 },
-    { id: 2, name: 'Rahul Mehta', email: 'rahul.mehta@email.com', role: 'Product Designer', code: 'JOB-0011', stage: 'Screening', score: 87, date: 'Oct 27, 2025', avatar: avatar2 },
-    { id: 3, name: 'Ananya Rao', email: 'ananya.rao@email.com', role: 'Data Analyst', code: 'JOB-0010', stage: 'Interview', score: 78, date: 'Oct 26, 2025', avatar: avatar4 },
-    { id: 4, name: 'Vikram Singh', email: 'vikram.singh@email.com', role: 'Frontend Developer', code: 'JOB-0009', stage: 'Applied', score: 65, date: 'Oct 25, 2025', avatar: avatar1 },
-    { id: 5, name: 'Sneha Iyer', email: 'sneha.iyer@email.com', role: 'UI/UX Designer', code: 'JOB-0008', stage: 'Shortlisted', score: 88, date: 'Oct 24, 2025', avatar: avatar5 }
-  ];
+  // Applications by Source (from backend)
+  const sourcePalette = ['#6929E2', '#3B82F6', '#F59E0B', '#06B6D4', '#EC4899', '#10B981'];
+  const sourceData = (dashboardData?.applications_by_source || []).map((s, idx) => ({
+    label: s.source || 'Direct',
+    pctNum: Math.min(100, Math.max(0, Number(s.percentage) || 0)),
+    pct: `${s.percentage ?? 0}%`,
+    color: sourcePalette[idx % sourcePalette.length]
+  }));
 
-  // Upcoming Interviews
-  const upcomingInterviews = [
-    { id: 1, name: 'Arjun Nair', role: 'Software Engineer', time: '10:00 AM - 10:30 AM', avatar: avatar1 },
-    { id: 2, name: 'Sneha Iyer', role: 'Product Designer', time: '11:30 AM - 12:00 PM', avatar: avatar3 },
-    { id: 3, name: 'Karan Patel', role: 'Frontend Developer', time: '2:00 PM - 2:30 PM', avatar: avatar2 },
-    { id: 4, name: 'Meera Joshi', role: 'Data Analyst', time: '4:30 PM - 5:00 PM', avatar: avatar5 }
-  ];
+  // Dynamic Donut Segments
+  let runningOffset = 0;
+  const donutSegments = sourceData.map((s) => {
+    const seg = { ...s, offset: -runningOffset };
+    runningOffset += s.pctNum;
+    return seg;
+  });
+
+  // Dynamic Trend Polylines
+  const trendPoints = dashboardData?.pipeline_trend || [];
+  const maxTrendVal = Math.max(1, ...trendPoints.map((pt) => Math.max(pt.applications || 0, pt.hires || 0)));
+  const buildPolyline = (key) => {
+    if (trendPoints.length === 0) return '';
+    if (trendPoints.length === 1) {
+      const y = 140 - ((trendPoints[0][key] || 0) / maxTrendVal) * 110;
+      return `30,${y.toFixed(1)} 310,${y.toFixed(1)}`;
+    }
+    return trendPoints
+      .map((pt, idx) => {
+        const x = 30 + (idx / (trendPoints.length - 1)) * 280;
+        const y = 140 - ((pt[key] || 0) / maxTrendVal) * 110;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(' ');
+  };
+  const appsPolyline = buildPolyline('applications');
+  const hiresPolyline = buildPolyline('hires');
+
+  // Recent Applications (from backend)
+  const recentApplications = (dashboardData?.recent_applications || []).map((a, idx) => {
+    const key = String(a.stage || '').toLowerCase();
+    const label = stageColorMap[key]?.label || a.stage || 'Applied';
+    return {
+      id: a.id || idx,
+      name: a.candidate_name || 'Unknown Candidate',
+      email: a.candidate_email || '—',
+      role: a.role || '—',
+      code: a.job_code || '—',
+      stage: label,
+      score: Number(a.match_score) || 0,
+      date: formatDate(a.applied_at),
+      avatar: avatars[idx % avatars.length]
+    };
+  });
+
+  const pendingRequisitions = dashboardData?.pending_requisitions || [];
+  const activeJobsList = dashboardData?.active_jobs || [];
+  const internshipsList = dashboardData?.internships || [];
+
+  // Upcoming Interviews (from backend)
+  const upcomingInterviews = (dashboardData?.upcoming_interviews || []).map((iv, idx) => ({
+    id: iv.id || idx,
+    name: iv.candidate_name || 'Unknown Candidate',
+    role: iv.role || '—',
+    time: formatScheduleTime(iv.scheduled_at),
+    avatar: avatars[idx % avatars.length]
+  }));
 
   return (
     <Box sx={{ width: '100%', minHeight: '100%', pb: 5 }}>
@@ -203,11 +318,11 @@ export default function HrDashboard() {
         </Box>
 
         <Stack direction="row" spacing={1.5} alignItems="center" flexShrink={0}>
-          {/* Date Selector */}
+          {/* Period Selector */}
           <Select
             size="small"
-            value={selectedDate}
-            onChange={(e) => setSelectedDate(e.target.value)}
+            value={selectedPeriod}
+            onChange={(e) => setSelectedPeriod(e.target.value)}
             startAdornment={<CalendarOutlined style={{ marginRight: 8, color: '#6B7280' }} />}
             sx={{
               bgcolor: '#FFF',
@@ -220,9 +335,10 @@ export default function HrDashboard() {
               '& .MuiOutlinedInput-notchedOutline': { borderColor: '#E5E7EB' }
             }}
           >
-            <MenuItem value="Tue, 28 Oct 2025">Tue, 28 Oct 2025</MenuItem>
-            <MenuItem value="Mon, 27 Oct 2025">Mon, 27 Oct 2025</MenuItem>
-            <MenuItem value="Sun, 26 Oct 2025">Sun, 26 Oct 2025</MenuItem>
+            <MenuItem value="Last 7 days">Last 7 days</MenuItem>
+            <MenuItem value="Last 30 days">Last 30 days</MenuItem>
+            <MenuItem value="Last 90 days">Last 90 days</MenuItem>
+            <MenuItem value="All time">All time</MenuItem>
           </Select>
 
           {/* Create Job Button */}
@@ -357,43 +473,31 @@ export default function HrDashboard() {
                 <line x1="25" y1="140" x2="310" y2="140" stroke="#E5E7EB" />
 
                 {/* Y-Axis Labels */}
-                <text x="15" y="24" fill="#9CA3AF" fontSize="9" textAnchor="end">200</text>
-                <text x="15" y="64" fill="#9CA3AF" fontSize="9" textAnchor="end">150</text>
-                <text x="15" y="104" fill="#9CA3AF" fontSize="9" textAnchor="end">100</text>
-                <text x="15" y="144" fill="#9CA3AF" fontSize="9" textAnchor="end">50</text>
-
-                {/* Purple Area */}
-                <path
-                  d="M 30 130 C 70 120, 110 90, 150 100 C 190 110, 230 65, 270 50 C 290 40, 305 35, 310 30 L 310 140 L 30 140 Z"
-                  fill="url(#purpleGradient)"
-                />
+                <text x="15" y="24" fill="#9CA3AF" fontSize="9" textAnchor="end">{maxTrendVal}</text>
+                <text x="15" y="144" fill="#9CA3AF" fontSize="9" textAnchor="end">0</text>
 
                 {/* Applications Line (Purple) */}
-                <path
-                  d="M 30 130 C 70 120, 110 90, 150 100 C 190 110, 230 65, 270 50 C 290 40, 305 35, 310 30"
-                  fill="none"
-                  stroke="#530EF0"
-                  strokeWidth="2.5"
-                />
+                {appsPolyline && (
+                  <polyline points={appsPolyline} fill="none" stroke="#530EF0" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                )}
 
                 {/* Hires Line (Teal/Green) */}
-                <path
-                  d="M 30 138 C 70 135, 110 130, 150 132 C 190 125, 230 120, 270 110 C 290 105, 305 95, 310 90"
-                  fill="none"
-                  stroke="#10B981"
-                  strokeWidth="2.5"
-                />
+                {hiresPolyline && (
+                  <polyline points={hiresPolyline} fill="none" stroke="#10B981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                )}
 
-                {/* Dots on key data points */}
-                <circle cx="310" cy="30" r="4" fill="#530EF0" stroke="#FFF" strokeWidth="2" />
-                <circle cx="310" cy="90" r="4" fill="#10B981" stroke="#FFF" strokeWidth="2" />
+                {trendPoints.length === 0 && (
+                  <text x="170" y="85" textAnchor="middle" fill="#9CA3AF" fontSize="10.5">
+                    {loading ? 'Loading trend...' : 'No trend data for this period'}
+                  </text>
+                )}
               </svg>
             </Box>
 
             <Stack direction="row" justifyContent="space-between" sx={{ mt: 1, px: 2 }}>
-              {['Oct 1', 'Oct 7', 'Oct 14', 'Oct 21', 'Oct 28'].map((d) => (
-                <Typography key={d} variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
-                  {d}
+              {trendPoints.slice(0, 5).map((pt) => (
+                <Typography key={pt.date} variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, fontWeight: 400 }}>
+                  {pt.date}
                 </Typography>
               ))}
             </Stack>
@@ -407,7 +511,7 @@ export default function HrDashboard() {
               <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
                 Hiring Funnel
               </Typography>
-              <Chip label="Last 30 days" size="small" sx={{ fontSize: 11, height: 22, bgcolor: '#F9FAFB' }} />
+              <Chip label={selectedPeriod} size="small" sx={{ fontSize: 11, height: 22, bgcolor: '#F9FAFB' }} />
             </Stack>
 
             <Stack spacing={1.3}>
@@ -442,10 +546,17 @@ export default function HrDashboard() {
               <Box sx={{ position: 'relative', width: 110, height: 110, flexShrink: 0 }}>
                 <svg viewBox="0 0 36 36" width="100%" height="100%">
                   <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#E5E7EB" strokeWidth="3.5" />
-                  <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#530EF0" strokeWidth="4" strokeDasharray="32, 100" />
-                  <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#3B82F6" strokeWidth="4" strokeDasharray="24, 100" strokeDashoffset="-32" />
-                  <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#F59E0B" strokeWidth="4" strokeDasharray="18, 100" strokeDashoffset="-56" />
-                  <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#06B6D4" strokeWidth="4" strokeDasharray="12, 100" strokeDashoffset="-74" />
+                  {donutSegments.map((seg) => (
+                    <path
+                      key={seg.label}
+                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                      fill="none"
+                      stroke={seg.color}
+                      strokeWidth="4"
+                      strokeDasharray={`${seg.pctNum}, 100`}
+                      strokeDashoffset={seg.offset}
+                    />
+                  ))}
                 </svg>
                 <Box
                   sx={{
@@ -457,7 +568,7 @@ export default function HrDashboard() {
                   }}
                 >
                   <Typography sx={{ fontWeight: 800, fontSize: 14, color: '#111827', lineHeight: 1 }}>
-                    486
+                    {summary.total_applications ?? 0}
                   </Typography>
                   <Typography sx={{ fontSize: 11, color: '#6B7280' }}>Total</Typography>
                 </Box>
@@ -465,19 +576,25 @@ export default function HrDashboard() {
 
               {/* Legend */}
               <Stack spacing={0.6} sx={{ flex: 1, minWidth: 0 }}>
-                {sourceData.map((s) => (
-                  <Stack key={s.label} direction="row" justifyContent="space-between" alignItems="center">
-                    <Stack direction="row" spacing={0.75} alignItems="center" sx={{ minWidth: 0 }}>
-                      <Box sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: s.color, flexShrink: 0 }} />
-                      <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {s.label}
+                {sourceData.length === 0 ? (
+                  <Typography variant="caption" sx={{ color: '#9CA3AF' }}>
+                    {loading ? 'Loading...' : 'No source data yet'}
+                  </Typography>
+                ) : (
+                  sourceData.map((s) => (
+                    <Stack key={s.label} direction="row" justifyContent="space-between" alignItems="center">
+                      <Stack direction="row" spacing={0.75} alignItems="center" sx={{ minWidth: 0 }}>
+                        <Box sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: s.color, flexShrink: 0 }} />
+                        <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {s.label}
+                        </Typography>
+                      </Stack>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>
+                        {s.pct}
                       </Typography>
                     </Stack>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>
-                      {s.pct}
-                    </Typography>
-                  </Stack>
-                ))}
+                  ))
+                )}
               </Stack>
             </Box>
           </Card>
@@ -490,52 +607,62 @@ export default function HrDashboard() {
               <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
                 My To-Do
               </Typography>
-              <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}>
+              <Typography
+                variant="caption"
+                onClick={() => navigate('/hr/applications')}
+                sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+              >
                 View all &rarr;
               </Typography>
             </Stack>
 
             <Stack spacing={1}>
-              {todos.map((todo) => (
-                <Box
-                  key={todo.id}
-                  onClick={() => toggleTodo(todo.id)}
-                  sx={{
-                    p: 1.2,
-                    borderRadius: '10px',
-                    bgcolor: todo.checked ? '#F9FAFB' : '#FFF',
-                    border: '1px solid #F3F4F6',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: 1
-                  }}
-                >
-                  <Checkbox
-                    checked={todo.checked}
-                    size="small"
-                    sx={{ p: 0, mt: 0.25, color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
-                  />
-                  <Box sx={{ flex: 1, minWidth: 0 }}>
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        display: 'block',
-                        fontWeight: 600,
-                        color: todo.checked ? '#9CA3AF' : '#1F2937',
-                        textDecoration: todo.checked ? 'line-through' : 'none',
-                        lineHeight: 1.3,
-                        fontSize: 12
-                      }}
-                    >
-                      {todo.text}
-                    </Typography>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
-                      {todo.time}
-                    </Typography>
+              {todos.length === 0 ? (
+                <Typography variant="caption" sx={{ color: '#9CA3AF', py: 2, textAlign: 'center' }}>
+                  {loading ? 'Loading...' : 'No pending tasks'}
+                </Typography>
+              ) : (
+                todos.map((todo) => (
+                  <Box
+                    key={todo.id}
+                    onClick={() => toggleTodo(todo.id)}
+                    sx={{
+                      p: 1.2,
+                      borderRadius: '10px',
+                      bgcolor: todo.checked ? '#F9FAFB' : '#FFF',
+                      border: '1px solid #F3F4F6',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 1
+                    }}
+                  >
+                    <Checkbox
+                      checked={Boolean(todo.checked)}
+                      size="small"
+                      sx={{ p: 0, mt: 0.25, color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
+                    />
+                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          display: 'block',
+                          fontWeight: 600,
+                          color: todo.checked ? '#9CA3AF' : '#1F2937',
+                          textDecoration: todo.checked ? 'line-through' : 'none',
+                          lineHeight: 1.3,
+                          fontSize: 12
+                        }}
+                      >
+                        {todo.text}
+                      </Typography>
+                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                        {formatRelTime(todo.created_at)}
+                      </Typography>
+                    </Box>
                   </Box>
-                </Box>
-              ))}
+                ))
+              )}
             </Stack>
           </Card>
         </Grid>
@@ -576,7 +703,17 @@ export default function HrDashboard() {
 
               <Typography
                 variant="caption"
-                onClick={() => navigate('/hr/applications')}
+                onClick={() =>
+                  navigate(
+                    activeTab === 'pending'
+                      ? '/hr/requisitions'
+                      : activeTab === 'jobs'
+                        ? '/hr/jobs'
+                        : activeTab === 'internships'
+                          ? '/hr/internships'
+                          : '/hr/applications'
+                  )
+                }
                 sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
               >
                 View all &rarr;
@@ -586,87 +723,210 @@ export default function HrDashboard() {
             {/* Table */}
             <TableContainer>
               <Table size="medium">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
-                  <TableRow>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Candidate</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Job Title</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Stage</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Match Score</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Applied On</TableCell>
-                    <TableCell align="right" sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Actions</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {recentApplications.map((app) => (
-                    <TableRow key={app.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/hr/applications')}>
-                      <TableCell>
-                        <Stack direction="row" spacing={1.5} alignItems="center">
-                          <Avatar src={app.avatar} sx={{ width: 34, height: 34 }} />
-                          <Box>
-                            <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
-                              {app.name}
-                            </Typography>
-                            <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12 }}>
-                              {app.email}
-                            </Typography>
-                          </Box>
-                        </Stack>
-                      </TableCell>
-                      <TableCell>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#1F2937', fontSize: 13.5 }}>
-                          {app.role}
-                        </Typography>
-                        <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
-                          {app.code}
-                        </Typography>
-                      </TableCell>
-                      <TableCell>
-                        <Chip
-                          label={app.stage}
-                          size="small"
-                          sx={{
-                            fontWeight: 600,
-                            fontSize: 11.5,
-                            height: 22,
-                            bgcolor:
-                              app.stage === 'Shortlisted' ? 'rgba(16, 185, 129, 0.1)' :
-                              app.stage === 'Screening' ? 'rgba(59, 130, 246, 0.1)' :
-                              app.stage === 'Interview' ? 'rgba(245, 158, 11, 0.1)' : '#F3F4F6',
-                            color:
-                              app.stage === 'Shortlisted' ? '#10B981' :
-                              app.stage === 'Screening' ? '#2563EB' :
-                              app.stage === 'Interview' ? '#D97706' : '#6B7280'
-                          }}
-                        />
-                      </TableCell>
-                      <TableCell>
-                        {/* Circular Match Score Badge */}
-                        <Box
-                          sx={{
-                            width: 32,
-                            height: 32,
-                            borderRadius: '50%',
-                            border: `2.5px solid ${app.score >= 80 ? '#10B981' : '#F59E0B'}`,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontWeight: 800,
-                            fontSize: 11.5,
-                            color: app.score >= 80 ? '#10B981' : '#D97706'
-                          }}
-                        >
-                          {app.score}%
-                        </Box>
-                      </TableCell>
-                      <TableCell sx={{ color: '#6B7280', fontSize: 13 }}>
-                        {app.date}
-                      </TableCell>
-                      <TableCell align="right">
-                        <IconButton size="small" onClick={() => navigate('/hr/applications')}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
+                {activeTab === 'recent' && (
+                  <>
+                    <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                      <TableRow>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Candidate</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Job Title</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Stage</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Match Score</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Applied On</TableCell>
+                        <TableCell align="right" sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Actions</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {recentApplications.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={6} align="center" sx={{ py: 4, color: '#9CA3AF', fontSize: 13 }}>
+                            {loading ? 'Loading applications...' : 'No recent applications yet'}
+                          </TableCell>
+                        </TableRow>
+                      ) : (
+                        recentApplications.map((app) => (
+                          <TableRow key={app.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/hr/applications')}>
+                            <TableCell>
+                              <Stack direction="row" spacing={1.5} alignItems="center">
+                                <Avatar src={app.avatar} sx={{ width: 34, height: 34 }} />
+                                <Box>
+                                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
+                                    {app.name}
+                                  </Typography>
+                                  <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12 }}>
+                                    {app.email}
+                                  </Typography>
+                                </Box>
+                              </Stack>
+                            </TableCell>
+                            <TableCell>
+                              <Typography variant="body2" sx={{ fontWeight: 600, color: '#1F2937', fontSize: 13.5 }}>
+                                {app.role}
+                              </Typography>
+                              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+                                {app.code}
+                              </Typography>
+                            </TableCell>
+                            <TableCell>
+                              <Chip
+                                label={app.stage}
+                                size="small"
+                                sx={{
+                                  fontWeight: 600,
+                                  fontSize: 11.5,
+                                  height: 22,
+                                  bgcolor:
+                                    app.stage === 'Shortlisted' ? 'rgba(16, 185, 129, 0.1)' :
+                                    app.stage === 'Screening' ? 'rgba(59, 130, 246, 0.1)' :
+                                    app.stage === 'Interview' ? 'rgba(245, 158, 11, 0.1)' : '#F3F4F6',
+                                  color:
+                                    app.stage === 'Shortlisted' ? '#10B981' :
+                                    app.stage === 'Screening' ? '#2563EB' :
+                                    app.stage === 'Interview' ? '#D97706' : '#6B7280'
+                                }}
+                              />
+                            </TableCell>
+                            <TableCell>
+                              <Box
+                                sx={{
+                                  width: 32,
+                                  height: 32,
+                                  borderRadius: '50%',
+                                  border: `2.5px solid ${app.score >= 80 ? '#10B981' : '#F59E0B'}`,
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  fontWeight: 800,
+                                  fontSize: 11.5,
+                                  color: app.score >= 80 ? '#10B981' : '#D97706'
+                                }}
+                              >
+                                {app.score}%
+                              </Box>
+                            </TableCell>
+                            <TableCell sx={{ color: '#6B7280', fontSize: 13 }}>
+                              {app.date}
+                            </TableCell>
+                            <TableCell align="right">
+                              <IconButton size="small" onClick={() => navigate('/hr/applications')}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </>
+                )}
+
+                {activeTab === 'pending' && (
+                  <>
+                    <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                      <TableRow>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Requisition</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Department</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Openings</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Priority</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {pendingRequisitions.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={5} align="center" sx={{ py: 4, color: '#9CA3AF', fontSize: 13 }}>
+                            {loading ? 'Loading...' : 'No pending requisitions'}
+                          </TableCell>
+                        </TableRow>
+                      ) : (
+                        pendingRequisitions.map((req) => (
+                          <TableRow key={req.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/hr/requisitions')}>
+                            <TableCell>
+                              <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>{req.title}</Typography>
+                              <Typography variant="caption" sx={{ color: '#9CA3AF' }}>{req.code}</Typography>
+                            </TableCell>
+                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{req.department || '—'}</TableCell>
+                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{req.openings ?? 1}</TableCell>
+                            <TableCell sx={{ color: '#374151', fontSize: 13, textTransform: 'capitalize' }}>{req.priority || 'normal'}</TableCell>
+                            <TableCell>
+                              <Chip label={req.status} size="small" sx={{ fontWeight: 600, fontSize: 11.5, textTransform: 'capitalize' }} />
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </>
+                )}
+
+                {activeTab === 'jobs' && (
+                  <>
+                    <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                      <TableRow>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Job Title</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Department</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Location</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Views</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {activeJobsList.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={5} align="center" sx={{ py: 4, color: '#9CA3AF', fontSize: 13 }}>
+                            {loading ? 'Loading...' : 'No active jobs posted yet'}
+                          </TableCell>
+                        </TableRow>
+                      ) : (
+                        activeJobsList.map((job) => (
+                          <TableRow key={job.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/hr/jobs')}>
+                            <TableCell>
+                              <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>{job.title}</Typography>
+                              <Typography variant="caption" sx={{ color: '#9CA3AF' }}>{job.code}</Typography>
+                            </TableCell>
+                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{job.department || '—'}</TableCell>
+                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{job.location || '—'}</TableCell>
+                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{job.views ?? 0}</TableCell>
+                            <TableCell>
+                              <Chip label={job.status} size="small" sx={{ fontWeight: 600, fontSize: 11.5, bgcolor: 'rgba(16, 185, 129, 0.1)', color: '#10B981', textTransform: 'capitalize' }} />
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </>
+                )}
+
+                {activeTab === 'internships' && (
+                  <>
+                    <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                      <TableRow>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Internship</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Department</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Location</TableCell>
+                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {internshipsList.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={4} align="center" sx={{ py: 4, color: '#9CA3AF', fontSize: 13 }}>
+                            {loading ? 'Loading...' : 'No internships posted yet'}
+                          </TableCell>
+                        </TableRow>
+                      ) : (
+                        internshipsList.map((intern) => (
+                          <TableRow key={intern.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/hr/internships')}>
+                            <TableCell>
+                              <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>{intern.title}</Typography>
+                              <Typography variant="caption" sx={{ color: '#9CA3AF' }}>{intern.code}</Typography>
+                            </TableCell>
+                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{intern.department || '—'}</TableCell>
+                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{intern.location || '—'}</TableCell>
+                            <TableCell>
+                              <Chip label={intern.status} size="small" sx={{ fontWeight: 600, fontSize: 11.5, textTransform: 'capitalize' }} />
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </>
+                )}
               </Table>
             </TableContainer>
           </Card>
@@ -687,7 +947,12 @@ export default function HrDashboard() {
               </Stack>
 
               <Stack spacing={1.5}>
-                {upcomingInterviews.map((item) => (
+                {upcomingInterviews.length === 0 ? (
+                  <Typography variant="caption" sx={{ color: '#9CA3AF', py: 2, textAlign: 'center' }}>
+                    {loading ? 'Loading...' : 'No upcoming interviews scheduled'}
+                  </Typography>
+                ) : (
+                  upcomingInterviews.map((item) => (
                   <Box
                     key={item.id}
                     sx={{
@@ -717,7 +982,7 @@ export default function HrDashboard() {
                     </Stack>
                     <IconButton size="small" onClick={() => navigate('/hr/applications')}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
                   </Box>
-                ))}
+                )))}
               </Stack>
             </Card>
 
