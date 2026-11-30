@@ -1489,7 +1489,7 @@ export default function AdminInternships() {
             const target = menuItem;
             handleCloseMenu();
             if (target?.id) {
-              navigate(`/admin/internships/${target.id}/applications`);
+              navigate(`${window.location.pathname.startsWith('/hr') ? '/hr' : '/admin'}/internships/${target.id}/applications`);
             }
           }}
         >

@@ -41,3 +41,21 @@ export async function toggleHrTodo(id) {
   return request(`/todos/${id}`, { method: 'PATCH' });
 }
 
+export async function createHrTodo(text) {
+  return request('/todos', {
+    method: 'POST',
+    body: JSON.stringify({ text })
+  });
+}
+
+export async function deleteHrTodo(id) {
+  return request(`/todos/${id}`, { method: 'DELETE' });
+}
+
+export async function updateHrApplicationStage(id, stage) {
+  return request(`/applications/${id}/stage`, {
+    method: 'PATCH',
+    body: JSON.stringify({ stage })
+  });
+}
+

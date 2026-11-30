@@ -485,7 +485,7 @@ export default function AdminAiStudio() {
                 </Typography>
                 <Typography
                   variant="caption"
-                  onClick={() => navigate('/admin/candidates')}
+                  onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/candidates' : '/admin/candidates')}
                   sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}
                 >
                   View all →
@@ -1030,7 +1030,7 @@ export default function AdminAiStudio() {
                 </Typography>
                 <Typography
                   variant="caption"
-                  onClick={() => navigate('/admin/candidates')}
+                  onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/candidates' : '/admin/candidates')}
                   sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}
                 >
                   View all →

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
-import { getHrDashboard, toggleHrTodo } from 'api/hrDashboard';
+import { getHrDashboard, toggleHrTodo, createHrTodo, deleteHrTodo, updateHrApplicationStage } from 'api/hrDashboard';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -24,6 +24,11 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Tooltip from '@mui/material/Tooltip';
 import LinearProgress from '@mui/material/LinearProgress';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import Divider from '@mui/material/Divider';
+import TextField from '@mui/material/TextField';
 
 // icons
 import DashboardOutlined from '@ant-design/icons/DashboardOutlined';
@@ -40,6 +45,7 @@ import RightOutlined from '@ant-design/icons/RightOutlined';
 import ShopOutlined from '@ant-design/icons/ShopOutlined';
 import UploadOutlined from '@ant-design/icons/UploadOutlined';
 import ReadOutlined from '@ant-design/icons/ReadOutlined';
+import CloseOutlined from '@ant-design/icons/CloseOutlined';
 
 // avatar assets
 import avatar1 from 'assets/images/users/avatar-1.png';
@@ -58,9 +64,12 @@ export default function HrDashboard() {
 
   // Bottom table active tab
   const [activeTab, setActiveTab] = useState('recent');
+  const [selectedCandidateApp, setSelectedCandidateApp] = useState(null);
 
   // To-Do list state
   const [todos, setTodos] = useState([]);
+  const [newTodoText, setNewTodoText] = useState('');
+  const [showAddTodo, setShowAddTodo] = useState(false);
 
   const periodToDays = (period) => {
     switch (period) {
@@ -96,6 +105,46 @@ export default function HrDashboard() {
       active = false;
     };
   }, [selectedPeriod]);
+
+  const reloadDashboard = () => {
+    getHrDashboard(periodToDays(selectedPeriod))
+      .then((data) => {
+        setDashboardData(data);
+        setTodos(Array.isArray(data?.todos) ? data.todos : []);
+      })
+      .catch(() => {});
+  };
+
+  const handleAddTodo = async (e) => {
+    if (e) e.preventDefault();
+    const text = newTodoText.trim();
+    if (!text) return;
+    try {
+      const created = await createHrTodo(text);
+      if (created) setTodos((prev) => [...prev, created]);
+      setNewTodoText('');
+      setShowAddTodo(false);
+    } catch {}
+  };
+
+  const handleDeleteTodo = async (e, id) => {
+    e.stopPropagation();
+    setTodos((prev) => prev.filter((t) => t.id !== id));
+    try {
+      await deleteHrTodo(id);
+    } catch {
+      reloadDashboard();
+    }
+  };
+
+  const handleStageChange = async (newStage) => {
+    if (!selectedCandidateApp) return;
+    try {
+      await updateHrApplicationStage(selectedCandidateApp.id, newStage);
+      setSelectedCandidateApp((prev) => (prev ? { ...prev, stage: newStage } : null));
+      reloadDashboard();
+    } catch {}
+  };
 
   const toggleTodo = async (id) => {
     setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, checked: !t.checked } : t)));
@@ -253,11 +302,28 @@ export default function HrDashboard() {
   const recentApplications = (dashboardData?.recent_applications || []).map((a, idx) => {
     const key = String(a.stage || '').toLowerCase();
     const label = stageColorMap[key]?.label || a.stage || 'Applied';
+    const rawSkills = Array.isArray(a.candidate_skills)
+      ? a.candidate_skills
+      : typeof a.candidate_skills === 'string'
+        ? a.candidate_skills
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [];
     return {
       id: a.id || idx,
+      candidateId: a.candidate_id,
       name: a.candidate_name || 'Unknown Candidate',
       email: a.candidate_email || '—',
+      phone: a.candidate_phone || '—',
+      location: a.candidate_location || '—',
+      experience: a.candidate_experience || '—',
+      skills: rawSkills,
+      source: a.candidate_source || 'Direct',
+      resumeUrl: a.candidate_resume_url || '',
+      notes: a.candidate_notes || '',
       role: a.role || '—',
+      department: a.department || '—',
       code: a.job_code || '—',
       stage: label,
       score: Number(a.match_score) || 0,
@@ -495,11 +561,15 @@ export default function HrDashboard() {
             </Box>
 
             <Stack direction="row" justifyContent="space-between" sx={{ mt: 1, px: 2 }}>
-              {trendPoints.slice(0, 5).map((pt) => (
-                <Typography key={pt.date} variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, fontWeight: 400 }}>
-                  {pt.date}
-                </Typography>
-              ))}
+              {trendPoints.slice(0, 5).map((pt) => {
+                const d = new Date(pt.date);
+                const label = Number.isNaN(d.getTime()) ? pt.date : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                return (
+                  <Typography key={pt.date} variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, fontWeight: 400 }}>
+                    {label}
+                  </Typography>
+                );
+              })}
             </Stack>
           </Card>
         </Grid>
@@ -607,14 +677,38 @@ export default function HrDashboard() {
               <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
                 My To-Do
               </Typography>
-              <Typography
-                variant="caption"
-                onClick={() => navigate('/hr/applications')}
-                sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
-              >
-                View all &rarr;
-              </Typography>
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Typography
+                  variant="caption"
+                  onClick={() => setShowAddTodo((v) => !v)}
+                  sx={{ color: '#530EF0', fontWeight: 700, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                >
+                  {showAddTodo ? 'Cancel' : '+ Add'}
+                </Typography>
+                <Typography
+                  variant="caption"
+                  onClick={() => navigate('/hr/applications')}
+                  sx={{ color: '#6B7280', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                >
+                  View all &rarr;
+                </Typography>
+              </Stack>
             </Stack>
+
+            {showAddTodo && (
+              <Box component="form" onSubmit={handleAddTodo} sx={{ display: 'flex', gap: 1, mb: 1.5 }}>
+                <TextField
+                  size="small"
+                  fullWidth
+                  placeholder="Add a task..."
+                  value={newTodoText}
+                  onChange={(e) => setNewTodoText(e.target.value)}
+                />
+                <Button type="submit" variant="contained" size="small" sx={{ bgcolor: '#530EF0', textTransform: 'none', minWidth: 56 }}>
+                  Save
+                </Button>
+              </Box>
+            )}
 
             <Stack spacing={1}>
               {todos.length === 0 ? (
@@ -660,6 +754,9 @@ export default function HrDashboard() {
                         {formatRelTime(todo.created_at)}
                       </Typography>
                     </Box>
+                    <IconButton size="small" onClick={(e) => handleDeleteTodo(e, todo.id)} sx={{ p: 0.2, color: '#9CA3AF' }}>
+                      <CloseOutlined style={{ fontSize: 11 }} />
+                    </IconButton>
                   </Box>
                 ))
               )}
@@ -744,7 +841,7 @@ export default function HrDashboard() {
                         </TableRow>
                       ) : (
                         recentApplications.map((app) => (
-                          <TableRow key={app.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/hr/applications')}>
+                          <TableRow key={app.id} hover sx={{ cursor: 'pointer' }} onClick={() => setSelectedCandidateApp(app)}>
                             <TableCell>
                               <Stack direction="row" spacing={1.5} alignItems="center">
                                 <Avatar src={app.avatar} sx={{ width: 34, height: 34 }} />
@@ -807,7 +904,15 @@ export default function HrDashboard() {
                               {app.date}
                             </TableCell>
                             <TableCell align="right">
-                              <IconButton size="small" onClick={() => navigate('/hr/applications')}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                              <IconButton
+                                size="small"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedCandidateApp(app);
+                                }}
+                              >
+                                <MoreOutlined style={{ color: '#9CA3AF' }} />
+                              </IconButton>
                             </TableCell>
                           </TableRow>
                         ))
@@ -1040,6 +1145,171 @@ export default function HrDashboard() {
           </Stack>
         </Grid>
       </Grid>
+
+      {/* Full-Screen Candidate Details Dialog */}
+      <Dialog
+        fullScreen
+        open={Boolean(selectedCandidateApp)}
+        onClose={() => setSelectedCandidateApp(null)}
+        PaperProps={{ sx: { bgcolor: '#F8FAFC' } }}
+      >
+        {selectedCandidateApp && (
+          <>
+            <DialogTitle
+              sx={{
+                bgcolor: '#FFF',
+                borderBottom: '1px solid #E5E7EB',
+                px: { xs: 2.5, md: 4 },
+                py: 2,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between'
+              }}
+            >
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Avatar src={selectedCandidateApp.avatar} sx={{ width: 48, height: 48 }} />
+                <Box>
+                  <Typography variant="h4" sx={{ fontWeight: 700, color: '#111827' }}>
+                    {selectedCandidateApp.name}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: '#6B7280' }}>
+                    {selectedCandidateApp.role} ({selectedCandidateApp.code}) • {selectedCandidateApp.email}
+                  </Typography>
+                </Box>
+              </Stack>
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Button
+                  variant="outlined"
+                  onClick={() => {
+                    setSelectedCandidateApp(null);
+                    navigate('/hr/applications');
+                  }}
+                  sx={{ textTransform: 'none', borderRadius: '8px', borderColor: '#E5E7EB', color: '#374151', fontWeight: 600 }}
+                >
+                  Open Applications Page
+                </Button>
+                <IconButton onClick={() => setSelectedCandidateApp(null)} sx={{ color: '#6B7280' }}>
+                  <CloseOutlined />
+                </IconButton>
+              </Stack>
+            </DialogTitle>
+
+            <DialogContent sx={{ p: { xs: 2.5, md: 4 } }}>
+              <Grid container spacing={3}>
+                <Grid size={{ xs: 12, md: 5 }}>
+                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #E5E7EB', bgcolor: '#FFF' }}>
+                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 2 }}>
+                      Candidate &amp; Application Details
+                    </Typography>
+                    <Stack spacing={1.8}>
+                      <Stack direction="row" justifyContent="space-between" alignItems="center">
+                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Stage</Typography>
+                        <Select
+                          size="small"
+                          value={selectedCandidateApp.stage}
+                          onChange={(e) => handleStageChange(e.target.value)}
+                          sx={{ minWidth: 140, height: 32, fontSize: 13, fontWeight: 600 }}
+                        >
+                          {['Applied', 'Screening', 'Shortlisted', 'Interview', 'Selected', 'Offered', 'Hired'].map((st) => (
+                            <MenuItem key={st} value={st}>
+                              {st}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </Stack>
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Match Score</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: '#10B981' }}>{selectedCandidateApp.score}%</Typography>
+                      </Stack>
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Applied On</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.date}</Typography>
+                      </Stack>
+                      <Divider />
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Email</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.email}</Typography>
+                      </Stack>
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Phone</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.phone}</Typography>
+                      </Stack>
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Location</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.location}</Typography>
+                      </Stack>
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Experience</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.experience}</Typography>
+                      </Stack>
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Source</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.source}</Typography>
+                      </Stack>
+                      <Divider />
+                      <Box>
+                        <Typography variant="body2" sx={{ color: '#6B7280', mb: 1 }}>Skills</Typography>
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
+                          {selectedCandidateApp.skills.length === 0 ? (
+                            <Typography variant="caption" sx={{ color: '#9CA3AF' }}>No skills listed</Typography>
+                          ) : (
+                            selectedCandidateApp.skills.map((sk) => (
+                              <Chip key={sk} label={sk} size="small" sx={{ bgcolor: '#F3F4F6', fontWeight: 600 }} />
+                            ))
+                          )}
+                        </Box>
+                      </Box>
+                      {selectedCandidateApp.notes && (
+                        <Box>
+                          <Typography variant="body2" sx={{ color: '#6B7280', mb: 0.5 }}>Notes</Typography>
+                          <Typography variant="body2" sx={{ color: '#374151' }}>{selectedCandidateApp.notes}</Typography>
+                        </Box>
+                      )}
+                    </Stack>
+                  </Card>
+                </Grid>
+
+                <Grid size={{ xs: 12, md: 7 }}>
+                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #E5E7EB', bgcolor: '#FFF', height: '100%', minHeight: 540, display: 'flex', flexDirection: 'column' }}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                      <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827' }}>
+                        Resume Preview
+                      </Typography>
+                      {selectedCandidateApp.resumeUrl && (
+                        <Button
+                          size="small"
+                          variant="contained"
+                          component="a"
+                          href={selectedCandidateApp.resumeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          sx={{ bgcolor: '#530EF0', textTransform: 'none', borderRadius: '8px' }}
+                        >
+                          Open in New Tab
+                        </Button>
+                      )}
+                    </Stack>
+                    {selectedCandidateApp.resumeUrl ? (
+                      <Box
+                        component="iframe"
+                        src={selectedCandidateApp.resumeUrl}
+                        title={`${selectedCandidateApp.name} Resume`}
+                        sx={{ flex: 1, width: '100%', minHeight: 480, border: '1px solid #E5E7EB', borderRadius: '10px' }}
+                      />
+                    ) : (
+                      <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#F9FAFB', borderRadius: '10px', border: '1px dashed #D1D5DB', p: 4 }}>
+                        <Typography variant="body2" sx={{ color: '#6B7280' }}>
+                          No resume uploaded for this candidate yet.
+                        </Typography>
+                      </Box>
+                    )}
+                  </Card>
+                </Grid>
+              </Grid>
+            </DialogContent>
+          </>
+        )}
+      </Dialog>
     </Box>
   );
 }

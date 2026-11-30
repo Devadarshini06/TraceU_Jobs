@@ -56,14 +56,18 @@ export function saveAdminSession(loginData) {
 export function clearAdminSession() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(TOKEN_EXPIRES_KEY);
+  localStorage.removeItem('traceu_employer_token');
+  localStorage.removeItem('traceu_employer_expires_at');
+  localStorage.removeItem('traceu_employer_user');
   localStorage.removeItem(USER_KEY);
-  if (localStorage.getItem(PORTAL_KEY) === 'admin') {
+  const portal = localStorage.getItem(PORTAL_KEY);
+  if (portal === 'admin' || portal === 'hr') {
     localStorage.removeItem(PORTAL_KEY);
   }
 }
 
 export function getAdminToken() {
-  return localStorage.getItem(TOKEN_KEY);
+  return localStorage.getItem(TOKEN_KEY) || localStorage.getItem('traceu_employer_token') || '';
 }
 
 export function getStoredAdminUser() {

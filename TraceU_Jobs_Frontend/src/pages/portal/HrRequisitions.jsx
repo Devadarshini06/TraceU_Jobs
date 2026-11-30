@@ -1,5 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import {
+  getHrRequisitions,
+  createHrRequisition,
+  updateHrRequisition,
+  updateHrRequisitionStatus,
+  deleteHrRequisition
+} from 'api/hrRequisitions';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -31,6 +38,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import Snackbar from '@mui/material/Snackbar';
 import Alert from '@mui/material/Alert';
+import Menu from '@mui/material/Menu';
 
 // icons
 import PlusOutlined from '@ant-design/icons/PlusOutlined';
@@ -118,45 +126,156 @@ export default function HrRequisitions() {
   // Drawer subtabs
   const [drawerTab, setDrawerTab] = useState(0);
 
-  // New Requisition Modal Dialog
+  // New & Edit Requisition Modal Dialog
   const [openNewDialog, setOpenNewDialog] = useState(false);
+  const [editingReq, setEditingReq] = useState(null);
+  const [savingReq, setSavingReq] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [rowMenuAnchor, setRowMenuAnchor] = useState(null);
+  const [rowMenuReq, setRowMenuReq] = useState(null);
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
   const [newReq, setNewReq] = useState({ title: '', dept: 'Engineering', headcount: 1, priority: 'High', targetDate: '2025-12-15', summary: '' });
   const [reqErrors, setReqErrors] = useState({});
 
-  // 10 Requisitions list matching screenshot exactly
-  const [requisitions, setRequisitions] = useState([
-    { id: 'REQ-0018', title: 'Senior Software Engineer', dept: 'Engineering', exp: '3+ yrs', type: 'Full-time', headcount: 3, priority: 'High', manager: 'Arjun Nair', managerRole: 'Engineering Head', managerAvatar: avatar1, status: 'Approved', createdOn: 'Oct 21, 2025', targetDate: 'Dec 15, 2025', location: 'Bengaluru (Hybrid)', budget: '₹ 12 - 18 LPA' },
-    { id: 'REQ-0017', title: 'Product Manager', dept: 'Product', exp: '5+ yrs', type: 'Full-time', headcount: 2, priority: 'High', manager: 'Sneha Iyer', managerRole: 'Product Head', managerAvatar: avatar3, status: 'Pending Approval', createdOn: 'Oct 19, 2025', targetDate: 'Dec 10, 2025', location: 'Chennai', budget: '₹ 18 - 25 LPA' },
-    { id: 'REQ-0016', title: 'Data Analyst', dept: 'Data & Analytics', exp: '1-3 yrs', type: 'Full-time', headcount: 4, priority: 'Medium', manager: 'Vikram Singh', managerRole: 'Analytics Lead', managerAvatar: avatar2, status: 'Draft', createdOn: 'Oct 18, 2025', targetDate: 'Nov 30, 2025', location: 'Hyderabad', budget: '₹ 8 - 12 LPA' },
-    { id: 'REQ-0015', title: 'UI/UX Designer', dept: 'Design', exp: '2-4 yrs', type: 'Full-time', headcount: 2, priority: 'Medium', manager: 'Ananya Rao', managerRole: 'Design Head', managerAvatar: avatar4, status: 'Approved', createdOn: 'Oct 16, 2025', targetDate: 'Dec 05, 2025', location: 'Bengaluru', budget: '₹ 10 - 15 LPA' },
-    { id: 'REQ-0014', title: 'Machine Learning Engineer', dept: 'Data & Analytics', exp: '3+ yrs', type: 'Full-time', headcount: 3, priority: 'High', manager: 'Rohit Kumar', managerRole: 'CTO', managerAvatar: avatar5, status: 'Pending Approval', createdOn: 'Oct 14, 2025', targetDate: 'Dec 20, 2025', location: 'Pune', budget: '₹ 16 - 22 LPA' },
-    { id: 'REQ-0013', title: 'Backend Developer', dept: 'Engineering', exp: '2-5 yrs', type: 'Full-time', headcount: 5, priority: 'Medium', manager: 'Meera Joshi', managerRole: 'Engineering Head', managerAvatar: avatar3, status: 'Approved', createdOn: 'Oct 12, 2025', targetDate: 'Nov 28, 2025', location: 'Chennai', budget: '₹ 12 - 16 LPA' },
-    { id: 'REQ-0012', title: 'Sales Executive', dept: 'Sales', exp: '1-3 yrs', type: 'Full-time', headcount: 3, priority: 'Low', manager: 'Kiran Patel', managerRole: 'Sales Head', managerAvatar: avatar2, status: 'Rejected', createdOn: 'Oct 10, 2025', targetDate: 'Nov 15, 2025', location: 'Coimbatore', budget: '₹ 6 - 9 LPA' },
-    { id: 'REQ-0011', title: 'HR Coordinator', dept: 'Human Resources', exp: '0-2 yrs', type: 'Full-time', headcount: 1, priority: 'Medium', manager: 'Neha Gupta', managerRole: 'HR Head', managerAvatar: avatar4, status: 'Approved', createdOn: 'Oct 08, 2025', targetDate: 'Nov 30, 2025', location: 'Bengaluru', budget: '₹ 5 - 8 LPA' },
-    { id: 'REQ-0010', title: 'DevOps Engineer', dept: 'Engineering', exp: '3+ yrs', type: 'Full-time', headcount: 2, priority: 'High', manager: 'Siddharth Verma', managerRole: 'Infrastructure Lead', managerAvatar: avatar1, status: 'Approved', createdOn: 'Oct 06, 2025', targetDate: 'Dec 01, 2025', location: 'Remote', budget: '₹ 14 - 20 LPA' },
-    { id: 'REQ-0009', title: 'Digital Marketing Specialist', dept: 'Marketing', exp: '1-3 yrs', type: 'Full-time', headcount: 2, priority: 'Low', manager: 'Riya Menon', managerRole: 'Marketing Head', managerAvatar: avatar5, status: 'Draft', createdOn: 'Oct 04, 2025', targetDate: 'Nov 20, 2025', location: 'Chennai', budget: '₹ 7 - 10 LPA' }
-  ]);
+  const [requisitions, setRequisitions] = useState([]);
 
-  // Top KPI Stats
+  const mapBackendStatus = (raw) => {
+    const s = String(raw || '').toLowerCase();
+    if (s === 'approved') return 'Approved';
+    if (s === 'rejected') return 'Rejected';
+    if (s === 'draft') return 'Draft';
+    return 'Pending Approval';
+  };
+
+  const toBackendStatus = (label) => {
+    const s = String(label || '').toLowerCase();
+    if (s === 'approved') return 'approved';
+    if (s === 'rejected') return 'rejected';
+    if (s === 'draft') return 'draft';
+    return 'open';
+  };
+
+  const avatars = [avatar1, avatar2, avatar3, avatar4, avatar5];
+
+  const loadRequisitions = async () => {
+    setLoading(true);
+    try {
+      const res = await getHrRequisitions();
+      const rows = Array.isArray(res?.data) ? res.data : [];
+      const mapped = rows.map((r, idx) => ({
+        dbId: r.id,
+        id: r.code || `REQ-${String(r.id).padStart(4, '0')}`,
+        title: r.title,
+        dept: r.department || 'Engineering',
+        exp: '2+ yrs',
+        type: 'Full-time',
+        headcount: r.headcount || 1,
+        priority: 'Medium',
+        manager: 'HR Manager',
+        managerRole: r.department || 'Hiring Lead',
+        managerAvatar: avatars[idx % avatars.length],
+        status: mapBackendStatus(r.status),
+        rawStatus: r.status,
+        createdOn: r.created_at
+          ? new Date(r.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          : '—',
+        targetDate: '—',
+        location: 'Bengaluru (Hybrid)',
+        budget: '—',
+        desc: `${r.title} requisition for ${r.department || 'Engineering'} (${r.headcount || 1} headcount).`
+      }));
+      setRequisitions(mapped);
+      setSelectedReq((prev) => (prev ? mapped.find((m) => m.dbId === prev.dbId) || null : null));
+    } catch (err) {
+      setSnackbar({ open: true, message: err.message || 'Failed to load requisitions', severity: 'error' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadRequisitions();
+  }, []);
+
+  const totalCount = requisitions.length;
+  const pendingCount = requisitions.filter((r) => r.status === 'Pending Approval').length;
+  const approvedCount = requisitions.filter((r) => r.status === 'Approved').length;
+  const rejectedCount = requisitions.filter((r) => r.status === 'Rejected').length;
+
+  // Top KPI Stats (from real DB records)
   const kpiStats = [
-    { label: 'Total Requisitions', count: 18, change: '+ 12%', sub: 'Across all departments', icon: <FileTextOutlined />, color: '#6929E2', bg: '#F3EDFF' },
-    { label: 'Pending Approval', count: 5, change: '+ 25%', sub: 'Awaiting manager / HR approval', icon: <ClockCircleOutlined />, color: '#F59E0B', bg: '#FFFBEB' },
-    { label: 'Approved', count: 10, change: '+ 20%', sub: 'Ready for job creation', icon: <CheckCircleOutlined />, color: '#10B981', bg: '#ECFDF5' },
-    { label: 'Converted to Jobs', count: 12, change: '+ 33%', sub: 'Published and active', icon: <ShopOutlined />, color: '#2563EB', bg: '#EFF6FF' },
-    { label: 'Rejected', count: 1, change: null, sub: 'Needs to be revised', icon: <CloseCircleOutlined />, color: '#EF4444', bg: '#FEF2F2' }
+    { label: 'Total Requisitions', count: totalCount, sub: 'Across all departments', icon: <FileTextOutlined />, color: '#6929E2', bg: '#F3EDFF' },
+    { label: 'Pending Approval', count: pendingCount, sub: 'Awaiting manager / HR approval', icon: <ClockCircleOutlined />, color: '#F59E0B', bg: '#FFFBEB' },
+    { label: 'Approved', count: approvedCount, sub: 'Ready for job creation', icon: <CheckCircleOutlined />, color: '#10B981', bg: '#ECFDF5' },
+    { label: 'Converted to Jobs', count: approvedCount, sub: 'Published and active', icon: <ShopOutlined />, color: '#2563EB', bg: '#EFF6FF' },
+    { label: 'Rejected', count: rejectedCount, sub: 'Needs to be revised', icon: <CloseCircleOutlined />, color: '#EF4444', bg: '#FEF2F2' }
   ];
 
   // Filtering
   const filteredRequisitions = requisitions.filter((r) => {
-    const matchesSearch = r.title.toLowerCase().includes(searchTerm.toLowerCase()) || r.id.toLowerCase().includes(searchTerm.toLowerCase()) || r.dept.toLowerCase().includes(searchTerm.toLowerCase()) || r.manager.toLowerCase().includes(searchTerm.toLowerCase());
+    const q = searchTerm.toLowerCase();
+    const matchesSearch =
+      r.title.toLowerCase().includes(q) ||
+      r.id.toLowerCase().includes(q) ||
+      r.dept.toLowerCase().includes(q) ||
+      r.manager.toLowerCase().includes(q);
     const matchesTab =
-      activeTab === 'All' ? true :
-      activeTab === 'Pending Approval' ? r.status === 'Pending Approval' :
-      activeTab === 'Approved' ? r.status === 'Approved' :
-      activeTab === 'Rejected' ? r.status === 'Rejected' : true;
-    return matchesSearch && matchesTab;
+      activeTab === 'All'
+        ? true
+        : activeTab === 'Pending Approval'
+          ? r.status === 'Pending Approval'
+          : activeTab === 'Approved'
+            ? r.status === 'Approved'
+            : activeTab === 'Rejected'
+              ? r.status === 'Rejected'
+              : true;
+    const matchesDept = departmentFilter === 'All Departments' || r.dept === departmentFilter;
+    const matchesPriority = priorityFilter === 'All Priorities' || r.priority === priorityFilter;
+    const matchesStatus = statusFilter === 'All Statuses' || r.status === statusFilter;
+    return matchesSearch && matchesTab && matchesDept && matchesPriority && matchesStatus;
   });
+
+  const rowsPerPage = 10;
+  const totalPages = Math.max(1, Math.ceil(filteredRequisitions.length / rowsPerPage));
+  const paginatedRequisitions = filteredRequisitions.slice((page - 1) * rowsPerPage, page * rowsPerPage);
+
+  const handleStatusChange = async (reqItem, nextStatusLabel) => {
+    try {
+      await updateHrRequisitionStatus(reqItem.dbId, toBackendStatus(nextStatusLabel));
+      setSnackbar({ open: true, message: `${reqItem.id} marked as ${nextStatusLabel}`, severity: 'success' });
+      await loadRequisitions();
+    } catch (err) {
+      setSnackbar({ open: true, message: err.message || 'Failed to update status', severity: 'error' });
+    }
+  };
+
+  const handleCloneReq = async (reqItem) => {
+    try {
+      const code = `REQ-${String(Date.now()).slice(-4)}`;
+      await createHrRequisition({
+        code,
+        title: `${reqItem.title} (Copy)`,
+        department: reqItem.dept,
+        headcount: reqItem.headcount
+      });
+      setSnackbar({ open: true, message: `Cloned ${reqItem.id} as ${code}`, severity: 'success' });
+      await loadRequisitions();
+    } catch (err) {
+      setSnackbar({ open: true, message: err.message || 'Failed to clone requisition', severity: 'error' });
+    }
+  };
+
+  const handleDeleteReq = async (reqItem) => {
+    try {
+      await deleteHrRequisition(reqItem.dbId);
+      if (selectedReq?.dbId === reqItem.dbId) setSelectedReq(null);
+      setSnackbar({ open: true, message: `Deleted ${reqItem.id}`, severity: 'info' });
+      await loadRequisitions();
+    } catch (err) {
+      setSnackbar({ open: true, message: err.message || 'Failed to delete requisition', severity: 'error' });
+    }
+  };
 
   return (
     <Box sx={{ width: '100%', minHeight: '100%', pb: 5 }}>
@@ -289,10 +408,10 @@ export default function HrRequisitions() {
       {/* ========================================================================= */}
       <Stack direction="row" spacing={3} sx={{ mb: 2, borderBottom: '1px solid #E5E7EB', pb: 1 }}>
         {[
-          { id: 'All', label: 'All Requisitions (18)' },
-          { id: 'Pending Approval', label: 'Pending Approval (5)' },
-          { id: 'Approved', label: 'Approved (10)' },
-          { id: 'Rejected', label: 'Rejected (1)' }
+          { id: 'All', label: `All Requisitions (${totalCount})` },
+          { id: 'Pending Approval', label: `Pending Approval (${pendingCount})` },
+          { id: 'Approved', label: `Approved (${approvedCount})` },
+          { id: 'Rejected', label: `Rejected (${rejectedCount})` }
         ].map((tab) => (
           <Typography
             key={tab.id}
@@ -485,7 +604,14 @@ export default function HrRequisitions() {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {filteredRequisitions.map((req) => {
+                  {paginatedRequisitions.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={11} align="center" sx={{ py: 5, color: '#9CA3AF', fontSize: 13 }}>
+                        {loading ? 'Loading requisitions...' : 'No requisitions found'}
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    paginatedRequisitions.map((req) => {
                     const isSelected = selectedReq?.id === req.id;
                     const isChecked = selectedRows.includes(req.id);
                     return (
@@ -571,20 +697,38 @@ export default function HrRequisitions() {
                         </TableCell>
                         <TableCell sx={{ fontSize: 12.5, color: '#6B7280' }}>{req.createdOn}</TableCell>
                         <TableCell sx={{ fontSize: 12.5, color: '#6B7280' }}>{req.targetDate}</TableCell>
-                        <TableCell align="right">
-                          <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Requisition options for ${req.title} opened`, severity: 'info' })}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                        <TableCell align="right" onClick={(e) => e.stopPropagation()}>
+                          <IconButton
+                            size="small"
+                            onClick={(e) => {
+                              setRowMenuAnchor(e.currentTarget);
+                              setRowMenuReq(req);
+                            }}
+                          >
+                            <MoreOutlined style={{ color: '#9CA3AF' }} />
+                          </IconButton>
                         </TableCell>
                       </TableRow>
                     );
-                  })}
+                  }))}
                 </TableBody>
               </Table>
             </TableContainer>
 
             {/* Pagination footer */}
             <Box sx={{ p: 2, borderTop: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography variant="caption" sx={{ color: '#6B7280' }}>Showing 1-10 of 18 requisitions</Typography>
-              <Pagination count={2} size="small" sx={{ '& .Mui-selected': { bgcolor: '#530EF0 !important', color: '#FFF' } }} />
+              <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                {filteredRequisitions.length === 0
+                  ? 'Showing 0 requisitions'
+                  : `Showing ${(page - 1) * rowsPerPage + 1}-${Math.min(page * rowsPerPage, filteredRequisitions.length)} of ${filteredRequisitions.length} requisitions`}
+              </Typography>
+              <Pagination
+                page={page}
+                count={totalPages}
+                onChange={(_, p) => setPage(p)}
+                size="small"
+                sx={{ '& .Mui-selected': { bgcolor: '#530EF0 !important', color: '#FFF' } }}
+              />
             </Box>
           </Card>
         </Box>
@@ -614,10 +758,35 @@ export default function HrRequisitions() {
                 </Box>
 
                 <Stack direction="row" spacing={0.5}>
-                  <Button size="small" variant="contained" startIcon={<EditOutlined />} onClick={() => setSnackbar({ open: true, message: `Editing requisition for ${selectedReq.title}`, severity: 'info' })} sx={{ bgcolor: '#530EF0', color: '#FFF', textTransform: 'none', borderRadius: '8px', fontSize: 12, px: 1.2 }}>
+                  <Button
+                    size="small"
+                    variant="contained"
+                    startIcon={<EditOutlined />}
+                    onClick={() => {
+                      setEditingReq(selectedReq);
+                      setNewReq({
+                        title: selectedReq.title,
+                        dept: selectedReq.dept,
+                        headcount: selectedReq.headcount,
+                        priority: selectedReq.priority,
+                        targetDate: selectedReq.targetDate,
+                        summary: selectedReq.desc || ''
+                      });
+                      setOpenNewDialog(true);
+                    }}
+                    sx={{ bgcolor: '#530EF0', color: '#FFF', textTransform: 'none', borderRadius: '8px', fontSize: 12, px: 1.2 }}
+                  >
                     Edit
                   </Button>
-                  <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Requisition options for ${selectedReq.title} opened`, severity: 'info' })}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                  <IconButton
+                    size="small"
+                    onClick={(e) => {
+                      setRowMenuAnchor(e.currentTarget);
+                      setRowMenuReq(selectedReq);
+                    }}
+                  >
+                    <MoreOutlined style={{ color: '#9CA3AF' }} />
+                  </IconButton>
                   <IconButton size="small" onClick={() => setSelectedReq(null)}><CloseOutlined style={{ color: '#9CA3AF', fontSize: 12 }} /></IconButton>
                 </Stack>
               </Stack>
@@ -709,6 +878,24 @@ export default function HrRequisitions() {
 
                   {/* Actions */}
                   <Stack spacing={1} sx={{ pt: 1 }}>
+                    <Stack direction="row" spacing={1}>
+                      <Button
+                        fullWidth
+                        variant="outlined"
+                        onClick={() => handleStatusChange(selectedReq, 'Approved')}
+                        sx={{ borderColor: '#10B981', color: '#10B981', fontWeight: 700, textTransform: 'none', borderRadius: '10px', py: 0.8 }}
+                      >
+                        Approve
+                      </Button>
+                      <Button
+                        fullWidth
+                        variant="outlined"
+                        onClick={() => handleStatusChange(selectedReq, 'Rejected')}
+                        sx={{ borderColor: '#EF4444', color: '#EF4444', fontWeight: 700, textTransform: 'none', borderRadius: '10px', py: 0.8 }}
+                      >
+                        Reject
+                      </Button>
+                    </Stack>
                     <Button
                       fullWidth
                       variant="contained"
@@ -723,7 +910,7 @@ export default function HrRequisitions() {
                     <Button
                       fullWidth
                       variant="outlined"
-                      onClick={() => setSnackbar({ open: true, message: 'Requisition cloned successfully', severity: 'info' })}
+                      onClick={() => handleCloneReq(selectedReq)}
                       sx={{ borderColor: '#E5E7EB', color: '#374151', fontWeight: 600, textTransform: 'none', borderRadius: '10px', py: 1 }}
                     >
                       Clone Requisition
@@ -744,18 +931,19 @@ export default function HrRequisitions() {
         )}
       </Box>
 
-      {/* Modal: Create Requisition */}
+      {/* Modal: Create / Edit Requisition */}
       <Dialog
         open={openNewDialog}
         onClose={() => {
           setOpenNewDialog(false);
+          setEditingReq(null);
           setReqErrors({});
         }}
         maxWidth="sm"
         fullWidth
       >
         <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#111827' }}>
-          Create New Requisition
+          {editingReq ? `Edit Requisition ${editingReq.id}` : 'Create New Requisition'}
         </DialogTitle>
         <DialogContent>
           <Stack spacing={2} sx={{ mt: 1 }}>
@@ -848,7 +1036,8 @@ export default function HrRequisitions() {
           </Button>
           <Button
             variant="contained"
-            onClick={() => {
+            disabled={savingReq}
+            onClick={async () => {
               const errors = {};
               if (!newReq.title.trim()) {
                 errors.title = 'Job Title is required';
@@ -866,36 +1055,86 @@ export default function HrRequisitions() {
                 return;
               }
 
-              const created = {
-                id: `REQ-00${requisitions.length + 19}`,
-                title: newReq.title.trim(),
-                dept: newReq.dept,
-                exp: '2+ yrs',
-                type: 'Full-time',
-                headcount: Number(newReq.headcount),
-                priority: newReq.priority,
-                manager: 'Arjun Nair',
-                managerRole: 'Hiring Manager',
-                managerAvatar: avatar1,
-                status: 'Pending Approval',
-                createdOn: 'Just now',
-                targetDate: newReq.targetDate || '2025-12-15',
-                location: 'Bengaluru (Hybrid)',
-                budget: '₹ 10 - 18 LPA'
-              };
-
-              setRequisitions([created, ...requisitions]);
-              setOpenNewDialog(false);
-              setNewReq({ title: '', dept: 'Engineering', headcount: 1, priority: 'High', targetDate: '2025-12-15', summary: '' });
-              setReqErrors({});
-              setSnackbar({ open: true, message: `New Requisition ${created.id} Created!`, severity: 'success' });
+              setSavingReq(true);
+              try {
+                if (editingReq) {
+                  await updateHrRequisition(editingReq.dbId, {
+                    title: newReq.title.trim(),
+                    department: newReq.dept,
+                    headcount: Number(newReq.headcount)
+                  });
+                  setSnackbar({ open: true, message: `Updated ${editingReq.id}!`, severity: 'success' });
+                } else {
+                  const code = `REQ-${String(requisitions.length + 1).padStart(4, '0')}`;
+                  await createHrRequisition({
+                    code,
+                    title: newReq.title.trim(),
+                    department: newReq.dept,
+                    headcount: Number(newReq.headcount)
+                  });
+                  setSnackbar({ open: true, message: `New Requisition ${code} Created!`, severity: 'success' });
+                }
+                setOpenNewDialog(false);
+                setEditingReq(null);
+                setNewReq({ title: '', dept: 'Engineering', headcount: 1, priority: 'High', targetDate: '2025-12-15', summary: '' });
+                setReqErrors({});
+                await loadRequisitions();
+              } catch (err) {
+                setSnackbar({ open: true, message: err.message || 'Failed to save requisition', severity: 'error' });
+              } finally {
+                setSavingReq(false);
+              }
             }}
             sx={{ bgcolor: '#530EF0', color: '#FFF', textTransform: 'none', borderRadius: '8px' }}
           >
-            Create
+            {savingReq ? 'Saving...' : editingReq ? 'Save Changes' : 'Create'}
           </Button>
         </DialogActions>
       </Dialog>
+
+      {/* Row Actions Menu */}
+      <Menu
+        anchorEl={rowMenuAnchor}
+        open={Boolean(rowMenuAnchor)}
+        onClose={() => {
+          setRowMenuAnchor(null);
+          setRowMenuReq(null);
+        }}
+      >
+        <MenuItem
+          onClick={() => {
+            if (rowMenuReq) handleStatusChange(rowMenuReq, 'Approved');
+            setRowMenuAnchor(null);
+          }}
+        >
+          Approve
+        </MenuItem>
+        <MenuItem
+          onClick={() => {
+            if (rowMenuReq) handleStatusChange(rowMenuReq, 'Rejected');
+            setRowMenuAnchor(null);
+          }}
+        >
+          Reject
+        </MenuItem>
+        <MenuItem
+          onClick={() => {
+            if (rowMenuReq) handleCloneReq(rowMenuReq);
+            setRowMenuAnchor(null);
+          }}
+        >
+          Clone Requisition
+        </MenuItem>
+        <MenuItem
+          sx={{ color: '#EF4444' }}
+          onClick={() => {
+            if (rowMenuReq) handleDeleteReq(rowMenuReq);
+            setRowMenuAnchor(null);
+          }}
+        >
+          Delete Requisition
+        </MenuItem>
+      </Menu>
 
       {/* Toast Notification */}
       <Snackbar

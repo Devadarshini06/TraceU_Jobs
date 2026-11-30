@@ -165,7 +165,7 @@ const MainRoutes = {
       )
     },
 
-    // Distinct TraceU HR Portal
+    // Distinct TraceU HR Portal (shares all backend-connected modules with Admin)
     {
       path: 'hr',
       element: <Navigate to="/hr/dashboard" replace />
@@ -180,35 +180,39 @@ const MainRoutes = {
     },
     {
       path: 'hr/jobs',
-      element: <HrJobs />
+      element: <AdminJobs />
     },
     {
       path: 'hr/candidates',
-      element: <HrCandidates />
+      element: <AdminCandidates />
     },
     {
       path: 'hr/applications',
-      element: <HrApplications />
+      element: <AdminApplications />
     },
     {
       path: 'hr/talent-pool',
-      element: <HrTalentPool />
+      element: <AdminTalentPool />
     },
     {
       path: 'hr/internships',
-      element: <HrInternships />
+      element: <AdminInternships />
+    },
+    {
+      path: 'hr/internships/:id/applications',
+      element: <AdminInternshipApplications />
     },
     {
       path: 'hr/ai-studio',
-      element: <HrAiStudio />
+      element: <AdminAiStudio />
     },
     {
       path: 'hr/analytics',
-      element: <HrAnalytics />
+      element: <AdminAnalytics />
     },
     {
       path: 'hr/settings',
-      element: <HrSettings />
+      element: <AdminSettings />
     },
 
     // Employer aliases
@@ -222,35 +226,39 @@ const MainRoutes = {
     },
     {
       path: 'employer/jobs',
-      element: <HrJobs />
+      element: <AdminJobs />
     },
     {
       path: 'employer/candidates',
-      element: <HrCandidates />
+      element: <AdminCandidates />
     },
     {
       path: 'employer/applications',
-      element: <HrApplications />
+      element: <AdminApplications />
     },
     {
       path: 'employer/talent-pool',
-      element: <HrTalentPool />
+      element: <AdminTalentPool />
     },
     {
       path: 'employer/internships',
-      element: <HrInternships />
+      element: <AdminInternships />
+    },
+    {
+      path: 'employer/internships/:id/applications',
+      element: <AdminInternshipApplications />
     },
     {
       path: 'employer/ai-studio',
-      element: <HrAiStudio />
+      element: <AdminAiStudio />
     },
     {
       path: 'employer/analytics',
-      element: <HrAnalytics />
+      element: <AdminAnalytics />
     },
     {
       path: 'employer/settings',
-      element: <HrSettings />
+      element: <AdminSettings />
     },
     {
       path: 'typography',

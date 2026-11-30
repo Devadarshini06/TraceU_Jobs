@@ -2107,7 +2107,7 @@ export default function AdminTalentPool() {
         <MenuItem
           onClick={() => {
             handleCloseMenu();
-            navigate('/admin/ai-studio');
+            navigate(window.location.pathname.startsWith('/hr') ? '/hr/ai-studio' : '/admin/ai-studio');
           }}
         >
           Evaluate in AI Studio

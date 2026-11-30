@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -167,14 +168,22 @@ func GetHrDashboard(c *fiber.Ctx) error {
 	recentAppItems := make([]fiber.Map, 0, len(recentApps))
 	for _, a := range recentApps {
 		recentAppItems = append(recentAppItems, fiber.Map{
-			"id":              a.ID,
-			"candidate_name":  a.Candidate.Name,
-			"candidate_email": a.Candidate.Email,
-			"role":            a.Job.Title,
-			"job_code":        fmt.Sprintf("JOB-%04d", a.JobID),
-			"stage":           a.Stage,
-			"match_score":     a.MatchScore,
-			"applied_at":      a.AppliedAt,
+			"id":                   a.ID,
+			"candidate_id":         a.CandidateID,
+			"candidate_name":       a.Candidate.Name,
+			"candidate_email":      a.Candidate.Email,
+			"candidate_phone":      a.Candidate.Phone,
+			"candidate_location":   a.Candidate.Location,
+			"candidate_experience": a.Candidate.Experience,
+			"candidate_skills":     a.Candidate.Skills,
+			"candidate_source":     a.Candidate.Source,
+			"candidate_resume_url": a.Candidate.ResumeURL,
+			"role":                 a.Job.Title,
+			"department":           a.Job.Department,
+			"job_code":             fmt.Sprintf("JOB-%04d", a.JobID),
+			"stage":                a.Stage,
+			"match_score":          a.MatchScore,
+			"applied_at":           a.AppliedAt,
 		})
 	}
 
@@ -291,5 +300,108 @@ func ToggleHrTodo(c *fiber.Ctx) error {
 		Success: true,
 		Message: "To-do updated",
 		Data:    todo,
+	})
+}
+
+// CreateHrTodo creates a new HR dashboard to-do item.
+func CreateHrTodo(c *fiber.Ctx) error {
+	var req struct {
+		Text  string `json:"text"`
+		Color string `json:"color"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid request payload",
+		})
+	}
+	text := strings.TrimSpace(req.Text)
+	if text == "" {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Task text is required",
+		})
+	}
+	color := strings.TrimSpace(req.Color)
+	if color == "" {
+		color = "#8B5CF6"
+	}
+	todo := domain.HrTodo{
+		Text:      text,
+		Checked:   false,
+		Color:     color,
+		TargetURL: "/hr/applications",
+	}
+	if err := database.DB.Create(&todo).Error; err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
+			Success: false,
+			Message: "Failed to create to-do item",
+		})
+	}
+	return c.Status(fiber.StatusCreated).JSON(model.APIResponse{
+		Success: true,
+		Message: "To-do created",
+		Data:    todo,
+	})
+}
+
+// DeleteHrTodo removes an HR dashboard to-do item.
+func DeleteHrTodo(c *fiber.Ctx) error {
+	id, err := strconv.Atoi(c.Params("id"))
+	if err != nil || id <= 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid to-do ID",
+		})
+	}
+	database.DB.Delete(&domain.HrTodo{}, id)
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "To-do deleted",
+	})
+}
+
+// UpdateHrApplicationStage updates an application's pipeline stage from the HR dashboard.
+func UpdateHrApplicationStage(c *fiber.Ctx) error {
+	id, err := strconv.Atoi(c.Params("id"))
+	if err != nil || id <= 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid application ID",
+		})
+	}
+	var req struct {
+		Stage string `json:"stage"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid request payload",
+		})
+	}
+	stage := strings.ToLower(strings.TrimSpace(req.Stage))
+	allowed := map[string]bool{
+		"applied": true, "screening": true, "shortlisted": true,
+		"interview": true, "selected": true, "offered": true, "hired": true,
+	}
+	if !allowed[stage] {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Unsupported application stage",
+		})
+	}
+	var app domain.Application
+	if err := database.DB.First(&app, id).Error; err != nil {
+		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
+			Success: false,
+			Message: "Application not found",
+		})
+	}
+	app.Stage = stage
+	database.DB.Save(&app)
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Application stage updated",
+		Data:    app,
 	})
 }

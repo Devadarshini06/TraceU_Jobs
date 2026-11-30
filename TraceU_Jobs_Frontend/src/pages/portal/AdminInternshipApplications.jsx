@@ -368,7 +368,7 @@ export default function AdminInternshipApplications() {
       <Box sx={{ mb: 3 }}>
         <Button
           startIcon={<ArrowLeftOutlined />}
-          onClick={() => navigate('/admin/internships')}
+          onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/internships' : '/admin/internships')}
           sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 600, mb: 1, pl: 0 }}
         >
           Back to Internship Program
