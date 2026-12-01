@@ -1,13 +1,18 @@
 import { clearAdminSession, getAdminToken } from 'api/adminAuth';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
-const JOBS_API_PREFIX = `${API_BASE_URL}/api/v1/admin/jobs`;
+function getJobsPrefix() {
+  const isHr =
+    typeof window !== 'undefined' &&
+    (window.location.pathname.startsWith('/hr') || window.location.pathname.startsWith('/employer'));
+  return `${API_BASE_URL}/api/v1/${isHr ? 'hr' : 'admin'}/jobs`;
+}
 
 async function request(path = '', options = {}) {
   const token = getAdminToken();
   const { headers: customHeaders, ...restOptions } = options;
 
-  const response = await fetch(`${JOBS_API_PREFIX}${path}`, {
+  const response = await fetch(`${getJobsPrefix()}${path}`, {
     ...restOptions,
     headers: {
       'Content-Type': 'application/json',

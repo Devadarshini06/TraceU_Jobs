@@ -50,6 +50,12 @@ func SetupRoutes(app *fiber.App) {
 	hr.Put("/requisitions/:id", controllers.UpdateRequisition)
 	hr.Patch("/requisitions/:id/status", controllers.UpdateRequisitionStatus)
 	hr.Delete("/requisitions/:id", controllers.DeleteRequisition)
+	hr.Get("/jobs", controllers.GetJobs)
+	hr.Post("/jobs", controllers.CreateJob)
+	hr.Post("/jobs/publish-boards", controllers.PublishToJobBoards)
+	hr.Put("/jobs/:id", controllers.UpdateJob)
+	hr.Patch("/jobs/:id/status", controllers.UpdateJobStatus)
+	hr.Delete("/jobs/:id", controllers.DeleteJob)
 
 	// Protected admin endpoints
 	admin := api.Group("/admin", middleware.AdminAuthMiddleware)
