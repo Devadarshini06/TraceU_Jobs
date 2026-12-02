@@ -39,50 +39,37 @@ func buildLoginResponse(admin domain.AdminUser, keepSignedIn bool) (model.AdminL
 	}, nil
 }
 
-// AdminLogin authenticates an administrator via credentials or 1-click direct access.
+// AdminLogin authenticates an administrator via email and password.
 func AdminLogin(c *fiber.Ctx) error {
 	var req model.AdminLoginRequest
-	// Allow empty body for 1-click direct access
-	if len(c.Body()) > 0 {
-		if err := c.BodyParser(&req); err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
-				Success: false,
-				Message: "Invalid request payload",
-				Error:   err.Error(),
-			})
-		}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid request payload",
+			Error:   err.Error(),
+		})
 	}
 
 	email := strings.TrimSpace(strings.ToLower(req.Email))
-	var admin domain.AdminUser
+	if email == "" || req.Password == "" {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Both email and password are required",
+		})
+	}
 
-	if email == "" && req.Password == "" {
-		// Direct 1-Click Access (No credentials required)
-		if result := database.DB.Order("id ASC").First(&admin); result.Error != nil {
-			return c.Status(fiber.StatusUnauthorized).JSON(model.APIResponse{
-				Success: false,
-				Message: "No admin account configured for direct access",
-			})
-		}
-	} else {
-		if email == "" || req.Password == "" {
-			return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
-				Success: false,
-				Message: "Both email and password are required when signing in with credentials",
-			})
-		}
-		if result := database.DB.Where("LOWER(email) = ?", email).First(&admin); result.Error != nil {
-			return c.Status(fiber.StatusUnauthorized).JSON(model.APIResponse{
-				Success: false,
-				Message: "Invalid email or password",
-			})
-		}
-		if !middleware.VerifyPassword(req.Password, admin.PasswordHash) {
-			return c.Status(fiber.StatusUnauthorized).JSON(model.APIResponse{
-				Success: false,
-				Message: "Invalid email or password",
-			})
-		}
+	var admin domain.AdminUser
+	if result := database.DB.Where("LOWER(email) = ?", email).First(&admin); result.Error != nil {
+		return c.Status(fiber.StatusUnauthorized).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid email or password",
+		})
+	}
+	if !middleware.VerifyPassword(req.Password, admin.PasswordHash) {
+		return c.Status(fiber.StatusUnauthorized).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid email or password",
+		})
 	}
 
 	resp, err := buildLoginResponse(admin, req.KeepSignedIn)

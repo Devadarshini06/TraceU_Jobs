@@ -1,0 +1,41 @@
+name: Deploy TraceU Jobs Frontend
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Build and Deploy to Hostinger (jobs.traceu.in)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p 65002 -H 31.97.204.228 >> ~/.ssh/known_hosts
+
+      - name: Sync dist to Hostinger
+        run: |
+          rsync -az --delete -e "ssh -p 65002 -i ~/.ssh/id_deploy" dist/ "u933738861@31.97.204.228:domains/jobs.traceu.in/public_html/"
+

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import TraceULogoMark from 'components/logo/TraceULogoMark';
+import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -111,10 +111,7 @@ export default function LandingPage() {
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               sx={{ cursor: 'pointer', userSelect: 'none' }}
             >
-              <TraceULogoMark size={40} primaryColor="#6929e2" />
-              <Typography sx={{ fontWeight: 800, fontSize: { xs: 18, sm: 20 }, color: '#111827', letterSpacing: '-0.2px' }}>
-                TraceU Jobs
-              </Typography>
+              <TraceUFullLogo height={{ xs: 34, sm: 42 }} />
             </Stack>
 
             {/* Navigation links (Desktop) */}
@@ -2138,10 +2135,7 @@ export default function LandingPage() {
             {/* Brand column */}
             <Grid size={{ xs: 12, md: 3.5 }}>
               <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 2 }}>
-                <TraceULogoMark size={38} primaryColor="#6929e2" />
-                <Typography sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
-                  TraceU Jobs
-                </Typography>
+                <TraceUFullLogo height={40} />
               </Stack>
               <Typography sx={{ fontSize: 13.5, color: '#6b7280', lineHeight: 1.6, mb: 3, maxWidth: 300 }}>
                 AI-powered recruitment and talent acquisition platform for a brighter future.

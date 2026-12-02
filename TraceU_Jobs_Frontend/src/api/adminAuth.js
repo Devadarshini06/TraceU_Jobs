@@ -1,6 +1,13 @@
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 const ADMIN_API_PREFIX = `${API_BASE_URL}/api/v1/admin`;
 
+export function getPortalApiPrefix() {
+  const isHr =
+    typeof window !== 'undefined' &&
+    (window.location.pathname.startsWith('/hr') || window.location.pathname.startsWith('/employer'));
+  return `${API_BASE_URL}/api/v1/${isHr ? 'hr' : 'admin'}`;
+}
+
 const TOKEN_KEY = 'traceu_admin_token';
 const TOKEN_EXPIRES_KEY = 'traceu_admin_token_expires_at';
 const USER_KEY = 'traceu_auth_user';

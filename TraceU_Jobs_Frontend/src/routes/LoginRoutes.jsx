@@ -42,6 +42,10 @@ const LoginRoutes = {
       element: <EmployerLoginPage />
     },
     {
+      path: 'hr/login',
+      element: <EmployerLoginPage />
+    },
+    {
       path: 'admin-login',
       element: <AdminLoginPage />
     },

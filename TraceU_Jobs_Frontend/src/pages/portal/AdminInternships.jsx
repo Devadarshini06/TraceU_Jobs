@@ -264,7 +264,7 @@ export default function AdminInternships() {
     duration: '3 months',
     stipend: '₹15,000',
     skills: 'React, JavaScript',
-    status: 'Published'
+    status: 'Draft'
   });
   const [createInternErrors, setCreateInternErrors] = useState({});
   const [inviteCompany, setInviteCompany] = useState({ company: '', email: '', program: 'Summer Internship 2026' });
@@ -363,7 +363,7 @@ export default function AdminInternships() {
       duration: '3 months',
       stipend: '₹15,000',
       skills: 'React, JavaScript',
-      status: 'Published'
+      status: 'Draft'
     });
   };
 
@@ -392,7 +392,7 @@ export default function AdminInternships() {
       duration: newInternship.duration.trim() || '3 months',
       stipend: newInternship.stipend.trim() || '₹15,000',
       skills: newInternship.skills.trim(),
-      status: newInternship.status || 'Published'
+      status: editingInternship?.id ? (newInternship.status || 'Draft') : (newInternship.status || 'Draft')
     };
 
     try {
@@ -1282,7 +1282,7 @@ export default function AdminInternships() {
                 </Box>
 
                 <Box
-                  onClick={() => navigate('/admin/applications')}
+                  onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/applications' : '/admin/applications')}
                   sx={{
                     p: 1.2,
                     borderRadius: '10px',
@@ -1360,7 +1360,7 @@ export default function AdminInternships() {
                 </Box>
 
                 <Box
-                  onClick={() => navigate('/admin/settings')}
+                  onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/settings' : '/admin/settings')}
                   sx={{
                     p: 1.2,
                     borderRadius: '10px',

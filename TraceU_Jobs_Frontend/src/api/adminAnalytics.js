@@ -1,11 +1,9 @@
-import { clearAdminSession, getAdminToken } from 'api/adminAuth';
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+import { clearAdminSession, getAdminToken, getPortalApiPrefix } from 'api/adminAuth';
 
 export async function getAnalytics(range = '30d') {
   const token = getAdminToken();
   const qs = new URLSearchParams({ range }).toString();
-  const response = await fetch(`${API_BASE_URL}/api/v1/admin/analytics?${qs}`, {
+  const response = await fetch(`${getPortalApiPrefix()}/analytics?${qs}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',

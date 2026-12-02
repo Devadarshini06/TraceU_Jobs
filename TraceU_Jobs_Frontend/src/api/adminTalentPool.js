@@ -1,13 +1,10 @@
-import { clearAdminSession, getAdminToken } from 'api/adminAuth';
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
-const TALENT_POOL_PREFIX = `${API_BASE_URL}/api/v1/admin/talent-pool`;
+import { clearAdminSession, getAdminToken, getPortalApiPrefix } from 'api/adminAuth';
 
 async function request(path = '', options = {}) {
   const token = getAdminToken();
   const { headers: customHeaders, ...restOptions } = options;
 
-  const response = await fetch(`${TALENT_POOL_PREFIX}${path}`, {
+  const response = await fetch(`${getPortalApiPrefix()}/talent-pool${path}`, {
     ...restOptions,
     headers: {
       'Content-Type': 'application/json',

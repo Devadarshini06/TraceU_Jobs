@@ -217,6 +217,10 @@ const MainRoutes = {
 
     // Employer aliases
     {
+      path: 'employer',
+      element: <Navigate to="/employer/dashboard" replace />
+    },
+    {
       path: 'employer/dashboard',
       element: <HrDashboard />
     },

@@ -550,7 +550,7 @@ export default function AdminJobs() {
         department: newDept,
         location: newLocation,
         jobType: newType,
-        status: 'published',
+        status: 'draft',
         description: newDesc.trim(),
         requirements: newRequirements.trim(),
         source: 'TraceU'
@@ -563,7 +563,7 @@ export default function AdminJobs() {
       setNewDesc('');
       setNewRequirements('');
       setCreateJobErrors({});
-      setSnackbar({ open: true, message: `Job ${created.id} created and published!`, severity: 'success' });
+      setSnackbar({ open: true, message: `Job ${created.id} saved as draft! Publish it when ready.`, severity: 'success' });
     } catch (err) {
       setSnackbar({ open: true, message: err.message || 'Failed to create job', severity: 'error' });
     } finally {
@@ -1535,7 +1535,7 @@ export default function AdminJobs() {
             startIcon={submitting ? <CircularProgress size={16} color="inherit" /> : null}
             sx={{ bgcolor: '#6929e2', textTransform: 'none', fontWeight: 700, borderRadius: '8px', px: 3, '&:hover': { bgcolor: '#5b1fd9' } }}
           >
-            {submitting ? 'Publishing...' : 'Publish Job'}
+            {submitting ? 'Saving...' : 'Save as Draft'}
           </Button>
         </DialogActions>
       </Dialog>

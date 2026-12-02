@@ -1,13 +1,10 @@
-import { clearAdminSession, getAdminToken } from 'api/adminAuth';
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
-const SETTINGS_PREFIX = `${API_BASE_URL}/api/v1/admin/settings`;
+import { clearAdminSession, getAdminToken, getPortalApiPrefix } from 'api/adminAuth';
 
 async function request(path = '', options = {}) {
   const token = getAdminToken();
   const { headers: customHeaders, ...restOptions } = options;
 
-  const response = await fetch(`${SETTINGS_PREFIX}${path}`, {
+  const response = await fetch(`${getPortalApiPrefix()}/settings${path}`, {
     ...restOptions,
     headers: {
       'Content-Type': 'application/json',

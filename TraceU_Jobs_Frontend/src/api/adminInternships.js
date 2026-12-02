@@ -1,13 +1,10 @@
-import { clearAdminSession, getAdminToken } from 'api/adminAuth';
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
-const INTERNSHIPS_PREFIX = `${API_BASE_URL}/api/v1/admin/internships`;
+import { clearAdminSession, getAdminToken, getPortalApiPrefix } from 'api/adminAuth';
 
 async function request(path = '', options = {}) {
   const token = getAdminToken();
   const { headers: customHeaders, ...restOptions } = options;
 
-  const response = await fetch(`${INTERNSHIPS_PREFIX}${path}`, {
+  const response = await fetch(`${getPortalApiPrefix()}/internships${path}`, {
     ...restOptions,
     headers: {
       'Content-Type': 'application/json',

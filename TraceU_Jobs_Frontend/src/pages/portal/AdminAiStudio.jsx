@@ -1065,7 +1065,7 @@ export default function AdminAiStudio() {
                             setSelectedCandidateId(found.id);
                             syncFromCandidate(found);
                           } else {
-                            navigate('/admin/candidates');
+                            navigate(window.location.pathname.startsWith('/hr') ? '/hr/candidates' : '/admin/candidates');
                           }
                         }}
                         sx={{

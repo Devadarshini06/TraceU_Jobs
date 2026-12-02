@@ -352,7 +352,7 @@ func CreateJob(c *fiber.Ctx) error {
 	if source == "" {
 		source = "TraceU"
 	}
-	status := "published"
+	status := "draft"
 	if req.Status != "" {
 		if normalized, ok := normalizeJobStatus(req.Status); ok {
 			status = normalized
@@ -2630,7 +2630,7 @@ func normalizeInternshipStatus(raw string) string {
 	case "closed":
 		return "closed"
 	default:
-		return "open"
+		return "draft"
 	}
 }
 
@@ -2807,8 +2807,12 @@ func CreateInternship(c *fiber.Ctx) error {
 		})
 	}
 
+	activityTitle := "Internship drafted"
+	if status == "open" {
+		activityTitle = "Internship published"
+	}
 	database.DB.Create(&domain.ActivityLog{
-		Title:       "Internship published",
+		Title:       activityTitle,
 		Description: fmt.Sprintf("%s by %s", job.Title, job.Company),
 		EntityType:  "internship",
 		EntityID:    job.ID,

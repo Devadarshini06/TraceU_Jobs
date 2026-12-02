@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
 import { getCandidateInternships } from 'api/candidateAuth';
-import TraceULogoMark from 'components/logo/TraceULogoMark';
+import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -462,10 +462,7 @@ export default function CandidateInternships() {
             onClick={() => navigate('/candidate')}
             sx={{ cursor: 'pointer', userSelect: 'none' }}
           >
-            <TraceULogoMark size={36} />
-            <Typography sx={{ fontWeight: 800, fontSize: 19, color: '#111827', letterSpacing: '-0.3px' }}>
-              TraceU Jobs
-            </Typography>
+            <TraceUFullLogo height={38} />
           </Stack>
 
           {/* Navigation Links */}

@@ -1,14 +1,10 @@
-<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <defs>
-    <linearGradient id="traceu-fav-grad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#530EF0" />
-      <stop offset="55%" stop-color="#6D28D9" />
-      <stop offset="100%" stop-color="#311075" />
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6929e2" />
+      <stop offset="100%" stop-color="#4f1db5" />
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#traceu-fav-grad)" />
-  <path d="M13 15.5H31" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
-  <path d="M22 15.5V27.5C22 31.6421 25.134 34.5 29 34.5C32.866 34.5 35.5 31.6421 35.5 27.5V22.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="35.5" cy="15.5" r="3.4" fill="#38BDF8" />
-  <circle cx="35.5" cy="15.5" r="1.4" fill="#FFFFFF" />
+  <rect width="32" height="32" rx="8" fill="url(#grad)" />
+  <text x="16" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">TU</text>
 </svg>

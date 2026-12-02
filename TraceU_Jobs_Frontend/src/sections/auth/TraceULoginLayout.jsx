@@ -22,7 +22,7 @@ import Divider from '@mui/material/Divider';
 // project imports
 import TraceULoginCard from './TraceULoginCard';
 import { useBrand } from 'contexts/BrandContext';
-import TraceULogoMark from 'components/logo/TraceULogoMark';
+import TraceULogoMark, { TraceUFullLogo } from 'components/logo/TraceULogoMark';
 
 // images
 import adminArt from 'assets/images/auth/admin-login-hero.jpg';
@@ -104,30 +104,32 @@ export default function TraceULoginLayout({ portalType }) {
                 }}
               >
                 {companyLogo ? (
-                  <Box
-                    component="img"
-                    src={companyLogo}
-                    alt={companyName || 'Logo'}
-                    sx={{
-                      width: 40,
-                      height: 40,
-                      borderRadius: '10px',
-                      objectFit: 'contain',
-                      bgcolor: '#ffffff',
-                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.1)'
-                    }}
-                  />
+                  <>
+                    <Box
+                      component="img"
+                      src={companyLogo}
+                      alt={companyName || 'Logo'}
+                      sx={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: '10px',
+                        objectFit: 'contain',
+                        bgcolor: '#ffffff',
+                        boxShadow: '0 4px 14px rgba(0, 0, 0, 0.1)'
+                      }}
+                    />
+                    <Box>
+                      <Typography sx={{ fontWeight: 800, fontSize: { xs: 16, sm: 18 }, color: '#111827', lineHeight: 1.15 }}>
+                        {companyName || 'TraceU Jobs'}
+                      </Typography>
+                      <Typography sx={{ fontSize: 11.5, color: '#6b7280', fontWeight: 500, display: { xs: 'none', sm: 'block' } }}>
+                        {taglineMap[portalType]}
+                      </Typography>
+                    </Box>
+                  </>
                 ) : (
-                  <TraceULogoMark size={40} primaryColor={primaryColor || '#6929e2'} />
+                  <TraceUFullLogo height={{ xs: 34, sm: 40 }} />
                 )}
-                <Box>
-                  <Typography sx={{ fontWeight: 800, fontSize: { xs: 16, sm: 18 }, color: '#111827', lineHeight: 1.15 }}>
-                    {companyName || 'TraceU Jobs'}
-                  </Typography>
-                  <Typography sx={{ fontSize: 11.5, color: '#6b7280', fontWeight: 500, display: { xs: 'none', sm: 'block' } }}>
-                    {taglineMap[portalType]}
-                  </Typography>
-                </Box>
               </Box>
 
               <Chip

@@ -2,12 +2,16 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import { useBrand } from 'contexts/BrandContext';
-import TraceULogoMark from './TraceULogoMark';
+import { TraceUFullLogo } from './TraceULogoMark';
 
 // ==============================|| TRACEU LOGO MAIN ||============================== //
 
 export default function LogoMain() {
-  const { companyName, companyLogo, primaryColor } = useBrand();
+  const { companyName, companyLogo } = useBrand();
+
+  if (!companyLogo && (!companyName || companyName === 'TraceU Technologies' || companyName === 'TraceU Jobs')) {
+    return <TraceUFullLogo height={38} />;
+  }
 
   return (
     <Stack direction="row" alignItems="center" spacing={1.2}>
@@ -26,9 +30,7 @@ export default function LogoMain() {
             flexShrink: 0
           }}
         />
-      ) : (
-        <TraceULogoMark size={34} primaryColor={primaryColor || '#530EF0'} />
-      )}
+      ) : null}
       <Box sx={{ textAlign: 'left' }}>
         <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827', letterSpacing: '-0.3px', whiteSpace: 'nowrap', lineHeight: 1.2 }}>
           {companyName || 'TraceU Jobs'}
