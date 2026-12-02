@@ -1,6 +1,8 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
+import { getCandidateInternships } from 'api/candidateAuth';
+import TraceULogoMark from 'components/logo/TraceULogoMark';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -350,9 +352,58 @@ export default function CandidateInternships() {
     setSnackbar({ open: true, message: 'All filters reset', severity: 'info' });
   };
 
+  const [internshipsList, setInternshipsList] = useState([]);
+  const [internshipsLoading, setInternshipsLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    setInternshipsLoading(true);
+    getCandidateInternships()
+      .then((res) => {
+        if (!active) return;
+        const rows = Array.isArray(res?.data) ? res.data : [];
+        const mapped = rows.map((item) => {
+          const loc = item.location || 'Bengaluru';
+          const workMode = loc.toLowerCase().includes('remote') ? 'Remote' : loc.toLowerCase().includes('hybrid') ? 'Hybrid' : 'On-site';
+          return {
+            id: item.id || `INT-${String(item.db_id).padStart(4, '0')}`,
+            dbId: item.db_id,
+            title: item.title,
+            company: item.company || 'TraceU Technologies',
+            logo: (
+              <Box sx={{ width: 24, height: 24, borderRadius: '6px', bgcolor: '#530EF0', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 11 }}>
+                {(item.company || 'T').slice(0, 2).toUpperCase()}
+              </Box>
+            ),
+            featured: false,
+            rating: 4.5,
+            reviews: 'Open Internship',
+            location: loc,
+            duration: '3 - 6 Months',
+            stipend: 'Paid Internship',
+            stipendVal: 20000,
+            workMode,
+            posted: item.created_at ? new Date(item.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently posted',
+            category: item.department || 'Internship',
+            tags: [item.department || 'Internship', workMode, 'Certificate']
+          };
+        });
+        setInternshipsList(mapped);
+      })
+      .catch(() => {
+        if (active) setInternshipsList([]);
+      })
+      .finally(() => {
+        if (active) setInternshipsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Filtered internships
   const filteredInternships = useMemo(() => {
-    return INITIAL_INTERNSHIPS.filter((item) => {
+    return internshipsList.filter((item) => {
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
         const matchesTitle = item.title.toLowerCase().includes(q);
@@ -369,7 +420,7 @@ export default function CandidateInternships() {
       }
       return true;
     });
-  }, [searchQuery, locationQuery, internshipTypeFilter]);
+  }, [internshipsList, searchQuery, locationQuery, internshipTypeFilter]);
 
   // AI analyze action
   const handleRunAiMatch = () => {
@@ -411,23 +462,7 @@ export default function CandidateInternships() {
             onClick={() => navigate('/candidate')}
             sx={{ cursor: 'pointer', userSelect: 'none' }}
           >
-            <Box
-              sx={{
-                width: 36,
-                height: 36,
-                borderRadius: '10px',
-                bgcolor: '#530EF0',
-                color: '#FFF',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 900,
-                fontSize: 16,
-                boxShadow: '0 4px 10px rgba(83, 14, 240, 0.3)'
-              }}
-            >
-              TU
-            </Box>
+            <TraceULogoMark size={36} />
             <Typography sx={{ fontWeight: 800, fontSize: 19, color: '#111827', letterSpacing: '-0.3px' }}>
               TraceU Jobs
             </Typography>

@@ -180,3 +180,29 @@ func EmployerAuthMiddleware(c *fiber.Ctx) error {
 	return c.Next()
 }
 
+// CandidateAuthMiddleware protects candidate endpoints using a Bearer token.
+func CandidateAuthMiddleware(c *fiber.Ctx) error {
+	authHeader := c.Get("Authorization")
+	if !strings.HasPrefix(authHeader, "Bearer ") {
+		return c.Status(fiber.StatusUnauthorized).JSON(model.APIResponse{
+			Success: false,
+			Message: "Missing or invalid Authorization header",
+		})
+	}
+
+	token := strings.TrimSpace(strings.TrimPrefix(authHeader, "Bearer "))
+	claims, err := ParseToken(token)
+	if err != nil {
+		return c.Status(fiber.StatusUnauthorized).JSON(model.APIResponse{
+			Success: false,
+			Message: "Unauthorized",
+			Error:   err.Error(),
+		})
+	}
+
+	c.Locals("candidate_user_id", claims.Sub)
+	c.Locals("candidate_email", claims.Email)
+	c.Locals("candidate_role", claims.Role)
+	return c.Next()
+}
+

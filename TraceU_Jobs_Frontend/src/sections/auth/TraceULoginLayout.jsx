@@ -22,6 +22,7 @@ import Divider from '@mui/material/Divider';
 // project imports
 import TraceULoginCard from './TraceULoginCard';
 import { useBrand } from 'contexts/BrandContext';
+import TraceULogoMark from 'components/logo/TraceULogoMark';
 
 // images
 import adminArt from 'assets/images/auth/admin-login-hero.jpg';
@@ -117,24 +118,7 @@ export default function TraceULoginLayout({ portalType }) {
                     }}
                   />
                 ) : (
-                  <Box
-                    sx={{
-                      width: 40,
-                      height: 40,
-                      borderRadius: '10px',
-                      background: `linear-gradient(135deg, ${primaryColor || '#6929e2'} 0%, #311075 100%)`,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#ffffff',
-                      fontWeight: 800,
-                      fontSize: 16,
-                      letterSpacing: '0.5px',
-                      boxShadow: `0 4px 14px ${primaryColor || '#6929e2'}40`
-                    }}
-                  >
-                    {initials}
-                  </Box>
+                  <TraceULogoMark size={40} primaryColor={primaryColor || '#6929e2'} />
                 )}
                 <Box>
                   <Typography sx={{ fontWeight: 800, fontSize: { xs: 16, sm: 18 }, color: '#111827', lineHeight: 1.15 }}>

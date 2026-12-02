@@ -1,6 +1,8 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
+import { getCandidateJobs } from 'api/candidateAuth';
+import TraceULogoMark from 'components/logo/TraceULogoMark';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -235,6 +237,60 @@ const INITIAL_JOBS = [
 export default function CandidateDashboard() {
   const navigate = useNavigate();
 
+  const [jobsList, setJobsList] = useState([]);
+  const [jobsLoading, setJobsLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    setJobsLoading(true);
+    getCandidateJobs()
+      .then((res) => {
+        if (!active) return;
+        const rows = Array.isArray(res?.data) ? res.data : [];
+        const mapped = rows.map((j) => {
+          const loc = j.location || 'Bengaluru';
+          const workMode = loc.toLowerCase().includes('remote') ? 'Remote' : loc.toLowerCase().includes('hybrid') ? 'Hybrid' : 'On-site';
+          const typeLabel =
+            j.job_type === 'part_time' ? 'Part Time' : j.job_type === 'contract' ? 'Contract' : 'Full Time';
+          return {
+            id: j.id || `JOB-${String(j.db_id).padStart(4, '0')}`,
+            dbId: j.db_id,
+            featured: false,
+            title: j.title,
+            company: j.company || 'TraceU Technologies',
+            logo: (
+              <Box sx={{ width: 24, height: 24, borderRadius: '6px', bgcolor: '#530EF0', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 11 }}>
+                {(j.company || 'T').slice(0, 2).toUpperCase()}
+              </Box>
+            ),
+            rating: 4.5,
+            reviews: `${j.views ?? 0} views`,
+            location: loc,
+            experience: '1 - 5 Years',
+            salary: 'Competitive',
+            workMode,
+            tags: [j.department || 'Engineering', typeLabel, workMode].filter(Boolean),
+            extraTagsCount: 0,
+            postedAgo: j.created_at ? new Date(j.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently posted',
+            jobType: typeLabel,
+            salaryRange: 'Competitive',
+            expRange: '1 - 3 Years',
+            description: `${j.title} opening in ${j.department || 'Engineering'} (${loc}).`
+          };
+        });
+        setJobsList(mapped);
+      })
+      .catch(() => {
+        if (active) setJobsList([]);
+      })
+      .finally(() => {
+        if (active) setJobsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Search state
   const [searchTitle, setSearchTitle] = useState('');
   const [searchLocation, setSearchLocation] = useState('');
@@ -330,7 +386,7 @@ export default function CandidateDashboard() {
 
   // Filter logic
   const filteredJobs = useMemo(() => {
-    return INITIAL_JOBS.filter((job) => {
+    return jobsList.filter((job) => {
       // Search matching
       if (searchTitle) {
         const query = searchTitle.toLowerCase();
@@ -353,7 +409,7 @@ export default function CandidateDashboard() {
 
       return true;
     });
-  }, [searchTitle, searchLocation, workModes]);
+  }, [jobsList, searchTitle, searchLocation, workModes]);
 
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
@@ -386,23 +442,7 @@ export default function CandidateDashboard() {
             onClick={() => navigate('/candidate')}
             sx={{ cursor: 'pointer', userSelect: 'none' }}
           >
-            <Box
-              sx={{
-                width: 36,
-                height: 36,
-                borderRadius: '10px',
-                bgcolor: '#530EF0',
-                color: '#FFF',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 900,
-                fontSize: 16,
-                boxShadow: '0 4px 10px rgba(83, 14, 240, 0.3)'
-              }}
-            >
-              TU
-            </Box>
+            <TraceULogoMark size={36} />
             <Typography sx={{ fontWeight: 800, fontSize: 19, color: '#111827', letterSpacing: '-0.3px' }}>
               TraceU Jobs
             </Typography>
@@ -1056,7 +1096,7 @@ export default function CandidateDashboard() {
             {/* Header: Jobs count + Sort */}
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
               <Typography sx={{ fontWeight: 800, fontSize: 17, color: '#111827' }}>
-                {filteredJobs.length === INITIAL_JOBS.length ? '25,648 Jobs Found' : `${filteredJobs.length} Jobs Found`}
+                {jobsLoading ? 'Loading jobs...' : `${filteredJobs.length} ${filteredJobs.length === 1 ? 'Job' : 'Jobs'} Found`}
               </Typography>
 
               {/* Sort Dropdown */}

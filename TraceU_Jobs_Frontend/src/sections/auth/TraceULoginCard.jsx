@@ -32,6 +32,7 @@ import UserOutlined from '@ant-design/icons/UserOutlined';
 import { GoogleIcon, LinkedInIcon } from 'components/icons/SocialIcons';
 import { adminForgotPassword, adminLogin, adminOAuthLogin } from 'api/adminAuth';
 import { employerForgotPassword, employerLogin, employerOAuthLogin } from 'api/employerAuth';
+import { candidateForgotPassword, candidateLogin, candidateOAuthLogin } from 'api/candidateAuth';
 import { validateEmail } from 'utils/emailValidation';
 
 // ==============================|| TRACEU LOGIN CARD ||============================== //
@@ -152,6 +153,26 @@ export default function TraceULoginCard({ portalType }) {
       return;
     }
 
+    if (portalType === 'candidate') {
+      setLoading(true);
+      try {
+        const res = await candidateLogin({
+          email,
+          password,
+          keepSignedIn: rememberMe
+        });
+        const candName = res?.data?.candidate?.name || 'Candidate';
+        setSuccess(`Signing in as ${candName}... Redirecting to Candidate Dashboard...`);
+        setTimeout(() => {
+          navigate('/candidate/dashboard');
+        }, 250);
+      } catch (err) {
+        setLoading(false);
+        setError(err.message || 'Unable to sign in to Candidate Portal');
+      }
+      return;
+    }
+
     // Active portal role
     const activeRole = portalType === 'employer' ? 'hr' : portalType;
     const trimmedEmail = email.trim();
@@ -229,6 +250,25 @@ export default function TraceULoginCard({ portalType }) {
       return;
     }
 
+    if (portalType === 'candidate') {
+      setLoading(true);
+      try {
+        const res = await candidateOAuthLogin(provider, {
+          email,
+          keepSignedIn: rememberMe
+        });
+        const candName = res?.data?.candidate?.name || 'Candidate';
+        setSuccess(`Signed in with ${provider} as ${candName}... Redirecting...`);
+        setTimeout(() => {
+          navigate('/candidate/dashboard');
+        }, 250);
+      } catch (err) {
+        setLoading(false);
+        setError(err.message || `Unable to sign in with ${provider}`);
+      }
+      return;
+    }
+
     const activeRole = portalType === 'employer' ? 'hr' : portalType;
     const trimmedEmail = email.trim();
     const displayName = trimmedEmail
@@ -271,6 +311,20 @@ export default function TraceULoginCard({ portalType }) {
       try {
         const res = await employerForgotPassword(email);
         setSuccess(res?.message || 'Password reset link sent to your registered work email.');
+      } catch (err) {
+        setError(err.message || 'Failed to request password reset');
+      }
+      return;
+    }
+
+    if (portalType === 'candidate') {
+      if (!email.trim()) {
+        setError('Please enter your candidate email address first.');
+        return;
+      }
+      try {
+        const res = await candidateForgotPassword(email);
+        setSuccess(res?.message || 'Password reset link sent to your registered email.');
       } catch (err) {
         setError(err.message || 'Failed to request password reset');
       }

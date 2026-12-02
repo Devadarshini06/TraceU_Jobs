@@ -33,7 +33,7 @@ func AutoMigrateAndSeed() {
 	if err != nil {
 		log.Printf("⚠️ AutoMigrate warning: %v", err)
 	}
-	if err := DB.AutoMigrate(&domain.EmployerUser{}, &domain.HrTodo{}); err != nil {
+	if err := DB.AutoMigrate(&domain.EmployerUser{}, &domain.HrTodo{}, &domain.CandidatePortalUser{}); err != nil {
 		log.Printf("⚠️ EmployerUser AutoMigrate warning: %v", err)
 	}
 
@@ -70,6 +70,24 @@ func AutoMigrateAndSeed() {
 			Role:         "HR Manager",
 		})
 		log.Println("✅ Seeded default employer user: hr@traceu.in")
+	}
+
+	var candUserCount int64
+	DB.Model(&domain.CandidatePortalUser{}).Count(&candUserCount)
+	if candUserCount == 0 {
+		hash, err := middleware.HashPassword("Candidate@123")
+		if err != nil {
+			log.Printf("⚠️ Failed to hash default candidate password: %v", err)
+			return
+		}
+		DB.Create(&domain.CandidatePortalUser{
+			Name:         "Candidate User",
+			Email:        "candidate@traceu.in",
+			PasswordHash: hash,
+			Role:         "Candidate",
+			Location:     "Bengaluru, India",
+		})
+		log.Println("✅ Seeded default candidate user: candidate@traceu.in")
 	}
 
 	var syncCount int64

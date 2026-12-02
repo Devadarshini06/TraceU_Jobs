@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
+import TraceULogoMark from 'components/logo/TraceULogoMark';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -624,23 +625,7 @@ export default function CandidateResources() {
             onClick={() => navigate('/candidate')}
             sx={{ cursor: 'pointer', userSelect: 'none' }}
           >
-            <Box
-              sx={{
-                width: 36,
-                height: 36,
-                borderRadius: '10px',
-                bgcolor: '#530EF0',
-                color: '#FFF',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 900,
-                fontSize: 16,
-                boxShadow: '0 4px 10px rgba(83, 14, 240, 0.3)'
-              }}
-            >
-              TU
-            </Box>
+            <TraceULogoMark size={36} />
             <Typography sx={{ fontWeight: 800, fontSize: 19, color: '#111827', letterSpacing: '-0.3px' }}>
               TraceU Jobs
             </Typography>

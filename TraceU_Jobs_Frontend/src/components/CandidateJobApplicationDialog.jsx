@@ -52,6 +52,7 @@ import PhoneOutlined from '@ant-design/icons/PhoneOutlined';
 import GlobalOutlined from '@ant-design/icons/GlobalOutlined';
 import LinkedinFilled from '@ant-design/icons/LinkedinFilled';
 import { validateName, validateEmail, validateMobile, validateRequired } from 'utils/formValidation';
+import { submitCandidateApplication } from 'api/candidateAuth';
 
 const STEPS = [
   'Personal Info',
@@ -243,11 +244,27 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
     setActiveStep((prev) => Math.max(prev - 1, 0));
   };
 
-  const handleSubmitApplication = () => {
+  const handleSubmitApplication = async () => {
     if (!validateStep(7)) return;
 
     const newAppId = `APP-2026-${Math.floor(1000 + Math.random() * 9000)}`;
     setApplicationId(newAppId);
+
+    if (job?.dbId) {
+      try {
+        await submitCandidateApplication({
+          jobId: job.dbId,
+          fullName: personal.fullName,
+          email: personal.email,
+          mobile: personal.mobile,
+          location: personal.location,
+          experience: '1+ years',
+          skills: ''
+        });
+      } catch (e) {
+        console.warn('Could not submit application to backend:', e);
+      }
+    }
 
     // Save into localStorage
     try {

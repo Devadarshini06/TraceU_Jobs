@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import TraceULogoMark from 'components/logo/TraceULogoMark';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -110,23 +111,7 @@ export default function LandingPage() {
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               sx={{ cursor: 'pointer', userSelect: 'none' }}
             >
-              <Box
-                sx={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: '10px',
-                  background: 'linear-gradient(135deg, #6929e2 0%, #4f1db5 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#ffffff',
-                  fontWeight: 800,
-                  fontSize: 16,
-                  boxShadow: '0 4px 14px rgba(105, 41, 226, 0.35)'
-                }}
-              >
-                TU
-              </Box>
+              <TraceULogoMark size={40} primaryColor="#6929e2" />
               <Typography sx={{ fontWeight: 800, fontSize: { xs: 18, sm: 20 }, color: '#111827', letterSpacing: '-0.2px' }}>
                 TraceU Jobs
               </Typography>
@@ -2153,22 +2138,7 @@ export default function LandingPage() {
             {/* Brand column */}
             <Grid size={{ xs: 12, md: 3.5 }}>
               <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 2 }}>
-                <Box
-                  sx={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: '10px',
-                    background: 'linear-gradient(135deg, #6929e2 0%, #4f1db5 100%)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#ffffff',
-                    fontWeight: 800,
-                    fontSize: 15
-                  }}
-                >
-                  TU
-                </Box>
+                <TraceULogoMark size={38} primaryColor="#6929e2" />
                 <Typography sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
                   TraceU Jobs
                 </Typography>
