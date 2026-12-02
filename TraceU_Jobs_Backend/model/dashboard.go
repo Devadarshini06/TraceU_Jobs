@@ -85,6 +85,7 @@ type DashboardResponse struct {
 type CreateJobRequest struct {
 	Title         string `json:"title"`
 	Department    string `json:"department"`
+	Company       string `json:"company"`
 	Location      string `json:"location"`
 	JobType       string `json:"job_type"`
 	Status        string `json:"status"`
@@ -98,6 +99,7 @@ type CreateJobRequest struct {
 type UpdateJobRequest struct {
 	Title        string `json:"title"`
 	Department   string `json:"department"`
+	Company      string `json:"company"`
 	Location     string `json:"location"`
 	JobType      string `json:"job_type"`
 	Status       string `json:"status"`
@@ -116,6 +118,7 @@ type CreateRequisitionRequest struct {
 	Code       string `json:"code"`
 	Title      string `json:"title"`
 	Department string `json:"department"`
+	Company    string `json:"company"`
 	Headcount  int    `json:"headcount"`
 }
 
@@ -123,6 +126,7 @@ type CreateRequisitionRequest struct {
 type UpdateRequisitionRequest struct {
 	Title      string `json:"title"`
 	Department string `json:"department"`
+	Company    string `json:"company"`
 	Headcount  int    `json:"headcount"`
 	Status     string `json:"status"`
 }

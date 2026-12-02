@@ -25,6 +25,8 @@ func GetHrDashboard(c *fiber.Ctx) error {
 		}
 	}
 	since := time.Now().AddDate(0, 0, -days)
+	hrCompany, isHr := getEmployerCompany(c)
+	companyFilter := companyMatchNames(hrCompany)
 
 	var summary model.DashboardSummary
 	type stageRow struct {
@@ -57,7 +59,11 @@ func GetHrDashboard(c *fiber.Ctx) error {
 	wg.Add(11)
 	go func() {
 		defer wg.Done()
-		database.DB.Model(&domain.Requisition{}).Where("status IN ?", []string{"open", "pending"}).Count(&summary.OpenRequisitions)
+		q := database.DB.Model(&domain.Requisition{}).Where("status IN ?", []string{"open", "pending"})
+		if isHr {
+			q = q.Where("LOWER(TRIM(company)) IN ?", companyFilter)
+		}
+		q.Count(&summary.OpenRequisitions)
 	}()
 	go func() {
 		defer wg.Done()
@@ -65,7 +71,11 @@ func GetHrDashboard(c *fiber.Ctx) error {
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Model(&domain.Job{}).Where("job_type = ? AND status IN ?", "internship", []string{"open", "published", "active"}).Count(&summary.Internships)
+		q := database.DB.Model(&domain.Job{}).Where("job_type = ? AND status IN ?", "internship", []string{"open", "published", "active"})
+		if isHr {
+			q = q.Where("LOWER(TRIM(company)) IN ?", companyFilter)
+		}
+		q.Count(&summary.Internships)
 	}()
 	go func() {
 		defer wg.Done()
@@ -86,31 +96,44 @@ func GetHrDashboard(c *fiber.Ctx) error {
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Preload("Candidate").Preload("Job").
+		q := database.DB.Preload("Candidate").Preload("Job").
 			Order("applied_at DESC").
-			Limit(5).
-			Find(&recentApps)
+			Limit(5)
+		if isHr {
+			q = q.Joins("JOIN jobs ON jobs.id = applications.job_id").
+				Where("LOWER(TRIM(jobs.company)) IN ?", companyFilter)
+		}
+		q.Find(&recentApps)
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Where("status IN ?", []string{"pending", "open"}).
+		q := database.DB.Where("status IN ?", []string{"pending", "open"}).
 			Order("created_at DESC").
-			Limit(5).
-			Find(&pendingReqs)
+			Limit(5)
+		if isHr {
+			q = q.Where("LOWER(TRIM(company)) IN ?", companyFilter)
+		}
+		q.Find(&pendingReqs)
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Where("job_type <> ? AND status IN ?", "internship", []string{"published", "open", "active"}).
+		q := database.DB.Where("job_type <> ? AND status IN ?", "internship", []string{"published", "open", "active"}).
 			Order("created_at DESC").
-			Limit(5).
-			Find(&activeJobs)
+			Limit(5)
+		if isHr {
+			q = q.Where("LOWER(TRIM(company)) IN ?", companyFilter)
+		}
+		q.Find(&activeJobs)
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Where("job_type = ?", "internship").
+		q := database.DB.Where("job_type = ?", "internship").
 			Order("created_at DESC").
-			Limit(5).
-			Find(&internships)
+			Limit(5)
+		if isHr {
+			q = q.Where("LOWER(TRIM(company)) IN ?", companyFilter)
+		}
+		q.Find(&internships)
 	}()
 	go func() {
 		defer wg.Done()

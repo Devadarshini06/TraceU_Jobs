@@ -11,6 +11,7 @@ import ReadOutlined from '@ant-design/icons/ReadOutlined';
 import ThunderboltOutlined from '@ant-design/icons/ThunderboltOutlined';
 import BarChartOutlined from '@ant-design/icons/BarChartOutlined';
 import SettingOutlined from '@ant-design/icons/SettingOutlined';
+import BankOutlined from '@ant-design/icons/BankOutlined';
 
 // ==============================|| MENU ITEMS - PORTAL SPECIFIC ||============================== //
 
@@ -25,6 +26,14 @@ export const adminPortalMenu = {
       type: 'item',
       url: '/admin/dashboard',
       icon: DashboardOutlined,
+      breadcrumbs: false
+    },
+    {
+      id: 'admin-organizations',
+      title: 'Organizations',
+      type: 'item',
+      url: '/admin/organizations',
+      icon: BankOutlined,
       breadcrumbs: false
     },
     {

@@ -299,11 +299,15 @@ func GetCandidateJobs(c *fiber.Ctx) error {
 	company := getWorkspaceCompanyName()
 	items := make([]fiber.Map, 0, len(jobs))
 	for _, j := range jobs {
+		jobCompany := strings.TrimSpace(j.Company)
+		if jobCompany == "" {
+			jobCompany = company
+		}
 		items = append(items, fiber.Map{
 			"id":          fmt.Sprintf("JOB-%04d", j.ID),
 			"db_id":       j.ID,
 			"title":       j.Title,
-			"company":     company,
+			"company":     jobCompany,
 			"department":  j.Department,
 			"location":    j.Location,
 			"job_type":    j.JobType,
@@ -336,11 +340,15 @@ func GetCandidateInternships(c *fiber.Ctx) error {
 	company := getWorkspaceCompanyName()
 	items := make([]fiber.Map, 0, len(jobs))
 	for _, j := range jobs {
+		jobCompany := strings.TrimSpace(j.Company)
+		if jobCompany == "" {
+			jobCompany = company
+		}
 		items = append(items, fiber.Map{
 			"id":         fmt.Sprintf("INT-%04d", j.ID),
 			"db_id":      j.ID,
 			"title":      j.Title,
-			"company":    company,
+			"company":    jobCompany,
 			"department": j.Department,
 			"location":   j.Location,
 			"job_type":   j.JobType,

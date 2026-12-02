@@ -8,6 +8,7 @@ type Requisition struct {
 	Code       string    `gorm:"column:code;size:30;unique;not null" json:"code"`
 	Title      string    `gorm:"column:title;size:150;not null" json:"title"`
 	Department string    `gorm:"column:department;size:100;not null" json:"department"`
+	Company    string    `gorm:"column:company;size:120;default:TraceU Technologies;not null" json:"company"`
 	Status     string    `gorm:"column:status;size:30;default:open;not null" json:"status"`
 	Headcount  int       `gorm:"column:headcount;default:1;not null" json:"headcount"`
 	CreatedAt  time.Time `gorm:"column:created_at" json:"created_at"`

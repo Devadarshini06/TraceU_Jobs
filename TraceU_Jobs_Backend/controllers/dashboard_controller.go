@@ -281,6 +281,9 @@ type jobWithApplications struct {
 func GetJobs(c *fiber.Ctx) error {
 	var jobs []domain.Job
 	query := database.DB.Order("created_at DESC")
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		query = query.Where("LOWER(TRIM(company)) IN ?", companyMatchNames(hrCompany))
+	}
 	if jobType := c.Query("job_type"); jobType != "" {
 		query = query.Where("job_type = ?", jobType)
 	}
@@ -352,6 +355,12 @@ func CreateJob(c *fiber.Ctx) error {
 	if source == "" {
 		source = "TraceU"
 	}
+	company := strings.TrimSpace(req.Company)
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		company = hrCompany
+	} else if company == "" {
+		company = "TraceU Technologies"
+	}
 	status := "draft"
 	if req.Status != "" {
 		if normalized, ok := normalizeJobStatus(req.Status); ok {
@@ -362,6 +371,7 @@ func CreateJob(c *fiber.Ctx) error {
 	job := domain.Job{
 		Title:         title,
 		Department:    dept,
+		Company:       company,
 		Location:      location,
 		JobType:       normalizeJobType(req.JobType),
 		Status:        status,
@@ -412,6 +422,12 @@ func UpdateJob(c *fiber.Ctx) error {
 			Message: "Job not found",
 		})
 	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to modify another company's job",
+		})
+	}
 
 	var req model.UpdateJobRequest
 	if err := c.BodyParser(&req); err != nil {
@@ -427,6 +443,11 @@ func UpdateJob(c *fiber.Ctx) error {
 	}
 	if dept := strings.TrimSpace(req.Department); dept != "" {
 		job.Department = dept
+	}
+	if comp := strings.TrimSpace(req.Company); comp != "" {
+		if _, isHr := getEmployerCompany(c); !isHr {
+			job.Company = comp
+		}
 	}
 	if loc := strings.TrimSpace(req.Location); loc != "" {
 		job.Location = loc
@@ -516,6 +537,12 @@ func UpdateJobStatus(c *fiber.Ctx) error {
 			Message: "Job not found",
 		})
 	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to update another company's job",
+		})
+	}
 
 	job.Status = normalized
 	if result := database.DB.Save(&job); result.Error != nil {
@@ -554,6 +581,12 @@ func DeleteJob(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
 			Success: false,
 			Message: "Job not found",
+		})
+	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to delete another company's job",
 		})
 	}
 	if result := database.DB.Delete(&job); result.Error != nil {
@@ -600,7 +633,11 @@ func PublishToJobBoards(c *fiber.Ctx) error {
 // GetRequisitions returns all hiring requisitions.
 func GetRequisitions(c *fiber.Ctx) error {
 	var reqs []domain.Requisition
-	if result := database.DB.Order("created_at DESC").Find(&reqs); result.Error != nil {
+	query := database.DB.Order("created_at DESC")
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		query = query.Where("LOWER(TRIM(company)) IN ?", companyMatchNames(hrCompany))
+	}
+	if result := query.Find(&reqs); result.Error != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
 			Success: false,
 			Message: "Failed to fetch requisitions",
@@ -634,10 +671,18 @@ func CreateRequisition(c *fiber.Ctx) error {
 		req.Headcount = 1
 	}
 
+	company := strings.TrimSpace(req.Company)
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		company = hrCompany
+	} else if company == "" {
+		company = "TraceU Technologies"
+	}
+
 	entity := domain.Requisition{
 		Code:       req.Code,
 		Title:      req.Title,
 		Department: req.Department,
+		Company:    company,
 		Status:     "open",
 		Headcount:  req.Headcount,
 	}
@@ -1112,6 +1157,10 @@ func normalizeApplicationStage(raw string) (string, bool) {
 func GetApplications(c *fiber.Ctx) error {
 	var apps []domain.Application
 	query := database.DB.Preload("Candidate").Preload("Job").Order("applied_at DESC")
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		query = query.Joins("JOIN jobs ON jobs.id = applications.job_id").
+			Where("LOWER(TRIM(jobs.company)) IN ?", companyMatchNames(hrCompany))
+	}
 	if stage := c.Query("stage"); stage != "" && stage != "ALL" {
 		if normalized, ok := normalizeApplicationStage(stage); ok {
 			query = query.Where("stage = ?", normalized)
@@ -2652,7 +2701,11 @@ func internshipStatusLabel(status string) string {
 // GetInternships returns all internship postings, application stage overview, partner count, and recent activity.
 func GetInternships(c *fiber.Ctx) error {
 	var jobs []domain.Job
-	if result := database.DB.Where("job_type = ?", "internship").Order("created_at DESC").Find(&jobs); result.Error != nil {
+	query := database.DB.Where("job_type = ?", "internship").Order("created_at DESC")
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		query = query.Where("LOWER(TRIM(company)) IN ?", companyMatchNames(hrCompany))
+	}
+	if result := query.Find(&jobs); result.Error != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
 			Success: false,
 			Message: "Failed to fetch internships",
@@ -2762,8 +2815,10 @@ func CreateInternship(c *fiber.Ctx) error {
 	}
 
 	company := strings.TrimSpace(req.Company)
-	if company == "" {
-		company = "TraceU"
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		company = hrCompany
+	} else if company == "" {
+		company = "TraceU Technologies"
 	}
 	location := strings.TrimSpace(req.Location)
 	if location == "" {
@@ -2854,6 +2909,12 @@ func UpdateInternship(c *fiber.Ctx) error {
 			Message: "Internship not found",
 		})
 	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to modify another company's internship",
+		})
+	}
 
 	var req model.CreateInternshipRequest
 	if err := c.BodyParser(&req); err != nil {
@@ -2868,8 +2929,10 @@ func UpdateInternship(c *fiber.Ctx) error {
 		job.Title = t
 	}
 	if comp := strings.TrimSpace(req.Company); comp != "" {
-		job.Company = comp
-		job.Source = comp
+		if _, isHr := getEmployerCompany(c); !isHr {
+			job.Company = comp
+			job.Source = comp
+		}
 	}
 	if loc := strings.TrimSpace(req.Location); loc != "" {
 		job.Location = loc
@@ -2931,6 +2994,12 @@ func UpdateInternshipStatus(c *fiber.Ctx) error {
 			Message: "Internship not found",
 		})
 	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to modify another company's internship",
+		})
+	}
 
 	var req struct {
 		Status string `json:"status"`
@@ -2970,6 +3039,12 @@ func DeleteInternship(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
 			Success: false,
 			Message: "Internship not found",
+		})
+	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to modify another company's internship",
 		})
 	}
 
@@ -3080,6 +3155,12 @@ func GetInternshipApplications(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
 			Success: false,
 			Message: "Internship not found",
+		})
+	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to modify another company's internship",
 		})
 	}
 

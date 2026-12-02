@@ -16,6 +16,7 @@ import SearchOutlined from '@ant-design/icons/SearchOutlined';
 
 const PORTAL_PAGES = [
   { label: 'Dashboard', slug: 'dashboard' },
+  { label: 'Organizations', slug: 'organizations', adminOnly: true },
   { label: 'Requisitions', slug: 'requisitions' },
   { label: 'Jobs', slug: 'jobs' },
   { label: 'Candidates', slug: 'candidates' },
@@ -57,7 +58,9 @@ export default function Search() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const matches = PORTAL_PAGES.filter((p) => p.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const matches = PORTAL_PAGES.filter(
+    (p) => (!p.adminOnly || portalPrefix === '/admin') && p.label.toLowerCase().includes(query.trim().toLowerCase())
+  );
 
   const handleSelect = (slug) => {
     navigate(`${portalPrefix}/${slug}`);

@@ -47,12 +47,13 @@ export async function getJobs() {
   return request('', { method: 'GET' });
 }
 
-export async function createJob({ title, department, location, jobType, status, description, requirements, source }) {
+export async function createJob({ title, department, company, location, jobType, status, description, requirements, source }) {
   return request('', {
     method: 'POST',
     body: JSON.stringify({
       title,
       department,
+      company,
       location,
       job_type: jobType,
       status,
@@ -63,12 +64,13 @@ export async function createJob({ title, department, location, jobType, status, 
   });
 }
 
-export async function updateJob(id, { title, department, location, jobType, status, description, requirements, source }) {
+export async function updateJob(id, { title, department, company, location, jobType, status, description, requirements, source }) {
   return request(`/${id}`, {
     method: 'PUT',
     body: JSON.stringify({
       title,
       department,
+      company,
       location,
       job_type: jobType,
       status,

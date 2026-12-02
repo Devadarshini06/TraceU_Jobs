@@ -37,6 +37,8 @@ import Divider from '@mui/material/Divider';
 
 // project imports
 import { getJobs, createJob, updateJob, updateJobStatus, deleteJob, publishToJobBoards } from 'api/adminJobs';
+import { getOrganizations } from 'api/adminOrganizations';
+import { getStoredAdminUser } from 'api/adminAuth';
 
 // icons
 import ShopOutlined from '@ant-design/icons/ShopOutlined';
@@ -288,6 +290,7 @@ function mapBackendJob(item) {
     id: `JOB-${String(item?.id || 1).padStart(4, '0')}`,
     title: item?.title || 'Untitled Job',
     dept: item?.department || 'Engineering',
+    company: item?.company || 'TraceU Technologies',
     location: item?.location || 'Bengaluru',
     type: JOB_TYPE_LABELS[rawType] || 'Full-time',
     apps: Number(item?.applications_count || 0),
@@ -304,9 +307,15 @@ function mapBackendJob(item) {
 
 export default function AdminJobs() {
   const navigate = useNavigate();
+  const isHr =
+    typeof window !== 'undefined' &&
+    (window.location.pathname.startsWith('/hr') || window.location.pathname.startsWith('/employer'));
+  const storedUser = getStoredAdminUser();
+  const hrCompanyName = storedUser?.company_name || 'TraceU Technologies';
 
   // state
   const [jobs, setJobs] = useState([]);
+  const [orgCompanies, setOrgCompanies] = useState(['TraceU Technologies']);
   const [loadingJobs, setLoadingJobs] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [savingEdit, setSavingEdit] = useState(false);
@@ -334,11 +343,23 @@ export default function AdminJobs() {
   // form state for creating a job
   const [newTitle, setNewTitle] = useState('');
   const [newDept, setNewDept] = useState('Engineering');
+  const [newCompany, setNewCompany] = useState(isHr ? hrCompanyName : 'TraceU Technologies');
   const [newLocation, setNewLocation] = useState('Bengaluru');
   const [newType, setNewType] = useState('Full-time');
   const [newDesc, setNewDesc] = useState('');
   const [newRequirements, setNewRequirements] = useState('');
   const [createJobErrors, setCreateJobErrors] = useState({});
+
+  useEffect(() => {
+    if (isHr) return;
+    getOrganizations()
+      .then((res) => {
+        const rows = Array.isArray(res?.data) ? res.data : [];
+        const names = Array.from(new Set(['TraceU Technologies', ...rows.map((r) => (r.company_name || '').trim()).filter(Boolean)]));
+        setOrgCompanies(names);
+      })
+      .catch(() => {});
+  }, [isHr]);
 
   useEffect(() => {
     let cancelled = false;
@@ -444,6 +465,7 @@ export default function AdminJobs() {
       const res = await updateJob(editJobForm.dbId, {
         title: editJobForm.title.trim(),
         department: editJobForm.dept,
+        company: isHr ? hrCompanyName : (editJobForm.company || 'TraceU Technologies'),
         location: editJobForm.location,
         jobType: editJobForm.type,
         status: editJobForm.status,
@@ -548,6 +570,7 @@ export default function AdminJobs() {
       const res = await createJob({
         title: newTitle.trim(),
         department: newDept,
+        company: isHr ? hrCompanyName : newCompany,
         location: newLocation,
         jobType: newType,
         status: 'draft',
@@ -1492,6 +1515,15 @@ export default function AdminJobs() {
               required
             />
             <Grid container spacing={2}>
+              {!isHr && (
+                <Grid size={{ xs: 12 }}>
+                  <TextField fullWidth select label="Company / Organization" value={newCompany} onChange={(e) => setNewCompany(e.target.value)}>
+                    {orgCompanies.map((c) => (
+                      <MenuItem key={c} value={c}>{c}</MenuItem>
+                    ))}
+                  </TextField>
+                </Grid>
+              )}
               <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField fullWidth select label="Department" value={newDept} onChange={(e) => setNewDept(e.target.value)}>
                   <MenuItem value="Engineering">Engineering</MenuItem>
@@ -1623,6 +1655,21 @@ export default function AdminJobs() {
                     <MenuItem value="Closed">Closed</MenuItem>
                   </TextField>
                 </Grid>
+                {!isHr && (
+                  <Grid size={{ xs: 12 }}>
+                    <TextField
+                      fullWidth
+                      select
+                      label="Company / Organization"
+                      value={editJobForm.company || 'TraceU Technologies'}
+                      onChange={(e) => setEditJobForm({ ...editJobForm, company: e.target.value })}
+                    >
+                      {Array.from(new Set([...orgCompanies, editJobForm.company].filter(Boolean))).map((c) => (
+                        <MenuItem key={c} value={c}>{c}</MenuItem>
+                      ))}
+                    </TextField>
+                  </Grid>
+                )}
               </Grid>
               <TextField
                 fullWidth

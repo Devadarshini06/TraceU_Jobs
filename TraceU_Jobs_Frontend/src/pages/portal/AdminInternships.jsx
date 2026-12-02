@@ -10,6 +10,8 @@ import {
   inviteInternshipCompany
 } from 'api/adminInternships';
 import { validateEmail } from 'utils/emailValidation';
+import { getOrganizations } from 'api/adminOrganizations';
+import { getStoredAdminUser } from 'api/adminAuth';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -231,6 +233,12 @@ function mapBackendInternship(item) {
 
 export default function AdminInternships() {
   const navigate = useNavigate();
+  const isHr =
+    typeof window !== 'undefined' &&
+    (window.location.pathname.startsWith('/hr') || window.location.pathname.startsWith('/employer'));
+  const storedUser = getStoredAdminUser();
+  const hrCompanyName = storedUser?.company_name || 'TraceU Technologies';
+  const [orgCompanies, setOrgCompanies] = useState(['TraceU Technologies']);
   const [internships, setInternships] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -258,7 +266,7 @@ export default function AdminInternships() {
   // Create Form State
   const [newInternship, setNewInternship] = useState({
     title: '',
-    company: 'TraceU',
+    company: isHr ? hrCompanyName : 'TraceU Technologies',
     location: 'Bengaluru',
     mode: 'Hybrid',
     duration: '3 months',
@@ -290,6 +298,17 @@ export default function AdminInternships() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (isHr) return;
+    getOrganizations()
+      .then((res) => {
+        const rows = Array.isArray(res?.data) ? res.data : [];
+        const names = Array.from(new Set(['TraceU Technologies', ...rows.map((r) => (r.company_name || '').trim()).filter(Boolean)]));
+        setOrgCompanies(names);
+      })
+      .catch(() => {});
+  }, [isHr]);
 
   useEffect(() => {
     loadInternshipsData();
@@ -357,7 +376,7 @@ export default function AdminInternships() {
     setCreateInternErrors({});
     setNewInternship({
       title: '',
-      company: 'TraceU',
+      company: isHr ? hrCompanyName : 'TraceU Technologies',
       location: 'Bengaluru',
       mode: 'Hybrid',
       duration: '3 months',
@@ -1554,13 +1573,30 @@ export default function AdminInternships() {
             />
             <Grid container spacing={2}>
               <Grid size={{ xs: 6 }}>
-                <TextField
-                  fullWidth
-                  label="Company Name"
-                  size="small"
-                  value={newInternship.company}
-                  onChange={(e) => setNewInternship({ ...newInternship, company: e.target.value })}
-                />
+                {isHr ? (
+                  <TextField
+                    fullWidth
+                    label="Company Name"
+                    size="small"
+                    value={hrCompanyName}
+                    disabled
+                  />
+                ) : (
+                  <TextField
+                    fullWidth
+                    select
+                    label="Company / Organization"
+                    size="small"
+                    value={newInternship.company || 'TraceU Technologies'}
+                    onChange={(e) => setNewInternship({ ...newInternship, company: e.target.value })}
+                  >
+                    {Array.from(new Set([...orgCompanies, newInternship.company].filter(Boolean))).map((c) => (
+                      <MenuItem key={c} value={c}>
+                        {c}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                )}
               </Grid>
               <Grid size={{ xs: 6 }}>
                 <TextField

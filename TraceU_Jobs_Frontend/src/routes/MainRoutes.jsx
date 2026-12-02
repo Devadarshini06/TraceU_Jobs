@@ -35,6 +35,7 @@ const AdminInternshipApplications = Loadable(lazy(() => import('pages/portal/Adm
 const AdminAiStudio = Loadable(lazy(() => import('pages/portal/AdminAiStudio')));
 const AdminAnalytics = Loadable(lazy(() => import('pages/portal/AdminAnalytics')));
 const AdminSettings = Loadable(lazy(() => import('pages/portal/AdminSettings')));
+const AdminOrganizations = Loadable(lazy(() => import('pages/portal/AdminOrganizations')));
 
 // HR Portal Pages
 const HrDashboard = Loadable(lazy(() => import('pages/portal/HrDashboard')));
@@ -161,6 +162,14 @@ const MainRoutes = {
       element: (
         <AdminGuard>
           <AdminSettings />
+        </AdminGuard>
+      )
+    },
+    {
+      path: 'admin/organizations',
+      element: (
+        <AdminGuard>
+          <AdminOrganizations />
         </AdminGuard>
       )
     },

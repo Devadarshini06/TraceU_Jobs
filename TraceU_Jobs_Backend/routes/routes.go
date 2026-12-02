@@ -127,6 +127,11 @@ func SetupRoutes(app *fiber.App) {
 	admin.Get("/me", controllers.GetAdminProfile)
 	admin.Get("/dashboard", controllers.GetAdminDashboard)
 
+	admin.Get("/organizations", controllers.GetAdminOrganizations)
+	admin.Post("/organizations", controllers.CreateAdminOrganization)
+	admin.Put("/organizations/:id", controllers.UpdateAdminOrganization)
+	admin.Delete("/organizations/:id", controllers.DeleteAdminOrganization)
+
 	admin.Get("/jobs", controllers.GetJobs)
 	admin.Post("/jobs", controllers.CreateJob)
 	admin.Post("/jobs/publish-boards", controllers.PublishToJobBoards)
