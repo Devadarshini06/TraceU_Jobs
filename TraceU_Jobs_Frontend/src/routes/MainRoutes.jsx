@@ -221,7 +221,7 @@ const MainRoutes = {
     },
     {
       path: 'hr/settings',
-      element: <AdminSettings />
+      element: <HrSettings />
     },
 
     // Employer aliases
@@ -271,7 +271,7 @@ const MainRoutes = {
     },
     {
       path: 'employer/settings',
-      element: <AdminSettings />
+      element: <HrSettings />
     },
     {
       path: 'typography',

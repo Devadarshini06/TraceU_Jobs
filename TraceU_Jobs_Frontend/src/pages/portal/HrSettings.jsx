@@ -2,6 +2,14 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useBrand } from 'contexts/BrandContext';
 import { PRESET_LOGOS } from 'utils/presetLogos';
+import {
+  getSettings,
+  saveSettingsSection,
+  inviteWorkspaceUser,
+  updateWorkspaceUser,
+  deleteWorkspaceUser,
+  testIntegrationConnection
+} from 'api/adminSettings';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -152,24 +160,101 @@ export default function HrSettings() {
     };
   });
 
+  const [careersConfig, setCareersConfig] = useState({
+    subdomain: 'jobs.traceu.com',
+    title: 'Work at TraceU Technologies',
+    headline:
+      'We are building the next generation of AI and enterprise cloud tools. Discover high-impact career opportunities with a diverse global team.'
+  });
+
+  const [preferences, setPreferences] = useState({
+    currency: 'INR',
+    timezone: 'Asia/Kolkata',
+    autoArchiveDays: '90',
+    interviewDuration: '45'
+  });
+
+  const [hrIntegrations, setHrIntegrations] = useState([
+    { id: 'linkedin', name: 'LinkedIn Jobs', desc: 'Sync applications and auto-post jobs directly to LinkedIn company page.', status: 'Connected' },
+    { id: 'google', name: 'Google Workspace / Meet', desc: 'Sync interview schedules with Google Calendar and generate Meet links.', status: 'Connected' },
+    { id: 'naukri', name: 'Naukri.com', desc: 'Publish open vacancies to Naukri recruiter platform automatically.', status: 'Disconnected' },
+    { id: 'slack', name: 'Slack Alerts', desc: 'Post instant application notifications and daily digests into #hiring-feed.', status: 'Connected' }
+  ]);
+
+  useEffect(() => {
+    let cancelled = false;
+    getSettings()
+      .then((res) => {
+        if (cancelled) return;
+        const data = res?.data || {};
+        const sections = data.sections || {};
+        if (sections.org) {
+          setProfile((prev) => ({ ...prev, ...sections.org }));
+        }
+        if (sections.branding) {
+          const b = sections.branding;
+          if (b.companyName) setProfile((prev) => ({ ...prev, name: b.companyName }));
+          if (b.companyLogo !== undefined) setCompanyLogoState(b.companyLogo);
+          if (b.primaryColor) setBrandColor(b.primaryColor);
+          updateBrand(b);
+        }
+        if (sections.careers) {
+          setCareersConfig((prev) => ({ ...prev, ...sections.careers }));
+        }
+        if (sections.notifications) {
+          setNotifications((prev) => ({ ...prev, ...sections.notifications }));
+        }
+        if (sections.preferences) {
+          setPreferences((prev) => ({ ...prev, ...sections.preferences }));
+        }
+        if (sections.integrations?.items && Array.isArray(sections.integrations.items)) {
+          setHrIntegrations((prev) =>
+            prev.map((def) => {
+              const match = sections.integrations.items.find((p) => p.id === def.id);
+              return match ? { ...def, status: match.connected || match.status === 'Connected' ? 'Connected' : 'Disconnected' } : def;
+            })
+          );
+        }
+        if (Array.isArray(data.users) && data.users.length > 0) {
+          const avatars = [avatar1, avatar2, avatar3, avatar4, avatar5];
+          setTeamMembers(
+            data.users.map((u) => ({
+              ...u,
+              avatar: avatars[(Number(u.id) || 0) % avatars.length]
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const handleCopyLink = () => {
     navigator.clipboard?.writeText(profile.website || 'https://jobs.traceu.com');
     setSnackbar({ open: true, message: 'Careers page URL copied to clipboard!', severity: 'success' });
   };
 
-  const handleSaveProfile = () => {
+  const handleSaveProfile = async () => {
     try {
       localStorage.setItem('traceu_hr_profile', JSON.stringify(profile));
       localStorage.setItem('traceu_hr_notifications', JSON.stringify(notifications));
+      await saveSettingsSection('org', profile);
+      await saveSettingsSection('branding', {
+        companyName: profile.name,
+        companyLogo: companyLogoState,
+        primaryColor: brandColor
+      });
       updateBrand({
         companyName: profile.name,
         companyLogo: companyLogoState,
         primaryColor: brandColor
       });
-    } catch (e) {
-      console.warn(e);
+      setSnackbar({ open: true, message: 'Company settings & branding saved successfully!', severity: 'success' });
+    } catch (err) {
+      setSnackbar({ open: true, message: err.message || 'Failed to save company settings', severity: 'error' });
     }
-    setSnackbar({ open: true, message: 'Company settings & branding saved successfully!', severity: 'success' });
   };
 
   const handleDiscardChanges = () => {
@@ -216,13 +301,13 @@ export default function HrSettings() {
     setSnackbar({ open: true, message: 'Company logo removed, reverted to default', severity: 'info' });
   };
 
-  const handleInviteMember = () => {
+  const handleInviteMember = async () => {
     const errors = {};
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!newMember.name.trim()) {
       errors.name = 'Full Name is required';
-    } else if (newMember.name.trim().length < 5) {
-      errors.name = 'Full Name must be at least 5 characters';
+    } else if (newMember.name.trim().length < 2) {
+      errors.name = 'Full Name must be at least 2 characters';
     }
 
     if (!newMember.email.trim()) {
@@ -237,27 +322,30 @@ export default function HrSettings() {
       return;
     }
 
-    const updated = [
-      ...teamMembers,
-      {
+    try {
+      const res = await inviteWorkspaceUser({
+        name: newMember.name.trim(),
+        email: newMember.email.trim(),
+        role: newMember.role
+      });
+      const created = res?.data || {
         id: Date.now(),
         name: newMember.name.trim(),
         email: newMember.email.trim(),
         role: newMember.role,
-        status: 'Active',
-        avatar: avatar2
-      }
-    ];
-    setTeamMembers(updated);
-    try {
+        status: 'Active'
+      };
+      const updated = [...teamMembers, { ...created, avatar: avatar2 }];
+      setTeamMembers(updated);
       localStorage.setItem('traceu_hr_team', JSON.stringify(updated));
-    } catch (e) {}
-
-    const sentEmail = newMember.email.trim();
-    setOpenInviteModal(false);
-    setNewMember({ name: '', email: '', role: 'Recruiter' });
-    setInviteErrors({});
-    setSnackbar({ open: true, message: `Invitation sent to ${sentEmail}!`, severity: 'success' });
+      const sentEmail = newMember.email.trim();
+      setOpenInviteModal(false);
+      setNewMember({ name: '', email: '', role: 'Recruiter' });
+      setInviteErrors({});
+      setSnackbar({ open: true, message: `Invitation sent to ${sentEmail}!`, severity: 'success' });
+    } catch (err) {
+      setSnackbar({ open: true, message: err.message || 'Failed to invite member', severity: 'error' });
+    }
   };
 
   return (
@@ -1061,7 +1149,8 @@ export default function HrSettings() {
               <TextField
                 fullWidth
                 size="small"
-                defaultValue="jobs.acmetech.com"
+                value={careersConfig.subdomain}
+                onChange={(e) => setCareersConfig((p) => ({ ...p, subdomain: e.target.value }))}
                 InputProps={{
                   startAdornment: <InputAdornment position="start">https://</InputAdornment>
                 }}
@@ -1076,7 +1165,8 @@ export default function HrSettings() {
               <TextField
                 fullWidth
                 size="small"
-                defaultValue="Work at Acme Technologies"
+                value={careersConfig.title}
+                onChange={(e) => setCareersConfig((p) => ({ ...p, title: e.target.value }))}
                 sx={{ '& .MuiOutlinedInput-root': { borderRadius: '8px' } }}
               />
             </Grid>
@@ -1089,7 +1179,8 @@ export default function HrSettings() {
                 fullWidth
                 multiline
                 rows={3}
-                defaultValue="We are building the next generation of AI and enterprise cloud tools. Discover high-impact career opportunities with a diverse global team."
+                value={careersConfig.headline}
+                onChange={(e) => setCareersConfig((p) => ({ ...p, headline: e.target.value }))}
                 sx={{ '& .MuiOutlinedInput-root': { borderRadius: '8px' } }}
               />
             </Grid>
@@ -1100,7 +1191,14 @@ export default function HrSettings() {
           <Stack direction="row" spacing={2} justifyContent="flex-end">
             <Button
               variant="contained"
-              onClick={() => setSnackbar({ open: true, message: 'Careers page settings saved!', severity: 'success' })}
+              onClick={async () => {
+                try {
+                  await saveSettingsSection('careers', careersConfig);
+                  setSnackbar({ open: true, message: 'Careers page settings saved!', severity: 'success' });
+                } catch (err) {
+                  setSnackbar({ open: true, message: err.message || 'Failed to save careers settings', severity: 'error' });
+                }
+              }}
               sx={{ bgcolor: '#530EF0', textTransform: 'none', fontWeight: 600, borderRadius: '8px', px: 3 }}
             >
               Save Careers Settings
@@ -1177,19 +1275,36 @@ export default function HrSettings() {
                     </TableCell>
                     <TableCell align="right" sx={{ py: 1.5 }}>
                       <Stack direction="row" spacing={1} justifyContent="flex-end">
-                        <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Editing permissions for ${member.name}`, severity: 'info' })} sx={{ color: '#6B7280' }}>
+                        <IconButton
+                          size="small"
+                          onClick={async () => {
+                            const roles = ['HR Admin', 'Recruiter', 'Hiring Manager', 'Interviewer'];
+                            const nextRole = roles[(roles.indexOf(member.role) + 1) % roles.length];
+                            try {
+                              await updateWorkspaceUser(member.id, { role: nextRole });
+                              setTeamMembers((prev) => prev.map((m) => (m.id === member.id ? { ...m, role: nextRole } : m)));
+                              setSnackbar({ open: true, message: `Updated ${member.name}'s role to ${nextRole}`, severity: 'success' });
+                            } catch (err) {
+                              setSnackbar({ open: true, message: err.message || 'Failed to update member', severity: 'error' });
+                            }
+                          }}
+                          sx={{ color: '#6B7280' }}
+                        >
                           <EditOutlined style={{ fontSize: 14 }} />
                         </IconButton>
                         <IconButton
                           size="small"
                           sx={{ color: '#EF4444' }}
-                          onClick={() => {
-                            const updated = teamMembers.filter((m) => m.id !== member.id);
-                            setTeamMembers(updated);
+                          onClick={async () => {
                             try {
+                              await deleteWorkspaceUser(member.id);
+                              const updated = teamMembers.filter((m) => m.id !== member.id);
+                              setTeamMembers(updated);
                               localStorage.setItem('traceu_hr_team', JSON.stringify(updated));
-                            } catch (e) {}
-                            setSnackbar({ open: true, message: 'Member removed from team', severity: 'info' });
+                              setSnackbar({ open: true, message: 'Member removed from team', severity: 'info' });
+                            } catch (err) {
+                              setSnackbar({ open: true, message: err.message || 'Failed to remove member', severity: 'error' });
+                            }
                           }}
                         >
                           <DeleteOutlined style={{ fontSize: 14 }} />
@@ -1311,7 +1426,17 @@ export default function HrSettings() {
                 </Box>
                 <Switch
                   checked={notifications[n.key]}
-                  onChange={(e) => setNotifications({ ...notifications, [n.key]: e.target.checked })}
+                  onChange={async (e) => {
+                    const next = { ...notifications, [n.key]: e.target.checked };
+                    setNotifications(next);
+                    try {
+                      await saveSettingsSection('notifications', next);
+                      localStorage.setItem('traceu_hr_notifications', JSON.stringify(next));
+                      setSnackbar({ open: true, message: 'Notification preference saved!', severity: 'success' });
+                    } catch (err) {
+                      setSnackbar({ open: true, message: err.message || 'Failed to save notification preference', severity: 'error' });
+                    }
+                  }}
                   sx={{
                     '& .MuiSwitch-switchBase.Mui-checked': { color: '#530EF0' },
                     '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: '#530EF0' }
@@ -1334,13 +1459,8 @@ export default function HrSettings() {
           </Typography>
 
           <Grid container spacing={2.5}>
-            {[
-              { name: 'LinkedIn Jobs', desc: 'Sync applications and auto-post jobs directly to LinkedIn company page.', status: 'Connected', icon: <LinkedinFilled style={{ fontSize: 24, color: '#0A66C2' }} /> },
-              { name: 'Google Workspace / Meet', desc: 'Sync interview schedules with Google Calendar and generate Meet links.', status: 'Connected', icon: <GlobalOutlined style={{ fontSize: 24, color: '#EA4335' }} /> },
-              { name: 'Naukri.com', desc: 'Publish open vacancies to Naukri recruiter platform automatically.', status: 'Disconnected', icon: <GlobalOutlined style={{ fontSize: 24, color: '#2563EB' }} /> },
-              { name: 'Slack Alerts', desc: 'Post instant application notifications and daily digests into #hiring-feed.', status: 'Connected', icon: <GlobalOutlined style={{ fontSize: 24, color: '#4A154B' }} /> }
-            ].map((integ) => (
-              <Grid key={integ.name} size={{ xs: 12, md: 6 }}>
+            {hrIntegrations.map((integ) => (
+              <Grid key={integ.id} size={{ xs: 12, md: 6 }}>
                 <Box
                   sx={{
                     p: 2.5,
@@ -1353,7 +1473,13 @@ export default function HrSettings() {
                   }}
                 >
                   <Stack direction="row" spacing={2} alignItems="flex-start">
-                    <Box sx={{ p: 1, bgcolor: '#F3F4F6', borderRadius: '8px' }}>{integ.icon}</Box>
+                    <Box sx={{ p: 1, bgcolor: '#F3F4F6', borderRadius: '8px' }}>
+                      {integ.id === 'linkedin' ? (
+                        <LinkedinFilled style={{ fontSize: 24, color: '#0A66C2' }} />
+                      ) : (
+                        <GlobalOutlined style={{ fontSize: 24, color: integ.id === 'google' ? '#EA4335' : integ.id === 'naukri' ? '#2563EB' : '#4A154B' }} />
+                      )}
+                    </Box>
                     <Box>
                       <Stack direction="row" spacing={1} alignItems="center">
                         <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827' }}>
@@ -1380,12 +1506,23 @@ export default function HrSettings() {
                     <Button
                       variant={integ.status === 'Connected' ? 'outlined' : 'contained'}
                       size="small"
-                      onClick={() => {
-                        setSnackbar({
-                          open: true,
-                          message: integ.status === 'Connected' ? `Configuring ${integ.name} integration...` : `Connected ${integ.name} integration successfully!`,
-                          severity: 'success'
-                        });
+                      onClick={async () => {
+                        try {
+                          await testIntegrationConnection(integ.id, { name: integ.name, config: {} });
+                          const nextStatus = integ.status === 'Connected' ? 'Disconnected' : 'Connected';
+                          const nextList = hrIntegrations.map((it) => (it.id === integ.id ? { ...it, status: nextStatus } : it));
+                          setHrIntegrations(nextList);
+                          await saveSettingsSection('integrations', {
+                            items: nextList.map((it) => ({ id: it.id, name: it.name, connected: it.status === 'Connected' }))
+                          });
+                          setSnackbar({
+                            open: true,
+                            message: `${integ.name} ${nextStatus.toLowerCase()} successfully!`,
+                            severity: 'success'
+                          });
+                        } catch (err) {
+                          setSnackbar({ open: true, message: err.message || 'Integration test failed', severity: 'error' });
+                        }
                       }}
                       sx={{
                         textTransform: 'none',
@@ -1399,7 +1536,7 @@ export default function HrSettings() {
                         }
                       }}
                     >
-                      {integ.status === 'Connected' ? 'Configure' : 'Connect'}
+                      {integ.status === 'Connected' ? 'Disconnect' : 'Connect'}
                     </Button>
                   </Box>
                 </Box>
@@ -1424,7 +1561,13 @@ export default function HrSettings() {
               <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
                 Default Currency
               </Typography>
-              <Select fullWidth size="small" defaultValue="INR" sx={{ borderRadius: '8px' }}>
+              <Select
+                fullWidth
+                size="small"
+                value={preferences.currency}
+                onChange={(e) => setPreferences((p) => ({ ...p, currency: e.target.value }))}
+                sx={{ borderRadius: '8px' }}
+              >
                 <MenuItem value="INR">INR (₹) - Indian Rupee</MenuItem>
                 <MenuItem value="USD">USD ($) - US Dollar</MenuItem>
                 <MenuItem value="EUR">EUR (€) - Euro</MenuItem>
@@ -1436,7 +1579,13 @@ export default function HrSettings() {
               <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
                 Timezone
               </Typography>
-              <Select fullWidth size="small" defaultValue="Asia/Kolkata" sx={{ borderRadius: '8px' }}>
+              <Select
+                fullWidth
+                size="small"
+                value={preferences.timezone}
+                onChange={(e) => setPreferences((p) => ({ ...p, timezone: e.target.value }))}
+                sx={{ borderRadius: '8px' }}
+              >
                 <MenuItem value="Asia/Kolkata">(GMT+05:30) Asia/Kolkata - India Standard Time</MenuItem>
                 <MenuItem value="America/New_York">(GMT-05:00) Eastern Time (US & Canada)</MenuItem>
                 <MenuItem value="Europe/London">(GMT+00:00) London</MenuItem>
@@ -1448,7 +1597,13 @@ export default function HrSettings() {
               <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
                 Auto-Archive Inactive Candidates
               </Typography>
-              <Select fullWidth size="small" defaultValue="90" sx={{ borderRadius: '8px' }}>
+              <Select
+                fullWidth
+                size="small"
+                value={preferences.autoArchiveDays}
+                onChange={(e) => setPreferences((p) => ({ ...p, autoArchiveDays: e.target.value }))}
+                sx={{ borderRadius: '8px' }}
+              >
                 <MenuItem value="30">After 30 days of inactivity</MenuItem>
                 <MenuItem value="60">After 60 days of inactivity</MenuItem>
                 <MenuItem value="90">After 90 days of inactivity</MenuItem>
@@ -1460,7 +1615,13 @@ export default function HrSettings() {
               <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
                 Default Interview Duration
               </Typography>
-              <Select fullWidth size="small" defaultValue="45" sx={{ borderRadius: '8px' }}>
+              <Select
+                fullWidth
+                size="small"
+                value={preferences.interviewDuration}
+                onChange={(e) => setPreferences((p) => ({ ...p, interviewDuration: e.target.value }))}
+                sx={{ borderRadius: '8px' }}
+              >
                 <MenuItem value="30">30 minutes</MenuItem>
                 <MenuItem value="45">45 minutes</MenuItem>
                 <MenuItem value="60">60 minutes</MenuItem>
@@ -1473,7 +1634,14 @@ export default function HrSettings() {
           <Stack direction="row" spacing={2} justifyContent="flex-end">
             <Button
               variant="contained"
-              onClick={() => setSnackbar({ open: true, message: 'Preferences updated successfully!', severity: 'success' })}
+              onClick={async () => {
+                try {
+                  await saveSettingsSection('preferences', preferences);
+                  setSnackbar({ open: true, message: 'Preferences updated successfully!', severity: 'success' });
+                } catch (err) {
+                  setSnackbar({ open: true, message: err.message || 'Failed to save preferences', severity: 'error' });
+                }
+              }}
               sx={{ bgcolor: '#530EF0', textTransform: 'none', fontWeight: 600, borderRadius: '8px', px: 3 }}
             >
               Save Preferences

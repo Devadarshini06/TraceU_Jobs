@@ -3592,12 +3592,16 @@ func GetSettings(c *fiber.Ctx) error {
 func SaveSettingsSection(c *fiber.Ctx) error {
 	section := strings.ToLower(strings.TrimSpace(c.Params("section")))
 	allowed := map[string]bool{
-		"org":          true,
-		"branding":     true,
-		"workflow":     true,
-		"templates":    true,
-		"integrations": true,
-		"security":     true,
+		"org":           true,
+		"branding":      true,
+		"workflow":      true,
+		"templates":     true,
+		"integrations":  true,
+		"security":      true,
+		"careers":       true,
+		"notifications": true,
+		"preferences":   true,
+		"roles":         true,
 	}
 	if !allowed[section] {
 		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
