@@ -3551,8 +3551,17 @@ func GetSettings(c *fiber.Ctx) error {
 
 	sections := make(map[string]json.RawMessage)
 	for _, r := range rows {
-		if json.Valid([]byte(r.Payload)) {
+		if !strings.HasPrefix(r.SettingKey, "hr:") && json.Valid([]byte(r.Payload)) {
 			sections[r.SettingKey] = json.RawMessage(r.Payload)
+		}
+	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		prefix := "hr:" + strings.ToLower(strings.TrimSpace(hrCompany)) + ":"
+		for _, r := range rows {
+			if strings.HasPrefix(r.SettingKey, prefix) && json.Valid([]byte(r.Payload)) {
+				secName := strings.TrimPrefix(r.SettingKey, prefix)
+				sections[secName] = json.RawMessage(r.Payload)
+			}
 		}
 	}
 
@@ -3645,13 +3654,18 @@ func SaveSettingsSection(c *fiber.Ctx) error {
 		}
 	}
 
+	storageKey := section
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		storageKey = "hr:" + strings.ToLower(strings.TrimSpace(hrCompany)) + ":" + section
+	}
+
 	var existing domain.WorkspaceSetting
-	if err := database.DB.Where("setting_key = ?", section).First(&existing).Error; err == nil {
+	if err := database.DB.Where("setting_key = ?", storageKey).First(&existing).Error; err == nil {
 		existing.Payload = string(rawBody)
 		database.DB.Save(&existing)
 	} else {
 		database.DB.Create(&domain.WorkspaceSetting{
-			SettingKey: section,
+			SettingKey: storageKey,
 			Payload:    string(rawBody),
 		})
 	}

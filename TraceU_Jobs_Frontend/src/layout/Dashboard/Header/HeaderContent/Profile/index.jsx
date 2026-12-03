@@ -25,7 +25,8 @@ import MainCard from 'components/MainCard';
 import Transitions from 'components/@extended/Transitions';
 import IconButton from 'components/@extended/IconButton';
 import getGreeting from 'utils/getGreeting';
-import { adminLogout, getStoredAdminUser } from 'api/adminAuth';
+import { adminLogout, clearAdminSession, getStoredAdminUser } from 'api/adminAuth';
+import { employerLogout } from 'api/employerAuth';
 
 // assets
 import LogoutOutlined from '@ant-design/icons/LogoutOutlined';
@@ -99,7 +100,9 @@ export default function Profile() {
       navigate('/admin-login');
       return;
     }
-    navigate('/');
+    await employerLogout();
+    clearAdminSession();
+    navigate('/employer-login');
   };
 
   const [value, setValue] = useState(0);
