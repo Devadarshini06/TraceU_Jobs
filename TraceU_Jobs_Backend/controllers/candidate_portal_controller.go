@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 
@@ -447,5 +448,298 @@ func CandidateApplyToJob(c *fiber.Ctx) error {
 		Success: true,
 		Message: "Application submitted successfully",
 		Data:    app,
+	})
+}
+
+// UpdateCandidatePortalProfile updates the authenticated candidate's profile & extended JSON data.
+func UpdateCandidatePortalProfile(c *fiber.Ctx) error {
+	uid, _ := c.Locals("candidate_user_id").(uint)
+	var u domain.CandidatePortalUser
+	if err := database.DB.First(&u, uid).Error; err != nil {
+		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
+			Success: false,
+			Message: "Candidate account not found",
+		})
+	}
+
+	var req struct {
+		Name        string `json:"name"`
+		Phone       string `json:"phone"`
+		Location    string `json:"location"`
+		ProfileJSON string `json:"profile_json"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid request payload",
+		})
+	}
+
+	if v := strings.TrimSpace(req.Name); v != "" {
+		u.Name = v
+	}
+	if v := strings.TrimSpace(req.Phone); v != "" {
+		u.Phone = v
+	}
+	if v := strings.TrimSpace(req.Location); v != "" {
+		u.Location = v
+	}
+	if strings.TrimSpace(req.ProfileJSON) != "" && json.Valid([]byte(req.ProfileJSON)) {
+		u.ProfileJSON = req.ProfileJSON
+	}
+
+	if err := database.DB.Save(&u).Error; err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
+			Success: false,
+			Message: "Failed to update candidate profile",
+		})
+	}
+
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Candidate profile updated successfully",
+		Data:    u,
+	})
+}
+
+// GetCandidateApplications returns all applications submitted by the authenticated candidate's email.
+func GetCandidateApplications(c *fiber.Ctx) error {
+	email, _ := c.Locals("candidate_email").(string)
+	email = strings.TrimSpace(strings.ToLower(email))
+
+	var cand domain.Candidate
+	if err := database.DB.Where("LOWER(email) = ?", email).First(&cand).Error; err != nil {
+		return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+			Success: true,
+			Message: "No applications yet",
+			Data:    []fiber.Map{},
+		})
+	}
+
+	var apps []domain.Application
+	database.DB.Preload("Job").Where("candidate_id = ?", cand.ID).Order("applied_at DESC").Find(&apps)
+
+	items := make([]fiber.Map, 0, len(apps))
+	for _, a := range apps {
+		jobTitle := a.Job.Title
+		company := a.Job.Company
+		if strings.TrimSpace(company) == "" {
+			company = "TraceU Technologies"
+		}
+		items = append(items, fiber.Map{
+			"id":          a.ID,
+			"job_id":      a.JobID,
+			"title":       jobTitle,
+			"company":     company,
+			"location":    a.Job.Location,
+			"job_type":    a.Job.JobType,
+			"stage":       a.Stage,
+			"match_score": a.MatchScore,
+			"applied_at":  a.AppliedAt,
+		})
+	}
+
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Candidate applications retrieved",
+		Data:    items,
+	})
+}
+
+// GetCandidateSavedJobs returns all jobs/internships bookmarked by the authenticated candidate.
+func GetCandidateSavedJobs(c *fiber.Ctx) error {
+	uid, _ := c.Locals("candidate_user_id").(uint)
+	var saved []domain.CandidateSavedJob
+	database.DB.Where("candidate_user_id = ?", uid).Order("created_at DESC").Find(&saved)
+
+	if len(saved) == 0 {
+		return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+			Success: true,
+			Message: "No saved jobs",
+			Data:    []fiber.Map{},
+		})
+	}
+
+	jobIDs := make([]uint, 0, len(saved))
+	for _, s := range saved {
+		jobIDs = append(jobIDs, s.JobID)
+	}
+	var jobs []domain.Job
+	database.DB.Where("id IN ?", jobIDs).Find(&jobs)
+	jobMap := make(map[uint]domain.Job, len(jobs))
+	for _, j := range jobs {
+		jobMap[j.ID] = j
+	}
+
+	items := make([]fiber.Map, 0, len(saved))
+	for _, s := range saved {
+		j, ok := jobMap[s.JobID]
+		if !ok {
+			continue
+		}
+		prefix := "JOB"
+		itemType := "Job"
+		if j.JobType == "internship" {
+			prefix = "INT"
+			itemType = "Internship"
+		}
+		company := strings.TrimSpace(j.Company)
+		if company == "" {
+			company = "TraceU Technologies"
+		}
+		items = append(items, fiber.Map{
+			"id":         fmt.Sprintf("%s-%04d", prefix, j.ID),
+			"db_id":      j.ID,
+			"type":       itemType,
+			"title":      j.Title,
+			"company":    company,
+			"department": j.Department,
+			"location":   j.Location,
+			"work_mode":  j.WorkMode,
+			"duration":   j.Duration,
+			"stipend":    j.Stipend,
+			"job_type":   j.JobType,
+			"status":     j.Status,
+			"saved_at":   s.CreatedAt,
+		})
+	}
+
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Saved jobs retrieved",
+		Data:    items,
+	})
+}
+
+// ToggleCandidateSavedJob saves or unsaves a job/internship for the authenticated candidate.
+func ToggleCandidateSavedJob(c *fiber.Ctx) error {
+	uid, _ := c.Locals("candidate_user_id").(uint)
+	var req struct {
+		JobID uint `json:"job_id"`
+	}
+	if err := c.BodyParser(&req); err != nil || req.JobID == 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Valid job_id is required",
+		})
+	}
+
+	var existing domain.CandidateSavedJob
+	if err := database.DB.Where("candidate_user_id = ? AND job_id = ?", uid, req.JobID).First(&existing).Error; err == nil {
+		database.DB.Delete(&existing)
+		return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+			Success: true,
+			Message: "Removed from saved items",
+			Data:    fiber.Map{"saved": false, "job_id": req.JobID},
+		})
+	}
+
+	entry := domain.CandidateSavedJob{
+		CandidateUserID: uid,
+		JobID:           req.JobID,
+	}
+	if err := database.DB.Create(&entry).Error; err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
+			Success: false,
+			Message: "Failed to save item",
+		})
+	}
+
+	return c.Status(fiber.StatusCreated).JSON(model.APIResponse{
+		Success: true,
+		Message: "Saved successfully",
+		Data:    fiber.Map{"saved": true, "job_id": req.JobID},
+	})
+}
+
+// RemoveCandidateSavedJob deletes a saved job/internship by job ID.
+func RemoveCandidateSavedJob(c *fiber.Ctx) error {
+	uid, _ := c.Locals("candidate_user_id").(uint)
+	jobID, err := strconv.Atoi(c.Params("jobId"))
+	if err != nil || jobID <= 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid job ID",
+		})
+	}
+
+	database.DB.Where("candidate_user_id = ? AND job_id = ?", uid, uint(jobID)).Delete(&domain.CandidateSavedJob{})
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Removed from saved items",
+	})
+}
+
+// GetCandidateCompanies returns all registered companies and their published jobs/internships count.
+func GetCandidateCompanies(c *fiber.Ctx) error {
+	var employers []domain.EmployerUser
+	database.DB.Order("created_at DESC").Find(&employers)
+
+	var jobs []domain.Job
+	database.DB.Where("status IN ?", []string{"published", "open", "active"}).Find(&jobs)
+
+	type companyAgg struct {
+		Name            string
+		JobsCount       int64
+		InternshipsCount int64
+		Locations       map[string]struct{}
+	}
+
+	byCompany := make(map[string]*companyAgg)
+	ensure := func(name string) *companyAgg {
+		trimmed := strings.TrimSpace(name)
+		if trimmed == "" {
+			trimmed = "TraceU Technologies"
+		}
+		key := strings.ToLower(trimmed)
+		if key == "traceu" {
+			key = "traceu technologies"
+			trimmed = "TraceU Technologies"
+		}
+		if existing, ok := byCompany[key]; ok {
+			return existing
+		}
+		agg := &companyAgg{Name: trimmed, Locations: make(map[string]struct{})}
+		byCompany[key] = agg
+		return agg
+	}
+
+	for _, emp := range employers {
+		ensure(emp.CompanyName)
+	}
+	for _, j := range jobs {
+		agg := ensure(j.Company)
+		if j.JobType == "internship" {
+			agg.InternshipsCount++
+		} else {
+			agg.JobsCount++
+		}
+		if loc := strings.TrimSpace(j.Location); loc != "" {
+			agg.Locations[loc] = struct{}{}
+		}
+	}
+
+	items := make([]fiber.Map, 0, len(byCompany))
+	for _, agg := range byCompany {
+		locs := make([]string, 0, len(agg.Locations))
+		for l := range agg.Locations {
+			locs = append(locs, l)
+		}
+		if len(locs) == 0 {
+			locs = append(locs, "Bengaluru")
+		}
+		items = append(items, fiber.Map{
+			"name":              agg.Name,
+			"jobs_count":        agg.JobsCount,
+			"internships_count": agg.InternshipsCount,
+			"open_positions":    agg.JobsCount + agg.InternshipsCount,
+			"locations":         locs,
+		})
+	}
+
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Companies retrieved successfully",
+		Data:    items,
 	})
 }

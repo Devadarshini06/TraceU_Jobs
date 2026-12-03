@@ -1,7 +1,8 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
+import { getCandidateCompanies } from 'api/candidateAuth';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -312,6 +313,39 @@ export default function CandidateCompanies() {
 
   // Toast
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
+  const [companiesList, setCompaniesList] = useState(INITIAL_COMPANIES);
+
+  useEffect(() => {
+    let cancelled = false;
+    getCandidateCompanies()
+      .then((res) => {
+        if (cancelled) return;
+        const rows = Array.isArray(res?.data) ? res.data : [];
+        if (rows.length > 0) {
+          const dynamic = rows.map((c, idx) => ({
+            id: `org-${idx}-${(c.name || '').toLowerCase().replace(/[^a-z0-9]/g, '')}`,
+            name: c.name,
+            logo: <InfosysLogo />,
+            rating: 4.6,
+            reviews: 'Verified Partner',
+            category: 'Hiring on TraceU Jobs',
+            location: (c.locations && c.locations[0]) || 'Bengaluru',
+            employees: 'Partner Organization',
+            jobsCount: `${c.open_positions || c.jobs_count || 0} Open Roles`,
+            industry: 'Technology',
+            companyType: 'Partner',
+            bannerGradient: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+            bannerBg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80'
+          }));
+          const existingNames = new Set(dynamic.map((d) => d.name.toLowerCase()));
+          setCompaniesList([...dynamic, ...INITIAL_COMPANIES.filter((ic) => !existingNames.has(ic.name.toLowerCase()))]);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Toggle follow
   const toggleFollow = (company) => {
@@ -340,7 +374,7 @@ export default function CandidateCompanies() {
 
   // Filtered companies
   const filteredCompanies = useMemo(() => {
-    return INITIAL_COMPANIES.filter((comp) => {
+    return companiesList.filter((comp) => {
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
         const matchesName = comp.name.toLowerCase().includes(q);
@@ -350,7 +384,7 @@ export default function CandidateCompanies() {
       }
       return true;
     });
-  }, [searchQuery]);
+  }, [searchQuery, companiesList]);
 
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>

@@ -1,7 +1,8 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
+import { getCandidateSaved, removeCandidateSaved } from 'api/candidateAuth';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -279,8 +280,43 @@ export default function CandidateSaved() {
   // Snackbar
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
 
+  useEffect(() => {
+    let cancelled = false;
+    getCandidateSaved()
+      .then((res) => {
+        if (cancelled) return;
+        const rows = Array.isArray(res?.data) ? res.data : [];
+        if (rows.length > 0) {
+          const mapped = rows.map((item) => ({
+            id: item.id,
+            dbId: item.db_id,
+            title: item.title,
+            company: item.company || 'TraceU Technologies',
+            logo: <GoogleLogo />,
+            rating: '4.5',
+            location: item.location || 'Bengaluru',
+            experience: item.type === 'Internship' ? item.duration || '3 Months' : 'Full-time',
+            salary: item.type === 'Internship' ? item.stipend || 'Paid' : 'Competitive',
+            type: item.type || 'Job',
+            workMode: item.work_mode || 'Hybrid',
+            savedOn: 'Saved',
+            isSaved: true
+          }));
+          setSavedJobsList(mapped);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Toggle save
   const toggleSaveJob = (id, title) => {
+    const target = savedJobsList.find((j) => j.id === id);
+    if (target?.dbId && target?.isSaved) {
+      removeCandidateSaved(target.dbId).catch(() => {});
+    }
     setSavedJobsList((prev) =>
       prev.map((j) => {
         if (j.id === id) {

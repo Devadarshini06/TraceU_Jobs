@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
+import { getCandidateProfile, updateCandidateProfile, getCandidateApplications } from 'api/candidateAuth';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -123,6 +124,68 @@ export default function Candidate() {
 
   // Snackbar
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
+  const [myApplications, setMyApplications] = useState([]);
+
+  const persistCandidateProfile = (overrides = {}) => {
+    const nextPersonal = overrides.personalInfo || personalInfo;
+    const nextAbout = overrides.aboutMe !== undefined ? overrides.aboutMe : aboutMe;
+    const nextSkills = overrides.skillsList || skillsList;
+    const nextPref = overrides.careerPref || careerPref;
+    const nextSocial = overrides.socialLinks || socialLinks;
+    updateCandidateProfile({
+      name: nextPersonal.name,
+      phone: nextPersonal.phone,
+      location: nextPersonal.location,
+      profile_json: JSON.stringify({
+        personalInfo: nextPersonal,
+        aboutMe: nextAbout,
+        skillsList: nextSkills,
+        careerPref: nextPref,
+        socialLinks: nextSocial
+      })
+    }).catch(() => {});
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    getCandidateProfile()
+      .then((res) => {
+        if (cancelled) return;
+        const u = res?.data;
+        if (!u) return;
+        let parsed = {};
+        if (u.profile_json) {
+          try {
+            parsed = JSON.parse(u.profile_json);
+          } catch {}
+        }
+        setPersonalInfo((prev) => ({
+          ...prev,
+          name: u.name || prev.name,
+          email: u.email || prev.email,
+          phone: u.phone || prev.phone,
+          location: u.location || prev.location,
+          ...(parsed.personalInfo || {})
+        }));
+        if (parsed.aboutMe) setAboutMe(parsed.aboutMe);
+        if (Array.isArray(parsed.skillsList)) setSkillsList(parsed.skillsList);
+        if (parsed.careerPref) setCareerPref((prev) => ({ ...prev, ...parsed.careerPref }));
+        if (parsed.socialLinks) setSocialLinks((prev) => ({ ...prev, ...parsed.socialLinks }));
+      })
+      .catch(() => {});
+
+    getCandidateApplications()
+      .then((res) => {
+        if (!cancelled && Array.isArray(res?.data)) {
+          setMyApplications(res.data);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Copy Profile URL
   const handleCopyUrl = () => {
@@ -133,14 +196,18 @@ export default function Candidate() {
   // Add skill
   const handleAddSkill = () => {
     if (newSkillInput.trim() && !skillsList.includes(newSkillInput.trim())) {
-      setSkillsList([...skillsList, newSkillInput.trim()]);
+      const next = [...skillsList, newSkillInput.trim()];
+      setSkillsList(next);
       setNewSkillInput('');
+      persistCandidateProfile({ skillsList: next });
     }
   };
 
   // Remove skill
   const handleRemoveSkill = (skill) => {
-    setSkillsList(skillsList.filter((s) => s !== skill));
+    const next = skillsList.filter((s) => s !== skill);
+    setSkillsList(next);
+    persistCandidateProfile({ skillsList: next });
   };
 
   return (
@@ -1321,6 +1388,7 @@ export default function Candidate() {
 
               setPersonalErrors({});
               setEditPersonalOpen(false);
+              persistCandidateProfile({ personalInfo });
               setSnackbar({ open: true, message: 'Personal information updated successfully!', severity: 'success' });
             }}
             sx={{ bgcolor: '#530EF0', textTransform: 'none', fontWeight: 700, borderRadius: '8px' }}
@@ -1352,6 +1420,7 @@ export default function Candidate() {
             variant="contained"
             onClick={() => {
               setEditAboutOpen(false);
+              persistCandidateProfile({ aboutMe });
               setSnackbar({ open: true, message: 'About Me summary updated!', severity: 'success' });
             }}
             sx={{ bgcolor: '#530EF0', textTransform: 'none', fontWeight: 700, borderRadius: '8px' }}
@@ -1417,6 +1486,7 @@ export default function Candidate() {
             variant="contained"
             onClick={() => {
               setEditPrefOpen(false);
+              persistCandidateProfile({ careerPref });
               setSnackbar({ open: true, message: 'Career preferences saved!', severity: 'success' });
             }}
             sx={{ bgcolor: '#530EF0', textTransform: 'none', fontWeight: 700, borderRadius: '8px' }}
@@ -1445,6 +1515,7 @@ export default function Candidate() {
             variant="contained"
             onClick={() => {
               setEditSocialOpen(false);
+              persistCandidateProfile({ socialLinks });
               setSnackbar({ open: true, message: 'Social links updated!', severity: 'success' });
             }}
             sx={{ bgcolor: '#530EF0', textTransform: 'none', fontWeight: 700, borderRadius: '8px' }}

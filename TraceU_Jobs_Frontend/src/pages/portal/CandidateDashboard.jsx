@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
-import { getCandidateJobs } from 'api/candidateAuth';
+import { getCandidateJobs, toggleCandidateSaved } from 'api/candidateAuth';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
 
 // material-ui
@@ -345,6 +345,10 @@ export default function CandidateDashboard() {
 
   // Toggle Bookmark
   const toggleBookmark = (id) => {
+    const target = jobsList.find((j) => j.id === id);
+    if (target?.dbId) {
+      toggleCandidateSaved(target.dbId).catch(() => {});
+    }
     setSavedJobs((prev) => {
       const next = { ...prev, [id]: !prev[id] };
       const isSaved = next[id];

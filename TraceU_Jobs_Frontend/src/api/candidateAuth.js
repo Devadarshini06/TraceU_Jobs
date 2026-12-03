@@ -169,3 +169,37 @@ export async function submitCandidateApplication({ jobId, fullName, email, mobil
   });
 }
 
+export async function getCandidateProfile() {
+  return request('/me', { method: 'GET' });
+}
+
+export async function updateCandidateProfile(payload) {
+  return request('/me', {
+    method: 'PUT',
+    body: JSON.stringify(payload)
+  });
+}
+
+export async function getCandidateApplications() {
+  return request('/applications', { method: 'GET' });
+}
+
+export async function getCandidateSaved() {
+  return request('/saved', { method: 'GET' });
+}
+
+export async function toggleCandidateSaved(jobId) {
+  return request('/saved', {
+    method: 'POST',
+    body: JSON.stringify({ job_id: Number(jobId) })
+  });
+}
+
+export async function removeCandidateSaved(jobId) {
+  return request(`/saved/${Number(jobId)}`, { method: 'DELETE' });
+}
+
+export async function getCandidateCompanies() {
+  return request('/companies', { method: 'GET' });
+}
+

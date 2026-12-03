@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
-import { getCandidateInternships } from 'api/candidateAuth';
+import { getCandidateInternships, toggleCandidateSaved } from 'api/candidateAuth';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
 
 // material-ui
@@ -321,6 +321,10 @@ export default function CandidateInternships() {
 
   // Toggle bookmark
   const toggleSave = (id, title) => {
+    const target = internshipsList.find((x) => x.id === id);
+    if (target?.dbId) {
+      toggleCandidateSaved(target.dbId).catch(() => {});
+    }
     setSavedInternships((prev) => {
       const isSaved = !prev[id];
       setSnackbar({

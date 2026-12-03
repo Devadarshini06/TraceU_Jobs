@@ -45,8 +45,14 @@ func SetupRoutes(app *fiber.App) {
 	api.Post("/candidate/logout", controllers.CandidateLogout)
 	api.Get("/candidate/jobs", controllers.GetCandidateJobs)
 	api.Get("/candidate/internships", controllers.GetCandidateInternships)
+	api.Get("/candidate/companies", controllers.GetCandidateCompanies)
 	api.Post("/candidate/apply", controllers.CandidateApplyToJob)
 	api.Get("/candidate/me", middleware.CandidateAuthMiddleware, controllers.GetCandidatePortalProfile)
+	api.Put("/candidate/me", middleware.CandidateAuthMiddleware, controllers.UpdateCandidatePortalProfile)
+	api.Get("/candidate/applications", middleware.CandidateAuthMiddleware, controllers.GetCandidateApplications)
+	api.Get("/candidate/saved", middleware.CandidateAuthMiddleware, controllers.GetCandidateSavedJobs)
+	api.Post("/candidate/saved", middleware.CandidateAuthMiddleware, controllers.ToggleCandidateSavedJob)
+	api.Delete("/candidate/saved/:jobId", middleware.CandidateAuthMiddleware, controllers.RemoveCandidateSavedJob)
 
 	// Protected HR portal endpoints
 	hr := api.Group("/hr", middleware.EmployerAuthMiddleware)

@@ -23,6 +23,7 @@ import IconButton from 'components/@extended/IconButton';
 import AnimateButton from 'components/@extended/AnimateButton';
 
 import { strengthColor, strengthIndicator } from 'utils/password-strength';
+import { candidateRegister } from 'api/candidateAuth';
 
 // assets
 import EyeOutlined from '@ant-design/icons/EyeOutlined';
@@ -78,16 +79,17 @@ export default function AuthRegister() {
         })}
         onSubmit={async (values, { setErrors, setStatus, setSubmitting }) => {
           try {
+            await candidateRegister({
+              name: `${values.firstname} ${values.lastname}`.trim(),
+              email: values.email,
+              password: values.password
+            });
             setStatus({ success: true });
             setSubmitting(false);
-            if (typeof window !== 'undefined' && window.localStorage) {
-              window.localStorage.setItem('traceu_auth_user', JSON.stringify({ name: `${values.firstname} ${values.lastname}`, email: values.email, role: 'candidate' }));
-              window.localStorage.setItem('traceu_current_portal', 'candidate');
-            }
             navigate('/candidate/dashboard');
           } catch (err) {
             setStatus({ success: false });
-            setErrors({ submit: err.message });
+            setErrors({ submit: err.message || 'Registration failed' });
             setSubmitting(false);
           }
         }}
