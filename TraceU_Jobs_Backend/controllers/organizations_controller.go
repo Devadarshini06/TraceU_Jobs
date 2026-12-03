@@ -274,3 +274,4 @@ func DeleteAdminOrganization(c *fiber.Ctx) error {
 		Message: "Organization deleted successfully",
 	})
 }
+

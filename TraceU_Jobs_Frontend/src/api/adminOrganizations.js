@@ -61,3 +61,4 @@ export async function deleteOrganization(id) {
     method: 'DELETE'
   });
 }
+
