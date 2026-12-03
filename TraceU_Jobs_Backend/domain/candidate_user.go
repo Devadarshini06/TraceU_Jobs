@@ -34,3 +34,20 @@ func (CandidateSavedJob) TableName() string {
 	return "candidate_saved_jobs"
 }
 
+// CandidateNotification stores job and internship notifications for candidate users.
+type CandidateNotification struct {
+	ID              uint      `gorm:"primaryKey;autoIncrement" json:"id"`
+	CandidateUserID uint      `gorm:"column:candidate_user_id;not null;index" json:"candidate_user_id"`
+	JobID           uint      `gorm:"column:job_id;not null;index" json:"job_id"`
+	Type            string    `gorm:"column:type;size:30;default:job;not null" json:"type"`
+	Title           string    `gorm:"column:title;size:180;not null" json:"title"`
+	Message         string    `gorm:"column:message;size:255;not null" json:"message"`
+	Company         string    `gorm:"column:company;size:120" json:"company"`
+	IsRead          bool      `gorm:"column:is_read;default:false;not null" json:"is_read"`
+	CreatedAt       time.Time `gorm:"column:created_at" json:"created_at"`
+}
+
+func (CandidateNotification) TableName() string {
+	return "candidate_notifications"
+}
+

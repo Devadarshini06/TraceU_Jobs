@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
+import CandidateNotificationBell from 'components/CandidateNotificationBell';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -722,15 +723,7 @@ export default function CandidateResources() {
         {/* Right: Actions */}
         <Stack direction="row" alignItems="center" spacing={2}>
           {/* Notifications */}
-          <IconButton
-            size="small"
-            onClick={() => setSnackbar({ open: true, message: '3 new career guides published this week!', severity: 'info' })}
-            sx={{ color: '#4B5563', '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' } }}
-          >
-            <Badge badgeContent={3} color="error" sx={{ '& .MuiBadge-badge': { fontSize: 10, height: 16, minWidth: 16 } }}>
-              <BellOutlined style={{ fontSize: 18 }} />
-            </Badge>
-          </IconButton>
+          <CandidateNotificationBell />
 
           {/* Saved */}
           <Stack

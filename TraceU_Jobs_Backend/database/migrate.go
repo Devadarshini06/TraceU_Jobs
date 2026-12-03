@@ -30,6 +30,7 @@ func AutoMigrateAndSeed() {
 		&domain.WorkspaceSetting{},
 		&domain.WorkspaceMember{},
 		&domain.CandidateSavedJob{},
+		&domain.CandidateNotification{},
 	)
 	if err != nil {
 		log.Printf("⚠️ AutoMigrate warning: %v", err)

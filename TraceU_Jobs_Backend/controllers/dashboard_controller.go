@@ -394,6 +394,7 @@ func CreateJob(c *fiber.Ctx) error {
 		EntityType:  "job",
 		EntityID:    job.ID,
 	})
+	notifyCandidatesForPublishedJob(job)
 
 	return c.Status(fiber.StatusCreated).JSON(model.APIResponse{
 		Success: true,
@@ -562,6 +563,7 @@ func UpdateJobStatus(c *fiber.Ctx) error {
 		EntityType:  "job",
 		EntityID:    job.ID,
 	})
+	notifyCandidatesForPublishedJob(job)
 
 	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
 		Success: true,
@@ -2872,6 +2874,7 @@ func CreateInternship(c *fiber.Ctx) error {
 		EntityType:  "internship",
 		EntityID:    job.ID,
 	})
+	notifyCandidatesForPublishedJob(job)
 
 	return c.Status(fiber.StatusCreated).JSON(model.APIResponse{
 		Success: true,
@@ -3013,6 +3016,7 @@ func UpdateInternshipStatus(c *fiber.Ctx) error {
 
 	job.Status = normalizeInternshipStatus(req.Status)
 	database.DB.Save(&job)
+	notifyCandidatesForPublishedJob(job)
 
 	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
 		Success: true,

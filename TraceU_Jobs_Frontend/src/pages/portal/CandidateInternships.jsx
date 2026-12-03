@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
 import { getCandidateInternships, toggleCandidateSaved } from 'api/candidateAuth';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
+import CandidateNotificationBell from 'components/CandidateNotificationBell';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -407,24 +408,76 @@ export default function CandidateInternships() {
 
   // Filtered internships
   const filteredInternships = useMemo(() => {
-    return internshipsList.filter((item) => {
+    const parseNums = (str) => (String(str || '').replace(/,/g, '').match(/\d+/g) || []).map(Number);
+
+    const activeWorkModes = Object.keys(selectedWorkModes).filter((k) => k !== 'All' && selectedWorkModes[k]);
+    const activeDurations = Object.keys(selectedDurations).filter((k) => selectedDurations[k]);
+    const activeStipends = Object.keys(selectedStipends).filter((k) => k !== 'Any' && selectedStipends[k]);
+    const activeLocations = Object.keys(selectedLocations).filter((k) => selectedLocations[k]);
+    const activeCategories = Object.keys(selectedCategories).filter((k) => selectedCategories[k]);
+
+    const list = internshipsList.filter((item) => {
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
-        const matchesTitle = item.title.toLowerCase().includes(q);
-        const matchesCompany = item.company.toLowerCase().includes(q);
-        const matchesTags = item.tags.some((t) => t.toLowerCase().includes(q));
+        const matchesTitle = (item.title || '').toLowerCase().includes(q);
+        const matchesCompany = (item.company || '').toLowerCase().includes(q);
+        const matchesTags = (item.tags || []).some((t) => t.toLowerCase().includes(q));
         if (!matchesTitle && !matchesCompany && !matchesTags) return false;
       }
       if (locationQuery) {
-        const loc = locationQuery.toLowerCase();
-        if (!item.location.toLowerCase().includes(loc)) return false;
+        if (!(item.location || '').toLowerCase().includes(locationQuery.toLowerCase())) return false;
       }
       if (internshipTypeFilter !== 'All' && item.workMode !== internshipTypeFilter) {
         return false;
       }
+      if (!selectedWorkModes.All && activeWorkModes.length > 0 && !activeWorkModes.includes(item.workMode)) {
+        return false;
+      }
+      if (activeDurations.length > 0) {
+        const dStr = (item.duration || '').toLowerCase();
+        const ok = activeDurations.some((d) => dStr.includes(d.toLowerCase().split(' ')[0]));
+        if (!ok) return false;
+      }
+      if (!selectedStipends.Any && activeStipends.length > 0) {
+        const amt = parseNums(item.stipend)[0] ?? 0;
+        const ok = activeStipends.some((s) => {
+          if (s.toLowerCase().includes('unpaid')) return amt === 0;
+          if (s.includes('20')) return amt >= 20000;
+          if (s.includes('10')) return amt >= 10000;
+          return amt > 0;
+        });
+        if (!ok) return false;
+      }
+      if (activeLocations.length > 0) {
+        const loc = (item.location || '').toLowerCase();
+        if (!activeLocations.some((l) => loc.includes(l.toLowerCase()))) return false;
+      }
+      if (activeCategories.length > 0) {
+        const haystack = `${item.title || ''} ${item.department || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
+        if (!activeCategories.some((c) => haystack.includes(c.toLowerCase().split(' ')[0]))) return false;
+      }
       return true;
     });
-  }, [internshipsList, searchQuery, locationQuery, internshipTypeFilter]);
+
+    if (sortBy === 'Highest Stipend') {
+      return [...list].sort((a, b) => (parseNums(b.stipend)[0] || 0) - (parseNums(a.stipend)[0] || 0));
+    }
+    if (sortBy === 'Newest' || sortBy === 'Latest') {
+      return [...list].sort((a, b) => Number(b.dbId || 0) - Number(a.dbId || 0));
+    }
+    return list;
+  }, [
+    internshipsList,
+    searchQuery,
+    locationQuery,
+    internshipTypeFilter,
+    selectedWorkModes,
+    selectedDurations,
+    selectedStipends,
+    selectedLocations,
+    selectedCategories,
+    sortBy
+  ]);
 
   // AI analyze action
   const handleRunAiMatch = () => {
@@ -563,15 +616,7 @@ export default function CandidateInternships() {
         {/* Right: Actions (Saved, Notifications, Profile) */}
         <Stack direction="row" alignItems="center" spacing={2}>
           {/* Notifications */}
-          <IconButton
-            size="small"
-            onClick={() => setSnackbar({ open: true, message: 'You have 4 new internship opportunities this week!', severity: 'info' })}
-            sx={{ color: '#4B5563', '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' } }}
-          >
-            <Badge badgeContent={4} color="error" sx={{ '& .MuiBadge-badge': { fontSize: 10, height: 16, minWidth: 16 } }}>
-              <BellOutlined style={{ fontSize: 18 }} />
-            </Badge>
-          </IconButton>
+          <CandidateNotificationBell />
 
           {/* Saved */}
           <Stack

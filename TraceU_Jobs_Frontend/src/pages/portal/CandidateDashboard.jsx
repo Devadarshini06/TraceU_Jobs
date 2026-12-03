@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
 import { getCandidateJobs, toggleCandidateSaved } from 'api/candidateAuth';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
+import CandidateNotificationBell from 'components/CandidateNotificationBell';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -390,30 +391,79 @@ export default function CandidateDashboard() {
 
   // Filter logic
   const filteredJobs = useMemo(() => {
-    return jobsList.filter((job) => {
-      // Search matching
+    const parseNums = (str) => (String(str || '').match(/\d+/g) || []).map(Number);
+
+    const list = jobsList.filter((job) => {
       if (searchTitle) {
         const query = searchTitle.toLowerCase();
-        const matchesTitle = job.title.toLowerCase().includes(query);
-        const matchesCompany = job.company.toLowerCase().includes(query);
-        const matchesTags = job.tags.some((t) => t.toLowerCase().includes(query));
+        const matchesTitle = (job.title || '').toLowerCase().includes(query);
+        const matchesCompany = (job.company || '').toLowerCase().includes(query);
+        const matchesTags = (job.tags || []).some((t) => t.toLowerCase().includes(query));
         if (!matchesTitle && !matchesCompany && !matchesTags) return false;
       }
       if (searchLocation) {
-        if (!job.location.toLowerCase().includes(searchLocation.toLowerCase())) return false;
+        if (!(job.location || '').toLowerCase().includes(searchLocation.toLowerCase())) return false;
       }
 
-      // Work mode
-      if (!workModes.all) {
+      if (searchExperience && searchExperience !== 'Any Experience') {
+        const nums = parseNums(job.experience);
+        const minExp = nums[0] ?? 0;
+        if (searchExperience === '0-1 Years' && minExp > 1) return false;
+        if (searchExperience === '1-3 Years' && (minExp < 1 || minExp > 3)) return false;
+        if (searchExperience === '3-5 Years' && (minExp < 3 || minExp > 5)) return false;
+        if (searchExperience === '5+ Years' && minExp < 5) return false;
+      }
+
+      if (!workModes.all && (workModes.onsite || workModes.remote || workModes.hybrid)) {
         const matchesOnsite = workModes.onsite && job.workMode === 'On-site';
         const matchesRemote = workModes.remote && job.workMode === 'Remote';
         const matchesHybrid = workModes.hybrid && job.workMode === 'Hybrid';
         if (!matchesOnsite && !matchesRemote && !matchesHybrid) return false;
       }
 
+      const anyExpChecked = expLevels.zeroOne || expLevels.oneThree || expLevels.threeFive || expLevels.fiveTen || expLevels.tenPlus;
+      if (!expLevels.any && anyExpChecked) {
+        const nums = parseNums(job.experience);
+        const minExp = nums[0] ?? 0;
+        const ok =
+          (expLevels.zeroOne && minExp <= 1) ||
+          (expLevels.oneThree && minExp >= 1 && minExp <= 3) ||
+          (expLevels.threeFive && minExp >= 3 && minExp <= 5) ||
+          (expLevels.fiveTen && minExp >= 5 && minExp <= 10) ||
+          (expLevels.tenPlus && minExp >= 10);
+        if (!ok) return false;
+      }
+
+      const anySalChecked = salaryBands.zeroThree || salaryBands.threeSix || salaryBands.sixTen || salaryBands.tenFifteen || salaryBands.fifteenPlus;
+      if (!salaryBands.any && anySalChecked) {
+        const nums = parseNums(job.salary);
+        const maxSal = nums[nums.length - 1] ?? 10;
+        const ok =
+          (salaryBands.zeroThree && maxSal <= 3) ||
+          (salaryBands.threeSix && maxSal >= 3 && maxSal <= 6) ||
+          (salaryBands.sixTen && maxSal >= 6 && maxSal <= 10) ||
+          (salaryBands.tenFifteen && maxSal >= 10 && maxSal <= 15) ||
+          (salaryBands.fifteenPlus && maxSal >= 15);
+        if (!ok) return false;
+      }
+
+      if (jobTypes.fullTime || jobTypes.partTime) {
+        const jt = (job.jobType || 'Full-time').toLowerCase();
+        const ok = (jobTypes.fullTime && jt.includes('full')) || (jobTypes.partTime && jt.includes('part'));
+        if (!ok) return false;
+      }
+
       return true;
     });
-  }, [jobsList, searchTitle, searchLocation, workModes]);
+
+    if (sortBy === 'Salary: High to Low' || sortBy === 'Highest Salary') {
+      return [...list].sort((a, b) => (parseNums(b.salary).pop() || 0) - (parseNums(a.salary).pop() || 0));
+    }
+    if (sortBy === 'Latest' || sortBy === 'Newest') {
+      return [...list].sort((a, b) => Number(b.dbId || 0) - Number(a.dbId || 0));
+    }
+    return list;
+  }, [jobsList, searchTitle, searchLocation, searchExperience, workModes, expLevels, salaryBands, jobTypes, sortBy]);
 
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
@@ -543,15 +593,7 @@ export default function CandidateDashboard() {
         {/* Right: Actions (Notifications, Heart, Profile Dropdown) */}
         <Stack direction="row" alignItems="center" spacing={2}>
           {/* Notifications */}
-          <IconButton
-            size="small"
-            onClick={() => setSnackbar({ open: true, message: 'You have 3 new job matches today!', severity: 'info' })}
-            sx={{ color: '#4B5563', '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' } }}
-          >
-            <Badge badgeContent={3} color="error" sx={{ '& .MuiBadge-badge': { fontSize: 10, height: 16, minWidth: 16 } }}>
-              <BellOutlined style={{ fontSize: 19 }} />
-            </Badge>
-          </IconButton>
+          <CandidateNotificationBell />
 
           {/* Saved */}
           <Stack

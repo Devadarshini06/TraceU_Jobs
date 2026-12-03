@@ -743,3 +743,96 @@ func GetCandidateCompanies(c *fiber.Ctx) error {
 		Data:    items,
 	})
 }
+
+// notifyCandidatesForPublishedJob creates notifications for all registered candidates when a job or internship is published.
+func notifyCandidatesForPublishedJob(job domain.Job) {
+	st := strings.ToLower(strings.TrimSpace(job.Status))
+	if st != "published" && st != "open" && st != "active" {
+		return
+	}
+
+	var users []domain.CandidatePortalUser
+	if err := database.DB.Select("id").Find(&users).Error; err != nil || len(users) == 0 {
+		return
+	}
+
+	notifType := "job"
+	label := "New Job Posted"
+	if job.JobType == "internship" {
+		notifType = "internship"
+		label = "New Internship Posted"
+	}
+	company := strings.TrimSpace(job.Company)
+	if company == "" {
+		company = "TraceU Technologies"
+	}
+
+	for _, u := range users {
+		var existing domain.CandidateNotification
+		if err := database.DB.Where("candidate_user_id = ? AND job_id = ?", u.ID, job.ID).First(&existing).Error; err == nil {
+			continue
+		}
+		database.DB.Create(&domain.CandidateNotification{
+			CandidateUserID: u.ID,
+			JobID:           job.ID,
+			Type:            notifType,
+			Title:           fmt.Sprintf("%s: %s", label, job.Title),
+			Message:         fmt.Sprintf("%s is now hiring in %s (%s).", company, job.Location, job.Title),
+			Company:         company,
+			IsRead:          false,
+		})
+	}
+}
+
+// GetCandidateNotifications returns notifications and unread count for the logged-in candidate.
+func GetCandidateNotifications(c *fiber.Ctx) error {
+	uid, _ := c.Locals("candidate_user_id").(uint)
+	var list []domain.CandidateNotification
+	database.DB.Where("candidate_user_id = ?", uid).Order("created_at DESC").Limit(30).Find(&list)
+
+	var unread int64
+	database.DB.Model(&domain.CandidateNotification{}).Where("candidate_user_id = ? AND is_read = ?", uid, false).Count(&unread)
+
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Notifications retrieved successfully",
+		Data: fiber.Map{
+			"notifications": list,
+			"unread_count":  unread,
+		},
+	})
+}
+
+// MarkCandidateNotificationRead marks a single notification as read.
+func MarkCandidateNotificationRead(c *fiber.Ctx) error {
+	uid, _ := c.Locals("candidate_user_id").(uint)
+	id, err := strconv.Atoi(c.Params("id"))
+	if err != nil || id <= 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid notification ID",
+		})
+	}
+
+	database.DB.Model(&domain.CandidateNotification{}).
+		Where("id = ? AND candidate_user_id = ?", uint(id), uid).
+		Update("is_read", true)
+
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Notification marked as read",
+	})
+}
+
+// MarkAllCandidateNotificationsRead marks all notifications as read for the logged-in candidate.
+func MarkAllCandidateNotificationsRead(c *fiber.Ctx) error {
+	uid, _ := c.Locals("candidate_user_id").(uint)
+	database.DB.Model(&domain.CandidateNotification{}).
+		Where("candidate_user_id = ? AND is_read = ?", uid, false).
+		Update("is_read", true)
+
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "All notifications marked as read",
+	})
+}

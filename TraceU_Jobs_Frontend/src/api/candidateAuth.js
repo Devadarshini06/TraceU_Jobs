@@ -203,3 +203,15 @@ export async function getCandidateCompanies() {
   return request('/companies', { method: 'GET' });
 }
 
+export async function getCandidateNotifications() {
+  return request('/notifications', { method: 'GET' });
+}
+
+export async function markCandidateNotificationRead(id) {
+  return request(`/notifications/${Number(id)}/read`, { method: 'PATCH' });
+}
+
+export async function markAllCandidateNotificationsRead() {
+  return request('/notifications/read-all', { method: 'POST' });
+}
+

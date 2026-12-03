@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
+import CandidateNotificationBell from 'components/CandidateNotificationBell';
 import { getCandidateProfile, updateCandidateProfile, getCandidateApplications } from 'api/candidateAuth';
 
 // material-ui
@@ -326,15 +327,7 @@ export default function Candidate() {
         {/* Right: Actions */}
         <Stack direction="row" alignItems="center" spacing={2} sx={{ height: 70 }}>
           {/* Notifications */}
-          <IconButton
-            size="small"
-            onClick={() => setSnackbar({ open: true, message: 'Recruiters from Google and Microsoft viewed your profile!', severity: 'info' })}
-            sx={{ color: '#4B5563', '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' } }}
-          >
-            <Badge badgeContent={3} color="error" sx={{ '& .MuiBadge-badge': { fontSize: 10, height: 16, minWidth: 16 } }}>
-              <BellOutlined style={{ fontSize: 18 }} />
-            </Badge>
-          </IconButton>
+          <CandidateNotificationBell />
 
           {/* Saved */}
           <Stack

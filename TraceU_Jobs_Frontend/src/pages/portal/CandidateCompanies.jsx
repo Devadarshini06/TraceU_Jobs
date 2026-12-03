@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import getGreeting from 'utils/getGreeting';
 import { TraceUFullLogo } from 'components/logo/TraceULogoMark';
+import CandidateNotificationBell from 'components/CandidateNotificationBell';
 import { getCandidateCompanies } from 'api/candidateAuth';
 
 // material-ui
@@ -374,17 +375,41 @@ export default function CandidateCompanies() {
 
   // Filtered companies
   const filteredCompanies = useMemo(() => {
-    return companiesList.filter((comp) => {
+    const activeIndustries = Object.keys(selectedIndustries).filter((k) => selectedIndustries[k]);
+    const activeLocations = Object.keys(selectedLocations).filter((k) => selectedLocations[k]);
+    const activeTypes = Object.keys(selectedTypes).filter((k) => selectedTypes[k]);
+
+    const list = companiesList.filter((comp) => {
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
-        const matchesName = comp.name.toLowerCase().includes(q);
-        const matchesCat = comp.category.toLowerCase().includes(q);
-        const matchesLoc = comp.location.toLowerCase().includes(q);
+        const matchesName = (comp.name || '').toLowerCase().includes(q);
+        const matchesCat = (comp.category || '').toLowerCase().includes(q);
+        const matchesLoc = (comp.location || '').toLowerCase().includes(q);
         if (!matchesName && !matchesCat && !matchesLoc) return false;
+      }
+      if (activeIndustries.length > 0) {
+        const ind = `${comp.industry || ''} ${comp.category || ''}`.toLowerCase();
+        if (!activeIndustries.some((i) => ind.includes(i.toLowerCase().split(' ')[0]))) return false;
+      }
+      if (activeLocations.length > 0) {
+        const loc = (comp.location || '').toLowerCase();
+        if (!activeLocations.some((l) => loc.includes(l.toLowerCase()))) return false;
+      }
+      if (activeTypes.length > 0) {
+        const ctype = (comp.companyType || '').toLowerCase();
+        if (!activeTypes.some((t) => ctype.includes(t.toLowerCase()))) return false;
       }
       return true;
     });
-  }, [searchQuery, companiesList]);
+
+    if (sortBy === 'Highest Rated') {
+      return [...list].sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
+    }
+    if (sortBy === 'Name (A-Z)') {
+      return [...list].sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    }
+    return list;
+  }, [searchQuery, companiesList, selectedIndustries, selectedLocations, selectedTypes, sortBy]);
 
   return (
     <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
@@ -514,15 +539,7 @@ export default function CandidateCompanies() {
         {/* Right: Actions */}
         <Stack direction="row" alignItems="center" spacing={2}>
           {/* Notifications */}
-          <IconButton
-            size="small"
-            onClick={() => setSnackbar({ open: true, message: 'Google and Microsoft posted new jobs!', severity: 'info' })}
-            sx={{ color: '#4B5563', '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' } }}
-          >
-            <Badge badgeContent={3} color="error" sx={{ '& .MuiBadge-badge': { fontSize: 10, height: 16, minWidth: 16 } }}>
-              <BellOutlined style={{ fontSize: 19 }} />
-            </Badge>
-          </IconButton>
+          <CandidateNotificationBell />
 
           {/* Saved */}
           <Stack
