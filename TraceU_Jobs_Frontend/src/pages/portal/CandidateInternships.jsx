@@ -1655,7 +1655,7 @@ export default function CandidateInternships() {
                 sx={{
                   p: 3,
                   borderRadius: '16px',
-                  background: 'linear-gradient(135deg, #F3EDFF 0%, #FAF5FF 100%)',
+                  background: (theme) => (theme.palette.mode === 'dark' ? 'linear-gradient(135deg, #111018 0%, #1c1433 100%)' : 'linear-gradient(135deg, #F3EDFF 0%, #FAF5FF 100%)'),
                   border: '1px solid #E9D5FF',
                   boxShadow: '0 4px 16px rgba(83, 14, 240, 0.05)',
                   position: 'relative',

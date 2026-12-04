@@ -1231,7 +1231,7 @@ export default function AdminRequisitions() {
                 p: 2.25,
                 borderRadius: '16px',
                 border: '1px solid #ede9fe',
-                background: 'linear-gradient(180deg, #ffffff 0%, #faf8ff 100%)',
+                background: (theme) => (theme.palette.mode === 'dark' ? 'linear-gradient(180deg, #0d0d10 0%, #171226 100%)' : 'linear-gradient(180deg, #ffffff 0%, #faf8ff 100%)'),
                 boxShadow: '0 2px 8px rgba(105, 41, 226, 0.05)'
               }}
             >

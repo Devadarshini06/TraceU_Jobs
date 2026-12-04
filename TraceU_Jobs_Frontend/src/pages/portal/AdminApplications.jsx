@@ -1347,7 +1347,7 @@ export default function AdminApplications() {
           <Grid size={{ xs: 12, lg: 4.2 }}>
             <Card sx={{ borderRadius: '16px', border: '1px solid #ede9fe', boxShadow: '0 2px 10px rgba(105, 41, 226, 0.06)', overflow: 'hidden' }}>
               {/* Profile Card Header */}
-              <Box sx={{ p: 2.5, background: 'linear-gradient(180deg, #fbf9ff 0%, #ffffff 100%)', borderBottom: '1px solid', borderColor: 'divider' }}>
+              <Box sx={{ p: 2.5, background: (theme) => (theme.palette.mode === 'dark' ? 'linear-gradient(180deg, #171226 0%, #0d0d10 100%)' : 'linear-gradient(180deg, #fbf9ff 0%, #ffffff 100%)'), borderBottom: '1px solid', borderColor: 'divider' }}>
                 <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1.5 }}>
                   <Avatar src={selectedApp.avatar} sx={{ width: 56, height: 56, border: '2px solid #ede9fe' }} />
                   <Box sx={{ flexGrow: 1 }}>

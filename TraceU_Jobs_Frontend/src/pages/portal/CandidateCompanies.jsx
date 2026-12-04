@@ -620,7 +620,7 @@ export default function CandidateCompanies() {
         sx={{
           position: 'relative',
           overflow: 'hidden',
-          background: 'linear-gradient(135deg, #F8F9FE 0%, #EDEBFD 50%, #F5F3FF 100%)',
+          background: (theme) => (theme.palette.mode === 'dark' ? 'linear-gradient(135deg, #09090b 0%, #151028 50%, #0d0d10 100%)' : 'linear-gradient(135deg, #F8F9FE 0%, #EDEBFD 50%, #F5F3FF 100%)'),
           pt: { xs: 4, md: 5 },
           pb: { xs: 4, md: 5 },
           px: { xs: 2, sm: 4, md: 6 }

@@ -1278,7 +1278,7 @@ export default function AdminJobs() {
               <Box
                 sx={{
                   p: 2.5,
-                  background: 'linear-gradient(135deg, #f5f0ff 0%, #ede5ff 100%)',
+                  background: (theme) => (theme.palette.mode === 'dark' ? 'linear-gradient(135deg, #111018 0%, #1c1433 100%)' : 'linear-gradient(135deg, #f5f0ff 0%, #ede5ff 100%)'),
                   borderBottom: '1px solid #e9d5ff',
                   position: 'relative'
                 }}

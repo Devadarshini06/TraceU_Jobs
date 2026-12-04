@@ -1056,7 +1056,7 @@ export default function AdminInternships() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 4px 16px rgba(83, 14, 240, 0.06)',
-                background: 'linear-gradient(135deg, #FDFBFF 0%, #F5F0FF 100%)',
+                background: (theme) => (theme.palette.mode === 'dark' ? 'linear-gradient(135deg, #111018 0%, #1c1433 100%)' : 'linear-gradient(135deg, #FDFBFF 0%, #F5F0FF 100%)'),
                 position: 'relative',
                 overflow: 'hidden'
               }}
