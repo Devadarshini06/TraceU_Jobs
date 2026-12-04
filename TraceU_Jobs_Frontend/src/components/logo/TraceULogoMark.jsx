@@ -2,8 +2,8 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { useTheme } from '@mui/material/styles';
 import { useId } from 'react';
-import { useBrand } from 'contexts/BrandContext';
 
 // ==============================|| TRACEU JOBS LOGO MARK ||============================== //
 
@@ -74,8 +74,8 @@ TraceULogoMark.propTypes = {
 };
 
 export function TraceUFullLogo({ height = 40, sx = {} }) {
-  const { themeMode } = useBrand();
-  const isDark = themeMode === 'dark';
+  const muiTheme = useTheme();
+  const isDark = muiTheme.palette.mode === 'dark';
   const numericHeight = typeof height === 'number' ? height : 38;
   const scale = numericHeight / 40;
 

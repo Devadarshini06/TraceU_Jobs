@@ -88,7 +88,7 @@ function MicrosoftLogo() {
 function AmazonLogo() {
   return (
     <svg width="24" height="18" viewBox="0 0 24 16">
-      <text x="0" y="11" fill="#111827" fontSize="13" fontWeight="900" fontFamily="sans-serif">a</text>
+      <text x="0" y="11" fill="currentColor" fontSize="13" fontWeight="900" fontFamily="sans-serif">a</text>
       <path d="M2 13 C 8 16, 16 16, 22 11" fill="none" stroke="#FF9900" strokeWidth="2.4" strokeLinecap="round" />
       <path d="M20 10 L 22 11 L 20 13" fill="none" stroke="#FF9900" strokeWidth="2" strokeLinecap="round" />
     </svg>
@@ -537,7 +537,7 @@ export default function CandidateInternships() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Find Jobs
@@ -551,7 +551,7 @@ export default function CandidateInternships() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Companies
@@ -567,7 +567,7 @@ export default function CandidateInternships() {
                 cursor: 'pointer'
               }}
             >
-              <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#530EF0' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 14, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                 Internships
               </Typography>
               <Box
@@ -591,7 +591,7 @@ export default function CandidateInternships() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Resources
@@ -605,7 +605,7 @@ export default function CandidateInternships() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Career Tools
@@ -630,7 +630,7 @@ export default function CandidateInternships() {
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
+              '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 14 }} />
@@ -728,7 +728,7 @@ export default function CandidateInternships() {
               sx={{
                 fontSize: 12.5,
                 fontWeight: 800,
-                color: '#530EF0',
+                color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                 letterSpacing: '1.2px',
                 textTransform: 'uppercase',
                 mb: 1.25
@@ -750,7 +750,7 @@ export default function CandidateInternships() {
               }}
             >
               Find the Right Internship <br />
-              for <Box component="span" sx={{ color: '#530EF0' }}>Your Future</Box>
+              for <Box component="span" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>Your Future</Box>
             </Typography>
 
             <Typography
@@ -905,7 +905,7 @@ export default function CandidateInternships() {
                     fontWeight: 500,
                     borderRadius: '8px',
                     cursor: 'pointer',
-                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }}
                 />
               ))}
@@ -985,7 +985,7 @@ export default function CandidateInternships() {
                   sx={{
                     fontSize: 12.5,
                     fontWeight: 700,
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     cursor: 'pointer',
                     '&:hover': { textDecoration: 'underline' }
                   }}
@@ -1029,7 +1029,7 @@ export default function CandidateInternships() {
                               if (item.key !== 'All') setInternshipTypeFilter(item.key);
                               else setInternshipTypeFilter('All');
                             }}
-                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
+                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                           />
                         }
                         label={
@@ -1076,7 +1076,7 @@ export default function CandidateInternships() {
                             size="small"
                             checked={Boolean(selectedDurations[item.key])}
                             onChange={(e) => setSelectedDurations({ ...selectedDurations, [item.key]: e.target.checked })}
-                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
+                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                           />
                         }
                         label={
@@ -1124,7 +1124,7 @@ export default function CandidateInternships() {
                             size="small"
                             checked={Boolean(selectedStipends[item.key])}
                             onChange={(e) => setSelectedStipends({ ...selectedStipends, [item.key]: e.target.checked })}
-                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
+                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                           />
                         }
                         label={
@@ -1201,7 +1201,7 @@ export default function CandidateInternships() {
                                   if (e.target.checked) setLocationQuery(item.key);
                                   else setLocationQuery('');
                                 }}
-                                sx={{ color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
+                                sx={{ color: '#D1D5DB', '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                               />
                             }
                             label={
@@ -1249,7 +1249,7 @@ export default function CandidateInternships() {
                             size="small"
                             checked={Boolean(selectedCategories[item.key])}
                             onChange={(e) => setSelectedCategories({ ...selectedCategories, [item.key]: e.target.checked })}
-                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
+                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                           />
                         }
                         label={
@@ -1360,8 +1360,8 @@ export default function CandidateInternships() {
                                 label="Featured"
                                 size="small"
                                 sx={{
-                                  bgcolor: '#F3EDFF',
-                                  color: '#530EF0',
+                                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'),
+                                  color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                                   fontSize: 11,
                                   fontWeight: 700,
                                   height: 22,
@@ -1380,7 +1380,7 @@ export default function CandidateInternships() {
                               onClick={() => toggleSave(intern.id, intern.title)}
                               sx={{
                                 color: isSaved ? '#530EF0' : '#9CA3AF',
-                                '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
+                                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bgcolor: 'rgba(139, 92, 246, 0.12)' }
                               }}
                             >
                               {isSaved ? <HeartFilled style={{ fontSize: 17, color: '#530EF0' }} /> : <HeartOutlined style={{ fontSize: 17 }} />}
@@ -1397,7 +1397,7 @@ export default function CandidateInternships() {
                             color: 'text.primary',
                             cursor: 'pointer',
                             mb: 0.5,
-                            '&:hover': { color: '#530EF0' }
+                            '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                           }}
                           onClick={() => handleOpenApply(intern)}
                         >
@@ -1483,7 +1483,7 @@ export default function CandidateInternships() {
                             onClick={() => handleOpenApply(intern)}
                             sx={{
                               borderColor: '#530EF0',
-                              color: '#530EF0', fontWeight: 600, fontSize: 12,
+                              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12,
                               px: 3,
                               py: 0.75,
                               borderRadius: '8px',
@@ -1555,7 +1555,7 @@ export default function CandidateInternships() {
                   sx={{
                     mt: 1,
                     borderColor: '#530EF0',
-                    color: '#530EF0', fontWeight: 600, fontSize: 12,
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12,
                     py: 1,
                     borderRadius: '8px',
                     textTransform: 'none',
@@ -1586,7 +1586,7 @@ export default function CandidateInternships() {
                     sx={{
                       fontSize: 12,
                       fontWeight: 700,
-                      color: '#530EF0',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       cursor: 'pointer',
                       '&:hover': { textDecoration: 'underline' }
                     }}
@@ -1735,7 +1735,7 @@ export default function CandidateInternships() {
                     sx={{
                       fontSize: 12,
                       fontWeight: 700,
-                      color: '#530EF0',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       cursor: 'pointer',
                       '&:hover': { textDecoration: 'underline' }
                     }}
@@ -1850,9 +1850,9 @@ export default function CandidateInternships() {
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2.5}>
-            <Box sx={{ p: 2.5, bgcolor: '#F3EDFF', borderRadius: '12px', border: '1px solid #E9D5FF' }}>
+            <Box sx={{ p: 2.5, bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), borderRadius: '12px', border: '1px solid #E9D5FF' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#530EF0' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 15, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                   Overall Profile Match
                 </Typography>
                 <Chip label="94% Excellent" size="small" sx={{ bgcolor: '#10B981', color: '#FFF', fontWeight: 700 }} />

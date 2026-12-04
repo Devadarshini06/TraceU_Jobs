@@ -367,10 +367,10 @@ export default function HrCandidates() {
       >
         <Box>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: '#F3EDFF', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
+            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
               <TeamOutlined />
             </Box>
-            <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 12 }}>
+            <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12 }}>
               Candidates
             </Typography>
           </Stack>
@@ -588,7 +588,7 @@ export default function HrCandidates() {
               variant="outlined"
               startIcon={<FilterOutlined />}
               onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-              sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
+              sx={{ borderColor: 'divider', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), borderRadius: '10px', textTransform: 'none', px: 1 }}
             >
               More
             </Button>
@@ -609,7 +609,7 @@ export default function HrCandidates() {
                 sx={{
                   px: 2.5,
                   py: 1.25,
-                  bgcolor: '#FAF5FF',
+                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'),
                   borderBottom: '1px solid #E9D5FF',
                   display: 'flex',
                   alignItems: 'center',
@@ -833,7 +833,7 @@ export default function HrCandidates() {
               <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 0.5 }}>
                 📍 {selectedCand.location} • 💼 {selectedCand.exp}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#530EF0', fontSize: 12, display: 'block', mb: 0.5 }}>
+              <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontSize: 12, display: 'block', mb: 0.5 }}>
                 ✉️ {selectedCand.email}
               </Typography>
               <Typography variant="caption" sx={{ color: '#2563EB', fontSize: 12, display: 'block', mb: 2 }}>
@@ -877,7 +877,7 @@ export default function HrCandidates() {
                   borderBottom: '1px solid #F3F4F6',
                   mb: 2,
                   '& .MuiTabs-indicator': { bgcolor: '#530EF0' },
-                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }
                 }}
               >
                 <Tab label="Overview" />

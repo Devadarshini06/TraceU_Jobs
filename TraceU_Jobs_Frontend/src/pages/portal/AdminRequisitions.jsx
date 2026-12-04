@@ -605,7 +605,7 @@ export default function AdminRequisitions() {
             label="Converted to Job"
             size="small"
             sx={{
-              bgcolor: '#f5f3ff',
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f5f3ff'),
               color: '#7c3aed',
               fontWeight: 500, fontSize: 11,
               border: '1px solid #ddd6fe'
@@ -641,7 +641,7 @@ export default function AdminRequisitions() {
               height: 22,
               borderRadius: '6px',
               bgcolor: '#ede9fe',
-              color: '#6929e2',
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -650,7 +650,7 @@ export default function AdminRequisitions() {
           >
             <FileTextOutlined />
           </Box>
-          <Typography sx={{ color: '#6929e2', fontWeight: 700, fontSize: 13 }}>
+          <Typography sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 700, fontSize: 13 }}>
             Requisitions
           </Typography>
         </Stack>
@@ -863,7 +863,7 @@ export default function AdminRequisitions() {
           >
             <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
               <Box
-                sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}
+                sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f5f3ff'), color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}
               >
                 <ShopOutlined />
               </Box>
@@ -1136,7 +1136,7 @@ export default function AdminRequisitions() {
                             label="TraceU"
                             size="small"
                             sx={{
-                              bgcolor: '#faf5ff',
+                              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#faf5ff'),
                               color: '#7c3aed',
                               fontWeight: 600,
                               fontSize: 11,
@@ -1244,7 +1244,7 @@ export default function AdminRequisitions() {
                       height: 28,
                       borderRadius: '8px',
                       bgcolor: '#ede9fe',
-                      color: '#6929e2',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1391,7 +1391,7 @@ export default function AdminRequisitions() {
                     size="small"
                     sx={{
                       '& .MuiSwitch-switchBase.Mui-checked': {
-                        color: '#6929e2'
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2')
                       },
                       '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
                         backgroundColor: '#6929e2'
@@ -1414,7 +1414,7 @@ export default function AdminRequisitions() {
                     textTransform: 'none',
                     fontSize: 11,
                     fontWeight: 700,
-                    color: '#6929e2',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
                     borderColor: '#ddd6fe',
                     borderRadius: '8px',
                     whiteSpace: 'nowrap',
@@ -1591,7 +1591,7 @@ export default function AdminRequisitions() {
                 <Button
                   size="small"
                   onClick={() => setCreateDialogOpen(true)}
-                  sx={{ textTransform: 'none', color: '#6929e2', fontWeight: 700, fontSize: 12, p: 0 }}
+                  sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 700, fontSize: 12, p: 0 }}
                 >
                   View all →
                 </Button>
@@ -1620,7 +1620,7 @@ export default function AdminRequisitions() {
                         height: 32,
                         borderRadius: '50%',
                         bgcolor: '#ede9fe',
-                        color: '#6929e2',
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1663,7 +1663,7 @@ export default function AdminRequisitions() {
                         height: 32,
                         borderRadius: '50%',
                         bgcolor: '#ede9fe',
-                        color: '#6929e2',
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1706,7 +1706,7 @@ export default function AdminRequisitions() {
                         height: 32,
                         borderRadius: '50%',
                         bgcolor: '#ede9fe',
-                        color: '#6929e2',
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1749,7 +1749,7 @@ export default function AdminRequisitions() {
                         height: 32,
                         borderRadius: '50%',
                         bgcolor: '#ede9fe',
-                        color: '#6929e2',
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1788,7 +1788,7 @@ export default function AdminRequisitions() {
                 <Button
                   size="small"
                   onClick={() => setWorkflowDialogOpen(true)}
-                  sx={{ textTransform: 'none', color: '#6929e2', fontWeight: 700, fontSize: 12, p: 0 }}
+                  sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 700, fontSize: 12, p: 0 }}
                 >
                   View all →
                 </Button>
@@ -1912,7 +1912,7 @@ export default function AdminRequisitions() {
               handleStatusUpdate(selectedReq, 'converted', `${selectedReq.id} converted into an active Job posting!`, 'success');
             }
           }}
-          sx={{ fontSize: 13, fontWeight: 600, color: '#6929e2' }}
+          sx={{ fontSize: 13, fontWeight: 600, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') }}
         >
           Convert to Job
         </MenuItem>
@@ -2204,7 +2204,7 @@ export default function AdminRequisitions() {
               setViewDetailsReq(null);
               if (req) handleOpenEdit(req);
             }}
-            sx={{ textTransform: 'none', color: '#6929e2', fontWeight: 700 }}
+            sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 700 }}
           >
             Edit
           </Button>

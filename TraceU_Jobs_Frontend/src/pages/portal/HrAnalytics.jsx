@@ -58,8 +58,8 @@ export default function HrAnalytics() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 0.8,
-              bgcolor: 'rgba(83, 14, 240, 0.08)',
-              color: '#530EF0',
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'),
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
               px: 1.2,
               py: 0.4,
               borderRadius: '8px',
@@ -143,7 +143,7 @@ export default function HrAnalytics() {
       {/* 6 Top KPI Cards */}
       <Grid container spacing={2} sx={{ mb: 3 }}>
         {[
-          { label: 'Total Applications', value: '4,892', change: '+18%', isPositive: true, icon: <TeamOutlined />, color: '#530EF0', bg: 'rgba(83, 14, 240, 0.08)' },
+          { label: 'Total Applications', value: '4,892', change: '+18%', isPositive: true, icon: <TeamOutlined />, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bg: 'rgba(83, 14, 240, 0.08)' },
           { label: 'Qualified Candidates', value: '1,248', change: '+22%', isPositive: true, icon: <CheckCircleOutlined />, color: '#3B82F6', bg: 'rgba(59, 130, 246, 0.08)' },
           { label: 'Hires Completed', value: '312', change: '+28%', isPositive: true, icon: <TrophyOutlined />, color: '#10B981', bg: 'rgba(16, 185, 129, 0.08)' },
           { label: 'Time to Hire', value: '18 days', change: '-32%', isPositive: true, icon: <ClockCircleOutlined />, color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.08)' },
@@ -344,7 +344,7 @@ export default function HrAnalytics() {
 
             <Stack spacing={1.2}>
               {[
-                { stage: 'Applied', count: '4,892', pct: 100, color: '#530EF0' },
+                { stage: 'Applied', count: '4,892', pct: 100, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') },
                 { stage: 'Screening', count: '2,986', pct: 61, color: '#3B82F6' },
                 { stage: 'Shortlisted', count: '1,842', pct: 38, color: '#06B6D4' },
                 { stage: 'Interview', count: '1,024', pct: 21, color: '#F59E0B' },
@@ -495,7 +495,7 @@ export default function HrAnalytics() {
 
             <Stack spacing={0.8}>
               {[
-                { name: 'LinkedIn', pct: '32%', color: '#530EF0' },
+                { name: 'LinkedIn', pct: '32%', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') },
                 { name: 'Naukri', pct: '24%', color: '#3B82F6' },
                 { name: 'Indeed', pct: '18%', color: '#06B6D4' },
                 { name: 'Company Careers', pct: '12%', color: '#10B981' },
@@ -539,7 +539,7 @@ export default function HrAnalytics() {
 
             <Stack spacing={1.5}>
               {[
-                { dept: 'Engineering', hires: 124, max: 150, color: '#530EF0' },
+                { dept: 'Engineering', hires: 124, max: 150, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') },
                 { dept: 'Sales & Business', hires: 68, max: 150, color: '#3B82F6' },
                 { dept: 'UI/UX Design', hires: 42, max: 150, color: '#EC4899' },
                 { dept: 'Product Management', hires: 36, max: 150, color: '#F59E0B' },
@@ -640,8 +640,8 @@ export default function HrAnalytics() {
             </Stack>
 
             <Stack spacing={1.5}>
-              <Box sx={{ p: 1.5, bgcolor: '#FAF5FF', borderRadius: '10px', border: '1px solid #F3E8FF' }}>
-                <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0', display: 'block', mb: 0.3 }}>
+              <Box sx={{ p: 1.5, bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'), borderRadius: '10px', border: '1px solid #F3E8FF' }}>
+                <Typography variant="caption" sx={{ fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'block', mb: 0.3 }}>
                   Velocity Surge
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4 }}>

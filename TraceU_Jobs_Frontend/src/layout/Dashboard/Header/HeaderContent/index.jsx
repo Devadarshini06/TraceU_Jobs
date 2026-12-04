@@ -81,7 +81,7 @@ export default function HeaderContent() {
             >
               {companyName || 'TraceU Technologies'}
             </Typography>
-            <DownOutlined style={{ fontSize: 10, color: '#6B7280', flexShrink: 0 }} />
+            <DownOutlined style={{ fontSize: 10, color: isDark ? '#A1A1AA' : '#6B7280', flexShrink: 0 }} />
           </Box>
         )}
 

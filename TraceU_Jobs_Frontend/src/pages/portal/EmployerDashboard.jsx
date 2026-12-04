@@ -158,7 +158,7 @@ export default function EmployerDashboard() {
 
         <Grid container spacing={2}>
           {[
-            { label: 'Applications Received', count: 248, change: '+32% this month', color: '#6929e2', bg: '#f3edff' },
+            { label: 'Applications Received', count: 248, change: '+32% this month', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), bg: '#f3edff' },
             { label: 'Shortlisted by AI', count: 86, change: '35% pass rate', color: '#0284c7', bg: '#f0f9ff' },
             { label: 'Interviews Scheduled', count: 24, change: '12 today', color: '#ea580c', bg: '#fff7ed' },
             { label: 'BGV Verification', count: 14, change: 'TraceU BGV synced', color: '#4f46e5', bg: '#eef2ff' },
@@ -289,7 +289,7 @@ export default function EmployerDashboard() {
                   }}
                 >
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                    <Avatar sx={{ bgcolor: '#f3edff', color: '#6929e2', fontWeight: 700 }}>
+                    <Avatar sx={{ bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f3edff'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 700 }}>
                       {cand.name.charAt(0)}
                     </Avatar>
                     <Box>
@@ -311,7 +311,7 @@ export default function EmployerDashboard() {
                       size="small"
                       sx={{ bgcolor: '#ecfdf5', color: '#059669', fontWeight: 800, mb: 0.5 }}
                     />
-                    <Typography variant="caption" sx={{ display: 'block', color: '#6929e2', fontWeight: 600 }}>
+                    <Typography variant="caption" sx={{ display: 'block', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 600 }}>
                       {cand.stage}
                     </Typography>
                     <Button

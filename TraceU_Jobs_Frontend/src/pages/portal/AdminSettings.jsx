@@ -1797,7 +1797,7 @@ export default function AdminSettings() {
                 {/* 4 Mini Stat Cards */}
                 <Grid container spacing={2}>
                   {[
-                    { label: 'Total Users', count: usersList.length, icon: <TeamOutlined />, color: '#530EF0', bg: 'rgba(83, 14, 240, 0.08)' },
+                    { label: 'Total Users', count: usersList.length, icon: <TeamOutlined />, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bg: 'rgba(83, 14, 240, 0.08)' },
                     { label: 'Active Users', count: activeUsersCount, icon: <CheckCircleFilled />, color: '#10B981', bg: 'rgba(16, 185, 129, 0.08)' },
                     { label: 'Pending Invites', count: pendingInvitesCount, icon: <MailOutlined />, color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.08)' },
                     { label: 'User Roles', count: rolesCount, icon: <LockOutlined />, color: '#3B82F6', bg: 'rgba(59, 130, 246, 0.08)' }
@@ -1996,7 +1996,7 @@ export default function AdminSettings() {
                       setStageError('');
                       setOpenAddStageDialog(true);
                     }}
-                    sx={{ borderColor: '#530EF0', color: '#530EF0', fontWeight: 600, textTransform: 'none', borderRadius: '8px' }}
+                    sx={{ borderColor: '#530EF0', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, textTransform: 'none', borderRadius: '8px' }}
                   >
                     Add Stage
                   </Button>
@@ -2132,7 +2132,7 @@ export default function AdminSettings() {
                       size="small"
                       checked={stageAutomations.autoMove}
                       onChange={(e) => setStageAutomations({ ...stageAutomations, autoMove: e.target.checked })}
-                      sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                      sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                     />
                   </Stack>
 
@@ -2149,7 +2149,7 @@ export default function AdminSettings() {
                       size="small"
                       checked={stageAutomations.notifyTeam}
                       onChange={(e) => setStageAutomations({ ...stageAutomations, notifyTeam: e.target.checked })}
-                      sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                      sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                     />
                   </Stack>
 
@@ -2166,7 +2166,7 @@ export default function AdminSettings() {
                       size="small"
                       checked={stageAutomations.allowComments}
                       onChange={(e) => setStageAutomations({ ...stageAutomations, allowComments: e.target.checked })}
-                      sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                      sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                     />
                   </Stack>
                 </Stack>
@@ -2193,7 +2193,7 @@ export default function AdminSettings() {
                     onChange={(e, v) => setTemplateSubTab(v)}
                     sx={{
                       '& .MuiTabs-indicator': { bgcolor: '#530EF0', height: 3 },
-                      '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 13.5, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
+                      '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 13.5, color: 'text.secondary', '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }
                     }}
                   >
                     <Tab label="Email Templates" />
@@ -2289,7 +2289,7 @@ export default function AdminSettings() {
                         variant="outlined"
                         startIcon={<EyeOutlined />}
                         onClick={() => setOpenPreviewDialog(true)}
-                        sx={{ borderColor: '#530EF0', color: '#530EF0', textTransform: 'none', borderRadius: '8px' }}
+                        sx={{ borderColor: '#530EF0', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), textTransform: 'none', borderRadius: '8px' }}
                       >
                         Preview Email
                       </Button>
@@ -2322,7 +2322,7 @@ export default function AdminSettings() {
                             size="small"
                             checked={Boolean(notificationPrefs[item.key])}
                             onChange={(e) => setNotificationPrefs({ ...notificationPrefs, [item.key]: e.target.checked })}
-                            sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                            sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                           />
                         </Stack>
                       ))}
@@ -2354,7 +2354,7 @@ export default function AdminSettings() {
                             size="small"
                             checked={Boolean(applicationPrefs[item.key])}
                             onChange={(e) => setApplicationPrefs({ ...applicationPrefs, [item.key]: e.target.checked })}
-                            sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                            sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                           />
                         </Stack>
                       ))}
@@ -2522,7 +2522,7 @@ export default function AdminSettings() {
                           size="small"
                           checked={securitySettings.reqUpper}
                           onChange={(e) => setSecuritySettings({ ...securitySettings, reqUpper: e.target.checked })}
-                          sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                          sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -2531,7 +2531,7 @@ export default function AdminSettings() {
                           size="small"
                           checked={securitySettings.reqLower}
                           onChange={(e) => setSecuritySettings({ ...securitySettings, reqLower: e.target.checked })}
-                          sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                          sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -2540,7 +2540,7 @@ export default function AdminSettings() {
                           size="small"
                           checked={securitySettings.reqNumbers}
                           onChange={(e) => setSecuritySettings({ ...securitySettings, reqNumbers: e.target.checked })}
-                          sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                          sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -2549,7 +2549,7 @@ export default function AdminSettings() {
                           size="small"
                           checked={securitySettings.reqSpecial}
                           onChange={(e) => setSecuritySettings({ ...securitySettings, reqSpecial: e.target.checked })}
-                          sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                          sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       </Stack>
                     </Stack>
@@ -2589,7 +2589,7 @@ export default function AdminSettings() {
                           size="small"
                           checked={securitySettings.multiSession}
                           onChange={(e) => setSecuritySettings({ ...securitySettings, multiSession: e.target.checked })}
-                          sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                          sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -2598,7 +2598,7 @@ export default function AdminSettings() {
                           size="small"
                           checked={securitySettings.newDeviceNotify}
                           onChange={(e) => setSecuritySettings({ ...securitySettings, newDeviceNotify: e.target.checked })}
-                          sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                          sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       </Stack>
                     </Stack>
@@ -2637,7 +2637,7 @@ export default function AdminSettings() {
                           size="small"
                           checked={securitySettings.anonymizeData}
                           onChange={(e) => setSecuritySettings({ ...securitySettings, anonymizeData: e.target.checked })}
-                          sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                          sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       </Stack>
                     </Stack>
@@ -2661,7 +2661,7 @@ export default function AdminSettings() {
                           size="small"
                           checked={securitySettings.allowExport}
                           onChange={(e) => setSecuritySettings({ ...securitySettings, allowExport: e.target.checked })}
-                          sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                          sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -2670,7 +2670,7 @@ export default function AdminSettings() {
                           size="small"
                           checked={securitySettings.allowDeletion}
                           onChange={(e) => setSecuritySettings({ ...securitySettings, allowDeletion: e.target.checked })}
-                          sx={{ '& .Mui-checked': { color: '#530EF0' } }}
+                          sx={{ '& .Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       </Stack>
                       <Box sx={{ pt: 1 }}>
@@ -2822,8 +2822,8 @@ export default function AdminSettings() {
                                   fontSize: 12,
                                   height: 24,
                                   fontWeight: 600,
-                                  bgcolor: 'rgba(83, 14, 240, 0.08)',
-                                  color: '#530EF0'
+                                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'),
+                                  color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0')
                                 }}
                               />
                             </TableCell>
@@ -3068,7 +3068,7 @@ export default function AdminSettings() {
           </Box>
         </DialogContent>
         <DialogActions sx={{ p: 2, pt: 0 }}>
-          <Button onClick={() => setOpenPreviewDialog(false)} sx={{ textTransform: 'none', color: '#530EF0' }}>Close</Button>
+          <Button onClick={() => setOpenPreviewDialog(false)} sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>Close</Button>
         </DialogActions>
       </Dialog>
 

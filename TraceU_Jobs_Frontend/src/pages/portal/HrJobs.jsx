@@ -192,10 +192,10 @@ export default function HrJobs() {
       >
         <Box>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: '#F3EDFF', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
+            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
               <ShopOutlined />
             </Box>
-            <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 12 }}>
+            <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12 }}>
               Jobs
             </Typography>
           </Stack>
@@ -415,7 +415,7 @@ export default function HrJobs() {
               variant="outlined"
               startIcon={<FilterOutlined />}
               onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-              sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
+              sx={{ borderColor: 'divider', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), borderRadius: '10px', textTransform: 'none', px: 1 }}
             >
               More
             </Button>
@@ -436,7 +436,7 @@ export default function HrJobs() {
                 sx={{
                   px: 2.5,
                   py: 1.25,
-                  bgcolor: '#FAF5FF',
+                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'),
                   borderBottom: '1px solid #E9D5FF',
                   display: 'flex',
                   alignItems: 'center',
@@ -564,7 +564,7 @@ export default function HrJobs() {
                               <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                                 {job.title}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 11.5 }}>
+                              <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 11.5 }}>
                                 {job.id}
                               </Typography>
                             </Box>
@@ -620,10 +620,10 @@ export default function HrJobs() {
               {/* Header */}
               <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 1.5 }}>
                 <Stack direction="row" spacing={1} alignItems="center">
-                  <Box sx={{ width: 28, height: 28, borderRadius: '8px', bgcolor: 'rgba(83, 14, 240, 0.1)', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
+                  <Box sx={{ width: 28, height: 28, borderRadius: '8px', bgcolor: 'rgba(83, 14, 240, 0.1)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
                     <CodeOutlined />
                   </Box>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#530EF0', fontSize: 13.5 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontSize: 13.5 }}>
                     {selectedJob.id}
                   </Typography>
                   <Chip
@@ -661,7 +661,7 @@ export default function HrJobs() {
                   fullWidth
                   variant="outlined"
                   onClick={() => navigate('/hr/applications')}
-                  sx={{ borderColor: '#530EF0', color: '#530EF0', fontWeight: 700, fontSize: 12.5, textTransform: 'none', borderRadius: '10px', whiteSpace: 'nowrap' }}
+                  sx={{ borderColor: '#530EF0', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12.5, textTransform: 'none', borderRadius: '10px', whiteSpace: 'nowrap' }}
                 >
                   View Applications ({selectedJob.applications})
                 </Button>
@@ -675,7 +675,7 @@ export default function HrJobs() {
                   borderBottom: '1px solid #F3F4F6',
                   mb: 2,
                   '& .MuiTabs-indicator': { bgcolor: '#530EF0' },
-                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }
                 }}
               >
                 <Tab label="Overview" />
@@ -717,7 +717,7 @@ export default function HrJobs() {
                     <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4, display: 'block' }}>
                       {selectedJob.desc}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 700, fontSize: 12, cursor: 'pointer', mt: 0.5, display: 'inline-block' }}>
+                    <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12, cursor: 'pointer', mt: 0.5, display: 'inline-block' }}>
                       View Full Description &rarr;
                     </Typography>
                   </Box>

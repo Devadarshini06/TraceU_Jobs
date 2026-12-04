@@ -145,10 +145,10 @@ export default function HrTalentPool() {
       >
         <Box>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: '#F3EDFF', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
+            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
               <ContactsOutlined />
             </Box>
-            <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 12 }}>
+            <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12 }}>
               Talent Pool
             </Typography>
           </Stack>
@@ -329,7 +329,7 @@ export default function HrTalentPool() {
               variant="outlined"
               startIcon={<FilterOutlined />}
               onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-              sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
+              sx={{ borderColor: 'divider', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), borderRadius: '10px', textTransform: 'none', px: 1 }}
             >
               More Filters
             </Button>
@@ -350,7 +350,7 @@ export default function HrTalentPool() {
                 sx={{
                   px: 2.5,
                   py: 1.25,
-                  bgcolor: '#FAF5FF',
+                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'),
                   borderBottom: '1px solid #E9D5FF',
                   display: 'flex',
                   alignItems: 'center',
@@ -539,7 +539,7 @@ export default function HrTalentPool() {
                 <Typography variant="subtitle1" sx={{ fontWeight: 800, color: 'text.primary', fontSize: 14 }}>
                   Filters
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 700, cursor: 'pointer' }}>
+                <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, cursor: 'pointer' }}>
                   Clear All
                 </Typography>
               </Stack>
@@ -573,7 +573,7 @@ export default function HrTalentPool() {
                     ].map((exp, i) => (
                       <Stack key={i} direction="row" justifyContent="space-between" alignItems="center">
                         <FormControlLabel
-                          control={<Checkbox size="small" defaultChecked={exp.checked} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                          control={<Checkbox size="small" defaultChecked={exp.checked} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                           label={<Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{exp.label}</Typography>}
                           sx={{ m: 0 }}
                         />
@@ -640,7 +640,7 @@ export default function HrTalentPool() {
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                   Saved Searches
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
+                <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}>
                   View all &rarr;
                 </Typography>
               </Stack>

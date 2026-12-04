@@ -369,7 +369,7 @@ export default function AdminInternshipApplications() {
         <Button
           startIcon={<ArrowLeftOutlined />}
           onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/internships' : '/admin/internships')}
-          sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 600, mb: 1, pl: 0 }}
+          sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, mb: 1, pl: 0 }}
         >
           Back to Internship Program
         </Button>
@@ -381,7 +381,7 @@ export default function AdminInternshipApplications() {
                 {internship?.title || 'Internship Applicants'}
               </Typography>
               {internship?.status && (
-                <Chip label={internship.status} size="small" sx={{ bgcolor: 'rgba(83,14,240,0.08)', color: '#530EF0', fontWeight: 700 }} />
+                <Chip label={internship.status} size="small" sx={{ bgcolor: 'rgba(83,14,240,0.08)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700 }} />
               )}
             </Stack>
             {internship && (
@@ -414,7 +414,7 @@ export default function AdminInternshipApplications() {
       {/* 6 Top KPI Cards (matching Candidates layout) */}
       <Grid container spacing={2} sx={{ mb: 3 }}>
         {[
-          { title: 'Total Candidates', count: totalCount, change: '+12%', subtitle: 'Applied to this internship', icon: <TeamOutlined />, color: '#530EF0', bg: 'rgba(83, 14, 240, 0.08)' },
+          { title: 'Total Candidates', count: totalCount, change: '+12%', subtitle: 'Applied to this internship', icon: <TeamOutlined />, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bg: 'rgba(83, 14, 240, 0.08)' },
           { title: 'New This Week', count: newThisWeekCount, change: '+28%', subtitle: 'Recently applied', icon: <UserAddOutlined />, color: '#3B82F6', bg: 'rgba(59, 130, 246, 0.1)' },
           { title: 'Shortlisted', count: shortlistedCount, change: '+18%', subtitle: 'Moved forward', icon: <CheckCircleOutlined />, color: '#10B981', bg: 'rgba(16, 185, 129, 0.1)' },
           { title: 'In Interview', count: interviewCount, change: '+9%', subtitle: 'Interview stage', icon: <ClockCircleOutlined />, color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.1)' },
@@ -462,7 +462,7 @@ export default function AdminInternshipApplications() {
                 }}
                 sx={{
                   '& .MuiTabs-indicator': { bgcolor: '#530EF0', height: 3, borderRadius: '3px 3px 0 0' },
-                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 13.5, color: 'text.secondary', minHeight: 48, '&.Mui-selected': { color: '#530EF0' } }
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 13.5, color: 'text.secondary', minHeight: 48, '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }
                 }}
               >
                 <Tab value="ALL" label={`All Candidates (${totalCount})`} />
@@ -531,7 +531,7 @@ export default function AdminInternshipApplications() {
                       setStageFilter('ALL');
                       setActiveTab('ALL');
                     }}
-                    sx={{ textTransform: 'none', borderColor: 'divider', color: '#530EF0', fontWeight: 600, borderRadius: '8px', height: 40, bgcolor: 'background.paper' }}
+                    sx={{ textTransform: 'none', borderColor: 'divider', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, borderRadius: '8px', height: 40, bgcolor: 'background.paper' }}
                   >
                     Reset Filters
                   </Button>
@@ -567,7 +567,7 @@ export default function AdminInternshipApplications() {
                   {loading ? (
                     <TableRow>
                       <TableCell colSpan={10} align="center" sx={{ py: 5 }}>
-                        <CircularProgress size={28} sx={{ color: '#530EF0' }} />
+                        <CircularProgress size={28} sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }} />
                       </TableCell>
                     </TableRow>
                   ) : paginatedApplicants.length === 0 ? (
@@ -686,7 +686,7 @@ export default function AdminInternshipApplications() {
               <Stack spacing={0.6} sx={{ mt: 2, pt: 1.5, borderTop: '1px solid #F3F4F6' }}>
                 <Stack direction="row" spacing={1} alignItems="center">
                   <MailOutlined style={{ color: 'text.secondary', fontSize: 13 }} />
-                  <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 500 }}>{selectedCand.email}</Typography>
+                  <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 500 }}>{selectedCand.email}</Typography>
                 </Stack>
                 <Stack direction="row" spacing={1} alignItems="center">
                   <PhoneOutlined style={{ color: 'text.secondary', fontSize: 13 }} />
@@ -695,7 +695,7 @@ export default function AdminInternshipApplications() {
                 {selectedCand.linkedinUrl && (
                   <Stack direction="row" spacing={1} alignItems="center">
                     <LinkedinFilled style={{ color: '#0A66C2', fontSize: 13 }} />
-                    <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 500 }}>{selectedCand.linkedinUrl}</Typography>
+                    <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 500 }}>{selectedCand.linkedinUrl}</Typography>
                   </Stack>
                 )}
               </Stack>
@@ -748,7 +748,7 @@ export default function AdminInternshipApplications() {
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: 13, mb: 0.8 }}>Skills</Typography>
                   <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap>
                     {selectedCand.allSkills.map((sk) => (
-                      <Chip key={sk} label={sk} size="small" sx={{ bgcolor: 'rgba(83,14,240,0.06)', color: '#530EF0', fontWeight: 500, fontSize: 11.5 }} />
+                      <Chip key={sk} label={sk} size="small" sx={{ bgcolor: 'rgba(83,14,240,0.06)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 500, fontSize: 11.5 }} />
                     ))}
                   </Stack>
                 </Box>
@@ -766,7 +766,7 @@ export default function AdminInternshipApplications() {
                     </Typography>
                   </Box>
                 </Stack>
-                <Button size="small" startIcon={<EyeOutlined />} onClick={() => setResumeViewerCandidate(selectedCand)} sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 600 }}>
+                <Button size="small" startIcon={<EyeOutlined />} onClick={() => setResumeViewerCandidate(selectedCand)} sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600 }}>
                   View
                 </Button>
               </Box>

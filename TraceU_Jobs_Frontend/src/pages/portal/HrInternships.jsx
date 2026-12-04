@@ -170,10 +170,10 @@ export default function HrInternships() {
       >
         <Box>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: '#F3EDFF', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
+            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
               <ReadOutlined />
             </Box>
-            <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 12 }}>
+            <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12 }}>
               Internship Program
             </Typography>
           </Stack>
@@ -390,7 +390,7 @@ export default function HrInternships() {
               variant="outlined"
               startIcon={<FilterOutlined />}
               onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-              sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
+              sx={{ borderColor: 'divider', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), borderRadius: '10px', textTransform: 'none', px: 1 }}
             >
               More
             </Button>
@@ -411,7 +411,7 @@ export default function HrInternships() {
                 sx={{
                   px: 2.5,
                   py: 1.25,
-                  bgcolor: '#FAF5FF',
+                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'),
                   borderBottom: '1px solid #E9D5FF',
                   display: 'flex',
                   alignItems: 'center',
@@ -532,14 +532,14 @@ export default function HrInternships() {
                         </TableCell>
                         <TableCell>
                           <Stack direction="row" spacing={1.2} alignItems="center">
-                            <Box sx={{ width: 28, height: 28, borderRadius: '8px', bgcolor: 'rgba(83, 14, 240, 0.08)', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, flexShrink: 0 }}>
+                            <Box sx={{ width: 28, height: 28, borderRadius: '8px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, flexShrink: 0 }}>
                               <CodeOutlined />
                             </Box>
                             <Box>
                               <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                                 {item.title}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 11.5 }}>
+                              <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 11.5 }}>
                                 {item.id}
                               </Typography>
                             </Box>
@@ -595,10 +595,10 @@ export default function HrInternships() {
               {/* Header */}
               <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 1.5 }}>
                 <Stack direction="row" spacing={1} alignItems="center">
-                  <Box sx={{ width: 28, height: 28, borderRadius: '8px', bgcolor: 'rgba(83, 14, 240, 0.1)', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
+                  <Box sx={{ width: 28, height: 28, borderRadius: '8px', bgcolor: 'rgba(83, 14, 240, 0.1)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
                     <CodeOutlined />
                   </Box>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#530EF0', fontSize: 13.5 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontSize: 13.5 }}>
                     {selectedInternship.id}
                   </Typography>
                   <Chip
@@ -622,7 +622,7 @@ export default function HrInternships() {
                 <Button size="small" variant="contained" startIcon={<EditOutlined />} onClick={() => setSnackbar({ open: true, message: `Editing internship listing for ${selectedInternship.title}`, severity: 'info' })} sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, textTransform: 'none', borderRadius: '8px', fontSize: 12, flex: 1 }}>
                   Edit Internship
                 </Button>
-                <Button size="small" variant="outlined" onClick={() => navigate('/hr/applications')} sx={{ borderColor: '#530EF0', color: '#530EF0', textTransform: 'none', borderRadius: '8px', fontSize: 12, whiteSpace: 'nowrap' }}>
+                <Button size="small" variant="outlined" onClick={() => navigate('/hr/applications')} sx={{ borderColor: '#530EF0', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), textTransform: 'none', borderRadius: '8px', fontSize: 12, whiteSpace: 'nowrap' }}>
                   View Applications (142)
                 </Button>
                 <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Share link for ${selectedInternship.title} copied to clipboard!`, severity: 'success' })} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: '8px' }}><ShareAltOutlined style={{ color: 'text.secondary' }} /></IconButton>
@@ -636,7 +636,7 @@ export default function HrInternships() {
                   borderBottom: '1px solid #F3F4F6',
                   mb: 2,
                   '& .MuiTabs-indicator': { bgcolor: '#530EF0' },
-                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }
                 }}
               >
                 <Tab label="Overview" />
@@ -676,11 +676,11 @@ export default function HrInternships() {
                       <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                         📊 Application Stats
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 500, fontSize: 11, cursor: 'pointer' }}>View All &rarr;</Typography>
+                      <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 500, fontSize: 11, cursor: 'pointer' }}>View All &rarr;</Typography>
                     </Stack>
                     <Stack spacing={1}>
                       {[
-                        { stage: 'Applied', count: 142, pct: '100%', color: '#530EF0', w: '100%' },
+                        { stage: 'Applied', count: 142, pct: '100%', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), w: '100%' },
                         { stage: 'Screening', count: 68, pct: '48%', color: '#3B82F6', w: '48%' },
                         { stage: 'Shortlisted', count: 32, pct: '23%', color: '#06B6D4', w: '23%' },
                         { stage: 'Interview', count: 18, pct: '13%', color: '#F59E0B', w: '13%' },

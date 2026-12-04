@@ -2,6 +2,7 @@ import { lazy } from 'react';
 
 // project imports
 import Loadable from 'components/Loadable';
+import ForceLightTheme from 'components/ForceLightTheme';
 import { RouteErrorBoundary } from 'components/ErrorBoundary';
 
 // landing page
@@ -11,6 +12,7 @@ const LandingPage = Loadable(lazy(() => import('pages/landing/LandingPage')));
 
 const LandingRoutes = {
   path: '/',
+  element: <ForceLightTheme />,
   errorElement: <RouteErrorBoundary />,
   children: [
     {

@@ -667,7 +667,7 @@ export default function AdminJobs() {
               height: 22,
               borderRadius: '6px',
               bgcolor: '#ede9fe',
-              color: '#6929e2',
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -676,7 +676,7 @@ export default function AdminJobs() {
           >
             <ShopOutlined />
           </Box>
-          <Typography sx={{ color: '#6929e2', fontWeight: 700, fontSize: 13 }}>
+          <Typography sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 700, fontSize: 13 }}>
             Jobs
           </Typography>
         </Stack>
@@ -772,7 +772,7 @@ export default function AdminJobs() {
                 }
               }}>
             <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
-              <Box sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
+              <Box sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f5f3ff'), color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
                 <ShopOutlined />
               </Box>
               <Chip label="↑ 12%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
@@ -1017,7 +1017,7 @@ export default function AdminJobs() {
                       textTransform: 'none',
                       fontWeight: 700,
                       fontSize: 12.5,
-                      color: '#6929e2',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
                       borderColor: '#ddd6fe',
                       py: 0.9,
                       '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#6929e2' }
@@ -1035,7 +1035,7 @@ export default function AdminJobs() {
                 sx={{
                   px: 2.5,
                   py: 1.25,
-                  bgcolor: '#FAF5FF',
+                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'),
                   borderTop: '1px solid #E9D5FF',
                   borderBottom: '1px solid #E9D5FF',
                   display: 'flex',
@@ -1356,7 +1356,7 @@ export default function AdminJobs() {
                 <Typography sx={{ fontSize: 12.5, color: 'text.secondary', lineHeight: 1.6, mb: 1 }}>
                   {selectedJob.desc}
                 </Typography>
-                <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#6929e2', cursor: 'pointer', mb: 2.5 }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), cursor: 'pointer', mb: 2.5 }}>
                   View full description →
                 </Typography>
 
@@ -1411,7 +1411,7 @@ export default function AdminJobs() {
                       fontSize: 12.5,
                       textTransform: 'none',
                       borderRadius: '8px',
-                      '&:hover': { borderColor: '#6929e2', color: '#6929e2' }
+                      '&:hover': { borderColor: '#6929e2', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') }
                     }}
                   >
                     Share Job

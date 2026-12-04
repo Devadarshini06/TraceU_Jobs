@@ -78,7 +78,11 @@ export default function Palette(mode = 'light', presetColor = 'default', customP
         disabled: isDark ? '#71717a' : paletteColor.grey[400]
       },
       action: {
-        disabled: isDark ? '#52525b' : paletteColor.grey[300]
+        active: isDark ? '#e4e4e7' : paletteColor.grey[600],
+        hover: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.04)',
+        selected: isDark ? 'rgba(139, 92, 246, 0.16)' : 'rgba(83, 14, 240, 0.08)',
+        disabled: isDark ? '#52525b' : paletteColor.grey[300],
+        disabledBackground: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)'
       },
       divider: isDark ? '#27272a' : paletteColor.grey[200],
       background: {

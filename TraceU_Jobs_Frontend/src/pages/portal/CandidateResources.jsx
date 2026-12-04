@@ -67,7 +67,7 @@ const RESOURCE_CATEGORIES = [
     title: 'Career Guidance',
     sub: 'Plan your career path',
     icon: <CompassOutlined style={{ fontSize: 18 }} />,
-    color: '#530EF0',
+    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
     bg: '#F3EDFF'
   },
   {
@@ -478,7 +478,7 @@ const CAREER_TOOLS = [
     title: 'Resume Builder & ATS Scanner',
     desc: 'Verify ATS score and format in minutes',
     icon: <FileTextOutlined style={{ fontSize: 16 }} />,
-    color: '#530EF0',
+    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
     bg: '#F3EDFF'
   },
   {
@@ -644,7 +644,7 @@ export default function CandidateResources() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Find Jobs
@@ -658,7 +658,7 @@ export default function CandidateResources() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Companies
@@ -672,7 +672,7 @@ export default function CandidateResources() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Internships
@@ -688,7 +688,7 @@ export default function CandidateResources() {
                 cursor: 'pointer'
               }}
             >
-              <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#530EF0' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 14, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                 Resources
               </Typography>
               <Box
@@ -712,7 +712,7 @@ export default function CandidateResources() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Career Tools
@@ -737,7 +737,7 @@ export default function CandidateResources() {
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
+              '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 14 }} />
@@ -834,7 +834,7 @@ export default function CandidateResources() {
               sx={{
                 fontSize: 12.5,
                 fontWeight: 800,
-                color: '#530EF0',
+                color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                 letterSpacing: '1.2px',
                 textTransform: 'uppercase',
                 mb: 1.25
@@ -854,7 +854,7 @@ export default function CandidateResources() {
                 mb: 1.5
               }}
             >
-              Learn. Grow. <Box component="span" sx={{ color: '#530EF0' }}>Get Hired.</Box>
+              Learn. Grow. <Box component="span" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>Get Hired.</Box>
             </Typography>
 
             <Typography
@@ -942,7 +942,7 @@ export default function CandidateResources() {
                     fontWeight: 500,
                     borderRadius: '8px',
                     cursor: 'pointer',
-                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }}
                 />
               ))}
@@ -1086,7 +1086,7 @@ export default function CandidateResources() {
                   sx={{
                     fontSize: 12.5,
                     fontWeight: 700,
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     cursor: 'pointer',
                     '&:hover': { textDecoration: 'underline' }
                   }}
@@ -1151,7 +1151,7 @@ export default function CandidateResources() {
                         color: 'text.primary',
                         lineHeight: 1.3,
                         mb: 1,
-                        '&:hover': { color: '#530EF0' }
+                        '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                       }}
                     >
                       {FEATURED_HERO_ARTICLE.title}
@@ -1320,7 +1320,7 @@ export default function CandidateResources() {
                               borderColor: '#D1D5DB',
                               color: 'text.primary',
                               borderRadius: '8px',
-                              '&:hover': { borderColor: '#530EF0', color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
+                              '&:hover': { borderColor: '#530EF0', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bgcolor: 'rgba(139, 92, 246, 0.12)' }
                             }}
                           >
                             View Guide
@@ -1363,7 +1363,7 @@ export default function CandidateResources() {
                   sx={{
                     fontSize: 12.5,
                     fontWeight: 700,
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     cursor: 'pointer',
                     '&:hover': { textDecoration: 'underline' }
                   }}
@@ -1498,7 +1498,7 @@ export default function CandidateResources() {
                     sx={{
                       fontSize: 12,
                       fontWeight: 700,
-                      color: '#530EF0',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       cursor: 'pointer',
                       '&:hover': { textDecoration: 'underline' }
                     }}
@@ -1569,7 +1569,7 @@ export default function CandidateResources() {
               >
                 <Stack direction="row" spacing={2} alignItems="flex-start" sx={{ mb: 2 }}>
                   <Box sx={{ flex: 1 }}>
-                    <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#530EF0', letterSpacing: '0.8px', textTransform: 'uppercase', mb: 0.5 }}>
+                    <Typography sx={{ fontSize: 11, fontWeight: 800, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), letterSpacing: '0.8px', textTransform: 'uppercase', mb: 0.5 }}>
                       STAY UPDATED
                     </Typography>
                     <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary', mb: 0.5, lineHeight: 1.3 }}>
@@ -1682,7 +1682,7 @@ export default function CandidateResources() {
                         fontWeight: 500,
                         borderRadius: '8px',
                         cursor: 'pointer',
-                        '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
+                        '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                       }}
                     />
                   ))}
@@ -1721,7 +1721,7 @@ export default function CandidateResources() {
                 }}
               />
               <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2, color: 'text.secondary', fontSize: 13 }}>
-                <Typography sx={{ fontWeight: 700, color: '#530EF0' }}>By TraceU Career Experts</Typography>
+                <Typography sx={{ fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>By TraceU Career Experts</Typography>
                 <Typography>•</Typography>
                 <Typography>{activeArticleModal.date}</Typography>
                 <Typography>•</Typography>
@@ -1735,7 +1735,7 @@ export default function CandidateResources() {
               <Button
                 startIcon={<HeartOutlined />}
                 onClick={() => toggleSaveArticle(activeArticleModal.id, activeArticleModal.title)}
-                sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 600 }}
+                sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600 }}
               >
                 Bookmark Article
               </Button>
@@ -1937,15 +1937,15 @@ export default function CandidateResources() {
                     </Box>
                     <Box sx={{ p: 1.5, borderBottom: '1px solid #F3F4F6', display: 'flex', justifyContent: 'space-between' }}>
                       <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>Frontend Dev (1-3 yrs)</Typography>
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#530EF0' }}>₹8.5L - ₹14.0L</Typography>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>₹8.5L - ₹14.0L</Typography>
                     </Box>
                     <Box sx={{ p: 1.5, borderBottom: '1px solid #F3F4F6', display: 'flex', justifyContent: 'space-between' }}>
                       <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>Senior SDE (3-6 yrs)</Typography>
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#530EF0' }}>₹18.0L - ₹28.0L</Typography>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>₹18.0L - ₹28.0L</Typography>
                     </Box>
                     <Box sx={{ p: 1.5, display: 'flex', justifyContent: 'space-between' }}>
                       <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>Lead Architect (7+ yrs)</Typography>
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#530EF0' }}>₹32.0L - ₹55.0L</Typography>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>₹32.0L - ₹55.0L</Typography>
                     </Box>
                   </Box>
                 </Box>
@@ -1957,7 +1957,7 @@ export default function CandidateResources() {
                     {activeToolModal.desc}
                   </Typography>
                   <Box sx={{ p: 2, bgcolor: 'background.default', borderRadius: '10px', border: '1px solid #E9D5FF' }}>
-                    <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#530EF0', mb: 0.5 }}>
+                    <Typography sx={{ fontSize: 12, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), mb: 0.5 }}>
                       ✓ Instant AI Simulation Active
                     </Typography>
                     <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>

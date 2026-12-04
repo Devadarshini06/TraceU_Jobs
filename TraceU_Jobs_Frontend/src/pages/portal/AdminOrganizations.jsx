@@ -192,7 +192,7 @@ export default function AdminOrganizations() {
         <Box>
           <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 0.5 }}>
             <BankOutlined style={{ color: '#6929e2', fontSize: 16 }} />
-            <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#6929e2', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            <Typography sx={{ fontSize: 12, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), textTransform: 'uppercase', letterSpacing: '0.5px' }}>
               Organizations
             </Typography>
           </Stack>
@@ -224,7 +224,7 @@ export default function AdminOrganizations() {
       {/* KPI Cards */}
       <Grid container spacing={2.5} sx={{ mb: 3 }}>
         {[
-          { label: 'Registered Companies', value: stats.uniqueCompanies, icon: <BankOutlined />, color: '#6929e2', bg: '#f3edff' },
+          { label: 'Registered Companies', value: stats.uniqueCompanies, icon: <BankOutlined />, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), bg: '#f3edff' },
           { label: 'HR Login Accounts', value: stats.totalHrAccounts, icon: <TeamOutlined />, color: '#2563eb', bg: '#eff6ff' },
           { label: 'Company Jobs', value: stats.totalJobs, icon: <ShopOutlined />, color: '#059669', bg: '#ecfdf5' },
           { label: 'Company Internships', value: stats.totalInternships, icon: <ReadOutlined />, color: '#d97706', bg: '#fffbeb' }
@@ -295,7 +295,7 @@ export default function AdminOrganizations() {
               {loading ? (
                 <TableRow>
                   <TableCell colSpan={8} align="center" sx={{ py: 6 }}>
-                    <CircularProgress size={28} sx={{ color: '#6929e2' }} />
+                    <CircularProgress size={28} sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') }} />
                   </TableCell>
                 </TableRow>
               ) : filtered.length === 0 ? (
@@ -309,7 +309,7 @@ export default function AdminOrganizations() {
                   <TableRow key={org.id} hover>
                     <TableCell>
                       <Stack direction="row" alignItems="center" spacing={1.5}>
-                        <Avatar sx={{ width: 34, height: 34, bgcolor: '#f3edff', color: '#6929e2', fontWeight: 800, fontSize: 13 }}>
+                        <Avatar sx={{ width: 34, height: 34, bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f3edff'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 800, fontSize: 13 }}>
                           {(org.company_name || 'O')[0].toUpperCase()}
                         </Avatar>
                         <Box>
@@ -330,7 +330,7 @@ export default function AdminOrganizations() {
                     <TableCell sx={{ fontSize: 12.5, color: 'text.secondary' }}>{formatDate(org.created_at)}</TableCell>
                     <TableCell align="right">
                       <Tooltip title="Edit Organization">
-                        <IconButton size="small" onClick={() => openEditDialog(org)} sx={{ color: '#6929e2' }}>
+                        <IconButton size="small" onClick={() => openEditDialog(org)} sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') }}>
                           <EditOutlined />
                         </IconButton>
                       </Tooltip>

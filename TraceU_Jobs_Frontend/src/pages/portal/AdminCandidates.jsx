@@ -882,7 +882,7 @@ export default function AdminCandidates() {
           <Chip
             label="Hired"
             size="small"
-            sx={{ bgcolor: '#f5f3ff', color: '#6929e2', fontWeight: 700, fontSize: 11, border: '1px solid #ddd6fe' }}
+            sx={{ bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f5f3ff'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 700, fontSize: 11, border: '1px solid #ddd6fe' }}
           />
         );
       case 'Inactive':
@@ -911,7 +911,7 @@ export default function AdminCandidates() {
               height: 22,
               borderRadius: '6px',
               bgcolor: '#ede9fe',
-              color: '#6929e2',
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -920,7 +920,7 @@ export default function AdminCandidates() {
           >
             <TeamOutlined />
           </Box>
-          <Typography sx={{ color: '#6929e2', fontWeight: 700, fontSize: 13 }}>
+          <Typography sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 700, fontSize: 13 }}>
             Candidates
           </Typography>
         </Stack>
@@ -1043,7 +1043,7 @@ export default function AdminCandidates() {
                 }
               }}>
             <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
-              <Box sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
+              <Box sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f5f3ff'), color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
                 <TeamOutlined />
               </Box>
               <Chip label="↑ 12%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
@@ -1175,7 +1175,7 @@ export default function AdminCandidates() {
                 }
               }}>
             <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
-              <Box sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: '#faf5ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
+              <Box sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#faf5ff'), color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
                 <TrophyOutlined />
               </Box>
               <Chip label="↑ 25%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
@@ -1316,7 +1316,7 @@ export default function AdminCandidates() {
                       textTransform: 'none',
                       fontWeight: 700,
                       fontSize: 12,
-                      color: '#6929e2',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
                       borderColor: '#ddd6fe',
                       py: 0.85,
                       '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#6929e2' }
@@ -1334,7 +1334,7 @@ export default function AdminCandidates() {
                 sx={{
                   px: 2.5,
                   py: 1.25,
-                  bgcolor: '#FAF5FF',
+                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'),
                   borderTop: '1px solid #E9D5FF',
                   borderBottom: '1px solid #E9D5FF',
                   display: 'flex',
@@ -1392,7 +1392,7 @@ export default function AdminCandidates() {
                         setSnackbar({ open: true, message: err.message || 'Failed to update selected candidates', severity: 'error' });
                       }
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#530EF0', borderColor: '#C084FC' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), borderColor: '#C084FC' }}
                   >
                     Move to Interview ({selectedRows.length})
                   </Button>
@@ -1627,7 +1627,7 @@ export default function AdminCandidates() {
                   </Box>
                   <Stack direction="row" spacing={0.5} alignItems="center">
                     <Tooltip title="View Full Profile">
-                      <IconButton size="small" onClick={() => setFullProfileCand(selectedCand)} sx={{ color: '#6929e2' }}>
+                      <IconButton size="small" onClick={() => setFullProfileCand(selectedCand)} sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') }}>
                         <FullscreenOutlined style={{ fontSize: 14 }} />
                       </IconButton>
                     </Tooltip>
@@ -1695,7 +1695,7 @@ export default function AdminCandidates() {
                     size="small"
                     startIcon={<CalendarOutlined />}
                     onClick={() => setSnackbar({ open: true, message: `Interview scheduled with ${selectedCand.name}!`, severity: 'success' })}
-                    sx={{ color: 'text.secondary', borderColor: '#d1d5db', textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '8px', '&:hover': { borderColor: '#6929e2', color: '#6929e2' } }}
+                    sx={{ color: 'text.secondary', borderColor: '#d1d5db', textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '8px', '&:hover': { borderColor: '#6929e2', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') } }}
                   >
                     Schedule Interview
                   </Button>
@@ -1703,7 +1703,7 @@ export default function AdminCandidates() {
                     variant="outlined"
                     size="small"
                     onClick={() => setSnackbar({ open: true, message: `${selectedCand.name} saved to Talent Pool!`, severity: 'success' })}
-                    sx={{ color: '#6929e2', borderColor: '#ddd6fe', textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '8px', '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#6929e2' } }}
+                    sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), borderColor: '#ddd6fe', textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '8px', '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#6929e2' } }}
                   >
                     Add to Pool
                   </Button>
@@ -1757,7 +1757,7 @@ export default function AdminCandidates() {
                 <Typography sx={{ fontWeight: 800, fontSize: 13.5, color: 'text.primary', mb: 1 }}>Skills</Typography>
                 <Stack direction="row" spacing={0.75} flexWrap="wrap" gap={0.75} sx={{ mb: 2.5 }}>
                   {selectedCand.skills.map((s) => (
-                    <Chip key={s} label={s} size="small" sx={{ bgcolor: '#f3edff', color: '#6929e2', fontWeight: 600, fontSize: 11 }} />
+                    <Chip key={s} label={s} size="small" sx={{ bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f3edff'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 600, fontSize: 11 }} />
                   ))}
                 </Stack>
 
@@ -1775,12 +1775,12 @@ export default function AdminCandidates() {
                   <Stack direction="row" spacing={1.25} alignItems="center" sx={{ cursor: 'pointer' }} onClick={() => setResumeViewerCandidate(selectedCand)}>
                     <FilePdfOutlined style={{ fontSize: 24, color: '#dc2626' }} />
                     <Box>
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary', '&:hover': { color: '#6929e2', textDecoration: 'underline' } }}>{selectedCand.resumeName}</Typography>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary', '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), textDecoration: 'underline' } }}>{selectedCand.resumeName}</Typography>
                       <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>{selectedCand.resumeSize} • Uploaded {selectedCand.addedOn}</Typography>
                     </Box>
                   </Stack>
                   <Stack direction="row" spacing={0.5}>
-                    <Button size="small" onClick={() => setResumeViewerCandidate(selectedCand)} sx={{ textTransform: 'none', fontWeight: 700, color: '#6929e2' }}>View</Button>
+                    <Button size="small" onClick={() => setResumeViewerCandidate(selectedCand)} sx={{ textTransform: 'none', fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') }}>View</Button>
                     <IconButton
                       size="small"
                       component={selectedCand.resumeUrl ? 'a' : 'button'}
@@ -1789,7 +1789,7 @@ export default function AdminCandidates() {
                       onClick={() => {
                         if (!selectedCand.resumeUrl) setResumeViewerCandidate(selectedCand);
                       }}
-                      sx={{ color: '#6929e2' }}
+                      sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') }}
                     >
                       <DownloadOutlined style={{ fontSize: 14 }} />
                     </IconButton>
@@ -1935,7 +1935,7 @@ export default function AdminCandidates() {
                     await handleCandidateStatusUpdate(fullProfileCand, { status: 'interview' }, `${fullProfileCand.name} moved to Interview!`, 'info');
                     setFullProfileCand((prev) => (prev ? { ...prev, status: 'Interview' } : null));
                   }}
-                  sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '8px', borderColor: '#ddd6fe', color: '#6929e2' }}
+                  sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '8px', borderColor: '#ddd6fe', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') }}
                 >
                   Move to Interview
                 </Button>
@@ -2015,7 +2015,7 @@ export default function AdminCandidates() {
                       <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary', mb: 1.5 }}>Skills</Typography>
                       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                         {(fullProfileCand.allSkills?.length ? fullProfileCand.allSkills : fullProfileCand.skills).map((skill) => (
-                          <Chip key={skill} label={skill} sx={{ bgcolor: '#f3edff', color: '#530EF0', fontWeight: 700, fontSize: 12 }} />
+                          <Chip key={skill} label={skill} sx={{ bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f3edff'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12 }} />
                         ))}
                       </Stack>
                     </Card>
@@ -2174,7 +2174,7 @@ export default function AdminCandidates() {
           <Stack spacing={2}>
             {/* Candidate Photo Upload / URL */}
             <Stack direction="row" spacing={2} alignItems="center" sx={{ p: 1.5, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
-              <Avatar src={newPhoto || undefined} sx={{ width: 56, height: 56, bgcolor: '#ede9fe', color: '#6929e2', fontWeight: 700 }}>
+              <Avatar src={newPhoto || undefined} sx={{ width: 56, height: 56, bgcolor: '#ede9fe', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 700 }}>
                 {newName ? newName.charAt(0).toUpperCase() : 'C'}
               </Avatar>
               <Box sx={{ flex: 1 }}>
@@ -2482,7 +2482,7 @@ export default function AdminCandidates() {
                     'Name,Email,Phone,Role,Department,Experience,Skills,Location,Source,Status\nPriya Sharma,priya.sharma@email.com,+91 98765 43210,Software Engineer,Engineering,2+ yrs,React|Node.js|TypeScript,Bengaluru,LinkedIn,Active'
                   );
                 }}
-                sx={{ textTransform: 'none', color: '#6929e2', fontWeight: 600 }}
+                sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), fontWeight: 600 }}
               >
                 Load Sample CSV
               </Button>

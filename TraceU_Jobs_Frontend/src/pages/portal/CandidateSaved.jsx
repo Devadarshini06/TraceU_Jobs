@@ -77,7 +77,7 @@ function MicrosoftLogo() {
 function AmazonLogo() {
   return (
     <svg width="24" height="18" viewBox="0 0 24 16">
-      <text x="0" y="11" fill="#111827" fontSize="13" fontWeight="900" fontFamily="sans-serif">a</text>
+      <text x="0" y="11" fill="currentColor" fontSize="13" fontWeight="900" fontFamily="sans-serif">a</text>
       <path d="M2 13 C 8 16, 16 16, 22 11" fill="none" stroke="#FF9900" strokeWidth="2.4" strokeLinecap="round" />
       <path d="M20 10 L 22 11 L 20 13" fill="none" stroke="#FF9900" strokeWidth="2" strokeLinecap="round" />
     </svg>
@@ -407,7 +407,7 @@ export default function CandidateSaved() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Find Jobs
@@ -421,7 +421,7 @@ export default function CandidateSaved() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Companies
@@ -435,7 +435,7 @@ export default function CandidateSaved() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Internships
@@ -449,7 +449,7 @@ export default function CandidateSaved() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Resources
@@ -463,7 +463,7 @@ export default function CandidateSaved() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Career Tools
@@ -489,7 +489,7 @@ export default function CandidateSaved() {
           >
             <Stack direction="row" alignItems="center" spacing={0.6}>
               <BookFilled style={{ fontSize: 15, color: '#530EF0' }} />
-              <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#530EF0' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 14, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                 Saved
               </Typography>
             </Stack>
@@ -591,7 +591,7 @@ export default function CandidateSaved() {
               sx={{
                 fontSize: 12.5,
                 fontWeight: 800,
-                color: '#530EF0',
+                color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                 letterSpacing: '1.2px',
                 textTransform: 'uppercase',
                 mb: 1.25
@@ -611,7 +611,7 @@ export default function CandidateSaved() {
                 mb: 1.5
               }}
             >
-              Keep track of <Box component="span" sx={{ color: '#530EF0' }}>opportunities</Box>
+              Keep track of <Box component="span" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>opportunities</Box>
             </Typography>
 
             <Typography
@@ -703,7 +703,7 @@ export default function CandidateSaved() {
                     bgcolor: activeSidebarTab === 'saved-jobs' ? '#F3EDFF' : 'transparent',
                     color: activeSidebarTab === 'saved-jobs' ? '#A78BFA' : 'text.primary',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }}
                 >
                   <Stack direction="row" alignItems="center" spacing={1.25}>
@@ -741,7 +741,7 @@ export default function CandidateSaved() {
                     bgcolor: activeSidebarTab === 'saved-companies' ? '#F3EDFF' : 'transparent',
                     color: activeSidebarTab === 'saved-companies' ? '#A78BFA' : 'text.primary',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }}
                 >
                   <Stack direction="row" alignItems="center" spacing={1.25}>
@@ -773,7 +773,7 @@ export default function CandidateSaved() {
                     bgcolor: activeSidebarTab === 'saved-searches' ? '#F3EDFF' : 'transparent',
                     color: activeSidebarTab === 'saved-searches' ? '#A78BFA' : 'text.primary',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }}
                 >
                   <Stack direction="row" alignItems="center" spacing={1.25}>
@@ -804,7 +804,7 @@ export default function CandidateSaved() {
                     borderRadius: '10px',
                     cursor: 'pointer',
                     color: 'text.secondary',
-                    '&:hover': { bgcolor: 'background.default', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'background.default', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }}
                 >
                   <BellOutlined style={{ fontSize: 15 }} />
@@ -821,7 +821,7 @@ export default function CandidateSaved() {
                     borderRadius: '10px',
                     cursor: 'pointer',
                     color: 'text.secondary',
-                    '&:hover': { bgcolor: 'background.default', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'background.default', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }}
                 >
                   <FileTextOutlined style={{ fontSize: 15 }} />
@@ -838,7 +838,7 @@ export default function CandidateSaved() {
                     borderRadius: '10px',
                     cursor: 'pointer',
                     color: 'text.secondary',
-                    '&:hover': { bgcolor: 'background.default', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'background.default', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }}
                 >
                   <UserOutlined style={{ fontSize: 15 }} />
@@ -855,7 +855,7 @@ export default function CandidateSaved() {
                     borderRadius: '10px',
                     cursor: 'pointer',
                     color: 'text.secondary',
-                    '&:hover': { bgcolor: 'background.default', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'background.default', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }}
                 >
                   <SettingOutlined style={{ fontSize: 15 }} />
@@ -998,7 +998,7 @@ export default function CandidateSaved() {
                               color: 'text.primary',
                               cursor: 'pointer',
                               mb: 0.5,
-                              '&:hover': { color: '#530EF0' }
+                              '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                             }}
                             onClick={() => setDetailsModalJob(job)}
                           >
@@ -1031,7 +1031,7 @@ export default function CandidateSaved() {
                             size="small"
                             onClick={() => toggleSaveJob(job.id, job.title)}
                             sx={{
-                              color: '#530EF0',
+                              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                               '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)' }
                             }}
                           >
@@ -1114,7 +1114,7 @@ export default function CandidateSaved() {
                               '&:hover': {
                                 bgcolor: 'background.default',
                                 borderColor: '#530EF0',
-                                color: '#530EF0'
+                                color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0')
                               }
                             }}
                           >
@@ -1170,8 +1170,8 @@ export default function CandidateSaved() {
                       width: 44,
                       height: 44,
                       borderRadius: '50%',
-                      bgcolor: '#F3EDFF',
-                      color: '#530EF0',
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'),
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1198,7 +1198,7 @@ export default function CandidateSaved() {
                   sx={{
                     mt: 1,
                     borderColor: '#530EF0',
-                    color: '#530EF0', fontWeight: 600, fontSize: 12,
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12,
                     py: 1,
                     borderRadius: '8px',
                     textTransform: 'none',
@@ -1229,7 +1229,7 @@ export default function CandidateSaved() {
                     sx={{
                       fontSize: 12,
                       fontWeight: 700,
-                      color: '#530EF0',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       cursor: 'pointer',
                       '&:hover': { textDecoration: 'underline' }
                     }}
@@ -1276,7 +1276,7 @@ export default function CandidateSaved() {
                           onClick={() => toggleRecSave(job.id, job.title)}
                           sx={{
                             color: isBookmarked ? '#530EF0' : '#9CA3AF',
-                            '&:hover': { color: '#530EF0' }
+                            '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                           }}
                         >
                           {isBookmarked ? <BookFilled style={{ fontSize: 15 }} /> : <BookOutlined style={{ fontSize: 15 }} />}
@@ -1378,7 +1378,7 @@ export default function CandidateSaved() {
             <DialogContent dividers sx={{ p: 3 }}>
               <Stack spacing={2}>
                 <Box sx={{ p: 2, bgcolor: 'background.default', borderRadius: '10px' }}>
-                  <Typography sx={{ fontSize: 13, color: '#530EF0', fontWeight: 700 }}>
+                  <Typography sx={{ fontSize: 13, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700 }}>
                     📍 {detailsModalJob.location} • 💼 {detailsModalJob.workMode} • 💰 {detailsModalJob.salary}
                   </Typography>
                   <Typography sx={{ fontSize: 12, color: 'text.secondary', mt: 0.5 }}>
@@ -1396,7 +1396,7 @@ export default function CandidateSaved() {
                 </Typography>
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                   {detailsModalJob.tags.map((t) => (
-                    <Chip key={t} label={t} size="small" sx={{ bgcolor: '#F3EDFF', color: '#530EF0', fontWeight: 600 }} />
+                    <Chip key={t} label={t} size="small" sx={{ bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600 }} />
                   ))}
                 </Stack>
               </Stack>
@@ -1517,8 +1517,8 @@ export default function CandidateSaved() {
             <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
               Enjoy unlimited saved jobs, AI resume scanning, 24-hour early job applications, and recruiter profile spotlights.
             </Typography>
-            <Box sx={{ p: 2, bgcolor: '#F3EDFF', borderRadius: '10px', textAlign: 'center' }}>
-              <Typography sx={{ fontSize: 18, fontWeight: 900, color: '#530EF0' }}>
+            <Box sx={{ p: 2, bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), borderRadius: '10px', textAlign: 'center' }}>
+              <Typography sx={{ fontSize: 18, fontWeight: 900, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                 ₹ 499 / month
               </Typography>
               <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>

@@ -2,6 +2,7 @@ import { lazy } from 'react';
 
 // project imports
 import Loadable from 'components/Loadable';
+import ForceLightTheme from 'components/ForceLightTheme';
 import { RouteErrorBoundary } from 'components/ErrorBoundary';
 
 // traceu auth pages
@@ -15,6 +16,7 @@ const RegisterPage = Loadable(lazy(() => import('pages/auth/Register')));
 
 const LoginRoutes = {
   path: '/',
+  element: <ForceLightTheme />,
   errorElement: <RouteErrorBoundary />,
   children: [
     {

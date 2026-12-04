@@ -186,10 +186,10 @@ export default function HrApplications() {
       >
         <Box>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: '#F3EDFF', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
+            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
               <SolutionOutlined />
             </Box>
-            <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 12 }}>
+            <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12 }}>
               Applications
             </Typography>
           </Stack>
@@ -331,7 +331,7 @@ export default function HrApplications() {
             variant="outlined"
             startIcon={<FilterOutlined />}
             onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-            sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1.5 }}
+            sx={{ borderColor: 'divider', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), borderRadius: '10px', textTransform: 'none', px: 1.5 }}
           >
             More Filters
           </Button>
@@ -411,7 +411,7 @@ export default function HrApplications() {
                 sx={{
                   px: 2.5,
                   py: 1.25,
-                  bgcolor: '#FAF5FF',
+                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'),
                   borderBottom: '1px solid #E9D5FF',
                   display: 'flex',
                   alignItems: 'center',
@@ -647,7 +647,7 @@ export default function HrApplications() {
               <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 0.5 }}>
                 📍 {selectedApp.location || 'Bengaluru, Karnataka'} • 💼 {selectedApp.exp || '2+ years'}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#530EF0', fontSize: 12, display: 'block', mb: 0.5 }}>
+              <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontSize: 12, display: 'block', mb: 0.5 }}>
                 ✉️ {selectedApp.email} • 📞 {selectedApp.phone}
               </Typography>
               <Typography variant="caption" sx={{ color: '#2563EB', fontSize: 12, display: 'block', mb: 2 }}>
@@ -674,7 +674,7 @@ export default function HrApplications() {
                   variant="outlined"
                   startIcon={<CalendarOutlined />}
                   onClick={() => setSnackbar({ open: true, message: `Interview scheduler opened for ${selectedApp.name}`, severity: 'info' })}
-                  sx={{ borderColor: '#530EF0', color: '#530EF0', textTransform: 'none', borderRadius: '8px', fontSize: 12, whiteSpace: 'nowrap' }}
+                  sx={{ borderColor: '#530EF0', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), textTransform: 'none', borderRadius: '8px', fontSize: 12, whiteSpace: 'nowrap' }}
                 >
                   Schedule Interview
                 </Button>
@@ -696,7 +696,7 @@ export default function HrApplications() {
                   borderBottom: '1px solid #F3F4F6',
                   mb: 2,
                   '& .MuiTabs-indicator': { bgcolor: '#530EF0' },
-                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 50, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 50, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }
                 }}
               >
                 <Tab label="Overview" />
@@ -726,7 +726,7 @@ export default function HrApplications() {
                         </Stack>
                         <Stack direction="row" justifyContent="space-between">
                           <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Application ID</Typography>
-                          <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0', fontSize: 11.5 }}>{selectedApp.id}</Typography>
+                          <Typography variant="caption" sx={{ fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontSize: 11.5 }}>{selectedApp.id}</Typography>
                         </Stack>
                         <Stack direction="row" justifyContent="space-between">
                           <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Current Stage</Typography>
@@ -813,7 +813,7 @@ export default function HrApplications() {
                         variant="outlined"
                         startIcon={<EyeOutlined />}
                         onClick={() => setResumeViewerCandidate(selectedApp)}
-                        sx={{ borderColor: '#530EF0', color: '#530EF0', textTransform: 'none', borderRadius: '8px', fontSize: 11.5 }}
+                        sx={{ borderColor: '#530EF0', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), textTransform: 'none', borderRadius: '8px', fontSize: 11.5 }}
                       >
                         View Resume
                       </Button>
@@ -911,7 +911,7 @@ export default function HrApplications() {
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
                         <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Requisition Code</Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0', fontSize: 11.5 }}>{selectedApp.code}</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontSize: 11.5 }}>{selectedApp.code}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
                         <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Candidate Email</Typography>

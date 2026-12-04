@@ -125,8 +125,8 @@ export default function HrAiStudio() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 0.8,
-              bgcolor: 'rgba(83, 14, 240, 0.08)',
-              color: '#530EF0',
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'),
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
               px: 1.2,
               py: 0.4,
               borderRadius: '8px',
@@ -170,7 +170,7 @@ export default function HrAiStudio() {
             title: 'Resume & Document OCR',
             desc: 'Extract information from resumes, certificates and more.',
             icon: <FileTextOutlined style={{ fontSize: 20 }} />,
-            color: '#530EF0',
+            color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
             bg: 'rgba(83, 14, 240, 0.08)'
           },
           {
@@ -277,7 +277,7 @@ export default function HrAiStudio() {
               fontSize: 13.5,
               color: 'text.secondary',
               minHeight: 48,
-              '&.Mui-selected': { color: '#530EF0' }
+              '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
             }
           }}
         >
@@ -300,7 +300,7 @@ export default function HrAiStudio() {
                 p: 3,
                 borderRadius: '16px',
                 border: '2px dashed #D8B4FE',
-                bgcolor: '#FAF5FF',
+                bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'),
                 textAlign: 'center',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
               }}
@@ -311,7 +311,7 @@ export default function HrAiStudio() {
                   height: 52,
                   borderRadius: '50%',
                   bgcolor: 'background.paper',
-                  color: '#530EF0',
+                  color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -368,7 +368,7 @@ export default function HrAiStudio() {
                 <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Recent Uploads
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
+                <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}>
                   View all →
                 </Typography>
               </Stack>
@@ -584,7 +584,7 @@ export default function HrAiStudio() {
                   <Button
                     size="small"
                     onClick={() => setOpenEditDialog(true)}
-                    sx={{ color: '#530EF0', fontWeight: 600, fontSize: 11.5, textTransform: 'none', p: 0 }}
+                    sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 11.5, textTransform: 'none', p: 0 }}
                   >
                     Edit
                   </Button>
@@ -604,7 +604,7 @@ export default function HrAiStudio() {
                     <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                       Email
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 500, color: '#530EF0', fontSize: 12.5 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 500, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontSize: 12.5 }}>
                       {extractedInfo.email}
                     </Typography>
                   </Box>
@@ -651,7 +651,7 @@ export default function HrAiStudio() {
                       <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         Education
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
+                      <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}>
                         + Add
                       </Typography>
                     </Stack>
@@ -671,7 +671,7 @@ export default function HrAiStudio() {
                       <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         Key Skills (8 found)
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
+                      <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}>
                         + Add
                       </Typography>
                     </Stack>
@@ -683,7 +683,7 @@ export default function HrAiStudio() {
                           size="small"
                           sx={{
                             bgcolor: 'rgba(83, 14, 240, 0.06)',
-                            color: '#530EF0',
+                            color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                             fontWeight: 600,
                             fontSize: 11,
                             height: 22,
@@ -700,7 +700,7 @@ export default function HrAiStudio() {
                       <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         Certifications (1 found)
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
+                      <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}>
                         + Add
                       </Typography>
                     </Stack>
@@ -951,7 +951,7 @@ export default function HrAiStudio() {
                 <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Similar Candidates
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
+                <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}>
                   View all →
                 </Typography>
               </Stack>

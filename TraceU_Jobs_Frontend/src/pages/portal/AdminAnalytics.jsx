@@ -162,8 +162,8 @@ export default function AdminAnalytics() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 0.8,
-              bgcolor: 'rgba(83, 14, 240, 0.08)',
-              color: '#530EF0',
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'),
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
               px: 1.2,
               py: 0.4,
               borderRadius: '8px',
@@ -250,14 +250,14 @@ export default function AdminAnalytics() {
 
       {loading && (
         <Box sx={{ display: 'flex', justifyContent: 'center', py: 2 }}>
-          <CircularProgress size={24} sx={{ color: '#530EF0' }} />
+          <CircularProgress size={24} sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }} />
         </Box>
       )}
 
       {/* 6 Top KPI Cards */}
       <Grid container spacing={2} sx={{ mb: 3 }}>
         {[
-          { label: 'Total Applications', value: kpis.total_applications, badge: RANGE_LABELS[dateRange], icon: <TeamOutlined />, color: '#530EF0', bg: 'rgba(83, 14, 240, 0.08)' },
+          { label: 'Total Applications', value: kpis.total_applications, badge: RANGE_LABELS[dateRange], icon: <TeamOutlined />, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bg: 'rgba(83, 14, 240, 0.08)' },
           { label: 'Qualified Candidates', value: kpis.qualified_candidates, badge: 'Shortlisted+', icon: <CheckCircleOutlined />, color: '#3B82F6', bg: 'rgba(59, 130, 246, 0.08)' },
           { label: 'Hires Completed', value: kpis.hires_completed, badge: `${conversionRate}% conv`, icon: <TrophyOutlined />, color: '#10B981', bg: 'rgba(16, 185, 129, 0.08)' },
           { label: 'Time to Hire', value: `${kpis.avg_time_to_hire_days} days`, badge: 'Avg', icon: <ClockCircleOutlined />, color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.08)' },
@@ -298,7 +298,7 @@ export default function AdminAnalytics() {
                     fontWeight: 600,
                     height: 22,
                     bgcolor: 'rgba(83, 14, 240, 0.06)',
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     borderRadius: '6px'
                   }}
                 />
@@ -597,8 +597,8 @@ export default function AdminAnalytics() {
             </Stack>
 
             <Stack spacing={1.5}>
-              <Box sx={{ p: 1.5, bgcolor: '#FAF5FF', borderRadius: '10px', border: '1px solid #F3E8FF' }}>
-                <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0', display: 'block', mb: 0.3 }}>
+              <Box sx={{ p: 1.5, bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'), borderRadius: '10px', border: '1px solid #F3E8FF' }}>
+                <Typography variant="caption" sx={{ fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'block', mb: 0.3 }}>
                   Hiring Velocity
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4 }}>

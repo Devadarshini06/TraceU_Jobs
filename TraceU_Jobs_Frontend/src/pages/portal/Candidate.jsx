@@ -260,7 +260,7 @@ export default function Candidate() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Find Jobs
@@ -274,7 +274,7 @@ export default function Candidate() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Companies
@@ -288,7 +288,7 @@ export default function Candidate() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Internships
@@ -302,7 +302,7 @@ export default function Candidate() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Resources
@@ -316,7 +316,7 @@ export default function Candidate() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Career Tools
@@ -341,7 +341,7 @@ export default function Candidate() {
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
+              '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 14 }} />
@@ -442,7 +442,7 @@ export default function Candidate() {
                   </Typography>
                   <Typography
                     onClick={() => setPreviewProfileOpen(true)}
-                    sx={{ fontSize: 11, fontWeight: 700, color: '#530EF0', cursor: 'pointer', mt: 0.25, '&:hover': { textDecoration: 'underline' } }}
+                    sx={{ fontSize: 11, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), cursor: 'pointer', mt: 0.25, '&:hover': { textDecoration: 'underline' } }}
                   >
                     View Public Profile →
                   </Typography>
@@ -488,7 +488,7 @@ export default function Candidate() {
                         transition: 'all 0.15s ease',
                         '&:hover': {
                           bgcolor: 'background.default',
-                          color: '#530EF0'
+                          color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0')
                         }
                       }}
                     >
@@ -584,7 +584,7 @@ export default function Candidate() {
                       transform: 'rotate(-4deg)'
                     }}
                   >
-                    <Box sx={{ width: 34, height: 34, borderRadius: '50%', bgcolor: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#530EF0', fontSize: 16 }}>
+                    <Box sx={{ width: 34, height: 34, borderRadius: '50%', bgcolor: '#EDE9FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontSize: 16 }}>
                       👤
                     </Box>
                     <Box sx={{ flex: 1 }}>
@@ -655,16 +655,16 @@ export default function Candidate() {
                       <Typography sx={{ fontWeight: 800, fontSize: 20, color: 'text.primary' }}>
                         {personalInfo.name}
                       </Typography>
-                      <IconButton size="small" onClick={() => setEditPersonalOpen(true)} sx={{ color: '#530EF0' }}>
+                      <IconButton size="small" onClick={() => setEditPersonalOpen(true)} sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                         <EditOutlined style={{ fontSize: 13 }} />
                       </IconButton>
                     </Stack>
 
                     <Stack direction="row" alignItems="center" spacing={1} sx={{ mt: 0.25 }}>
-                      <Typography sx={{ fontSize: 14, fontWeight: 600, color: '#530EF0' }}>
+                      <Typography sx={{ fontSize: 14, fontWeight: 600, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                         {personalInfo.role}
                       </Typography>
-                      <IconButton size="small" onClick={() => setEditPersonalOpen(true)} sx={{ color: '#530EF0' }}>
+                      <IconButton size="small" onClick={() => setEditPersonalOpen(true)} sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                         <EditOutlined style={{ fontSize: 12 }} />
                       </IconButton>
                     </Stack>
@@ -778,7 +778,7 @@ export default function Candidate() {
                           size="small"
                           startIcon={<EditOutlined style={{ fontSize: 11 }} />}
                           onClick={() => setEditPersonalOpen(true)}
-                          sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 700, fontSize: 12 }}
+                          sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12 }}
                         >
                           Edit
                         </Button>
@@ -802,7 +802,7 @@ export default function Candidate() {
                                   component="a"
                                   href={row.val}
                                   target="_blank"
-                                  sx={{ fontSize: 12.5, color: '#530EF0', textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 170 }}
+                                  sx={{ fontSize: 12.5, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 170 }}
                                 >
                                   {row.val}
                                 </Typography>
@@ -841,7 +841,7 @@ export default function Candidate() {
                           size="small"
                           startIcon={<EditOutlined style={{ fontSize: 11 }} />}
                           onClick={() => setEditAboutOpen(true)}
-                          sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 700, fontSize: 12 }}
+                          sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12 }}
                         >
                           Edit
                         </Button>
@@ -878,7 +878,7 @@ export default function Candidate() {
                           size="small"
                           startIcon={<PlusOutlined style={{ fontSize: 11 }} />}
                           onClick={() => setUploadResumeOpen(true)}
-                          sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 700, fontSize: 12 }}
+                          sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12 }}
                         >
                           + Upload New
                         </Button>
@@ -937,7 +937,7 @@ export default function Candidate() {
                           size="small"
                           startIcon={<EditOutlined style={{ fontSize: 11 }} />}
                           onClick={() => setEditSkillsOpen(true)}
-                          sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 700, fontSize: 12 }}
+                          sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12 }}
                         >
                           Edit
                         </Button>
@@ -950,8 +950,8 @@ export default function Candidate() {
                             label={skill}
                             size="small"
                             sx={{
-                              bgcolor: '#F3EDFF',
-                              color: '#530EF0',
+                              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'),
+                              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                               fontSize: 12,
                               fontWeight: 600,
                               borderRadius: '6px'
@@ -987,7 +987,7 @@ export default function Candidate() {
                           size="small"
                           startIcon={<EditOutlined style={{ fontSize: 11 }} />}
                           onClick={() => setEditPrefOpen(true)}
-                          sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 700, fontSize: 12 }}
+                          sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12 }}
                         >
                           Edit
                         </Button>
@@ -1032,7 +1032,7 @@ export default function Candidate() {
                           size="small"
                           startIcon={<EditOutlined style={{ fontSize: 11 }} />}
                           onClick={() => setEditSocialOpen(true)}
-                          sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 700, fontSize: 12 }}
+                          sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12 }}
                         >
                           Edit
                         </Button>
@@ -1054,7 +1054,7 @@ export default function Candidate() {
                               component="a"
                               href={item.url}
                               target="_blank"
-                              sx={{ fontSize: 12.5, color: '#530EF0', textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 170 }}
+                              sx={{ fontSize: 12.5, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 170 }}
                             >
                               {item.url}
                             </Typography>
@@ -1125,7 +1125,7 @@ export default function Candidate() {
                           {item.action && (
                             <Typography
                               onClick={() => setEditPrefOpen(true)}
-                              sx={{ fontSize: 11.5, fontWeight: 700, color: '#530EF0', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                              sx={{ fontSize: 11.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
                             >
                               {item.action}
                             </Typography>
@@ -1203,7 +1203,7 @@ export default function Candidate() {
                       <Button
                         size="small"
                         onClick={() => setEditPersonalOpen(true)}
-                        sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 700, fontSize: 12 }}
+                        sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, fontSize: 12 }}
                       >
                         Edit
                       </Button>
@@ -1220,7 +1220,7 @@ export default function Candidate() {
                           setSnackbar({ open: true, message: e.target.checked ? 'Profile is now visible to recruiters' : 'Profile hidden from employers', severity: 'info' });
                         }}
                         sx={{
-                          '& .MuiSwitch-switchBase.Mui-checked': { color: '#530EF0' },
+                          '& .MuiSwitch-switchBase.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') },
                           '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#530EF0' }
                         }}
                       />
@@ -1232,7 +1232,7 @@ export default function Candidate() {
                           size="small"
                           checked={allowContact}
                           onChange={(e) => setAllowContact(e.target.checked)}
-                          sx={{ color: '#CBD5E1', '&.Mui-checked': { color: '#530EF0' } }}
+                          sx={{ color: '#CBD5E1', '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                         />
                       }
                       label={<Typography sx={{ fontSize: 12, color: 'text.primary', fontWeight: 500 }}>Allow recruiters to contact me</Typography>}
@@ -1276,7 +1276,7 @@ export default function Candidate() {
                           fontSize: 12,
                           textTransform: 'none',
                           whiteSpace: 'nowrap',
-                          '&:hover': { borderColor: '#530EF0', color: '#530EF0' }
+                          '&:hover': { borderColor: '#530EF0', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                         }}
                       >
                         Copy
@@ -1448,7 +1448,7 @@ export default function Candidate() {
                   key={skill}
                   label={skill}
                   onDelete={() => handleRemoveSkill(skill)}
-                  sx={{ bgcolor: '#F3EDFF', color: '#530EF0', fontWeight: 600 }}
+                  sx={{ bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600 }}
                 />
               ))}
             </Stack>
@@ -1530,7 +1530,7 @@ export default function Candidate() {
               <Typography sx={{ fontWeight: 800, fontSize: 20, color: 'text.primary' }}>
                 {personalInfo.name}
               </Typography>
-              <Typography sx={{ fontWeight: 600, fontSize: 14, color: '#530EF0' }}>
+              <Typography sx={{ fontWeight: 600, fontSize: 14, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                 {personalInfo.role} • {personalInfo.location}
               </Typography>
             </Box>
@@ -1540,7 +1540,7 @@ export default function Candidate() {
             <Divider sx={{ width: '100%' }} />
             <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1} justifyContent="center">
               {skillsList.map((s) => (
-                <Chip key={s} label={s} size="small" sx={{ bgcolor: '#F3EDFF', color: '#530EF0', fontWeight: 600 }} />
+                <Chip key={s} label={s} size="small" sx={{ bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600 }} />
               ))}
             </Stack>
           </Stack>
@@ -1600,8 +1600,8 @@ export default function Candidate() {
           <Typography sx={{ fontSize: 13, color: 'text.secondary', mb: 2 }}>
             Get verified recruiter spotlight, auto-apply AI bot, and instant salary comparison reports.
           </Typography>
-          <Box sx={{ p: 2, bgcolor: '#F3EDFF', borderRadius: '10px', textAlign: 'center' }}>
-            <Typography sx={{ fontSize: 18, fontWeight: 900, color: '#530EF0' }}>
+          <Box sx={{ p: 2, bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), borderRadius: '10px', textAlign: 'center' }}>
+            <Typography sx={{ fontSize: 18, fontWeight: 900, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
               ₹ 499 / month
             </Typography>
           </Box>

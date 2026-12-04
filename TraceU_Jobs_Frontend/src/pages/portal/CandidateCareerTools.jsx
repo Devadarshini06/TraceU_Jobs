@@ -59,7 +59,7 @@ const TOOLS_SELECTOR = [
     title: 'Resume Builder',
     sub: 'Create a professional resume in minutes',
     icon: <FileTextOutlined style={{ fontSize: 18 }} />,
-    color: '#530EF0',
+    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
     bg: '#F3EDFF',
     active: true
   },
@@ -344,7 +344,7 @@ export default function CandidateCareerTools() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Find Jobs
@@ -358,7 +358,7 @@ export default function CandidateCareerTools() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Companies
@@ -372,7 +372,7 @@ export default function CandidateCareerTools() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Internships
@@ -386,7 +386,7 @@ export default function CandidateCareerTools() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Resources
@@ -402,7 +402,7 @@ export default function CandidateCareerTools() {
                 cursor: 'pointer'
               }}
             >
-              <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#530EF0' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 14, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                 Career Tools
               </Typography>
               <Box
@@ -437,7 +437,7 @@ export default function CandidateCareerTools() {
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
+              '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 14 }} />
@@ -534,7 +534,7 @@ export default function CandidateCareerTools() {
               sx={{
                 fontSize: 12.5,
                 fontWeight: 800,
-                color: '#530EF0',
+                color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                 letterSpacing: '1.2px',
                 textTransform: 'uppercase',
                 mb: 1.25
@@ -554,7 +554,7 @@ export default function CandidateCareerTools() {
                 mb: 2
               }}
             >
-              Tools to Build a <Box component="span" sx={{ color: '#530EF0' }}>Brighter Career</Box>
+              Tools to Build a <Box component="span" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>Brighter Career</Box>
             </Typography>
 
             <Typography
@@ -718,7 +718,7 @@ export default function CandidateCareerTools() {
                     sx={{
                       fontSize: 12,
                       fontWeight: 800,
-                      color: '#530EF0',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       letterSpacing: '1px',
                       textTransform: 'uppercase',
                       mb: 1
@@ -738,7 +738,7 @@ export default function CandidateCareerTools() {
                     }}
                   >
                     Create a Professional <br />
-                    <Box component="span" sx={{ color: '#530EF0' }}>Resume with AI</Box>
+                    <Box component="span" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>Resume with AI</Box>
                   </Typography>
 
                   <Typography
@@ -785,7 +785,7 @@ export default function CandidateCareerTools() {
                     ].map((badge) => (
                       <Chip
                         key={badge.label}
-                        icon={React.cloneElement(badge.icon, { style: { fontSize: 13, color: '#530EF0' } })}
+                        icon={React.cloneElement(badge.icon, { style: { fontSize: 13, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } })}
                         label={badge.label}
                         size="small"
                         sx={{
@@ -903,7 +903,7 @@ export default function CandidateCareerTools() {
                         <Typography sx={{ fontWeight: 800, fontSize: 13, color: 'text.primary' }}>
                           Arjun Kumar
                         </Typography>
-                        <Typography sx={{ fontSize: 10, color: '#530EF0', fontWeight: 600 }}>
+                        <Typography sx={{ fontSize: 10, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600 }}>
                           Software Engineer
                         </Typography>
                         <Typography sx={{ fontSize: 8.5, color: 'text.secondary' }}>
@@ -940,7 +940,7 @@ export default function CandidateCareerTools() {
                   sx={{
                     fontSize: 12.5,
                     fontWeight: 700,
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     cursor: 'pointer',
                     '&:hover': { textDecoration: 'underline' }
                   }}
@@ -1015,8 +1015,8 @@ export default function CandidateCareerTools() {
                       width: 44,
                       height: 44,
                       borderRadius: '12px',
-                      bgcolor: '#F3EDFF',
-                      color: '#530EF0',
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'),
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1059,7 +1059,7 @@ export default function CandidateCareerTools() {
                       height: 36,
                       borderRadius: '50%',
                       bgcolor: '#EDE9FE',
-                      color: '#530EF0',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1083,7 +1083,7 @@ export default function CandidateCareerTools() {
                   onClick={() => setUploadModalOpen(true)}
                   sx={{
                     borderColor: '#530EF0',
-                    color: '#530EF0', fontWeight: 600, fontSize: 12,
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12,
                     py: 1.1,
                     borderRadius: '8px',
                     textTransform: 'none',
@@ -1229,7 +1229,7 @@ export default function CandidateCareerTools() {
               </Typography>
               <Typography
                 onClick={() => setToolDetailModal({ title: 'Interview Preparation', desc: 'Practice top technical and behavioral interview questions tailored to your field.' })}
-                sx={{ fontSize: 13, fontWeight: 700, color: '#530EF0', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                sx={{ fontSize: 13, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
               >
                 Start Practicing →
               </Typography>
@@ -1280,7 +1280,7 @@ export default function CandidateCareerTools() {
               </Typography>
               <Typography
                 onClick={() => setToolDetailModal({ title: 'Skill Assessment & Certification', desc: 'Take a 15-minute diagnostic test in React, Python, or System Design to earn a verified skill badge.' })}
-                sx={{ fontSize: 13, fontWeight: 700, color: '#530EF0', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                sx={{ fontSize: 13, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
               >
                 Take a Skill Test →
               </Typography>
@@ -1310,7 +1310,7 @@ export default function CandidateCareerTools() {
                   width: 44,
                   height: 44,
                   borderRadius: '12px',
-                  bgcolor: '#F3EDFF',
+                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'),
                   color: '#7C3AED',
                   display: 'flex',
                   alignItems: 'center',
@@ -1331,7 +1331,7 @@ export default function CandidateCareerTools() {
               </Typography>
               <Typography
                 onClick={() => setToolDetailModal({ title: 'Salary Insights Calculator', desc: 'Benchmark compensation packages across top tech firms in Bengaluru, Hyderabad, and remote positions.' })}
-                sx={{ fontSize: 13, fontWeight: 700, color: '#530EF0', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                sx={{ fontSize: 13, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
               >
                 View Salary Insights →
               </Typography>
@@ -1382,7 +1382,7 @@ export default function CandidateCareerTools() {
               </Typography>
               <Typography
                 onClick={() => setToolDetailModal({ title: 'Career Guidance Roadmap', desc: 'Explore career progression milestones from Junior Developer to Senior Engineering Manager.' })}
-                sx={{ fontSize: 13, fontWeight: 700, color: '#530EF0', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                sx={{ fontSize: 13, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
               >
                 Explore Career Paths →
               </Typography>
@@ -1465,7 +1465,7 @@ export default function CandidateCareerTools() {
             />
 
             <Box sx={{ p: 2, bgcolor: 'background.default', borderRadius: '10px', border: '1px solid #E9D5FF' }}>
-              <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#530EF0', mb: 0.5 }}>
+              <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), mb: 0.5 }}>
                 ✓ Live ATS Optimization Active
               </Typography>
               <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
@@ -1502,7 +1502,7 @@ export default function CandidateCareerTools() {
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2} textAlign="center">
-            <Box sx={{ width: 50, height: 50, borderRadius: '50%', bgcolor: '#F3EDFF', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', mx: 'auto', fontSize: 24 }}>
+            <Box sx={{ width: 50, height: 50, borderRadius: '50%', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', mx: 'auto', fontSize: 24 }}>
               📄
             </Box>
             <Typography sx={{ fontWeight: 700, fontSize: 14 }}>
@@ -1514,7 +1514,7 @@ export default function CandidateCareerTools() {
 
             {scanning && (
               <Box sx={{ width: '100%', mt: 2 }}>
-                <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#530EF0', mb: 0.5 }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), mb: 0.5 }}>
                   Analyzing Resume... {scanProgress}%
                 </Typography>
                 <LinearProgress variant="determinate" value={scanProgress} sx={{ height: 8, borderRadius: 4, bgcolor: '#EDE9FE', '& .MuiLinearProgress-bar': { bgcolor: '#530EF0' } }} />
@@ -1548,8 +1548,8 @@ export default function CandidateCareerTools() {
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2}>
-            <Box sx={{ p: 2, bgcolor: '#F3EDFF', borderRadius: '12px' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#530EF0', mb: 0.5 }}>
+            <Box sx={{ p: 2, bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), borderRadius: '12px' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 13, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), mb: 0.5 }}>
                 Personalized Career Growth Roadmap for Candidate
               </Typography>
               <Typography sx={{ fontSize: 12.5, color: 'text.primary', lineHeight: 1.5 }}>

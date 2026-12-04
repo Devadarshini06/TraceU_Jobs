@@ -983,8 +983,8 @@ export default function AdminTalentPool() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 0.8,
-              bgcolor: 'rgba(83, 14, 240, 0.08)',
-              color: '#530EF0',
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'),
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
               px: 1.2,
               py: 0.4,
               borderRadius: '8px',
@@ -1073,7 +1073,7 @@ export default function AdminTalentPool() {
             change: '+12%',
             subtitle: 'Qualified candidates',
             icon: <ContactsOutlined style={{ fontSize: 18 }} />,
-            color: '#530EF0',
+            color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
             bg: 'rgba(83, 14, 240, 0.08)'
           },
           {
@@ -1207,7 +1207,7 @@ export default function AdminTalentPool() {
                     fontSize: 13.5,
                     color: 'text.secondary',
                     minHeight: 48,
-                    '&.Mui-selected': { color: '#530EF0' }
+                    '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }
                 }}
               >
@@ -1363,7 +1363,7 @@ export default function AdminTalentPool() {
                 sx={{
                   px: 2.5,
                   py: 1.25,
-                  bgcolor: '#FAF5FF',
+                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#FAF5FF'),
                   borderTop: '1px solid #E9D5FF',
                   borderBottom: '1px solid #E9D5FF',
                   display: 'flex',
@@ -1389,7 +1389,7 @@ export default function AdminTalentPool() {
                     size="small"
                     variant="outlined"
                     onClick={() => setOpenApplicationDialog(true)}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#530EF0', borderColor: '#C084FC' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), borderColor: '#C084FC' }}
                   >
                     Map to Job ({selectedIds.length})
                   </Button>
@@ -1440,7 +1440,7 @@ export default function AdminTalentPool() {
                         checked={selectedIds.length === filteredCandidates.length && filteredCandidates.length > 0}
                         indeterminate={selectedIds.length > 0 && selectedIds.length < filteredCandidates.length}
                         onChange={handleSelectAll}
-                        sx={{ color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
+                        sx={{ color: '#D1D5DB', '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                       />
                     </TableCell>
                     <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
@@ -1493,7 +1493,7 @@ export default function AdminTalentPool() {
                             size="small"
                             checked={isChecked}
                             onChange={() => handleSelectRow(cand.id)}
-                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
+                            sx={{ color: '#D1D5DB', '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                           />
                         </TableCell>
 
@@ -1702,7 +1702,7 @@ export default function AdminTalentPool() {
                 <Stack spacing={0.6} sx={{ mt: 2, pt: 1.5, borderTop: '1px solid #F3F4F6' }}>
                   <Stack direction="row" spacing={1} alignItems="center">
                     <MailOutlined style={{ color: 'text.secondary', fontSize: 13 }} />
-                    <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 500, fontSize: 12.5 }}>
+                    <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 500, fontSize: 12.5 }}>
                       {selectedCandidate.email}
                     </Typography>
                   </Stack>
@@ -1715,7 +1715,7 @@ export default function AdminTalentPool() {
                   {selectedCandidate.linkedin && (
                     <Stack direction="row" spacing={1} alignItems="center">
                       <LinkedinFilled style={{ color: '#0A66C2', fontSize: 13 }} />
-                      <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 500, fontSize: 12.5 }}>
+                      <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 500, fontSize: 12.5 }}>
                         {selectedCandidate.linkedin}
                       </Typography>
                     </Stack>
@@ -1794,7 +1794,7 @@ export default function AdminTalentPool() {
                       textTransform: 'none',
                       fontWeight: 600,
                       color: 'text.secondary',
-                      '&.Mui-selected': { color: '#530EF0' }
+                      '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                     }
                   }}
                 >
@@ -1862,7 +1862,7 @@ export default function AdminTalentPool() {
                         <Button
                           size="small"
                           onClick={() => setSnackbar({ open: true, message: 'Candidate profile skills are locked for audit integrity', severity: 'info' })}
-                          sx={{ textTransform: 'none', color: '#530EF0', fontWeight: 600, fontSize: 11.5, p: 0 }}
+                          sx={{ textTransform: 'none', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 11.5, p: 0 }}
                         >
                           + Add
                         </Button>
@@ -1875,7 +1875,7 @@ export default function AdminTalentPool() {
                             size="small"
                             sx={{
                               bgcolor: 'rgba(83, 14, 240, 0.06)',
-                              color: '#530EF0',
+                              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                               fontWeight: 500,
                               fontSize: 11.5,
                               height: 24,
@@ -1941,7 +1941,7 @@ export default function AdminTalentPool() {
                         <Stack direction="row" spacing={1.2} alignItems="center" sx={{ cursor: 'pointer' }} onClick={() => setResumeViewerOpen(true)}>
                           <FilePdfOutlined style={{ fontSize: 24, color: '#EF4444' }} />
                           <Box>
-                            <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5, '&:hover': { color: '#530EF0', textDecoration: 'underline' } }}>
+                            <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5, '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), textDecoration: 'underline' } }}>
                               {selectedCandidate.resumeName}
                             </Typography>
                             <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>

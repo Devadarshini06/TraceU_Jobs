@@ -362,10 +362,10 @@ export default function HrDashboard() {
       >
         <Box>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: '#F3EDFF', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>
+            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>
               <DashboardOutlined />
             </Box>
-            <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 12 }}>
+            <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12 }}>
               Dashboard
             </Typography>
           </Stack>
@@ -681,7 +681,7 @@ export default function HrDashboard() {
                 <Typography
                   variant="caption"
                   onClick={() => setShowAddTodo((v) => !v)}
-                  sx={{ color: '#530EF0', fontWeight: 700, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                  sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 700, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
                 >
                   {showAddTodo ? 'Cancel' : '+ Add'}
                 </Typography>
@@ -734,7 +734,7 @@ export default function HrDashboard() {
                     <Checkbox
                       checked={Boolean(todo.checked)}
                       size="small"
-                      sx={{ p: 0, mt: 0.25, color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
+                      sx={{ p: 0, mt: 0.25, color: '#D1D5DB', '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                     />
                     <Box sx={{ flex: 1, minWidth: 0 }}>
                       <Typography
@@ -811,7 +811,7 @@ export default function HrDashboard() {
                           : '/hr/applications'
                   )
                 }
-                sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
               >
                 View all &rarr;
               </Typography>
@@ -1046,7 +1046,7 @@ export default function HrDashboard() {
                 <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Upcoming Interviews
                 </Typography>
-                <Typography variant="caption" onClick={() => navigate('/hr/applications')} sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}>
+                <Typography variant="caption" onClick={() => navigate('/hr/applications')} sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}>
                   View all &rarr;
                 </Typography>
               </Stack>
@@ -1080,7 +1080,7 @@ export default function HrDashboard() {
                         <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                           {item.role}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#530EF0', fontSize: 11, fontWeight: 600 }}>
+                        <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontSize: 11, fontWeight: 600 }}>
                           {item.time}
                         </Typography>
                       </Box>
@@ -1098,7 +1098,7 @@ export default function HrDashboard() {
               </Typography>
               <Grid container spacing={1.5}>
                 {[
-                  { label: 'Create Job', icon: <PlusOutlined />, color: '#530EF0', bg: '#F3EDFF', to: '/hr/jobs' },
+                  { label: 'Create Job', icon: <PlusOutlined />, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bg: '#F3EDFF', to: '/hr/jobs' },
                   { label: 'Create Requisition', icon: <FileTextOutlined />, color: '#10B981', bg: '#ECFDF5', to: '/hr/requisitions' },
                   { label: 'Upload Resume', icon: <UploadOutlined />, color: '#2563EB', bg: '#EFF6FF', to: '/hr/candidates' },
                   { label: 'Create Internship', icon: <ReadOutlined />, color: '#EC4899', bg: '#FDF2F8', to: '/hr/internships' }

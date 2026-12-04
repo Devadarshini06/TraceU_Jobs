@@ -503,8 +503,8 @@ export default function AdminInternships() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 0.8,
-              bgcolor: 'rgba(83, 14, 240, 0.08)',
-              color: '#530EF0',
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'),
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
               px: 1.2,
               py: 0.4,
               borderRadius: '8px',
@@ -593,7 +593,7 @@ export default function AdminInternships() {
             change: '+20%',
             subtitle: 'Currently open positions',
             icon: <ShoppingOutlined style={{ fontSize: 18 }} />,
-            color: '#530EF0',
+            color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
             bg: 'rgba(83, 14, 240, 0.08)'
           },
           {
@@ -727,7 +727,7 @@ export default function AdminInternships() {
                     fontSize: 13.5,
                     color: 'text.secondary',
                     minHeight: 48,
-                    '&.Mui-selected': { color: '#530EF0' }
+                    '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                   }
                 }}
               >
@@ -1215,7 +1215,7 @@ export default function AdminInternships() {
                 <Grid size={{ xs: 7 }}>
                   <Stack spacing={1}>
                     {[
-                      { label: 'Applied', count: overview.applied, color: '#530EF0' },
+                      { label: 'Applied', count: overview.applied, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') },
                       { label: 'Shortlisted', count: overview.shortlisted, color: '#3B82F6' },
                       { label: 'Interview', count: overview.interview, color: '#F59E0B' },
                       { label: 'Selected', count: overview.selected, color: '#10B981' },
@@ -1255,7 +1255,7 @@ export default function AdminInternships() {
                 <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Quick Actions
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
+                <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}>
                   View all →
                 </Typography>
               </Stack>
@@ -1279,8 +1279,8 @@ export default function AdminInternships() {
                         width: 34,
                         height: 34,
                         borderRadius: '8px',
-                        bgcolor: 'rgba(83, 14, 240, 0.08)',
-                        color: '#530EF0',
+                        bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'),
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center'
@@ -1433,7 +1433,7 @@ export default function AdminInternships() {
                 <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Recent Activity
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
+                <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}>
                   View all →
                 </Typography>
               </Stack>

@@ -79,7 +79,7 @@ function MicrosoftLogo() {
 function AmazonLogo() {
   return (
     <svg width="28" height="24" viewBox="0 0 40 24">
-      <text x="4" y="18" fill="#111827" fontSize="20" fontWeight="900" fontFamily="sans-serif">amazon</text>
+      <text x="4" y="18" fill="currentColor" fontSize="20" fontWeight="900" fontFamily="sans-serif">amazon</text>
       <path d="M 6 22 Q 22 28 36 21" stroke="#FF9900" strokeWidth="2.5" fill="none" strokeLinecap="round" />
     </svg>
   );
@@ -460,7 +460,7 @@ export default function CandidateCompanies() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Find Jobs
@@ -476,7 +476,7 @@ export default function CandidateCompanies() {
                 cursor: 'pointer'
               }}
             >
-              <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#530EF0' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 14, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                 Companies
               </Typography>
               <Box
@@ -500,7 +500,7 @@ export default function CandidateCompanies() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Internships
@@ -514,7 +514,7 @@ export default function CandidateCompanies() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Resources
@@ -528,7 +528,7 @@ export default function CandidateCompanies() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Career Tools
@@ -553,7 +553,7 @@ export default function CandidateCompanies() {
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
+              '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 15 }} />
@@ -631,7 +631,7 @@ export default function CandidateCompanies() {
             {/* Left Content */}
             <Box sx={{ flex: 1, maxWidth: { xs: '100%', lg: 780 } }}>
               {/* Category Eyebrow */}
-              <Typography sx={{ fontWeight: 800, fontSize: 12, color: '#530EF0', letterSpacing: '1px', textTransform: 'uppercase', mb: 1 }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 12, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), letterSpacing: '1px', textTransform: 'uppercase', mb: 1 }}>
                 EXPLORE TOP COMPANIES
               </Typography>
 
@@ -651,7 +651,7 @@ export default function CandidateCompanies() {
                 <Box
                   component="span"
                   sx={{
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     backgroundImage: 'linear-gradient(90deg, #530EF0 0%, #7C3AED 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
@@ -747,7 +747,7 @@ export default function CandidateCompanies() {
                       transition: 'all 0.15s ease',
                       '&:hover': {
                         borderColor: '#530EF0',
-                        color: '#530EF0',
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                         bgcolor: 'rgba(139, 92, 246, 0.12)'
                       }
                     }}
@@ -826,7 +826,7 @@ export default function CandidateCompanies() {
                 </Typography>
                 <Typography
                   onClick={handleClearAll}
-                  sx={{ fontSize: 12.5, fontWeight: 700, color: '#530EF0', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                  sx={{ fontSize: 12.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
                 >
                   Clear All
                 </Typography>
@@ -864,7 +864,7 @@ export default function CandidateCompanies() {
                   ].map((ind) => (
                     <Stack key={ind.label} direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={Boolean(selectedIndustries[ind.label])} onChange={(e) => setSelectedIndustries({ ...selectedIndustries, [ind.label]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={Boolean(selectedIndustries[ind.label])} onChange={(e) => setSelectedIndustries({ ...selectedIndustries, [ind.label]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{ind.label}</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -872,7 +872,7 @@ export default function CandidateCompanies() {
                     </Stack>
                   ))}
                 </FormGroup>
-                <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#530EF0', mt: 0.8, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), mt: 0.8, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 0.5 }}>
                   View More
                 </Typography>
               </Box>
@@ -911,7 +911,7 @@ export default function CandidateCompanies() {
                   ].map((loc) => (
                     <Stack key={loc.label} direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={Boolean(selectedLocations[loc.label])} onChange={(e) => setSelectedLocations({ ...selectedLocations, [loc.label]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={Boolean(selectedLocations[loc.label])} onChange={(e) => setSelectedLocations({ ...selectedLocations, [loc.label]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{loc.label}</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -937,7 +937,7 @@ export default function CandidateCompanies() {
                   ].map((type) => (
                     <Stack key={type.label} direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={Boolean(selectedTypes[type.label])} onChange={(e) => setSelectedTypes({ ...selectedTypes, [type.label]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={Boolean(selectedTypes[type.label])} onChange={(e) => setSelectedTypes({ ...selectedTypes, [type.label]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{type.label}</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -1111,7 +1111,7 @@ export default function CandidateCompanies() {
                           sx={{
                             fontSize: 12.5,
                             fontWeight: 700,
-                            color: '#530EF0',
+                            color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                             cursor: 'pointer',
                             '&:hover': { textDecoration: 'underline' }
                           }}
@@ -1136,7 +1136,7 @@ export default function CandidateCompanies() {
                             py: 0.4,
                             '&:hover': {
                               borderColor: '#530EF0',
-                              color: '#530EF0',
+                              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                               bgcolor: 'rgba(139, 92, 246, 0.12)'
                             }
                           }}
@@ -1173,7 +1173,7 @@ export default function CandidateCompanies() {
                   </Typography>
                   <Typography
                     onClick={() => setSnackbar({ open: true, message: 'Showing top rated companies...', severity: 'info' })}
-                    sx={{ fontSize: 12, fontWeight: 700, color: '#530EF0', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                    sx={{ fontSize: 12, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
                   >
                     View All →
                   </Typography>
@@ -1258,7 +1258,7 @@ export default function CandidateCompanies() {
                         cursor: 'pointer',
                         bgcolor: 'background.default',
                         transition: 'all 0.15s ease',
-                        '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
+                        '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
                       }}
                     >
                       <Stack direction="row" spacing={1.2} alignItems="center">
@@ -1296,7 +1296,7 @@ export default function CandidateCompanies() {
                       height: 42,
                       borderRadius: '50%',
                       bgcolor: '#EDE9FE',
-                      color: '#530EF0',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',

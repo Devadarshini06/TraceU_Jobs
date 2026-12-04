@@ -358,8 +358,8 @@ export default function HrSettings() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 0.8,
-              bgcolor: 'rgba(83, 14, 240, 0.08)',
-              color: '#530EF0',
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'),
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
               px: 1.2,
               py: 0.4,
               borderRadius: '8px',
@@ -452,7 +452,7 @@ export default function HrSettings() {
               minHeight: 44,
               px: 2,
               color: 'text.secondary',
-              '&.Mui-selected': { color: '#530EF0' }
+              '&.Mui-selected': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
             },
             '& .MuiTabs-indicator': {
               backgroundColor: '#530EF0',
@@ -1057,7 +1057,7 @@ export default function HrSettings() {
                       textTransform: 'none',
                       fontWeight: 600,
                       borderRadius: '8px',
-                      color: '#530EF0',
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       borderColor: '#E0E7FF'
                     }}
                   >
@@ -1371,7 +1371,7 @@ export default function HrSettings() {
                     <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                       {r.role}
                     </Typography>
-                    <Chip label={r.badge} size="small" sx={{ bgcolor: '#F3EBFF', color: '#530EF0', fontWeight: 600, fontSize: 12 }} />
+                    <Chip label={r.badge} size="small" sx={{ bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EBFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12 }} />
                   </Stack>
                   <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5, minHeight: 40 }}>
                     {r.desc}
@@ -1439,7 +1439,7 @@ export default function HrSettings() {
                     }
                   }}
                   sx={{
-                    '& .MuiSwitch-switchBase.Mui-checked': { color: '#530EF0' },
+                    '& .MuiSwitch-switchBase.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') },
                     '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: '#530EF0' }
                   }}
                 />

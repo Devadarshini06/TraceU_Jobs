@@ -102,6 +102,18 @@ export default function ThemeCustomization({ children }) {
               'html[data-theme="dark"] .MuiFormLabel-root': {
                 color: '#e4e4e7'
               },
+              'html[data-theme="dark"] .MuiIconButton-colorDefault, html[data-theme="dark"] .MuiIconButton-colorInherit': {
+                color: '#e4e4e7'
+              },
+              'html[data-theme="dark"] .MuiTablePagination-root, html[data-theme="dark"] .MuiTablePagination-selectIcon': {
+                color: '#e4e4e7'
+              },
+              'html[data-theme="dark"] .MuiListItemIcon-root': {
+                color: '#e4e4e7'
+              },
+              'html[data-theme="dark"] .anticon[style*="83, 14, 240"], html[data-theme="dark"] .anticon[style*="105, 41, 226"], html[data-theme="dark"] span[style*="83, 14, 240"], html[data-theme="dark"] span[style*="105, 41, 226"]': {
+                color: '#C4B5FD !important'
+              },
               'html[data-theme="dark"] svg line[stroke="#e5e7eb"], html[data-theme="dark"] svg line[stroke="#E5E7EB"], html[data-theme="dark"] svg line[stroke="#F3F4F6"]': {
                 stroke: '#27272a !important'
               },

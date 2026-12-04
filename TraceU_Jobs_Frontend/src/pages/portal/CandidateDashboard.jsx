@@ -516,7 +516,7 @@ export default function CandidateDashboard() {
                 cursor: 'pointer'
               }}
             >
-              <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#530EF0' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 14, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                 Find Jobs
               </Typography>
               <Box
@@ -540,7 +540,7 @@ export default function CandidateDashboard() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Companies
@@ -554,7 +554,7 @@ export default function CandidateDashboard() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Internships
@@ -568,7 +568,7 @@ export default function CandidateDashboard() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Resources
@@ -582,7 +582,7 @@ export default function CandidateDashboard() {
                 color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
-                '&:hover': { color: '#530EF0' }
+                '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }
               }}
             >
               Career Tools
@@ -607,7 +607,7 @@ export default function CandidateDashboard() {
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
+              '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 15 }} />
@@ -700,7 +700,7 @@ export default function CandidateDashboard() {
                 <Box
                   component="span"
                   sx={{
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     backgroundImage: 'linear-gradient(90deg, #530EF0 0%, #7C3AED 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
@@ -858,7 +858,7 @@ export default function CandidateDashboard() {
                       transition: 'all 0.15s ease',
                       '&:hover': {
                         borderColor: '#530EF0',
-                        color: '#530EF0',
+                        color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                         bgcolor: 'rgba(139, 92, 246, 0.12)'
                       }
                     }}
@@ -941,7 +941,7 @@ export default function CandidateDashboard() {
                   sx={{
                     fontSize: 12.5,
                     fontWeight: 700,
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     cursor: 'pointer',
                     '&:hover': { textDecoration: 'underline' }
                   }}
@@ -968,14 +968,14 @@ export default function CandidateDashboard() {
                   <FormGroup>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={workModes.all} onChange={(e) => setWorkModes({ ...workModes, all: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={workModes.all} onChange={(e) => setWorkModes({ ...workModes, all: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>All</Typography>}
                         sx={{ m: 0 }}
                       />
                     </Stack>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={workModes.onsite} onChange={(e) => setWorkModes({ ...workModes, all: false, onsite: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={workModes.onsite} onChange={(e) => setWorkModes({ ...workModes, all: false, onsite: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>On-site</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -983,7 +983,7 @@ export default function CandidateDashboard() {
                     </Stack>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={workModes.remote} onChange={(e) => setWorkModes({ ...workModes, all: false, remote: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={workModes.remote} onChange={(e) => setWorkModes({ ...workModes, all: false, remote: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Remote</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -991,7 +991,7 @@ export default function CandidateDashboard() {
                     </Stack>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={workModes.hybrid} onChange={(e) => setWorkModes({ ...workModes, all: false, hybrid: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={workModes.hybrid} onChange={(e) => setWorkModes({ ...workModes, all: false, hybrid: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Hybrid</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -1021,7 +1021,7 @@ export default function CandidateDashboard() {
                   <FormGroup>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={expLevels.any} onChange={(e) => setExpLevels({ ...expLevels, any: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={expLevels.any} onChange={(e) => setExpLevels({ ...expLevels, any: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Any Experience</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -1035,7 +1035,7 @@ export default function CandidateDashboard() {
                     ].map((item) => (
                       <Stack key={item.key} direction="row" justifyContent="space-between" alignItems="center">
                         <FormControlLabel
-                          control={<Checkbox size="small" checked={expLevels[item.key]} onChange={(e) => setExpLevels({ ...expLevels, any: false, [item.key]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                          control={<Checkbox size="small" checked={expLevels[item.key]} onChange={(e) => setExpLevels({ ...expLevels, any: false, [item.key]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                           label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{item.label}</Typography>}
                           sx={{ m: 0 }}
                         />
@@ -1066,7 +1066,7 @@ export default function CandidateDashboard() {
                   <FormGroup>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={salaryBands.any} onChange={(e) => setSalaryBands({ ...salaryBands, any: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={salaryBands.any} onChange={(e) => setSalaryBands({ ...salaryBands, any: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Any Salary</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -1081,7 +1081,7 @@ export default function CandidateDashboard() {
                     ].map((item) => (
                       <Stack key={item.key} direction="row" justifyContent="space-between" alignItems="center">
                         <FormControlLabel
-                          control={<Checkbox size="small" checked={salaryBands[item.key]} onChange={(e) => setSalaryBands({ ...salaryBands, any: false, [item.key]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                          control={<Checkbox size="small" checked={salaryBands[item.key]} onChange={(e) => setSalaryBands({ ...salaryBands, any: false, [item.key]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                           label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{item.label}</Typography>}
                           sx={{ m: 0 }}
                         />
@@ -1112,7 +1112,7 @@ export default function CandidateDashboard() {
                   <FormGroup>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={jobTypes.fullTime} onChange={(e) => setJobTypes({ ...jobTypes, fullTime: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={jobTypes.fullTime} onChange={(e) => setJobTypes({ ...jobTypes, fullTime: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Full Time</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -1120,7 +1120,7 @@ export default function CandidateDashboard() {
                     </Stack>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
-                        control={<Checkbox size="small" checked={jobTypes.partTime} onChange={(e) => setJobTypes({ ...jobTypes, partTime: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
+                        control={<Checkbox size="small" checked={jobTypes.partTime} onChange={(e) => setJobTypes({ ...jobTypes, partTime: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }} />}
                         label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Part Time</Typography>}
                         sx={{ m: 0 }}
                       />
@@ -1223,8 +1223,8 @@ export default function CandidateDashboard() {
                                 label="Featured"
                                 size="small"
                                 sx={{
-                                  bgcolor: 'rgba(83, 14, 240, 0.08)',
-                                  color: '#530EF0',
+                                  bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(83, 14, 240, 0.08)'),
+                                  color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                                   fontWeight: 700,
                                   fontSize: 10.5,
                                   height: 20,
@@ -1246,7 +1246,7 @@ export default function CandidateDashboard() {
                             <IconButton
                               size="small"
                               onClick={() => toggleBookmark(job.id)}
-                              sx={{ color: isBookmarked ? '#530EF0' : '#9CA3AF', '&:hover': { color: '#530EF0' } }}
+                              sx={{ color: isBookmarked ? '#530EF0' : '#9CA3AF', '&:hover': { color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') } }}
                             >
                               <BookmarkOutlined style={{ fontSize: 16 }} />
                             </IconButton>
@@ -1329,7 +1329,7 @@ export default function CandidateDashboard() {
                             onClick={() => handleOpenApply(job)}
                             sx={{
                               borderColor: '#530EF0',
-                              color: '#530EF0', fontWeight: 600, fontSize: 12,
+                              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12,
                               textTransform: 'none',
                               borderRadius: '8px',
                               px: 2.8,
@@ -1401,7 +1401,7 @@ export default function CandidateDashboard() {
                   onClick={() => setAlertModalOpen(true)}
                   sx={{
                     borderColor: '#530EF0',
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     fontWeight: 700,
                     fontSize: 12.5,
                     textTransform: 'none',
@@ -1431,8 +1431,8 @@ export default function CandidateDashboard() {
                       width: 40,
                       height: 40,
                       borderRadius: '50%',
-                      bgcolor: '#F3EDFF',
-                      color: '#530EF0',
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'),
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1455,7 +1455,7 @@ export default function CandidateDashboard() {
                   onClick={() => setUploadModalOpen(true)}
                   sx={{
                     borderColor: '#530EF0',
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     fontWeight: 700,
                     fontSize: 12.5,
                     textTransform: 'none',
@@ -1505,8 +1505,8 @@ export default function CandidateDashboard() {
                     label="Popular"
                     size="small"
                     sx={{
-                      bgcolor: '#F3EDFF',
-                      color: '#530EF0',
+                      bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'),
+                      color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                       fontWeight: 700,
                       fontSize: 10.5,
                       height: 20,
@@ -1544,7 +1544,7 @@ export default function CandidateDashboard() {
                   onClick={() => setProModalOpen(true)}
                   sx={{
                     borderColor: '#530EF0',
-                    color: '#530EF0',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
                     fontWeight: 700,
                     fontSize: 12.5,
                     textTransform: 'none',
@@ -1574,7 +1574,7 @@ export default function CandidateDashboard() {
                   </Typography>
                   <Typography
                     onClick={() => navigate('/candidate/companies')}
-                    sx={{ fontSize: 12, fontWeight: 700, color: '#530EF0', cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                    sx={{ fontSize: 12, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
                   >
                     View All →
                   </Typography>
@@ -1738,8 +1738,8 @@ export default function CandidateDashboard() {
             <Typography sx={{ fontSize: 13, color: 'text.secondary', mb: 1 }}>
               Get 3x more recruiter profile views and direct interview invitations.
             </Typography>
-            <Box sx={{ p: 2, borderRadius: '12px', bgcolor: '#F3EDFF', textAlign: 'center' }}>
-              <Typography sx={{ fontWeight: 900, fontSize: 26, color: '#530EF0' }}>
+            <Box sx={{ p: 2, borderRadius: '12px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), textAlign: 'center' }}>
+              <Typography sx={{ fontWeight: 900, fontSize: 26, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                 ₹499 <span style={{ fontSize: 13, fontWeight: 500, color: 'text.secondary' }}>/ month</span>
               </Typography>
               <Typography sx={{ fontSize: 11.5, color: '#7C3AED', mt: 0.25 }}>7 days risk-free trial</Typography>

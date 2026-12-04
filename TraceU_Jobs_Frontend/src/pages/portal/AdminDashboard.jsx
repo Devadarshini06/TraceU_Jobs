@@ -124,7 +124,7 @@ export default function AdminDashboard() {
   };
 
   const stageStyleMap = {
-    applied: { label: 'Applied', color: '#6929e2', bg: '#f3edff' },
+    applied: { label: 'Applied', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), bg: '#f3edff' },
     screening: { label: 'Screening', color: '#38bdf8', bg: '#f0f9ff' },
     shortlisted: { label: 'Shortlisted', color: '#0d9488', bg: '#f0fdfa' },
     interview: { label: 'Interview', color: '#d97706', bg: '#fffbeb' },
@@ -188,7 +188,7 @@ export default function AdminDashboard() {
   // Pipeline stages (from backend)
   const pipelineStages = (dashboardData?.pipeline_stages || []).map((s) => {
     const key = String(s.stage || '').toLowerCase();
-    const meta = stageStyleMap[key] || { label: s.stage, color: '#6929e2', bg: '#f3edff' };
+    const meta = stageStyleMap[key] || { label: s.stage, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), bg: '#f3edff' };
     return {
       label: meta.label,
       count: s.count ?? 0,
@@ -200,7 +200,7 @@ export default function AdminDashboard() {
   // Recent applications (from backend)
   const recentApplications = (dashboardData?.recent_applications || []).map((a, idx) => {
     const key = String(a.stage || '').toLowerCase();
-    const meta = stageStyleMap[key] || { label: a.stage || 'Applied', color: '#6929e2', bg: '#f3edff' };
+    const meta = stageStyleMap[key] || { label: a.stage || 'Applied', color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), bg: '#f3edff' };
     return {
       id: a.id || idx,
       name: a.candidate_name || 'Unknown Candidate',
@@ -283,10 +283,10 @@ export default function AdminDashboard() {
       >
         <Box>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: '#F3EDFF', color: '#530EF0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>
+            <Box sx={{ width: 22, height: 22, borderRadius: '6px', bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#F3EDFF'), color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>
               <DashboardOutlined />
             </Box>
-            <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 12 }}>
+            <Typography variant="caption" sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, fontSize: 12 }}>
               Admin Dashboard
             </Typography>
           </Stack>
@@ -688,7 +688,7 @@ export default function AdminDashboard() {
                 </Typography>
                 <Typography
                   onClick={() => navigate('/admin/analytics')}
-                  sx={{ fontSize: 12, fontWeight: 700, color: '#6929e2', cursor: 'pointer' }}
+                  sx={{ fontSize: 12, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), cursor: 'pointer' }}
                 >
                   Analytics →
                 </Typography>
@@ -699,7 +699,7 @@ export default function AdminDashboard() {
                   {
                     title: 'Create Job',
                     desc: 'Post a new job vacancy',
-                    color: '#6929e2',
+                    color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
                     bg: '#f3edff',
                     icon: <PlusOutlined />,
                     path: '/admin/jobs'
@@ -798,7 +798,7 @@ export default function AdminDashboard() {
               <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: 'text.primary' }}>
                 Recent Applications
               </Typography>
-              <Typography onClick={() => navigate('/admin/applications')} sx={{ fontSize: 11.5, fontWeight: 700, color: '#6929e2', cursor: 'pointer' }}>
+              <Typography onClick={() => navigate('/admin/applications')} sx={{ fontSize: 11.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), cursor: 'pointer' }}>
                 View all →
               </Typography>
             </Stack>
@@ -875,7 +875,7 @@ export default function AdminDashboard() {
               <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: 'text.primary' }}>
                 Upcoming Interviews
               </Typography>
-              <Typography onClick={() => navigate('/admin/applications')} sx={{ fontSize: 11.5, fontWeight: 700, color: '#6929e2', cursor: 'pointer' }}>
+              <Typography onClick={() => navigate('/admin/applications')} sx={{ fontSize: 11.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), cursor: 'pointer' }}>
                 View all →
               </Typography>
             </Stack>
@@ -938,7 +938,7 @@ export default function AdminDashboard() {
               <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: 'text.primary' }}>
                 Top Jobs by Applications
               </Typography>
-              <Typography onClick={() => navigate('/admin/jobs')} sx={{ fontSize: 11.5, fontWeight: 700, color: '#6929e2', cursor: 'pointer' }}>
+              <Typography onClick={() => navigate('/admin/jobs')} sx={{ fontSize: 11.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), cursor: 'pointer' }}>
                 View all →
               </Typography>
             </Stack>
@@ -999,7 +999,7 @@ export default function AdminDashboard() {
               <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: 'text.primary' }}>
                 Recent Activity
               </Typography>
-              <Typography onClick={() => navigate('/admin/settings?tab=audit')} sx={{ fontSize: 11.5, fontWeight: 700, color: '#6929e2', cursor: 'pointer' }}>
+              <Typography onClick={() => navigate('/admin/settings?tab=audit')} sx={{ fontSize: 11.5, fontWeight: 700, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'), cursor: 'pointer' }}>
                 View all →
               </Typography>
             </Stack>
@@ -1059,8 +1059,8 @@ export default function AdminDashboard() {
               width: 32,
               height: 32,
               borderRadius: '8px',
-              bgcolor: '#f3edff',
-              color: '#6929e2',
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f3edff'),
+              color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
