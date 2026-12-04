@@ -212,7 +212,7 @@ export default function Candidate() {
   };
 
   return (
-    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
+    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
       {/* ========================================================================= */}
       {/* 1. TOP NAVBAR HEADER                                                      */}
       {/* ========================================================================= */}
@@ -222,8 +222,8 @@ export default function Candidate() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, md: 5 },
           height: 70,
           display: 'flex',
@@ -257,7 +257,7 @@ export default function Candidate() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -271,7 +271,7 @@ export default function Candidate() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -285,7 +285,7 @@ export default function Candidate() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -299,7 +299,7 @@ export default function Candidate() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -313,7 +313,7 @@ export default function Candidate() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -337,11 +337,11 @@ export default function Candidate() {
             onClick={() => navigate('/candidate/saved')}
             sx={{
               cursor: 'pointer',
-              color: '#4B5563',
+              color: 'text.secondary',
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' }
+              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 14 }} />
@@ -361,16 +361,16 @@ export default function Candidate() {
               p: 0.5,
               pr: 1.25,
               borderRadius: '24px',
-              border: '1px solid #E5E7EB',
+              border: '1px solid', borderColor: 'divider',
               transition: 'all 0.15s ease',
-              '&:hover': { borderColor: '#530EF0', bgcolor: '#F9FAFB' }
+              '&:hover': { borderColor: '#530EF0', bgcolor: 'background.default' }
             }}
           >
             <Avatar src={avatarCandidate} sx={{ width: 32, height: 32 }} />
-            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: '#111827', display: { xs: 'none', sm: 'block' } }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: 'text.primary', display: { xs: 'none', sm: 'block' } }}>
               {getGreeting()}, Candidate
             </Typography>
-            <DownOutlined style={{ fontSize: 10, color: '#6B7280' }} />
+            <DownOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
           </Stack>
 
           {/* Profile Menu */}
@@ -387,9 +387,9 @@ export default function Candidate() {
               }
             }}
           >
-            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid #F1F5F9' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>Candidate</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>candidate@gmail.com</Typography>
+            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>Candidate</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>candidate@gmail.com</Typography>
             </Box>
             <MenuItem onClick={() => { setProfileAnchor(null); setPreviewProfileOpen(true); }} sx={{ fontSize: 13, py: 1 }}>
               <UserOutlined style={{ marginRight: 10, color: '#530EF0' }} /> View Public Profile
@@ -425,19 +425,19 @@ export default function Candidate() {
               sx={{
                 p: 2,
                 borderRadius: '16px',
-                border: '1px solid #F1F5F9',
-                bgcolor: '#FFFFFF',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: 'background.paper',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
               }}
             >
               {/* User Mini Profile Header */}
-              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2, pb: 2, borderBottom: '1px solid #F1F5F9' }}>
+              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2, pb: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
                 <Avatar src={avatarCandidate} sx={{ width: 44, height: 44 }} />
                 <Box sx={{ minWidth: 0 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14, color: 'text.primary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {personalInfo.name}
                   </Typography>
-                  <Typography sx={{ fontSize: 11.5, color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <Typography sx={{ fontSize: 11.5, color: 'text.secondary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {personalInfo.role}
                   </Typography>
                   <Typography
@@ -483,11 +483,11 @@ export default function Candidate() {
                         borderRadius: '10px',
                         cursor: 'pointer',
                         bgcolor: isActive ? '#F3EDFF' : 'transparent',
-                        color: isActive ? '#530EF0' : '#4B5563',
+                        color: isActive ? '#A78BFA' : 'text.primary',
                         position: 'relative',
                         transition: 'all 0.15s ease',
                         '&:hover': {
-                          bgcolor: '#F8F9FE',
+                          bgcolor: 'background.default',
                           color: '#530EF0'
                         }
                       }}
@@ -546,9 +546,9 @@ export default function Candidate() {
             {/* Header with 3D Card Graphic & Callout */}
             <Box
               sx={{
-                bgcolor: '#FFFFFF',
+                bgcolor: 'background.paper',
                 borderRadius: '18px',
-                border: '1px solid #F1F5F9',
+                border: '1px solid', borderColor: 'divider',
                 p: { xs: 2.5, md: 3.5 },
                 mb: 3,
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
@@ -558,10 +558,10 @@ export default function Candidate() {
             >
               <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="center" spacing={3}>
                 <Box sx={{ flex: 1 }}>
-                  <Typography variant="h1" sx={{ fontSize: { xs: 26, sm: 30 }, fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h1" sx={{ fontSize: { xs: 26, sm: 30 }, fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                     My Profile
                   </Typography>
-                  <Typography sx={{ fontSize: 13.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 13.5, color: 'text.secondary' }}>
                     Keep your profile updated to get better job recommendations
                   </Typography>
                 </Box>
@@ -573,7 +573,7 @@ export default function Candidate() {
                     sx={{
                       width: 140,
                       height: 80,
-                      bgcolor: '#FFFFFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '10px',
                       border: '1.5px solid #E9D5FF',
                       boxShadow: '0 8px 24px rgba(83, 14, 240, 0.12)',
@@ -619,8 +619,8 @@ export default function Candidate() {
               sx={{
                 p: { xs: 2.5, md: 3.5 },
                 borderRadius: '18px',
-                border: '1px solid #F1F5F9',
-                bgcolor: '#FFFFFF',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: 'background.paper',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
                 mb: 3
               }}
@@ -652,7 +652,7 @@ export default function Candidate() {
                   {/* Bio & Details */}
                   <Box>
                     <Stack direction="row" alignItems="center" spacing={1}>
-                      <Typography sx={{ fontWeight: 800, fontSize: 20, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 800, fontSize: 20, color: 'text.primary' }}>
                         {personalInfo.name}
                       </Typography>
                       <IconButton size="small" onClick={() => setEditPersonalOpen(true)} sx={{ color: '#530EF0' }}>
@@ -669,7 +669,7 @@ export default function Candidate() {
                       </IconButton>
                     </Stack>
 
-                    <Stack direction="row" alignItems="center" spacing={2} flexWrap="wrap" useFlexGap sx={{ mt: 1, color: '#6B7280', fontSize: 12.5 }}>
+                    <Stack direction="row" alignItems="center" spacing={2} flexWrap="wrap" useFlexGap sx={{ mt: 1, color: 'text.secondary', fontSize: 12.5 }}>
                       <Stack direction="row" alignItems="center" spacing={0.5}>
                         <EnvironmentOutlined style={{ fontSize: 12 }} />
                         <Typography sx={{ fontSize: 'inherit' }}>{personalInfo.location}</Typography>
@@ -684,7 +684,7 @@ export default function Candidate() {
                       </Stack>
                     </Stack>
 
-                    <Typography sx={{ fontSize: 12.5, color: '#4B5563', mt: 1, maxWidth: 640 }}>
+                    <Typography sx={{ fontSize: 12.5, color: 'text.secondary', mt: 1, maxWidth: 640 }}>
                       {personalInfo.bio}
                     </Typography>
                   </Box>
@@ -716,7 +716,7 @@ export default function Candidate() {
             </Card>
 
             {/* Profile Navigation Tabs */}
-            <Box sx={{ borderBottom: '1px solid #E5E7EB', mb: 3 }}>
+            <Box sx={{ borderBottom: '1px solid', borderColor: 'divider', mb: 3 }}>
               <Stack direction="row" spacing={3} sx={{ overflowX: 'auto', pb: 0.5 }}>
                 {[
                   { id: 'personal', label: 'Personal Information', icon: '👤' },
@@ -739,7 +739,7 @@ export default function Candidate() {
                         transition: 'all 0.15s ease'
                       }}
                     >
-                      <Typography sx={{ fontWeight: isActive ? 700 : 500, fontSize: 13.5, color: isActive ? '#530EF0' : '#4B5563', whiteSpace: 'nowrap' }}>
+                      <Typography sx={{ fontWeight: isActive ? 700 : 500, fontSize: 13.5, color: isActive ? '#A78BFA' : 'text.primary', whiteSpace: 'nowrap' }}>
                         {tab.icon} {tab.label}
                       </Typography>
                     </Box>
@@ -762,15 +762,15 @@ export default function Candidate() {
                         flex: 1,
                         p: 2.5,
                         borderRadius: '16px',
-                        border: '1px solid #F1F5F9',
-                        bgcolor: '#FFFFFF',
+                        border: '1px solid', borderColor: 'divider',
+                        bgcolor: 'background.paper',
                         boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                       }}
                     >
                       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
                         <Stack direction="row" alignItems="center" spacing={1}>
                           <UserOutlined style={{ color: '#530EF0', fontSize: 15 }} />
-                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                             Personal Information
                           </Typography>
                         </Stack>
@@ -795,7 +795,7 @@ export default function Candidate() {
                           { label: 'LinkedIn Profile', val: personalInfo.linkedin, isLink: true }
                         ].map((row) => (
                           <Box key={row.label} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <Typography sx={{ fontSize: 12.5, color: '#6B7280', width: '40%' }}>{row.label}</Typography>
+                            <Typography sx={{ fontSize: 12.5, color: 'text.secondary', width: '40%' }}>{row.label}</Typography>
                             <Box sx={{ width: '60%', textAlign: 'right', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 0.5 }}>
                               {row.isLink ? (
                                 <Typography
@@ -807,9 +807,9 @@ export default function Candidate() {
                                   {row.val}
                                 </Typography>
                               ) : (
-                                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#111827' }}>{row.val}</Typography>
+                                <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>{row.val}</Typography>
                               )}
-                              <EditOutlined style={{ fontSize: 10, color: '#9CA3AF' }} />
+                              <EditOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
                             </Box>
                           </Box>
                         ))}
@@ -823,8 +823,8 @@ export default function Candidate() {
                         flex: 1,
                         p: 2.5,
                         borderRadius: '16px',
-                        border: '1px solid #F1F5F9',
-                        bgcolor: '#FFFFFF',
+                        border: '1px solid', borderColor: 'divider',
+                        bgcolor: 'background.paper',
                         boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
                         display: 'flex',
                         flexDirection: 'column'
@@ -833,7 +833,7 @@ export default function Candidate() {
                       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
                         <Stack direction="row" alignItems="center" spacing={1}>
                           <FileTextOutlined style={{ color: '#530EF0', fontSize: 15 }} />
-                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                             About Me
                           </Typography>
                         </Stack>
@@ -847,7 +847,7 @@ export default function Candidate() {
                         </Button>
                       </Stack>
 
-                      <Typography sx={{ fontSize: 13, color: '#4B5563', lineHeight: 1.7, flex: 1 }}>
+                      <Typography sx={{ fontSize: 13, color: 'text.secondary', lineHeight: 1.7, flex: 1 }}>
                         {aboutMe}
                       </Typography>
                     </Card>
@@ -862,15 +862,15 @@ export default function Candidate() {
                         flex: 1,
                         p: 2.5,
                         borderRadius: '16px',
-                        border: '1px solid #F1F5F9',
-                        bgcolor: '#FFFFFF',
+                        border: '1px solid', borderColor: 'divider',
+                        bgcolor: 'background.paper',
                         boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                       }}
                     >
                       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
                         <Stack direction="row" alignItems="center" spacing={1}>
                           <FileTextOutlined style={{ color: '#530EF0', fontSize: 15 }} />
-                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                             Resume
                           </Typography>
                         </Stack>
@@ -888,8 +888,8 @@ export default function Candidate() {
                         sx={{
                           p: 2,
                           borderRadius: '12px',
-                          border: '1px solid #E2E8F0',
-                          bgcolor: '#F8F9FE',
+                          border: '1px solid', borderColor: 'divider',
+                          bgcolor: 'background.default',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between'
@@ -900,10 +900,10 @@ export default function Candidate() {
                             PDF
                           </Box>
                           <Box>
-                            <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                            <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                               Candidate_Resume.pdf
                             </Typography>
-                            <Typography sx={{ fontSize: 11, color: '#6B7280' }}>
+                            <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                               Uploaded on 10 Oct 2026 • 1.2 MB
                             </Typography>
                           </Box>
@@ -921,15 +921,15 @@ export default function Candidate() {
                         flex: 1,
                         p: 2.5,
                         borderRadius: '16px',
-                        border: '1px solid #F1F5F9',
-                        bgcolor: '#FFFFFF',
+                        border: '1px solid', borderColor: 'divider',
+                        bgcolor: 'background.paper',
                         boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                       }}
                     >
                       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
                         <Stack direction="row" alignItems="center" spacing={1}>
                           <SettingOutlined style={{ color: '#530EF0', fontSize: 15 }} />
-                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                             Skills
                           </Typography>
                         </Stack>
@@ -971,15 +971,15 @@ export default function Candidate() {
                         flex: 1,
                         p: 2.5,
                         borderRadius: '16px',
-                        border: '1px solid #F1F5F9',
-                        bgcolor: '#FFFFFF',
+                        border: '1px solid', borderColor: 'divider',
+                        bgcolor: 'background.paper',
                         boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                       }}
                     >
                       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
                         <Stack direction="row" alignItems="center" spacing={1}>
                           <ShopOutlined style={{ color: '#530EF0', fontSize: 15 }} />
-                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                             Career Preferences
                           </Typography>
                         </Stack>
@@ -1002,8 +1002,8 @@ export default function Candidate() {
                           { label: 'Work Mode', val: careerPref.workMode }
                         ].map((row) => (
                           <Box key={row.label} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>{row.label}</Typography>
-                            <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#111827' }}>{row.val}</Typography>
+                            <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{row.label}</Typography>
+                            <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>{row.val}</Typography>
                           </Box>
                         ))}
                       </Stack>
@@ -1016,15 +1016,15 @@ export default function Candidate() {
                         flex: 1,
                         p: 2.5,
                         borderRadius: '16px',
-                        border: '1px solid #F1F5F9',
-                        bgcolor: '#FFFFFF',
+                        border: '1px solid', borderColor: 'divider',
+                        bgcolor: 'background.paper',
                         boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                       }}
                     >
                       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
                         <Stack direction="row" alignItems="center" spacing={1}>
                           <GlobalOutlined style={{ color: '#530EF0', fontSize: 15 }} />
-                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                             Social Links
                           </Typography>
                         </Stack>
@@ -1041,14 +1041,14 @@ export default function Candidate() {
                       <Stack spacing={1.25}>
                         {[
                           { icon: <LinkedinFilled style={{ color: '#0A66C2' }} />, label: 'LinkedIn', url: socialLinks.linkedin },
-                          { icon: <GithubOutlined style={{ color: '#111827' }} />, label: 'GitHub', url: socialLinks.github },
+                          { icon: <GithubOutlined style={{ color: 'text.primary' }} />, label: 'GitHub', url: socialLinks.github },
                           { icon: <GlobalOutlined style={{ color: '#10B981' }} />, label: 'Portfolio', url: socialLinks.portfolio },
                           { icon: <TwitterOutlined style={{ color: '#1DA1F2' }} />, label: 'Twitter (X)', url: socialLinks.twitter }
                         ].map((item) => (
                           <Box key={item.label} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                             <Stack direction="row" spacing={1} alignItems="center">
                               {item.icon}
-                              <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>{item.label}</Typography>
+                              <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{item.label}</Typography>
                             </Stack>
                             <Typography
                               component="a"
@@ -1075,13 +1075,13 @@ export default function Candidate() {
                     sx={{
                       p: 3,
                       borderRadius: '16px',
-                      border: '1px solid #F1F5F9',
-                      bgcolor: '#FFFFFF',
+                      border: '1px solid', borderColor: 'divider',
+                      bgcolor: 'background.paper',
                       boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                     }}
                   >
                     <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                      <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>
                         Profile Completion
                       </Typography>
                       <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#10B981' }}>
@@ -1095,7 +1095,7 @@ export default function Candidate() {
                       sx={{
                         height: 8,
                         borderRadius: 4,
-                        bgcolor: '#E5E7EB',
+                        bgcolor: 'divider',
                         mb: 2.5,
                         '& .MuiLinearProgress-bar': { bgcolor: '#10B981' }
                       }}
@@ -1118,7 +1118,7 @@ export default function Candidate() {
                             ) : (
                               <Box sx={{ width: 14, height: 14, borderRadius: '50%', border: '1.5px solid #CBD5E1' }} />
                             )}
-                            <Typography sx={{ fontSize: 12.5, color: item.completed ? '#374151' : '#6B7280' }}>
+                            <Typography sx={{ fontSize: 12.5, color: item.completed ? 'text.primary' : 'text.secondary' }}>
                               {item.label}
                             </Typography>
                           </Stack>
@@ -1151,11 +1151,11 @@ export default function Candidate() {
                       <Box>
                         <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 0.5 }}>
                           <CrownOutlined style={{ fontSize: 16, color: '#7C3AED' }} />
-                          <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>
                             Get More Opportunities
                           </Typography>
                         </Stack>
-                        <Typography sx={{ fontSize: 12, color: '#6B7280', lineHeight: 1.45 }}>
+                        <Typography sx={{ fontSize: 12, color: 'text.secondary', lineHeight: 1.45 }}>
                           Upgrade to TraceU Pro for priority access, AI insights and premium job recommendations.
                         </Typography>
                       </Box>
@@ -1188,15 +1188,15 @@ export default function Candidate() {
                     sx={{
                       p: 3,
                       borderRadius: '16px',
-                      border: '1px solid #F1F5F9',
-                      bgcolor: '#FFFFFF',
+                      border: '1px solid', borderColor: 'divider',
+                      bgcolor: 'background.paper',
                       boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                     }}
                   >
                     <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
                       <Stack direction="row" spacing={1} alignItems="center">
                         <EyeOutlined style={{ color: '#530EF0', fontSize: 15 }} />
-                        <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                        <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                           Your Profile Visibility
                         </Typography>
                       </Stack>
@@ -1210,7 +1210,7 @@ export default function Candidate() {
                     </Stack>
 
                     <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                      <Typography sx={{ fontSize: 12, color: '#6B7280' }}>
+                      <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                         Your profile is currently visible to employers.
                       </Typography>
                       <Switch
@@ -1235,7 +1235,7 @@ export default function Candidate() {
                           sx={{ color: '#CBD5E1', '&.Mui-checked': { color: '#530EF0' } }}
                         />
                       }
-                      label={<Typography sx={{ fontSize: 12, color: '#374151', fontWeight: 500 }}>Allow recruiters to contact me</Typography>}
+                      label={<Typography sx={{ fontSize: 12, color: 'text.primary', fontWeight: 500 }}>Allow recruiters to contact me</Typography>}
                     />
                   </Card>
 
@@ -1245,12 +1245,12 @@ export default function Candidate() {
                     sx={{
                       p: 3,
                       borderRadius: '16px',
-                      border: '1px solid #F1F5F9',
-                      bgcolor: '#FFFFFF',
+                      border: '1px solid', borderColor: 'divider',
+                      bgcolor: 'background.paper',
                       boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                     }}
                   >
-                    <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827', mb: 1.5 }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary', mb: 1.5 }}>
                       🔗 Profile URL
                     </Typography>
 
@@ -1261,7 +1261,7 @@ export default function Candidate() {
                         InputProps={{ readOnly: true }}
                         fullWidth
                         sx={{
-                          '& input': { fontSize: 11.5, color: '#4B5563', bgcolor: '#F8F9FE', borderRadius: '6px' }
+                          '& input': { fontSize: 11.5, color: 'text.secondary', bgcolor: 'background.default', borderRadius: '6px' }
                         }}
                       />
                       <Button
@@ -1270,8 +1270,8 @@ export default function Candidate() {
                         startIcon={<CopyOutlined style={{ fontSize: 11 }} />}
                         onClick={handleCopyUrl}
                         sx={{
-                          borderColor: '#E5E7EB',
-                          color: '#374151',
+                          borderColor: 'divider',
+                          color: 'text.primary',
                           fontWeight: 700,
                           fontSize: 12,
                           textTransform: 'none',
@@ -1283,7 +1283,7 @@ export default function Candidate() {
                       </Button>
                     </Stack>
 
-                    <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>
+                    <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                       Share this link with recruiters and on social media.
                     </Typography>
                   </Card>
@@ -1309,7 +1309,7 @@ export default function Candidate() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           ✏️ Edit Personal Information
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1393,7 +1393,7 @@ export default function Candidate() {
 
       {/* Edit About Me Dialog */}
       <Dialog open={editAboutOpen} onClose={() => setEditAboutOpen(false)} maxWidth="sm" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           📝 Edit About Me
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1425,7 +1425,7 @@ export default function Candidate() {
 
       {/* Edit Skills Dialog */}
       <Dialog open={editSkillsOpen} onClose={() => setEditSkillsOpen(false)} maxWidth="sm" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           ⚙️ Manage Skills
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1461,7 +1461,7 @@ export default function Candidate() {
 
       {/* Edit Career Preferences Dialog */}
       <Dialog open={editPrefOpen} onClose={() => setEditPrefOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           💼 Edit Career Preferences
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1491,7 +1491,7 @@ export default function Candidate() {
 
       {/* Edit Social Links Dialog */}
       <Dialog open={editSocialOpen} onClose={() => setEditSocialOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           🔗 Edit Social Links
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1520,21 +1520,21 @@ export default function Candidate() {
 
       {/* Preview Profile Dialog */}
       <Dialog open={previewProfileOpen} onClose={() => setPreviewProfileOpen(false)} maxWidth="sm" fullWidth PaperProps={{ sx: { borderRadius: '18px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 19, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary' }}>
           🌐 Public Recruiter Profile Preview
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2.5} alignItems="center" textAlign="center">
             <Avatar src={avatarCandidate} sx={{ width: 90, height: 90, border: '3px solid #530EF0' }} />
             <Box>
-              <Typography sx={{ fontWeight: 800, fontSize: 20, color: '#111827' }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 20, color: 'text.primary' }}>
                 {personalInfo.name}
               </Typography>
               <Typography sx={{ fontWeight: 600, fontSize: 14, color: '#530EF0' }}>
                 {personalInfo.role} • {personalInfo.location}
               </Typography>
             </Box>
-            <Typography sx={{ fontSize: 13, color: '#4B5563', maxWidth: 460 }}>
+            <Typography sx={{ fontSize: 13, color: 'text.secondary', maxWidth: 460 }}>
               {aboutMe}
             </Typography>
             <Divider sx={{ width: '100%' }} />
@@ -1562,16 +1562,16 @@ export default function Candidate() {
 
       {/* Upload Resume Dialog */}
       <Dialog open={uploadResumeOpen} onClose={() => setUploadResumeOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           📄 Upload New Resume
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
-          <Box sx={{ p: 3, border: '2px dashed #CBD5E1', borderRadius: '12px', textAlign: 'center', bgcolor: '#F8F9FE' }}>
+          <Box sx={{ p: 3, border: '2px dashed #CBD5E1', borderRadius: '12px', textAlign: 'center', bgcolor: 'background.default' }}>
             <UploadOutlined style={{ fontSize: 32, color: '#530EF0', marginBottom: 8 }} />
-            <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
               Drag & Drop or Browse
             </Typography>
-            <Typography sx={{ fontSize: 11.5, color: '#9CA3AF', mt: 0.5 }}>
+            <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mt: 0.5 }}>
               PDF, DOC, DOCX up to 5MB
             </Typography>
           </Box>
@@ -1593,11 +1593,11 @@ export default function Candidate() {
 
       {/* Pro Modal */}
       <Dialog open={proModalOpen} onClose={() => setProModalOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           👑 TraceU Pro Membership
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
-          <Typography sx={{ fontSize: 13, color: '#4B5563', mb: 2 }}>
+          <Typography sx={{ fontSize: 13, color: 'text.secondary', mb: 2 }}>
             Get verified recruiter spotlight, auto-apply AI bot, and instant salary comparison reports.
           </Typography>
           <Box sx={{ p: 2, bgcolor: '#F3EDFF', borderRadius: '10px', textAlign: 'center' }}>

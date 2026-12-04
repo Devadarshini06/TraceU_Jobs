@@ -15,11 +15,11 @@ export default function Palette(mode = 'light', presetColor = 'default', customP
 
   let greyPrimary = isDark
     ? [
-        '#18181b', // 0
-        '#27272a', // 50
-        '#3f3f46', // 100
-        '#52525b', // 200
-        '#71717a', // 300
+        '#0d0d10', // 0
+        '#141418', // 50
+        '#1c1c22', // 100
+        '#27272a', // 200
+        '#3f3f46', // 300
         '#a1a1aa', // 400
         '#d4d4d8', // 500
         '#e4e4e7', // 600
@@ -74,16 +74,16 @@ export default function Palette(mode = 'light', presetColor = 'default', customP
       ...paletteColor,
       text: {
         primary: isDark ? '#f8fafc' : paletteColor.grey[700],
-        secondary: isDark ? '#94a3b8' : paletteColor.grey[500],
-        disabled: isDark ? '#64748b' : paletteColor.grey[400]
+        secondary: isDark ? '#a1a1aa' : paletteColor.grey[500],
+        disabled: isDark ? '#71717a' : paletteColor.grey[400]
       },
       action: {
-        disabled: isDark ? '#475569' : paletteColor.grey[300]
+        disabled: isDark ? '#52525b' : paletteColor.grey[300]
       },
-      divider: isDark ? '#334155' : paletteColor.grey[200],
+      divider: isDark ? '#27272a' : paletteColor.grey[200],
       background: {
-        paper: isDark ? '#1e293b' : paletteColor.grey[0],
-        default: isDark ? '#0f172a' : paletteColor.grey.A50
+        paper: isDark ? '#0d0d10' : paletteColor.grey[0],
+        default: isDark ? '#000000' : paletteColor.grey.A50
       }
     }
   });

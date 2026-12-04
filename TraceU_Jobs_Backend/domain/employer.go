@@ -12,6 +12,7 @@ type EmployerUser struct {
 	Role         string    `gorm:"column:role;size:50;default:HR Manager;not null" json:"role"`
 	AvatarURL    string    `gorm:"column:avatar_url;size:255" json:"avatar_url"`
 	Provider     string    `gorm:"column:provider;size:30;default:local;not null" json:"provider"`
+	ThemeMode    string    `gorm:"column:theme_mode;size:16;default:light;not null" json:"theme_mode"`
 	CreatedAt    time.Time `gorm:"column:created_at" json:"created_at"`
 	UpdatedAt    time.Time `gorm:"column:updated_at" json:"updated_at"`
 }

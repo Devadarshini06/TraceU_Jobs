@@ -13,6 +13,7 @@ import Typography from '@mui/material/Typography';
 
 import BellOutlined from '@ant-design/icons/BellOutlined';
 import CheckOutlined from '@ant-design/icons/CheckOutlined';
+import ThemeToggleButton from 'components/ThemeToggleButton';
 
 import {
   getCandidateNotifications,
@@ -67,10 +68,11 @@ export default function CandidateNotificationBell() {
 
   return (
     <>
+      <ThemeToggleButton />
       <IconButton
         size="small"
         onClick={handleOpen}
-        sx={{ bgcolor: '#F3F4F6', color: '#4B5563', '&:hover': { bgcolor: '#E5E7EB' } }}
+        sx={{ bgcolor: 'action.hover', color: 'text.primary', '&:hover': { bgcolor: 'action.selected' } }}
       >
         <Badge badgeContent={unreadCount} color="error" max={99}>
           <BellOutlined style={{ fontSize: 16 }} />
@@ -87,7 +89,7 @@ export default function CandidateNotificationBell() {
       >
         <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 1.5 }}>
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#111827' }}>Notifications</Typography>
+            <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'text.primary' }}>Notifications</Typography>
             {unreadCount > 0 && (
               <Chip label={unreadCount} size="small" sx={{ height: 20, fontSize: 11, fontWeight: 700, bgcolor: '#F3EDFF', color: '#530EF0' }} />
             )}
@@ -114,9 +116,10 @@ export default function CandidateNotificationBell() {
                   px: 2,
                   py: 1.5,
                   cursor: 'pointer',
-                  bgcolor: n.is_read ? '#FFFFFF' : '#F8F6FF',
-                  borderBottom: '1px solid #F3F4F6',
-                  '&:hover': { bgcolor: '#F3F4F6' }
+                  bgcolor: n.is_read ? 'background.paper' : 'rgba(139, 92, 246, 0.12)',
+                  borderBottom: '1px solid',
+                  borderColor: 'divider',
+                  '&:hover': { bgcolor: 'action.hover' }
                 }}
               >
                 <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 0.3 }}>

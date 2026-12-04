@@ -372,13 +372,13 @@ export default function HrDashboard() {
           <Typography
             variant="h1"
             sx={{
-              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
               mb: 0.5
             }}
           >
             {getGreeting()}, HR 👋
           </Typography>
-          <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+          <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
             Here's what's happening with your recruitment today.
           </Typography>
         </Box>
@@ -389,16 +389,16 @@ export default function HrDashboard() {
             size="small"
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value)}
-            startAdornment={<CalendarOutlined style={{ marginRight: 8, color: '#6B7280' }} />}
+            startAdornment={<CalendarOutlined style={{ marginRight: 8, color: 'text.secondary' }} />}
             sx={{
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               borderRadius: '8px',
               height: 40,
               minHeight: 40,
               fontSize: 13.5,
               fontWeight: 600,
-              color: '#374151',
-              '& .MuiOutlinedInput-notchedOutline': { borderColor: '#E5E7EB' }
+              color: 'text.primary',
+              '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' }
             }}
           >
             <MenuItem value="Last 7 days">Last 7 days</MenuItem>
@@ -444,7 +444,7 @@ export default function HrDashboard() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -486,13 +486,13 @@ export default function HrDashboard() {
                   />
                 )}
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.title}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.count}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                 {kpi.subtitle}
               </Typography>
             </Card>
@@ -506,19 +506,19 @@ export default function HrDashboard() {
       <Grid container spacing={2} sx={{ mb: 3 }}>
         {/* 1. Applications Trend */}
         <Grid size={{ xs: 12, md: 6, lg: 3.5 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', height: '100%' }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', height: '100%' }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
-              <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+              <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                 Applications Trend
               </Typography>
               <Stack direction="row" spacing={1.5} alignItems="center">
                 <Stack direction="row" spacing={0.5} alignItems="center">
                   <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#530EF0' }} />
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11, fontWeight: 600 }}>Applications</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, fontWeight: 600 }}>Applications</Typography>
                 </Stack>
                 <Stack direction="row" spacing={0.5} alignItems="center">
                   <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#10B981' }} />
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11, fontWeight: 600 }}>Hires</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, fontWeight: 600 }}>Hires</Typography>
                 </Stack>
               </Stack>
             </Stack>
@@ -565,7 +565,7 @@ export default function HrDashboard() {
                 const d = new Date(pt.date);
                 const label = Number.isNaN(d.getTime()) ? pt.date : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
                 return (
-                  <Typography key={pt.date} variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, fontWeight: 400 }}>
+                  <Typography key={pt.date} variant="caption" sx={{ color: 'text.secondary', fontSize: 11, fontWeight: 400 }}>
                     {label}
                   </Typography>
                 );
@@ -576,26 +576,26 @@ export default function HrDashboard() {
 
         {/* 2. Hiring Funnel */}
         <Grid size={{ xs: 12, md: 6, lg: 3 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', height: '100%' }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', height: '100%' }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-              <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+              <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                 Hiring Funnel
               </Typography>
-              <Chip label={selectedPeriod} size="small" sx={{ fontSize: 11, height: 22, bgcolor: '#F9FAFB' }} />
+              <Chip label={selectedPeriod} size="small" sx={{ fontSize: 11, height: 22, bgcolor: 'background.default' }} />
             </Stack>
 
             <Stack spacing={1.3}>
               {funnelData.map((f) => (
                 <Box key={f.stage}>
                   <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.4 }}>
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, fontWeight: 600 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 600 }}>
                       {f.stage}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#111827', fontSize: 12, fontWeight: 700 }}>
-                      {f.count} <span style={{ color: '#9CA3AF', fontWeight: 500 }}>{f.pct}</span>
+                    <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12, fontWeight: 700 }}>
+                      {f.count} <span style={{ color: 'text.secondary', fontWeight: 500 }}>{f.pct}</span>
                     </Typography>
                   </Stack>
-                  <Box sx={{ width: '100%', height: 7, borderRadius: 3, bgcolor: '#F3F4F6', overflow: 'hidden' }}>
+                  <Box sx={{ width: '100%', height: 7, borderRadius: 3, bgcolor: 'action.hover', overflow: 'hidden' }}>
                     <Box sx={{ width: f.width, height: '100%', bgcolor: f.color, borderRadius: 3 }} />
                   </Box>
                 </Box>
@@ -606,8 +606,8 @@ export default function HrDashboard() {
 
         {/* 3. Applications by Source */}
         <Grid size={{ xs: 12, md: 6, lg: 3 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', height: '100%' }}>
-            <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 2 }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', height: '100%' }}>
+            <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 2 }}>
               Applications by Source
             </Typography>
 
@@ -637,17 +637,17 @@ export default function HrDashboard() {
                     textAlign: 'center'
                   }}
                 >
-                  <Typography sx={{ fontWeight: 800, fontSize: 14, color: '#111827', lineHeight: 1 }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14, color: 'text.primary', lineHeight: 1 }}>
                     {summary.total_applications ?? 0}
                   </Typography>
-                  <Typography sx={{ fontSize: 11, color: '#6B7280' }}>Total</Typography>
+                  <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>Total</Typography>
                 </Box>
               </Box>
 
               {/* Legend */}
               <Stack spacing={0.6} sx={{ flex: 1, minWidth: 0 }}>
                 {sourceData.length === 0 ? (
-                  <Typography variant="caption" sx={{ color: '#9CA3AF' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     {loading ? 'Loading...' : 'No source data yet'}
                   </Typography>
                 ) : (
@@ -655,11 +655,11 @@ export default function HrDashboard() {
                     <Stack key={s.label} direction="row" justifyContent="space-between" alignItems="center">
                       <Stack direction="row" spacing={0.75} alignItems="center" sx={{ minWidth: 0 }}>
                         <Box sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: s.color, flexShrink: 0 }} />
-                        <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {s.label}
                         </Typography>
                       </Stack>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>
                         {s.pct}
                       </Typography>
                     </Stack>
@@ -672,9 +672,9 @@ export default function HrDashboard() {
 
         {/* 4. My To-Do */}
         <Grid size={{ xs: 12, md: 6, lg: 2.5 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', height: '100%' }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', height: '100%' }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-              <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+              <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                 My To-Do
               </Typography>
               <Stack direction="row" spacing={1.5} alignItems="center">
@@ -688,7 +688,7 @@ export default function HrDashboard() {
                 <Typography
                   variant="caption"
                   onClick={() => navigate('/hr/applications')}
-                  sx={{ color: '#6B7280', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
+                  sx={{ color: 'text.secondary', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
                 >
                   View all &rarr;
                 </Typography>
@@ -712,7 +712,7 @@ export default function HrDashboard() {
 
             <Stack spacing={1}>
               {todos.length === 0 ? (
-                <Typography variant="caption" sx={{ color: '#9CA3AF', py: 2, textAlign: 'center' }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', py: 2, textAlign: 'center' }}>
                   {loading ? 'Loading...' : 'No pending tasks'}
                 </Typography>
               ) : (
@@ -723,7 +723,7 @@ export default function HrDashboard() {
                     sx={{
                       p: 1.2,
                       borderRadius: '10px',
-                      bgcolor: todo.checked ? '#F9FAFB' : '#FFF',
+                      bgcolor: todo.checked ? 'action.hover' : 'background.paper',
                       border: '1px solid #F3F4F6',
                       cursor: 'pointer',
                       display: 'flex',
@@ -742,7 +742,7 @@ export default function HrDashboard() {
                         sx={{
                           display: 'block',
                           fontWeight: 600,
-                          color: todo.checked ? '#9CA3AF' : '#1F2937',
+                          color: todo.checked ? 'text.secondary' : 'text.primary',
                           textDecoration: todo.checked ? 'line-through' : 'none',
                           lineHeight: 1.3,
                           fontSize: 12
@@ -750,11 +750,11 @@ export default function HrDashboard() {
                       >
                         {todo.text}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         {formatRelTime(todo.created_at)}
                       </Typography>
                     </Box>
-                    <IconButton size="small" onClick={(e) => handleDeleteTodo(e, todo.id)} sx={{ p: 0.2, color: '#9CA3AF' }}>
+                    <IconButton size="small" onClick={(e) => handleDeleteTodo(e, todo.id)} sx={{ p: 0.2, color: 'text.secondary' }}>
                       <CloseOutlined style={{ fontSize: 11 }} />
                     </IconButton>
                   </Box>
@@ -771,7 +771,7 @@ export default function HrDashboard() {
       <Grid container spacing={2.5}>
         {/* Left Column (Table) */}
         <Grid size={{ xs: 12, lg: 8.5 }}>
-          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
+          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
             {/* Table Tabs Header */}
             <Box sx={{ p: 2, px: 2.5, borderBottom: '1px solid #F3F4F6', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
               <Stack direction="row" spacing={2.5}>
@@ -822,20 +822,20 @@ export default function HrDashboard() {
               <Table size="medium">
                 {activeTab === 'recent' && (
                   <>
-                    <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                    <TableHead sx={{ bgcolor: 'background.default' }}>
                       <TableRow>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Candidate</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Job Title</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Stage</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Match Score</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Applied On</TableCell>
-                        <TableCell align="right" sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Actions</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Candidate</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Job Title</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Stage</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Match Score</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Applied On</TableCell>
+                        <TableCell align="right" sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Actions</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
                       {recentApplications.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={6} align="center" sx={{ py: 4, color: '#9CA3AF', fontSize: 13 }}>
+                          <TableCell colSpan={6} align="center" sx={{ py: 4, color: 'text.secondary', fontSize: 13 }}>
                             {loading ? 'Loading applications...' : 'No recent applications yet'}
                           </TableCell>
                         </TableRow>
@@ -846,20 +846,20 @@ export default function HrDashboard() {
                               <Stack direction="row" spacing={1.5} alignItems="center">
                                 <Avatar src={app.avatar} sx={{ width: 34, height: 34 }} />
                                 <Box>
-                                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
+                                  <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                                     {app.name}
                                   </Typography>
-                                  <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12 }}>
+                                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                                     {app.email}
                                   </Typography>
                                 </Box>
                               </Stack>
                             </TableCell>
                             <TableCell>
-                              <Typography variant="body2" sx={{ fontWeight: 600, color: '#1F2937', fontSize: 13.5 }}>
+                              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5 }}>
                                 {app.role}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                                 {app.code}
                               </Typography>
                             </TableCell>
@@ -900,7 +900,7 @@ export default function HrDashboard() {
                                 {app.score}%
                               </Box>
                             </TableCell>
-                            <TableCell sx={{ color: '#6B7280', fontSize: 13 }}>
+                            <TableCell sx={{ color: 'text.secondary', fontSize: 13 }}>
                               {app.date}
                             </TableCell>
                             <TableCell align="right">
@@ -911,7 +911,7 @@ export default function HrDashboard() {
                                   setSelectedCandidateApp(app);
                                 }}
                               >
-                                <MoreOutlined style={{ color: '#9CA3AF' }} />
+                                <MoreOutlined style={{ color: 'text.secondary' }} />
                               </IconButton>
                             </TableCell>
                           </TableRow>
@@ -923,19 +923,19 @@ export default function HrDashboard() {
 
                 {activeTab === 'pending' && (
                   <>
-                    <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                    <TableHead sx={{ bgcolor: 'background.default' }}>
                       <TableRow>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Requisition</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Department</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Openings</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Priority</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Requisition</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Department</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Openings</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Priority</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
                       {pendingRequisitions.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={5} align="center" sx={{ py: 4, color: '#9CA3AF', fontSize: 13 }}>
+                          <TableCell colSpan={5} align="center" sx={{ py: 4, color: 'text.secondary', fontSize: 13 }}>
                             {loading ? 'Loading...' : 'No pending requisitions'}
                           </TableCell>
                         </TableRow>
@@ -943,12 +943,12 @@ export default function HrDashboard() {
                         pendingRequisitions.map((req) => (
                           <TableRow key={req.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/hr/requisitions')}>
                             <TableCell>
-                              <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>{req.title}</Typography>
-                              <Typography variant="caption" sx={{ color: '#9CA3AF' }}>{req.code}</Typography>
+                              <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>{req.title}</Typography>
+                              <Typography variant="caption" sx={{ color: 'text.secondary' }}>{req.code}</Typography>
                             </TableCell>
-                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{req.department || '—'}</TableCell>
-                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{req.openings ?? 1}</TableCell>
-                            <TableCell sx={{ color: '#374151', fontSize: 13, textTransform: 'capitalize' }}>{req.priority || 'normal'}</TableCell>
+                            <TableCell sx={{ color: 'text.primary', fontSize: 13 }}>{req.department || '—'}</TableCell>
+                            <TableCell sx={{ color: 'text.primary', fontSize: 13 }}>{req.openings ?? 1}</TableCell>
+                            <TableCell sx={{ color: 'text.primary', fontSize: 13, textTransform: 'capitalize' }}>{req.priority || 'normal'}</TableCell>
                             <TableCell>
                               <Chip label={req.status} size="small" sx={{ fontWeight: 600, fontSize: 11.5, textTransform: 'capitalize' }} />
                             </TableCell>
@@ -961,19 +961,19 @@ export default function HrDashboard() {
 
                 {activeTab === 'jobs' && (
                   <>
-                    <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                    <TableHead sx={{ bgcolor: 'background.default' }}>
                       <TableRow>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Job Title</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Department</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Location</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Views</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Job Title</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Department</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Location</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Views</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
                       {activeJobsList.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={5} align="center" sx={{ py: 4, color: '#9CA3AF', fontSize: 13 }}>
+                          <TableCell colSpan={5} align="center" sx={{ py: 4, color: 'text.secondary', fontSize: 13 }}>
                             {loading ? 'Loading...' : 'No active jobs posted yet'}
                           </TableCell>
                         </TableRow>
@@ -981,12 +981,12 @@ export default function HrDashboard() {
                         activeJobsList.map((job) => (
                           <TableRow key={job.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/hr/jobs')}>
                             <TableCell>
-                              <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>{job.title}</Typography>
-                              <Typography variant="caption" sx={{ color: '#9CA3AF' }}>{job.code}</Typography>
+                              <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>{job.title}</Typography>
+                              <Typography variant="caption" sx={{ color: 'text.secondary' }}>{job.code}</Typography>
                             </TableCell>
-                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{job.department || '—'}</TableCell>
-                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{job.location || '—'}</TableCell>
-                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{job.views ?? 0}</TableCell>
+                            <TableCell sx={{ color: 'text.primary', fontSize: 13 }}>{job.department || '—'}</TableCell>
+                            <TableCell sx={{ color: 'text.primary', fontSize: 13 }}>{job.location || '—'}</TableCell>
+                            <TableCell sx={{ color: 'text.primary', fontSize: 13 }}>{job.views ?? 0}</TableCell>
                             <TableCell>
                               <Chip label={job.status} size="small" sx={{ fontWeight: 600, fontSize: 11.5, bgcolor: 'rgba(16, 185, 129, 0.1)', color: '#10B981', textTransform: 'capitalize' }} />
                             </TableCell>
@@ -999,18 +999,18 @@ export default function HrDashboard() {
 
                 {activeTab === 'internships' && (
                   <>
-                    <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                    <TableHead sx={{ bgcolor: 'background.default' }}>
                       <TableRow>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Internship</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Department</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Location</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Internship</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Department</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Location</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
                       {internshipsList.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={4} align="center" sx={{ py: 4, color: '#9CA3AF', fontSize: 13 }}>
+                          <TableCell colSpan={4} align="center" sx={{ py: 4, color: 'text.secondary', fontSize: 13 }}>
                             {loading ? 'Loading...' : 'No internships posted yet'}
                           </TableCell>
                         </TableRow>
@@ -1018,11 +1018,11 @@ export default function HrDashboard() {
                         internshipsList.map((intern) => (
                           <TableRow key={intern.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/hr/internships')}>
                             <TableCell>
-                              <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>{intern.title}</Typography>
-                              <Typography variant="caption" sx={{ color: '#9CA3AF' }}>{intern.code}</Typography>
+                              <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>{intern.title}</Typography>
+                              <Typography variant="caption" sx={{ color: 'text.secondary' }}>{intern.code}</Typography>
                             </TableCell>
-                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{intern.department || '—'}</TableCell>
-                            <TableCell sx={{ color: '#374151', fontSize: 13 }}>{intern.location || '—'}</TableCell>
+                            <TableCell sx={{ color: 'text.primary', fontSize: 13 }}>{intern.department || '—'}</TableCell>
+                            <TableCell sx={{ color: 'text.primary', fontSize: 13 }}>{intern.location || '—'}</TableCell>
                             <TableCell>
                               <Chip label={intern.status} size="small" sx={{ fontWeight: 600, fontSize: 11.5, textTransform: 'capitalize' }} />
                             </TableCell>
@@ -1041,9 +1041,9 @@ export default function HrDashboard() {
         <Grid size={{ xs: 12, lg: 3.5 }}>
           <Stack spacing={2.5}>
             {/* Upcoming Interviews Card */}
-            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
+            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Upcoming Interviews
                 </Typography>
                 <Typography variant="caption" onClick={() => navigate('/hr/applications')} sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}>
@@ -1053,7 +1053,7 @@ export default function HrDashboard() {
 
               <Stack spacing={1.5}>
                 {upcomingInterviews.length === 0 ? (
-                  <Typography variant="caption" sx={{ color: '#9CA3AF', py: 2, textAlign: 'center' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', py: 2, textAlign: 'center' }}>
                     {loading ? 'Loading...' : 'No upcoming interviews scheduled'}
                   </Typography>
                 ) : (
@@ -1064,7 +1064,7 @@ export default function HrDashboard() {
                       p: 1.2,
                       px: 1.5,
                       borderRadius: '12px',
-                      bgcolor: '#FAFAFB',
+                      bgcolor: 'background.default',
                       border: '1px solid #F3F4F6',
                       display: 'flex',
                       alignItems: 'center',
@@ -1074,10 +1074,10 @@ export default function HrDashboard() {
                     <Stack direction="row" spacing={1.2} alignItems="center">
                       <Avatar src={item.avatar} sx={{ width: 34, height: 34 }} />
                       <Box>
-                        <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                           {item.name}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                           {item.role}
                         </Typography>
                         <Typography variant="caption" sx={{ color: '#530EF0', fontSize: 11, fontWeight: 600 }}>
@@ -1085,15 +1085,15 @@ export default function HrDashboard() {
                         </Typography>
                       </Box>
                     </Stack>
-                    <IconButton size="small" onClick={() => navigate('/hr/applications')}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                    <IconButton size="small" onClick={() => navigate('/hr/applications')}><MoreOutlined style={{ color: 'text.secondary' }} /></IconButton>
                   </Box>
                 )))}
               </Stack>
             </Card>
 
             {/* Quick Actions Card */}
-            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
-              <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 2 }}>
+            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
+              <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 2 }}>
                 Quick Actions
               </Typography>
               <Grid container spacing={1.5}>
@@ -1110,7 +1110,7 @@ export default function HrDashboard() {
                         p: 1.5,
                         borderRadius: '12px',
                         border: '1px solid #F3F4F6',
-                        bgcolor: '#FAFAFB',
+                        bgcolor: 'background.default',
                         cursor: 'pointer',
                         textAlign: 'center',
                         transition: 'all 0.15s ease',
@@ -1134,7 +1134,7 @@ export default function HrDashboard() {
                       >
                         {act.icon}
                       </Box>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#1F2937', fontSize: 12, display: 'block' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12, display: 'block' }}>
                         {act.label}
                       </Typography>
                     </Box>
@@ -1151,14 +1151,14 @@ export default function HrDashboard() {
         fullScreen
         open={Boolean(selectedCandidateApp)}
         onClose={() => setSelectedCandidateApp(null)}
-        PaperProps={{ sx: { bgcolor: '#F8FAFC' } }}
+        PaperProps={{ sx: { bgcolor: 'background.default' } }}
       >
         {selectedCandidateApp && (
           <>
             <DialogTitle
               sx={{
-                bgcolor: '#FFF',
-                borderBottom: '1px solid #E5E7EB',
+                bgcolor: 'background.paper',
+                borderBottom: '1px solid', borderColor: 'divider',
                 px: { xs: 2.5, md: 4 },
                 py: 2,
                 display: 'flex',
@@ -1169,10 +1169,10 @@ export default function HrDashboard() {
               <Stack direction="row" spacing={2} alignItems="center">
                 <Avatar src={selectedCandidateApp.avatar} sx={{ width: 48, height: 48 }} />
                 <Box>
-                  <Typography variant="h4" sx={{ fontWeight: 700, color: '#111827' }}>
+                  <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary' }}>
                     {selectedCandidateApp.name}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: '#6B7280' }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                     {selectedCandidateApp.role} ({selectedCandidateApp.code}) • {selectedCandidateApp.email}
                   </Typography>
                 </Box>
@@ -1184,11 +1184,11 @@ export default function HrDashboard() {
                     setSelectedCandidateApp(null);
                     navigate('/hr/applications');
                   }}
-                  sx={{ textTransform: 'none', borderRadius: '8px', borderColor: '#E5E7EB', color: '#374151', fontWeight: 600 }}
+                  sx={{ textTransform: 'none', borderRadius: '8px', borderColor: 'divider', color: 'text.primary', fontWeight: 600 }}
                 >
                   Open Applications Page
                 </Button>
-                <IconButton onClick={() => setSelectedCandidateApp(null)} sx={{ color: '#6B7280' }}>
+                <IconButton onClick={() => setSelectedCandidateApp(null)} sx={{ color: 'text.secondary' }}>
                   <CloseOutlined />
                 </IconButton>
               </Stack>
@@ -1197,13 +1197,13 @@ export default function HrDashboard() {
             <DialogContent sx={{ p: { xs: 2.5, md: 4 } }}>
               <Grid container spacing={3}>
                 <Grid size={{ xs: 12, md: 5 }}>
-                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #E5E7EB', bgcolor: '#FFF' }}>
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 2 }}>
+                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper' }}>
+                    <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 2 }}>
                       Candidate &amp; Application Details
                     </Typography>
                     <Stack spacing={1.8}>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Stage</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Stage</Typography>
                         <Select
                           size="small"
                           value={selectedCandidateApp.stage}
@@ -1218,51 +1218,51 @@ export default function HrDashboard() {
                         </Select>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Match Score</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Match Score</Typography>
                         <Typography variant="body2" sx={{ fontWeight: 700, color: '#10B981' }}>{selectedCandidateApp.score}%</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Applied On</Typography>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.date}</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Applied On</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>{selectedCandidateApp.date}</Typography>
                       </Stack>
                       <Divider />
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Email</Typography>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.email}</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Email</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>{selectedCandidateApp.email}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Phone</Typography>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.phone}</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Phone</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>{selectedCandidateApp.phone}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Location</Typography>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.location}</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Location</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>{selectedCandidateApp.location}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Experience</Typography>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.experience}</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Experience</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>{selectedCandidateApp.experience}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="body2" sx={{ color: '#6B7280' }}>Source</Typography>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>{selectedCandidateApp.source}</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Source</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>{selectedCandidateApp.source}</Typography>
                       </Stack>
                       <Divider />
                       <Box>
-                        <Typography variant="body2" sx={{ color: '#6B7280', mb: 1 }}>Skills</Typography>
+                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>Skills</Typography>
                         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
                           {selectedCandidateApp.skills.length === 0 ? (
-                            <Typography variant="caption" sx={{ color: '#9CA3AF' }}>No skills listed</Typography>
+                            <Typography variant="caption" sx={{ color: 'text.secondary' }}>No skills listed</Typography>
                           ) : (
                             selectedCandidateApp.skills.map((sk) => (
-                              <Chip key={sk} label={sk} size="small" sx={{ bgcolor: '#F3F4F6', fontWeight: 600 }} />
+                              <Chip key={sk} label={sk} size="small" sx={{ bgcolor: 'action.hover', fontWeight: 600 }} />
                             ))
                           )}
                         </Box>
                       </Box>
                       {selectedCandidateApp.notes && (
                         <Box>
-                          <Typography variant="body2" sx={{ color: '#6B7280', mb: 0.5 }}>Notes</Typography>
-                          <Typography variant="body2" sx={{ color: '#374151' }}>{selectedCandidateApp.notes}</Typography>
+                          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 0.5 }}>Notes</Typography>
+                          <Typography variant="body2" sx={{ color: 'text.primary' }}>{selectedCandidateApp.notes}</Typography>
                         </Box>
                       )}
                     </Stack>
@@ -1270,9 +1270,9 @@ export default function HrDashboard() {
                 </Grid>
 
                 <Grid size={{ xs: 12, md: 7 }}>
-                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #E5E7EB', bgcolor: '#FFF', height: '100%', minHeight: 540, display: 'flex', flexDirection: 'column' }}>
+                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper', height: '100%', minHeight: 540, display: 'flex', flexDirection: 'column' }}>
                     <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                      <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827' }}>
+                      <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         Resume Preview
                       </Typography>
                       {selectedCandidateApp.resumeUrl && (
@@ -1294,11 +1294,11 @@ export default function HrDashboard() {
                         component="iframe"
                         src={selectedCandidateApp.resumeUrl}
                         title={`${selectedCandidateApp.name} Resume`}
-                        sx={{ flex: 1, width: '100%', minHeight: 480, border: '1px solid #E5E7EB', borderRadius: '10px' }}
+                        sx={{ flex: 1, width: '100%', minHeight: 480, border: '1px solid', borderColor: 'divider', borderRadius: '10px' }}
                       />
                     ) : (
-                      <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#F9FAFB', borderRadius: '10px', border: '1px dashed #D1D5DB', p: 4 }}>
-                        <Typography variant="body2" sx={{ color: '#6B7280' }}>
+                      <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: 'background.default', borderRadius: '10px', border: '1px dashed #D1D5DB', p: 4 }}>
+                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                           No resume uploaded for this candidate yet.
                         </Typography>
                       </Box>

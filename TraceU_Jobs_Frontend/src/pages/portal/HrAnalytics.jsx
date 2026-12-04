@@ -82,14 +82,14 @@ export default function HrAnalytics() {
             <Typography
               variant="h1"
               sx={{
-                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
                 
                 mb: 0.5
               }}
             >
               Recruitment Analytics
             </Typography>
-            <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
               Comprehensive insights into hiring velocity, source effectiveness and talent acquisition performance.
             </Typography>
           </Box>
@@ -101,13 +101,13 @@ export default function HrAnalytics() {
               onChange={(e) => setDateRange(e.target.value)}
               startAdornment={<CalendarOutlined style={{ marginRight: 8, color: '#530EF0' }} />}
               sx={{
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 borderRadius: '8px',
                 height: 40,
                 minHeight: 40,
                 fontSize: 13,
                 fontWeight: 500,
-                '& fieldset': { borderColor: '#E5E7EB' }
+                '& fieldset': { borderColor: 'divider' }
               }}
             >
               <MenuItem value="Oct 1, 2025 - Oct 31, 2025">Oct 1, 2025 - Oct 31, 2025</MenuItem>
@@ -121,8 +121,8 @@ export default function HrAnalytics() {
               startIcon={<DownloadOutlined />}
               onClick={handleExport}
               sx={{
-                borderColor: '#E2E8F0',
-                color: '#334155',
+                borderColor: 'divider',
+                color: 'text.primary',
                 fontWeight: 600,
                 borderRadius: '8px',
                 height: 40,
@@ -130,8 +130,8 @@ export default function HrAnalytics() {
                 px: 2,
                 whiteSpace: 'nowrap',
                 textTransform: 'none',
-                bgcolor: '#FFF',
-                '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+                bgcolor: 'background.paper',
+                '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
               }}
             >
               Export Report
@@ -157,7 +157,7 @@ export default function HrAnalytics() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -189,10 +189,10 @@ export default function HrAnalytics() {
                   }}
                 />
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.label}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.value}
               </Typography>
             </Card>
@@ -210,29 +210,29 @@ export default function HrAnalytics() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%'
             }}
           >
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
               <Box>
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Applications & Hiring Trend
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   Daily volume over the past 30 days
                 </Typography>
               </Box>
               <Stack direction="row" spacing={1.5} alignItems="center">
                 <Stack direction="row" spacing={0.6} alignItems="center">
                   <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#530EF0' }} />
-                  <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                     Applications (486)
                   </Typography>
                 </Stack>
                 <Stack direction="row" spacing={0.6} alignItems="center">
                   <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#10B981' }} />
-                  <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                     Hires (5)
                   </Typography>
                 </Stack>
@@ -294,19 +294,19 @@ export default function HrAnalytics() {
 
               {/* X Axis Labels */}
               <Stack direction="row" justifyContent="space-between" sx={{ mt: 0.5, px: 1 }}>
-                <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                   Oct 1
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                   Oct 7
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                   Oct 14
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                   Oct 21
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                   Oct 28
                 </Typography>
               </Stack>
@@ -322,16 +322,16 @@ export default function HrAnalytics() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%'
             }}
           >
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
               <Box>
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Hiring Funnel
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   Stage conversion progression
                 </Typography>
               </Box>
@@ -354,12 +354,12 @@ export default function HrAnalytics() {
               ].map((item, idx) => (
                 <Box key={idx}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 0.3 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', fontSize: 12 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12 }}>
                       {item.stage}
                     </Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 12 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12 }}>
                       {item.count}{' '}
-                      <span style={{ color: '#9CA3AF', fontWeight: 400 }}>({item.pct}%)</span>
+                      <span style={{ color: 'text.secondary', fontWeight: 400 }}>({item.pct}%)</span>
                     </Typography>
                   </Stack>
                   <LinearProgress
@@ -368,7 +368,7 @@ export default function HrAnalytics() {
                     sx={{
                       height: 7,
                       borderRadius: 3,
-                      bgcolor: '#F3F4F6',
+                      bgcolor: 'action.hover',
                       '& .MuiLinearProgress-bar': { bgcolor: item.color, borderRadius: 3 }
                     }}
                   />
@@ -386,11 +386,11 @@ export default function HrAnalytics() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%'
             }}
           >
-            <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 2 }}>
+            <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 2 }}>
               Applications by Source
             </Typography>
 
@@ -483,10 +483,10 @@ export default function HrAnalytics() {
                     justifyContent: 'center'
                   }}
                 >
-                  <Typography variant="h6" sx={{ fontWeight: 800, color: '#111827', fontSize: 14, lineHeight: 1 }}>
+                  <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary', fontSize: 14, lineHeight: 1 }}>
                     4,892
                   </Typography>
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: '0.62rem' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.62rem' }}>
                     Total
                   </Typography>
                 </Box>
@@ -500,16 +500,16 @@ export default function HrAnalytics() {
                 { name: 'Indeed', pct: '18%', color: '#06B6D4' },
                 { name: 'Company Careers', pct: '12%', color: '#10B981' },
                 { name: 'Referrals', pct: '8%', color: '#F59E0B' },
-                { name: 'Others', pct: '6%', color: '#9CA3AF' }
+                { name: 'Others', pct: '6%', color: 'text.secondary' }
               ].map((s, idx) => (
                 <Stack key={idx} direction="row" justifyContent="space-between" alignItems="center">
                   <Stack direction="row" spacing={0.8} alignItems="center">
                     <Box sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: s.color }} />
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                       {s.name}
                     </Typography>
                   </Stack>
-                  <Typography variant="caption" sx={{ fontWeight: 600, color: '#111827', fontSize: 12 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12 }}>
                     {s.pct}
                   </Typography>
                 </Stack>
@@ -529,11 +529,11 @@ export default function HrAnalytics() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%'
             }}
           >
-            <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 2 }}>
+            <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 2 }}>
               Hires by Department
             </Typography>
 
@@ -548,10 +548,10 @@ export default function HrAnalytics() {
               ].map((row, idx) => (
                 <Box key={idx}>
                   <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.4 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', fontSize: 12 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12 }}>
                       {row.dept}
                     </Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 12 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12 }}>
                       {row.hires} hires
                     </Typography>
                   </Stack>
@@ -561,7 +561,7 @@ export default function HrAnalytics() {
                     sx={{
                       height: 8,
                       borderRadius: 4,
-                      bgcolor: '#F3F4F6',
+                      bgcolor: 'action.hover',
                       '& .MuiLinearProgress-bar': { bgcolor: row.color, borderRadius: 4 }
                     }}
                   />
@@ -579,23 +579,23 @@ export default function HrAnalytics() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%'
             }}
           >
-            <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 2 }}>
+            <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 2 }}>
               Top Performing Jobs
             </Typography>
 
             <TableContainer>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Job Title</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Dept</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Apps</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Hired</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Avg Time</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Job Title</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Dept</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Apps</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Hired</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Avg Time</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -607,11 +607,11 @@ export default function HrAnalytics() {
                     { title: 'Machine Learning Engineer', dept: 'Data', apps: 512, hired: 3, time: '20d' }
                   ].map((job, idx) => (
                     <TableRow key={idx} hover>
-                      <TableCell sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5 }}>{job.title}</TableCell>
-                      <TableCell sx={{ color: '#6B7280', fontSize: 12 }}>{job.dept}</TableCell>
-                      <TableCell sx={{ fontWeight: 600, color: '#111827', fontSize: 12 }}>{job.apps}</TableCell>
+                      <TableCell sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5 }}>{job.title}</TableCell>
+                      <TableCell sx={{ color: 'text.secondary', fontSize: 12 }}>{job.dept}</TableCell>
+                      <TableCell sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12 }}>{job.apps}</TableCell>
                       <TableCell sx={{ color: '#10B981', fontWeight: 700, fontSize: 12 }}>{job.hired}</TableCell>
-                      <TableCell sx={{ color: '#6B7280', fontSize: 12 }}>{job.time}</TableCell>
+                      <TableCell sx={{ color: 'text.secondary', fontSize: 12 }}>{job.time}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -628,13 +628,13 @@ export default function HrAnalytics() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%'
             }}
           >
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.5 }}>
               <ThunderboltOutlined style={{ color: '#530EF0', fontSize: 16 }} />
-              <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+              <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                 Recruitment Insights
               </Typography>
             </Stack>
@@ -644,7 +644,7 @@ export default function HrAnalytics() {
                 <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0', display: 'block', mb: 0.3 }}>
                   Velocity Surge
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, lineHeight: 1.4 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4 }}>
                   Average time to hire decreased by <strong>32%</strong> this month, primarily driven by automated resume OCR.
                 </Typography>
               </Box>
@@ -653,7 +653,7 @@ export default function HrAnalytics() {
                 <Typography variant="caption" sx={{ fontWeight: 700, color: '#059669', display: 'block', mb: 0.3 }}>
                   High Offer Acceptance
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, lineHeight: 1.4 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4 }}>
                   Engineering candidates accepted offers at <strong>91%</strong> rate, leading all organizational divisions.
                 </Typography>
               </Box>
@@ -662,7 +662,7 @@ export default function HrAnalytics() {
                 <Typography variant="caption" sx={{ fontWeight: 700, color: '#2563EB', display: 'block', mb: 0.3 }}>
                   Best Conversion Source
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, lineHeight: 1.4 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4 }}>
                   Employee Referrals convert at <strong>42%</strong>, 3.5x higher than general public job boards.
                 </Typography>
               </Box>

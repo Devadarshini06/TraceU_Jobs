@@ -304,14 +304,14 @@ export default function HrRequisitions() {
           <Typography
             variant="h1"
             sx={{
-              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
               
               mb: 0.5
             }}
           >
             Requisition Management
           </Typography>
-          <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+          <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
             Create, track and manage hiring requests from different departments.
           </Typography>
         </Box>
@@ -353,7 +353,7 @@ export default function HrRequisitions() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -389,13 +389,13 @@ export default function HrRequisitions() {
                   />
                 )}
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.label}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.count}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                 {kpi.sub}
               </Typography>
             </Card>
@@ -406,7 +406,7 @@ export default function HrRequisitions() {
       {/* ========================================================================= */}
       {/* 3. FILTER TABS & TOOLBAR                                                 */}
       {/* ========================================================================= */}
-      <Stack direction="row" spacing={3} sx={{ mb: 2, borderBottom: '1px solid #E5E7EB', pb: 1 }}>
+      <Stack direction="row" spacing={3} sx={{ mb: 2, borderBottom: '1px solid', borderColor: 'divider', pb: 1 }}>
         {[
           { id: 'All', label: `All Requisitions (${totalCount})` },
           { id: 'Pending Approval', label: `Pending Approval (${pendingCount})` },
@@ -432,7 +432,7 @@ export default function HrRequisitions() {
       </Stack>
 
       {/* Filters Row */}
-      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: '#FFF', mb: 2.5 }}>
+      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', mb: 2.5 }}>
         <Grid container spacing={1.5} alignItems="center">
           <Grid size={{ xs: 12, md: 3.8 }}>
             <TextField
@@ -444,7 +444,7 @@ export default function HrRequisitions() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchOutlined style={{ color: '#9CA3AF' }} />
+                    <SearchOutlined style={{ color: 'text.secondary' }} />
                   </InputAdornment>
                 )
               }}
@@ -492,7 +492,7 @@ export default function HrRequisitions() {
                 variant="outlined"
                 startIcon={<FilterOutlined />}
                 onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-                sx={{ borderColor: '#E5E7EB', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1.5, whiteSpace: 'nowrap' }}
+                sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1.5, whiteSpace: 'nowrap' }}
               >
                 More
               </Button>
@@ -507,7 +507,7 @@ export default function HrRequisitions() {
       <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 2.5, alignItems: 'flex-start', width: '100%' }}>
         {/* Table Container */}
         <Box sx={{ flex: 1, minWidth: 0, width: '100%' }}>
-          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
+          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
             {/* Bulk Actions Toolbar */}
             {selectedRows.length > 0 && (
               <Box
@@ -529,7 +529,7 @@ export default function HrRequisitions() {
                     size="small"
                     sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, fontSize: 12, height: 24 }}
                   />
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Bulk Actions:
                   </Typography>
                 </Stack>
@@ -542,7 +542,7 @@ export default function HrRequisitions() {
                       setRequisitions(requisitions.map((r) => (selectedRows.includes(r.id) ? { ...r, status: 'Approved' } : r)));
                       setSnackbar({ open: true, message: `Approved ${selectedRows.length} requisitions!`, severity: 'success' });
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Approve ({selectedRows.length})
                   </Button>
@@ -550,7 +550,7 @@ export default function HrRequisitions() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Exporting data for ${selectedRows.length} requisitions...`, severity: 'success' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Export
                   </Button>
@@ -571,7 +571,7 @@ export default function HrRequisitions() {
                   <Button
                     size="small"
                     onClick={() => setSelectedRows([])}
-                    sx={{ textTransform: 'none', color: '#6B7280', fontSize: 12, fontWeight: 600 }}
+                    sx={{ textTransform: 'none', color: 'text.secondary', fontSize: 12, fontWeight: 600 }}
                   >
                     Deselect All
                   </Button>
@@ -581,7 +581,7 @@ export default function HrRequisitions() {
 
             <TableContainer>
               <Table size="medium">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
                     <TableCell padding="checkbox">
                       <Checkbox
@@ -591,22 +591,22 @@ export default function HrRequisitions() {
                         onChange={handleSelectAll}
                       />
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Requisition ID</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Job Title</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Department</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Headcount</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Priority</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Hiring Manager</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Status</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Created On</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Target Date</TableCell>
-                    <TableCell align="right" sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Requisition ID</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Job Title</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Department</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Headcount</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Priority</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Hiring Manager</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Status</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Created On</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Target Date</TableCell>
+                    <TableCell align="right" sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {paginatedRequisitions.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={11} align="center" sx={{ py: 5, color: '#9CA3AF', fontSize: 13 }}>
+                      <TableCell colSpan={11} align="center" sx={{ py: 5, color: 'text.secondary', fontSize: 13 }}>
                         {loading ? 'Loading requisitions...' : 'No requisitions found'}
                       </TableCell>
                     </TableRow>
@@ -637,15 +637,15 @@ export default function HrRequisitions() {
                           </Typography>
                         </TableCell>
                         <TableCell>
-                          <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                             {req.title}
                           </Typography>
-                          <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                             {req.type} • {req.exp}
                           </Typography>
                         </TableCell>
-                        <TableCell sx={{ fontSize: 13, color: '#4B5563' }}>{req.dept}</TableCell>
-                        <TableCell sx={{ fontSize: 13, fontWeight: 600, color: '#111827' }}>{req.headcount}</TableCell>
+                        <TableCell sx={{ fontSize: 13, color: 'text.secondary' }}>{req.dept}</TableCell>
+                        <TableCell sx={{ fontSize: 13, fontWeight: 600, color: 'text.primary' }}>{req.headcount}</TableCell>
                         <TableCell>
                           <Chip
                             label={req.priority}
@@ -667,10 +667,10 @@ export default function HrRequisitions() {
                           <Stack direction="row" spacing={1} alignItems="center">
                             <Avatar src={req.managerAvatar} sx={{ width: 26, height: 26 }} />
                             <Box>
-                              <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', display: 'block', lineHeight: 1.1 }}>
+                              <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block', lineHeight: 1.1 }}>
                                 {req.manager}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                                 {req.managerRole}
                               </Typography>
                             </Box>
@@ -695,8 +695,8 @@ export default function HrRequisitions() {
                             }}
                           />
                         </TableCell>
-                        <TableCell sx={{ fontSize: 12.5, color: '#6B7280' }}>{req.createdOn}</TableCell>
-                        <TableCell sx={{ fontSize: 12.5, color: '#6B7280' }}>{req.targetDate}</TableCell>
+                        <TableCell sx={{ fontSize: 12.5, color: 'text.secondary' }}>{req.createdOn}</TableCell>
+                        <TableCell sx={{ fontSize: 12.5, color: 'text.secondary' }}>{req.targetDate}</TableCell>
                         <TableCell align="right" onClick={(e) => e.stopPropagation()}>
                           <IconButton
                             size="small"
@@ -705,7 +705,7 @@ export default function HrRequisitions() {
                               setRowMenuReq(req);
                             }}
                           >
-                            <MoreOutlined style={{ color: '#9CA3AF' }} />
+                            <MoreOutlined style={{ color: 'text.secondary' }} />
                           </IconButton>
                         </TableCell>
                       </TableRow>
@@ -717,7 +717,7 @@ export default function HrRequisitions() {
 
             {/* Pagination footer */}
             <Box sx={{ p: 2, borderTop: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography variant="caption" sx={{ color: '#6B7280' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 {filteredRequisitions.length === 0
                   ? 'Showing 0 requisitions'
                   : `Showing ${(page - 1) * rowsPerPage + 1}-${Math.min(page * rowsPerPage, filteredRequisitions.length)} of ${filteredRequisitions.length} requisitions`}
@@ -738,7 +738,7 @@ export default function HrRequisitions() {
         {/* ======================================================================= */}
         {selectedReq && (
           <Box sx={{ width: { xs: '100%', lg: 380 }, flexShrink: 0 }}>
-            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
+            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
               {/* Header */}
               <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 1.5 }}>
                 <Box>
@@ -752,7 +752,7 @@ export default function HrRequisitions() {
                       sx={{ height: 20, fontSize: 11, fontWeight: 700, bgcolor: 'rgba(16, 185, 129, 0.1)', color: '#10B981' }}
                     />
                   </Stack>
-                  <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                     Created on {selectedReq.createdOn}
                   </Typography>
                 </Box>
@@ -785,38 +785,38 @@ export default function HrRequisitions() {
                       setRowMenuReq(selectedReq);
                     }}
                   >
-                    <MoreOutlined style={{ color: '#9CA3AF' }} />
+                    <MoreOutlined style={{ color: 'text.secondary' }} />
                   </IconButton>
-                  <IconButton size="small" onClick={() => setSelectedReq(null)}><CloseOutlined style={{ color: '#9CA3AF', fontSize: 12 }} /></IconButton>
+                  <IconButton size="small" onClick={() => setSelectedReq(null)}><CloseOutlined style={{ color: 'text.secondary', fontSize: 12 }} /></IconButton>
                 </Stack>
               </Stack>
 
               {/* Title & tags */}
-              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111827', fontSize: '1.05rem', mb: 0.5 }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary', fontSize: '1.05rem', mb: 0.5 }}>
                 {selectedReq.title}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block', mb: 2 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 2 }}>
                 🏢 {selectedReq.dept} • 📍 {selectedReq.location} • 💼 {selectedReq.type}
               </Typography>
 
               {/* 3 mini stat badges */}
               <Grid container spacing={1} sx={{ mb: 2 }}>
                 <Grid size={{ xs: 4 }}>
-                  <Box sx={{ p: 1, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6', textAlign: 'center' }}>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block' }}>Headcount</Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827' }}>{selectedReq.headcount}</Typography>
+                  <Box sx={{ p: 1, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6', textAlign: 'center' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block' }}>Headcount</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary' }}>{selectedReq.headcount}</Typography>
                   </Box>
                 </Grid>
                 <Grid size={{ xs: 4 }}>
-                  <Box sx={{ p: 1, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6', textAlign: 'center' }}>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block' }}>Experience</Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827' }}>{selectedReq.exp}</Typography>
+                  <Box sx={{ p: 1, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6', textAlign: 'center' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block' }}>Experience</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary' }}>{selectedReq.exp}</Typography>
                   </Box>
                 </Grid>
                 <Grid size={{ xs: 4 }}>
-                  <Box sx={{ p: 1, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6', textAlign: 'center' }}>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block' }}>Target Date</Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 12 }}>{selectedReq.targetDate}</Typography>
+                  <Box sx={{ p: 1, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6', textAlign: 'center' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block' }}>Target Date</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12 }}>{selectedReq.targetDate}</Typography>
                   </Box>
                 </Grid>
               </Grid>
@@ -829,7 +829,7 @@ export default function HrRequisitions() {
                   borderBottom: '1px solid #F3F4F6',
                   mb: 2,
                   '& .MuiTabs-indicator': { bgcolor: '#530EF0' },
-                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12.5, minWidth: 60, p: 0.8, color: '#6B7280', '&.Mui-selected': { color: '#530EF0' } }
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12.5, minWidth: 60, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
                 }}
               >
                 <Tab label="Details" />
@@ -842,7 +842,7 @@ export default function HrRequisitions() {
               {drawerTab === 0 && (
                 <Stack spacing={2}>
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, mb: 1, display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, mb: 1, display: 'block' }}>
                       📋 Job Details
                     </Typography>
                     <Stack spacing={0.8}>
@@ -857,18 +857,18 @@ export default function HrRequisitions() {
                         { label: 'Target Join Date', value: selectedReq.targetDate }
                       ].map((item, i) => (
                         <Stack key={i} direction="row" justifyContent="space-between">
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>{item.label}</Typography>
-                          <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 12 }}>{item.value}</Typography>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>{item.label}</Typography>
+                          <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12 }}>{item.value}</Typography>
                         </Stack>
                       ))}
                     </Stack>
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, mb: 0.5, display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, mb: 0.5, display: 'block' }}>
                       📄 Job Description
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, lineHeight: 1.4, display: 'block' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4, display: 'block' }}>
                       {selectedReq.desc}
                     </Typography>
                     <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 700, fontSize: 12, cursor: 'pointer', mt: 0.5, display: 'inline-block' }}>
@@ -911,7 +911,7 @@ export default function HrRequisitions() {
                       fullWidth
                       variant="outlined"
                       onClick={() => handleCloneReq(selectedReq)}
-                      sx={{ borderColor: '#E5E7EB', color: '#374151', fontWeight: 600, textTransform: 'none', borderRadius: '10px', py: 1 }}
+                      sx={{ borderColor: 'divider', color: 'text.primary', fontWeight: 600, textTransform: 'none', borderRadius: '10px', py: 1 }}
                     >
                       Clone Requisition
                     </Button>
@@ -921,7 +921,7 @@ export default function HrRequisitions() {
 
               {drawerTab !== 0 && (
                 <Box sx={{ p: 2, textAlign: 'center' }}>
-                  <Typography variant="caption" sx={{ color: '#9CA3AF' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     Information for {drawerTab === 1 ? 'Approval Flow' : drawerTab === 2 ? 'Activity Logs' : 'Linked Job Postings'}.
                   </Typography>
                 </Box>
@@ -942,7 +942,7 @@ export default function HrRequisitions() {
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: 'text.primary' }}>
           {editingReq ? `Edit Requisition ${editingReq.id}` : 'Create New Requisition'}
         </DialogTitle>
         <DialogContent>
@@ -1030,7 +1030,7 @@ export default function HrRequisitions() {
               setOpenNewDialog(false);
               setReqErrors({});
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>

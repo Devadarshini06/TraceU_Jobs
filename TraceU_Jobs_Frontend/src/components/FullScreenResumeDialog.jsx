@@ -117,7 +117,7 @@ export default function FullScreenResumeDialog({ open, onClose, candidate }) {
               sx={{
                 width: '100%',
                 maxWidth: 820,
-                bgcolor: '#FFFFFF',
+                bgcolor: 'background.paper',
                 borderRadius: '12px',
                 p: 5,
                 boxShadow: '0 20px 50px rgba(0,0,0,0.35)'
@@ -169,7 +169,7 @@ export default function FullScreenResumeDialog({ open, onClose, candidate }) {
                   </Typography>
                   <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                     {skills.map((sk) => (
-                      <Chip key={sk} label={sk} size="small" sx={{ bgcolor: '#F1F5F9', color: '#1E293B', fontWeight: 600 }} />
+                      <Chip key={sk} label={sk} size="small" sx={{ bgcolor: 'action.hover', color: 'text.primary', fontWeight: 600 }} />
                     ))}
                   </Stack>
                 </Box>

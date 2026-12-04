@@ -720,14 +720,14 @@ export default function AdminApplications() {
             <Typography
               variant="h1"
               sx={{
-                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
                 
                 mb: 0.5
               }}
             >
               Applicant Tracking System (ATS)
             </Typography>
-            <Typography sx={{ color: '#6b7280', fontSize: 13, lineHeight: 1.45 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 13, lineHeight: 1.45 }}>
               Manage applications, upload resumes, track candidates and find the best match with AI.
             </Typography>
           </Box>
@@ -768,9 +768,9 @@ export default function AdminApplications() {
                 setUploadDialogOpen(true);
               }}
               sx={{
-                color: '#334155',
-                borderColor: '#E2E8F0',
-                bgcolor: '#FFFFFF',
+                color: 'text.primary',
+                borderColor: 'divider',
+                bgcolor: 'background.paper',
                 fontWeight: 600,
                 fontSize: 14,
                 textTransform: 'none',
@@ -780,7 +780,7 @@ export default function AdminApplications() {
                 px: 2,
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
-                '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+                '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
               }}
             >
               Upload Resume
@@ -800,7 +800,7 @@ export default function AdminApplications() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -819,9 +819,9 @@ export default function AdminApplications() {
               <Chip label="↑ 18%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Total Applications</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{totalCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Across all jobs</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Total Applications</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{totalCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Across all jobs</Typography>
             </Box>
           </Card>
         </Grid>
@@ -833,7 +833,7 @@ export default function AdminApplications() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -852,9 +852,9 @@ export default function AdminApplications() {
               <Chip label="↑ 22%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Applied</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{appliedCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>New applications</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Applied</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{appliedCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>New applications</Typography>
             </Box>
           </Card>
         </Grid>
@@ -866,7 +866,7 @@ export default function AdminApplications() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -885,9 +885,9 @@ export default function AdminApplications() {
               <Chip label="↑ 16%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Screening</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{screeningCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Under review</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Screening</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{screeningCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Under review</Typography>
             </Box>
           </Card>
         </Grid>
@@ -899,7 +899,7 @@ export default function AdminApplications() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -918,9 +918,9 @@ export default function AdminApplications() {
               <Chip label="↑ 25%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Shortlisted</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{shortlistedCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Moving forward</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Shortlisted</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{shortlistedCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Moving forward</Typography>
             </Box>
           </Card>
         </Grid>
@@ -932,7 +932,7 @@ export default function AdminApplications() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -951,9 +951,9 @@ export default function AdminApplications() {
               <Chip label="↑ 12%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Interview</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{interviewCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Interview scheduled</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Interview</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{interviewCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Interview scheduled</Typography>
             </Box>
           </Card>
         </Grid>
@@ -965,7 +965,7 @@ export default function AdminApplications() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -984,9 +984,9 @@ export default function AdminApplications() {
               <Chip label="↑ 60%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Offer</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{offerCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Offers sent</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Offer</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{offerCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Offers sent</Typography>
             </Box>
           </Card>
         </Grid>
@@ -998,15 +998,15 @@ export default function AdminApplications() {
       <Grid container spacing={3} alignItems="flex-start">
         {/* LEFT COLUMN: TABLE */}
         <Grid size={{ xs: 12, lg: selectedApp ? 7.8 : 12 }}>
-          <Card sx={{ borderRadius: '16px', border: '1px solid #f1f5f9', boxShadow: '0 1px 4px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
+          <Card sx={{ borderRadius: '16px', border: '1px solid', borderColor: 'divider', boxShadow: '0 1px 4px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
             {/* Stage Tabs Bar */}
-            <Box sx={{ px: 2.5, pt: 1.5, borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+            <Box sx={{ px: 2.5, pt: 1.5, borderBottom: '1px solid', borderColor: 'divider', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
               <Tabs
                 value={stageTab}
                 onChange={(e, val) => setStageTab(val)}
                 sx={{
                   minHeight: 42,
-                  '& .MuiTab-root': { minHeight: 42, textTransform: 'none', fontWeight: 700, fontSize: 12.5, color: '#6b7280', px: 1.5 },
+                  '& .MuiTab-root': { minHeight: 42, textTransform: 'none', fontWeight: 700, fontSize: 12.5, color: 'text.secondary', px: 1.5 },
                   '& .Mui-selected': { color: '#6929e2 !important' },
                   '& .MuiTabs-indicator': { backgroundColor: '#6929e2', height: 3, borderRadius: '3px 3px 0 0' }
                 }}
@@ -1021,14 +1021,14 @@ export default function AdminApplications() {
 
               <Typography
                 onClick={(e) => setSortAnchor(e.currentTarget)}
-                sx={{ fontSize: 12, color: '#6b7280', fontWeight: 600, cursor: 'pointer', userSelect: 'none' }}
+                sx={{ fontSize: 12, color: 'text.secondary', fontWeight: 600, cursor: 'pointer', userSelect: 'none' }}
               >
-                Sort by: <strong style={{ color: '#111827' }}>{sortBy === 'score' ? 'Match Score' : sortBy === 'oldest' ? 'Oldest' : 'Recent'} ⌵</strong>
+                Sort by: <strong style={{ color: 'text.primary' }}>{sortBy === 'score' ? 'Match Score' : sortBy === 'oldest' ? 'Oldest' : 'Recent'} ⌵</strong>
               </Typography>
             </Box>
 
             {/* Search & Filters Bar */}
-            <Box sx={{ p: 2, px: 2.5, borderBottom: '1px solid #f1f5f9' }}>
+            <Box sx={{ p: 2, px: 2.5, borderBottom: '1px solid', borderColor: 'divider' }}>
               <Grid container spacing={1.5} alignItems="center">
                 <Grid size={{ xs: 12, md: 4.5 }}>
                   <TextField
@@ -1040,7 +1040,7 @@ export default function AdminApplications() {
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          <SearchOutlined style={{ color: '#9ca3af', fontSize: 15 }} />
+                          <SearchOutlined style={{ color: 'text.secondary', fontSize: 15 }} />
                         </InputAdornment>
                       )
                     }}
@@ -1095,7 +1095,7 @@ export default function AdminApplications() {
                       color: '#6929e2',
                       borderColor: '#ddd6fe',
                       py: 0.85,
-                      '&:hover': { bgcolor: '#faf5ff', borderColor: '#6929e2' }
+                      '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#6929e2' }
                     }}
                   >
                     More Filters
@@ -1126,7 +1126,7 @@ export default function AdminApplications() {
                     size="small"
                     sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, fontSize: 12, height: 24 }}
                   />
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Bulk Actions:
                   </Typography>
                 </Stack>
@@ -1176,7 +1176,7 @@ export default function AdminApplications() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Email composer opened for ${selectedRows.length} applicants.`, severity: 'info' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Send Email
                   </Button>
@@ -1184,7 +1184,7 @@ export default function AdminApplications() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Exporting resume bundle for ${selectedRows.length} applicants...`, severity: 'info' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Export Resumes
                   </Button>
@@ -1212,7 +1212,7 @@ export default function AdminApplications() {
                   <Button
                     size="small"
                     onClick={() => setSelectedRows([])}
-                    sx={{ textTransform: 'none', color: '#6B7280', fontSize: 12, ml: 1 }}
+                    sx={{ textTransform: 'none', color: 'text.secondary', fontSize: 12, ml: 1 }}
                   >
                     Deselect All
                   </Button>
@@ -1223,7 +1223,7 @@ export default function AdminApplications() {
             {/* Applications Table */}
             <TableContainer sx={{ minHeight: 460 }}>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
                     <TableCell padding="checkbox">
                       <Checkbox
@@ -1233,13 +1233,13 @@ export default function AdminApplications() {
                         onChange={handleSelectAll}
                       />
                     </TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Candidate</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Job Title</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Resume</TableCell>
-                    <TableCell align="center" sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Match Score</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Current Stage</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Applied On</TableCell>
-                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Actions</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Candidate</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Job Title</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Resume</TableCell>
+                    <TableCell align="center" sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Match Score</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Current Stage</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Applied On</TableCell>
+                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -1253,7 +1253,7 @@ export default function AdminApplications() {
                         sx={{
                           cursor: 'pointer',
                           bgcolor: isSelected ? '#faf5ff' : 'inherit',
-                          '&:hover': { bgcolor: isSelected ? '#f5eeff' : '#f8fafc' },
+                          '&:hover': { bgcolor: isSelected ? 'rgba(139, 92, 246, 0.16)' : 'action.hover' },
                           transition: 'background-color 0.15s ease'
                         }}
                       >
@@ -1268,20 +1268,20 @@ export default function AdminApplications() {
                           <Stack direction="row" spacing={1.25} alignItems="center">
                             <Avatar src={app.avatar} sx={{ width: 30, height: 30 }} />
                             <Box>
-                              <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', lineHeight: 1.3 }}>
+                              <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', lineHeight: 1.3 }}>
                                 {app.name}
                               </Typography>
-                              <Typography sx={{ fontSize: 11, color: '#6b7280', lineHeight: 1.2 }}>
+                              <Typography sx={{ fontSize: 11, color: 'text.secondary', lineHeight: 1.2 }}>
                                 {app.email}
                               </Typography>
                             </Box>
                           </Stack>
                         </TableCell>
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <Typography sx={{ fontWeight: 700, fontSize: 12.5, color: '#111827', lineHeight: 1.3 }}>
+                          <Typography sx={{ fontWeight: 700, fontSize: 12.5, color: 'text.primary', lineHeight: 1.3 }}>
                             {app.role}
                           </Typography>
-                          <Typography sx={{ fontSize: 11, color: '#6b7280', lineHeight: 1.2 }}>
+                          <Typography sx={{ fontSize: 11, color: 'text.secondary', lineHeight: 1.2 }}>
                             {app.jobCode}
                           </Typography>
                         </TableCell>
@@ -1303,10 +1303,10 @@ export default function AdminApplications() {
                           </Stack>
                         </TableCell>
                         <TableCell align="center" sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          {app.matchScore > 0 ? getMatchScoreBadge(app.matchScore) : <Chip label="No Resume" size="small" sx={{ fontSize: 10.5, bgcolor: '#f1f5f9', color: '#64748b' }} />}
+                          {app.matchScore > 0 ? getMatchScoreBadge(app.matchScore) : <Chip label="No Resume" size="small" sx={{ fontSize: 10.5, bgcolor: 'action.hover', color: 'text.secondary' }} />}
                         </TableCell>
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{getStageChip(app.stage)}</TableCell>
-                        <TableCell sx={{ fontSize: 12, color: '#64748b', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{app.appliedOn}</TableCell>
+                        <TableCell sx={{ fontSize: 12, color: 'text.secondary', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{app.appliedOn}</TableCell>
                         <TableCell align="right" onClick={(e) => e.stopPropagation()} sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                           <IconButton
                             size="small"
@@ -1315,7 +1315,7 @@ export default function AdminApplications() {
                               setMenuTarget(app);
                             }}
                           >
-                            <MoreOutlined style={{ color: '#94a3b8' }} />
+                            <MoreOutlined style={{ color: 'text.secondary' }} />
                           </IconButton>
                         </TableCell>
                       </TableRow>
@@ -1326,8 +1326,8 @@ export default function AdminApplications() {
             </TableContainer>
 
             {/* Pagination footer */}
-            <Box sx={{ p: 2, px: 2.5, borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <Typography sx={{ fontSize: 12.5, color: '#64748b' }}>
+            <Box sx={{ p: 2, px: 2.5, borderTop: '1px solid', borderColor: 'divider', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                 Showing 1-{filteredApps.length} of {totalCount} applications
               </Typography>
               <Pagination
@@ -1347,24 +1347,24 @@ export default function AdminApplications() {
           <Grid size={{ xs: 12, lg: 4.2 }}>
             <Card sx={{ borderRadius: '16px', border: '1px solid #ede9fe', boxShadow: '0 2px 10px rgba(105, 41, 226, 0.06)', overflow: 'hidden' }}>
               {/* Profile Card Header */}
-              <Box sx={{ p: 2.5, background: 'linear-gradient(180deg, #fbf9ff 0%, #ffffff 100%)', borderBottom: '1px solid #f1f5f9' }}>
+              <Box sx={{ p: 2.5, background: 'linear-gradient(180deg, #fbf9ff 0%, #ffffff 100%)', borderBottom: '1px solid', borderColor: 'divider' }}>
                 <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1.5 }}>
                   <Avatar src={selectedApp.avatar} sx={{ width: 56, height: 56, border: '2px solid #ede9fe' }} />
                   <Box sx={{ flexGrow: 1 }}>
                     <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 0.25 }}>
-                      <Typography sx={{ fontWeight: 800, fontSize: 17, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 800, fontSize: 17, color: 'text.primary' }}>
                         {selectedApp.name}
                       </Typography>
                       <Chip
                         label={selectedApp.matchScore > 0 ? `${selectedApp.matchScore}% Match` : 'Pending Resume'}
                         size="small"
-                        sx={{ bgcolor: selectedApp.matchScore > 0 ? '#ecfdf5' : '#f1f5f9', color: selectedApp.matchScore > 0 ? '#059669' : '#64748b', fontWeight: 700, fontSize: 10.5, height: 20 }}
+                        sx={{ bgcolor: selectedApp.matchScore > 0 ? 'rgba(16, 185, 129, 0.14)' : 'action.hover', color: selectedApp.matchScore > 0 ? '#10b981' : 'text.secondary', fontWeight: 700, fontSize: 10.5, height: 20 }}
                       />
                     </Stack>
-                    <Typography sx={{ fontSize: 13, color: '#4b5563', fontWeight: 600 }}>
+                    <Typography sx={{ fontSize: 13, color: 'text.secondary', fontWeight: 600 }}>
                       {selectedApp.role}
                     </Typography>
-                    <Typography sx={{ fontSize: 11.5, color: '#9ca3af', mt: 0.25 }}>
+                    <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mt: 0.25 }}>
                       {selectedApp.location} • {selectedApp.exp}
                     </Typography>
                   </Box>
@@ -1375,9 +1375,9 @@ export default function AdminApplications() {
                       </IconButton>
                     </Tooltip>
                     <IconButton size="small" onClick={(e) => { setMenuAnchor(e.currentTarget); setMenuTarget(selectedApp); }}>
-                      <MoreOutlined style={{ color: '#9ca3af' }} />
+                      <MoreOutlined style={{ color: 'text.secondary' }} />
                     </IconButton>
-                    <IconButton size="small" onClick={() => setSelectedApp(null)} sx={{ color: '#6b7280', '&:hover': { color: '#111827' } }}>
+                    <IconButton size="small" onClick={() => setSelectedApp(null)} sx={{ color: 'text.secondary', '&:hover': { color: 'text.primary' } }}>
                       <CloseOutlined style={{ fontSize: 12 }} />
                     </IconButton>
                   </Stack>
@@ -1391,7 +1391,7 @@ export default function AdminApplications() {
                   </Stack>
                   <Stack direction="row" spacing={1} alignItems="center">
                     <PhoneOutlined style={{ fontSize: 12, color: '#6929e2' }} />
-                    <Typography sx={{ fontSize: 12, color: '#374151' }}>{selectedApp.phone}</Typography>
+                    <Typography sx={{ fontSize: 12, color: 'text.primary' }}>{selectedApp.phone}</Typography>
                   </Stack>
                   {selectedApp.linkedinUrl && (
                     <Stack direction="row" spacing={1} alignItems="center">
@@ -1430,7 +1430,7 @@ export default function AdminApplications() {
                       setInterviewNotes('');
                       setInterviewDialogOpen(true);
                     }}
-                    sx={{ color: '#4b5563', borderColor: '#d1d5db', textTransform: 'none', fontWeight: 500, fontSize: 11, borderRadius: '8px', '&:hover': { borderColor: '#6929e2', color: '#6929e2' } }}
+                    sx={{ color: 'text.secondary', borderColor: '#d1d5db', textTransform: 'none', fontWeight: 500, fontSize: 11, borderRadius: '8px', '&:hover': { borderColor: '#6929e2', color: '#6929e2' } }}
                   >
                     Schedule Interview
                   </Button>
@@ -1446,7 +1446,7 @@ export default function AdminApplications() {
                         setSnackbar({ open: true, message: err.message || 'Failed to add to Talent Pool', severity: 'error' });
                       }
                     }}
-                    sx={{ color: '#6929e2', borderColor: '#ddd6fe', textTransform: 'none', fontWeight: 500, fontSize: 11, borderRadius: '8px', '&:hover': { bgcolor: '#faf5ff', borderColor: '#6929e2' } }}
+                    sx={{ color: '#6929e2', borderColor: '#ddd6fe', textTransform: 'none', fontWeight: 500, fontSize: 11, borderRadius: '8px', '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#6929e2' } }}
                   >
                     Add to Pool
                   </Button>
@@ -1454,7 +1454,7 @@ export default function AdminApplications() {
               </Box>
 
               {/* Tabs */}
-              <Box sx={{ borderBottom: '1px solid #f1f5f9' }}>
+              <Box sx={{ borderBottom: '1px solid', borderColor: 'divider' }}>
                 <Tabs
                   value={previewTab}
                   onChange={(e, val) => setPreviewTab(val)}
@@ -1470,7 +1470,7 @@ export default function AdminApplications() {
 
               {/* Tab Content: ATS Match Score & Breakdown */}
               <Box sx={{ p: 2.5 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 13.5, color: '#111827', mb: 1.5 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 13.5, color: 'text.primary', mb: 1.5 }}>
                   ATS Match Score
                 </Typography>
 
@@ -1502,14 +1502,14 @@ export default function AdminApplications() {
                         Excellent Match
                       </Typography>
                     </Stack>
-                    <Typography sx={{ fontSize: 11.5, color: '#64748b', lineHeight: 1.4 }}>
+                    <Typography sx={{ fontSize: 11.5, color: 'text.secondary', lineHeight: 1.4 }}>
                       Strong match for this role based on skills, experience and job requirements.
                     </Typography>
                   </Box>
                 </Stack>
 
                 {/* Matched Skills */}
-                <Typography sx={{ fontWeight: 800, fontSize: 13, color: '#111827', mb: 1 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 13, color: 'text.primary', mb: 1 }}>
                   Matched Skills ({selectedApp.matchedSkills.length}/10)
                 </Typography>
                 <Grid container spacing={1} sx={{ mb: 2 }}>
@@ -1517,20 +1517,20 @@ export default function AdminApplications() {
                     <Grid key={s} size={{ xs: 6 }}>
                       <Stack direction="row" spacing={0.75} alignItems="center">
                         <CheckOutlined style={{ color: '#059669', fontSize: 12 }} />
-                        <Typography sx={{ fontSize: 12, color: '#374151', fontWeight: 600 }}>{s}</Typography>
+                        <Typography sx={{ fontSize: 12, color: 'text.primary', fontWeight: 600 }}>{s}</Typography>
                       </Stack>
                     </Grid>
                   ))}
                 </Grid>
 
                 {/* Missing / Partial Skills */}
-                <Typography sx={{ fontWeight: 800, fontSize: 13, color: '#111827', mb: 1 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 13, color: 'text.primary', mb: 1 }}>
                   Missing / Partial Skills ({selectedApp.missingSkills.length})
                 </Typography>
                 <Stack spacing={0.75} sx={{ mb: 2.5 }}>
                   {selectedApp.missingSkills.map((m) => (
                     <Stack key={m.name} direction="row" justifyContent="space-between" alignItems="center">
-                      <Typography sx={{ fontSize: 12, color: '#4b5563', fontWeight: 600 }}>{m.name}</Typography>
+                      <Typography sx={{ fontSize: 12, color: 'text.secondary', fontWeight: 600 }}>{m.name}</Typography>
                       <Chip
                         label={m.type}
                         size="small"
@@ -1547,12 +1547,12 @@ export default function AdminApplications() {
                 </Stack>
 
                 {/* Resume Download Card */}
-                <Box sx={{ p: 1.5, borderRadius: '12px', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Box sx={{ p: 1.5, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <Stack direction="row" spacing={1.25} alignItems="center" sx={{ cursor: 'pointer' }} onClick={() => setResumeViewerCandidate(selectedApp)}>
                     <FilePdfOutlined style={{ fontSize: 24, color: '#dc2626' }} />
                     <Box>
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#111827', '&:hover': { color: '#6929e2', textDecoration: 'underline' } }}>{selectedApp.resumeName}</Typography>
-                      <Typography sx={{ fontSize: 11, color: '#64748b' }}>{selectedApp.resumeSize} • Uploaded {selectedApp.appliedOn}</Typography>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary', '&:hover': { color: '#6929e2', textDecoration: 'underline' } }}>{selectedApp.resumeName}</Typography>
+                      <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>{selectedApp.resumeSize} • Uploaded {selectedApp.appliedOn}</Typography>
                     </Box>
                   </Stack>
                   <Stack direction="row" spacing={0.5}>
@@ -1677,7 +1677,7 @@ export default function AdminApplications() {
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
         <Box sx={{ p: 2.5, width: 260 }}>
-          <Typography sx={{ fontWeight: 800, fontSize: 14, color: '#111827', mb: 1.5 }}>
+          <Typography sx={{ fontWeight: 800, fontSize: 14, color: 'text.primary', mb: 1.5 }}>
             More Filters
           </Typography>
           <Stack spacing={2}>
@@ -1705,7 +1705,7 @@ export default function AdminApplications() {
                   setSearchQuery('');
                   setMoreFiltersAnchor(null);
                 }}
-                sx={{ textTransform: 'none', color: '#6b7280' }}
+                sx={{ textTransform: 'none', color: 'text.secondary' }}
               >
                 Reset All
               </Button>
@@ -1733,7 +1733,7 @@ export default function AdminApplications() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>Add Application</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>Add Application</DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2}>
             <Grid container spacing={2}>
@@ -1890,7 +1890,7 @@ export default function AdminApplications() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>Upload Application Resume</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>Upload Application Resume</DialogTitle>
         <DialogContent dividers sx={{ p: 2.5 }}>
           <Stack spacing={2}>
             <TextField
@@ -1939,7 +1939,7 @@ export default function AdminApplications() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           Schedule Interview — {interviewTargetApp?.name}
         </DialogTitle>
         <DialogContent dividers sx={{ p: 2.5 }}>
@@ -1991,14 +1991,14 @@ export default function AdminApplications() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 17, color: '#111827' }}>Delete Application?</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 17, color: 'text.primary' }}>Delete Application?</DialogTitle>
         <DialogContent sx={{ pt: 1 }}>
-          <Typography sx={{ fontSize: 13.5, color: '#4b5563' }}>
+          <Typography sx={{ fontSize: 13.5, color: 'text.secondary' }}>
             Are you sure you want to delete <strong>{deleteConfirmApp?.id}</strong> ({deleteConfirmApp?.name})?
           </Typography>
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
-          <Button onClick={() => setDeleteConfirmApp(null)} disabled={deleting} sx={{ textTransform: 'none', color: '#6b7280' }}>Cancel</Button>
+          <Button onClick={() => setDeleteConfirmApp(null)} disabled={deleting} sx={{ textTransform: 'none', color: 'text.secondary' }}>Cancel</Button>
           <Button
             variant="contained"
             color="error"
@@ -2017,7 +2017,7 @@ export default function AdminApplications() {
         fullScreen
         open={Boolean(fullScreenApp)}
         onClose={() => setFullScreenApp(null)}
-        PaperProps={{ sx: { bgcolor: '#f8fafc' } }}
+        PaperProps={{ sx: { bgcolor: 'background.default' } }}
       >
         {fullScreenApp && (
           <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -2026,8 +2026,8 @@ export default function AdminApplications() {
               sx={{
                 px: { xs: 2, sm: 4 },
                 py: 2,
-                bgcolor: '#ffffff',
-                borderBottom: '1px solid #e2e8f0',
+                bgcolor: 'background.paper',
+                borderBottom: '1px solid', borderColor: 'divider',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -2039,20 +2039,20 @@ export default function AdminApplications() {
                 <Avatar src={fullScreenApp.avatar} sx={{ width: 56, height: 56, border: '2px solid #ede9fe' }} />
                 <Box>
                   <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
-                    <Typography sx={{ fontWeight: 800, fontSize: 20, color: '#111827' }}>{fullScreenApp.name}</Typography>
+                    <Typography sx={{ fontWeight: 800, fontSize: 20, color: 'text.primary' }}>{fullScreenApp.name}</Typography>
                     {getStageChip(fullScreenApp.stage)}
                     <Chip
                       label={fullScreenApp.matchScore > 0 ? `${fullScreenApp.matchScore}% ATS Match` : 'Pending Resume'}
                       size="small"
                       sx={{
-                        bgcolor: fullScreenApp.matchScore > 0 ? '#ecfdf5' : '#f1f5f9',
+                        bgcolor: fullScreenApp.matchScore > 0 ? 'rgba(16, 185, 129, 0.14)' : 'action.hover',
                         color: fullScreenApp.matchScore > 0 ? '#059669' : '#64748b',
                         fontWeight: 700,
                         fontSize: 11
                       }}
                     />
                   </Stack>
-                  <Typography sx={{ fontSize: 13.5, color: '#4b5563', fontWeight: 600 }}>
+                  <Typography sx={{ fontSize: 13.5, color: 'text.secondary', fontWeight: 600 }}>
                     Applied for {fullScreenApp.role} ({fullScreenApp.jobCode}) • {fullScreenApp.dept} • {fullScreenApp.exp}
                   </Typography>
                 </Box>
@@ -2107,7 +2107,7 @@ export default function AdminApplications() {
                 >
                   Reject
                 </Button>
-                <IconButton onClick={() => setFullScreenApp(null)} sx={{ ml: 1, bgcolor: '#f1f5f9' }}>
+                <IconButton onClick={() => setFullScreenApp(null)} sx={{ ml: 1, bgcolor: 'action.hover' }}>
                   <CloseOutlined style={{ fontSize: 16 }} />
                 </IconButton>
               </Stack>
@@ -2117,33 +2117,33 @@ export default function AdminApplications() {
             <Box sx={{ p: { xs: 2, sm: 4 }, maxWidth: 1200, width: '100%', mx: 'auto' }}>
               <Grid container spacing={3}>
                 <Grid size={{ xs: 12, md: 4 }}>
-                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-                    <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827', mb: 2 }}>Applicant Details</Typography>
+                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid', borderColor: 'divider' }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary', mb: 2 }}>Applicant Details</Typography>
                     <Stack spacing={1.5}>
                       <Box>
-                        <Typography sx={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Email Address</Typography>
+                        <Typography sx={{ fontSize: 11, color: 'text.secondary', fontWeight: 600 }}>Email Address</Typography>
                         <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: '#2563eb' }}>{fullScreenApp.email}</Typography>
                       </Box>
                       <Box>
-                        <Typography sx={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Phone Number</Typography>
-                        <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: '#111827' }}>{fullScreenApp.phone}</Typography>
+                        <Typography sx={{ fontSize: 11, color: 'text.secondary', fontWeight: 600 }}>Phone Number</Typography>
+                        <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: 'text.primary' }}>{fullScreenApp.phone}</Typography>
                       </Box>
                       <Divider />
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography sx={{ fontSize: 12, color: '#64748b' }}>Location</Typography>
-                        <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#111827' }}>{fullScreenApp.location}</Typography>
+                        <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>Location</Typography>
+                        <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary' }}>{fullScreenApp.location}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography sx={{ fontSize: 12, color: '#64748b' }}>Experience</Typography>
-                        <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#111827' }}>{fullScreenApp.exp}</Typography>
+                        <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>Experience</Typography>
+                        <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary' }}>{fullScreenApp.exp}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography sx={{ fontSize: 12, color: '#64748b' }}>Applied On</Typography>
-                        <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#111827' }}>{fullScreenApp.appliedOn}</Typography>
+                        <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>Applied On</Typography>
+                        <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary' }}>{fullScreenApp.appliedOn}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography sx={{ fontSize: 12, color: '#64748b' }}>Application ID</Typography>
-                        <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#111827' }}>{fullScreenApp.id}</Typography>
+                        <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>Application ID</Typography>
+                        <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary' }}>{fullScreenApp.id}</Typography>
                       </Stack>
                     </Stack>
                   </Card>
@@ -2151,8 +2151,8 @@ export default function AdminApplications() {
 
                 <Grid size={{ xs: 12, md: 8 }}>
                   <Stack spacing={3}>
-                    <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-                      <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827', mb: 2 }}>ATS Match Analysis</Typography>
+                    <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid', borderColor: 'divider' }}>
+                      <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary', mb: 2 }}>ATS Match Analysis</Typography>
                       <Stack direction="row" spacing={3} alignItems="center" sx={{ mb: 2.5 }}>
                         <Box
                           sx={{
@@ -2165,15 +2165,15 @@ export default function AdminApplications() {
                             justifyContent: 'center',
                             fontWeight: 800,
                             fontSize: 20,
-                            color: '#111827',
-                            bgcolor: '#f8fafc',
+                            color: 'text.primary',
+                            bgcolor: 'background.default',
                             flexShrink: 0
                           }}
                         >
                           {fullScreenApp.matchScore > 0 ? `${fullScreenApp.matchScore}%` : 'N/A'}
                         </Box>
                         <Box>
-                          <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>
                             {fullScreenApp.matchScore >= 80
                               ? 'Excellent Match'
                               : fullScreenApp.matchScore >= 60
@@ -2182,13 +2182,13 @@ export default function AdminApplications() {
                               ? 'Needs Review'
                               : 'Resume Required for ATS Score'}
                           </Typography>
-                          <Typography sx={{ fontSize: 13, color: '#64748b', mt: 0.5 }}>
+                          <Typography sx={{ fontSize: 13, color: 'text.secondary', mt: 0.5 }}>
                             Calculated from candidate skills, experience, and job requirements.
                           </Typography>
                         </Box>
                       </Stack>
 
-                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', mb: 1 }}>Skills</Typography>
+                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>Skills</Typography>
                       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                         {fullScreenApp.matchedSkills.map((skill) => (
                           <Chip key={skill} label={skill} sx={{ bgcolor: '#f3edff', color: '#530EF0', fontWeight: 700, fontSize: 12 }} />
@@ -2196,11 +2196,11 @@ export default function AdminApplications() {
                       </Stack>
                     </Card>
 
-                    <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #e2e8f0' }}>
+                    <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid', borderColor: 'divider' }}>
                       <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={2}>
                         <Box>
-                          <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>Resume</Typography>
-                          <Typography sx={{ fontSize: 13, color: '#64748b', mt: 0.5 }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>Resume</Typography>
+                          <Typography sx={{ fontSize: 13, color: 'text.secondary', mt: 0.5 }}>
                             {fullScreenApp.resumeName ? `${fullScreenApp.resumeName} (${fullScreenApp.resumeSize})` : 'No resume uploaded yet'}
                           </Typography>
                         </Box>

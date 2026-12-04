@@ -11,6 +11,7 @@ import Search from './Search';
 import Profile from './Profile';
 import Notification from './Notification';
 import MobileSection from './MobileSection';
+import ThemeToggleButton from 'components/ThemeToggleButton';
 import { useBrand } from 'contexts/BrandContext';
 
 // ==============================|| HEADER - CONTENT ||============================== //
@@ -20,15 +21,17 @@ export default function HeaderContent() {
   const location = useLocation();
   const navigate = useNavigate();
   const isHr = location.pathname.includes('/hr') || location.pathname.includes('/employer');
-  const { companyName, companyLogo, primaryColor } = useBrand();
+  const { companyName, companyLogo, primaryColor, themeMode } = useBrand();
+  const isDark = themeMode === 'dark';
 
   return (
     <>
       {!downLG && <Search />}
       {downLG && <Box sx={{ width: '100%', ml: 1 }} />}
 
-      {/* Right Header Action Items: Notification, Company Selector, Profile */}
+      {/* Right Header Action Items: Theme Toggle, Notification, Company Selector, Profile */}
       <Stack direction="row" alignItems="center" spacing={1.5} sx={{ ml: 'auto', flexShrink: 0 }}>
+        <ThemeToggleButton />
         <Notification />
 
         {/* Company Selector for HR Portal matching design */}
@@ -43,15 +46,16 @@ export default function HeaderContent() {
               height: 38,
               px: 1.6,
               borderRadius: '10px',
-              bgcolor: '#FAFAFB',
-              border: '1px solid #E5E7EB',
+              bgcolor: isDark ? '#141418' : '#FAFAFB',
+              border: '1px solid',
+              borderColor: isDark ? '#27272A' : '#E5E7EB',
               cursor: 'pointer',
               whiteSpace: 'nowrap',
               flexShrink: 0,
               userSelect: 'none',
               transition: 'all 0.15s ease',
               '&:hover': {
-                bgcolor: '#F3F4F6',
+                bgcolor: isDark ? '#1C1C22' : '#F3F4F6',
                 borderColor: primaryColor || '#530EF0'
               }
             }}
@@ -69,7 +73,7 @@ export default function HeaderContent() {
             <Typography
               sx={{
                 fontWeight: 700,
-                color: '#111827',
+                color: isDark ? '#F8FAFC' : '#111827',
                 fontSize: 13,
                 whiteSpace: 'nowrap',
                 lineHeight: 1

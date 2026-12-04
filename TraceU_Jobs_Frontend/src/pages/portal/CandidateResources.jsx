@@ -596,7 +596,7 @@ export default function CandidateResources() {
   }, [searchQuery]);
 
   return (
-    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
+    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
       {/* ========================================================================= */}
       {/* 1. TOP NAVBAR HEADER                                                      */}
       {/* ========================================================================= */}
@@ -606,8 +606,8 @@ export default function CandidateResources() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, md: 5 },
           height: 70,
           display: 'flex',
@@ -641,7 +641,7 @@ export default function CandidateResources() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -655,7 +655,7 @@ export default function CandidateResources() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -669,7 +669,7 @@ export default function CandidateResources() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -709,7 +709,7 @@ export default function CandidateResources() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -733,11 +733,11 @@ export default function CandidateResources() {
             onClick={() => navigate('/candidate/saved')}
             sx={{
               cursor: 'pointer',
-              color: '#4B5563',
+              color: 'text.secondary',
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' }
+              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 14 }} />
@@ -757,16 +757,16 @@ export default function CandidateResources() {
               p: 0.5,
               pr: 1.25,
               borderRadius: '24px',
-              border: '1px solid #E5E7EB',
+              border: '1px solid', borderColor: 'divider',
               transition: 'all 0.15s ease',
-              '&:hover': { borderColor: '#530EF0', bgcolor: '#F9FAFB' }
+              '&:hover': { borderColor: '#530EF0', bgcolor: 'background.default' }
             }}
           >
             <Avatar src={avatarCandidate} sx={{ width: 32, height: 32 }} />
-            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: '#111827', display: { xs: 'none', sm: 'block' } }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: 'text.primary', display: { xs: 'none', sm: 'block' } }}>
               {getGreeting()}, Candidate
             </Typography>
-            <DownOutlined style={{ fontSize: 10, color: '#6B7280' }} />
+            <DownOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
           </Stack>
 
           {/* Profile Menu */}
@@ -783,9 +783,9 @@ export default function CandidateResources() {
               }
             }}
           >
-            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid #F1F5F9' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>Candidate</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>candidate@gmail.com</Typography>
+            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>Candidate</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>candidate@gmail.com</Typography>
             </Box>
             <MenuItem onClick={() => { setProfileAnchor(null); navigate('/candidate'); }} sx={{ fontSize: 13, py: 1 }}>
               <UserOutlined style={{ marginRight: 10, color: '#530EF0' }} /> My Profile
@@ -812,8 +812,8 @@ export default function CandidateResources() {
       {/* ========================================================================= */}
       <Box
         sx={{
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, sm: 4, md: 5 },
           pt: { xs: 4, md: 5 },
           pb: 4,
@@ -849,7 +849,7 @@ export default function CandidateResources() {
                 fontSize: { xs: 32, sm: 40, md: 48 },
                 fontWeight: 800,
                 lineHeight: 1.15,
-                color: '#111827',
+                color: 'text.primary',
                 letterSpacing: '-0.8px',
                 mb: 1.5
               }}
@@ -860,7 +860,7 @@ export default function CandidateResources() {
             <Typography
               sx={{
                 fontSize: { xs: 14, sm: 15 },
-                color: '#6B7280',
+                color: 'text.secondary',
                 mb: 3.5,
                 lineHeight: 1.5,
                 maxWidth: 620
@@ -876,15 +876,15 @@ export default function CandidateResources() {
                 p: 0.75,
                 pl: 2.5,
                 borderRadius: '50px',
-                border: '1px solid #E5E7EB',
+                border: '1px solid', borderColor: 'divider',
                 boxShadow: '0 8px 30px rgba(83, 14, 240, 0.06)',
-                bgcolor: '#FFFFFF',
+                bgcolor: 'background.paper',
                 mb: 2.5,
                 maxWidth: 620
               }}
             >
               <Stack direction="row" alignItems="center" spacing={1.5}>
-                <SearchOutlined style={{ fontSize: 18, color: '#9CA3AF' }} />
+                <SearchOutlined style={{ fontSize: 18, color: 'text.secondary' }} />
                 <TextField
                   variant="standard"
                   placeholder="Search articles, guides, tips..."
@@ -892,7 +892,7 @@ export default function CandidateResources() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   InputProps={{ disableUnderline: true }}
                   fullWidth
-                  sx={{ '& input': { fontSize: 14, fontWeight: 500, p: 0, color: '#111827' } }}
+                  sx={{ '& input': { fontSize: 14, fontWeight: 500, p: 0, color: 'text.primary' } }}
                 />
                 <Button
                   variant="contained"
@@ -919,7 +919,7 @@ export default function CandidateResources() {
 
             {/* Popular Topics Chips */}
             <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap" useFlexGap sx={{ mt: 1 }}>
-              <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#6B7280' }}>
+              <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.secondary' }}>
                 Popular Topics:
               </Typography>
               {[
@@ -936,13 +936,13 @@ export default function CandidateResources() {
                   size="small"
                   onClick={() => setSearchQuery(term)}
                   sx={{
-                    bgcolor: '#F3F4F6',
-                    color: '#4B5563',
+                    bgcolor: 'action.hover',
+                    color: 'text.secondary',
                     fontSize: 12,
                     fontWeight: 500,
                     borderRadius: '8px',
                     cursor: 'pointer',
-                    '&:hover': { bgcolor: '#F3EDFF', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
                   }}
                 />
               ))}
@@ -965,7 +965,7 @@ export default function CandidateResources() {
                 height: '100%',
                 borderRadius: '20px',
                 overflow: 'hidden',
-                bgcolor: '#ffffff',
+                bgcolor: 'background.paper',
                 boxShadow: '0 16px 36px rgba(83, 14, 240, 0.12)',
                 border: '1px solid #EDE9FE',
                 p: 1,
@@ -1024,7 +1024,7 @@ export default function CandidateResources() {
                   p: 2,
                   borderRadius: '14px',
                   border: isSelected ? '1.5px solid #530EF0' : '1px solid #F1F5F9',
-                  bgcolor: '#FFFFFF',
+                  bgcolor: 'background.paper',
                   cursor: 'pointer',
                   transition: 'all 0.18s ease',
                   boxShadow: isSelected ? '0 4px 14px rgba(83, 14, 240, 0.1)' : '0 1px 3px rgba(0,0,0,0.02)',
@@ -1052,10 +1052,10 @@ export default function CandidateResources() {
                     {cat.icon}
                   </Box>
                   <Box sx={{ minWidth: 0 }}>
-                    <Typography sx={{ fontWeight: 800, fontSize: 13, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 13, color: 'text.primary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {cat.title}
                     </Typography>
-                    <Typography sx={{ fontSize: 11.5, color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <Typography sx={{ fontSize: 11.5, color: 'text.secondary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {cat.sub}
                     </Typography>
                   </Box>
@@ -1078,7 +1078,7 @@ export default function CandidateResources() {
             {/* Section 1: Featured Resources */}
             <Box sx={{ mb: 4.5 }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
                   Featured Resources
                 </Typography>
                 <Typography
@@ -1104,8 +1104,8 @@ export default function CandidateResources() {
                   sx={{
                     flex: 1.15,
                     borderRadius: '16px',
-                    border: '1px solid #F1F5F9',
-                    bgcolor: '#FFFFFF',
+                    border: '1px solid', borderColor: 'divider',
+                    bgcolor: 'background.paper',
                     overflow: 'hidden',
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
@@ -1148,7 +1148,7 @@ export default function CandidateResources() {
                       sx={{
                         fontSize: 19,
                         fontWeight: 800,
-                        color: '#111827',
+                        color: 'text.primary',
                         lineHeight: 1.3,
                         mb: 1,
                         '&:hover': { color: '#530EF0' }
@@ -1157,11 +1157,11 @@ export default function CandidateResources() {
                       {FEATURED_HERO_ARTICLE.title}
                     </Typography>
 
-                    <Typography sx={{ fontSize: 13, color: '#6B7280', mb: 2, lineHeight: 1.5, flex: 1 }}>
+                    <Typography sx={{ fontSize: 13, color: 'text.secondary', mb: 2, lineHeight: 1.5, flex: 1 }}>
                       {FEATURED_HERO_ARTICLE.excerpt}
                     </Typography>
 
-                    <Stack direction="row" alignItems="center" spacing={2} sx={{ color: '#9CA3AF', fontSize: 12 }}>
+                    <Stack direction="row" alignItems="center" spacing={2} sx={{ color: 'text.secondary', fontSize: 12 }}>
                       <Stack direction="row" alignItems="center" spacing={0.5}>
                         <CalendarOutlined style={{ fontSize: 12 }} />
                         <Typography sx={{ fontSize: 12, color: 'inherit' }}>{FEATURED_HERO_ARTICLE.date}</Typography>
@@ -1185,8 +1185,8 @@ export default function CandidateResources() {
                       sx={{
                         p: 1.75,
                         borderRadius: '16px',
-                        border: '1px solid #F1F5F9',
-                        bgcolor: '#FFFFFF',
+                        border: '1px solid', borderColor: 'divider',
+                        bgcolor: 'background.paper',
                         cursor: 'pointer',
                         transition: 'all 0.18s ease',
                         '&:hover': {
@@ -1213,7 +1213,7 @@ export default function CandidateResources() {
                             sx={{
                               fontWeight: 800,
                               fontSize: 14,
-                              color: '#111827',
+                              color: 'text.primary',
                               lineHeight: 1.35,
                               mb: 0.75,
                               display: '-webkit-box',
@@ -1224,7 +1224,7 @@ export default function CandidateResources() {
                           >
                             {article.title}
                           </Typography>
-                          <Stack direction="row" alignItems="center" spacing={1.5} sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+                          <Stack direction="row" alignItems="center" spacing={1.5} sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                             <Stack direction="row" alignItems="center" spacing={0.5}>
                               <CalendarOutlined style={{ fontSize: 11 }} />
                               <Typography sx={{ fontSize: 11.5, color: 'inherit' }}>{article.date}</Typography>
@@ -1246,11 +1246,11 @@ export default function CandidateResources() {
                 <Box>
                   <Stack direction="row" alignItems="center" spacing={1}>
                     <ThunderboltOutlined style={{ color: '#530EF0', fontSize: 18 }} />
-                    <Typography sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
                       Downloadable Career Toolkits & Templates
                     </Typography>
                   </Stack>
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280', mt: 0.25 }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary', mt: 0.25 }}>
                     Recruiter-tested ATS templates, interview cheat sheets, cold email swipe files, and salary negotiation playbooks.
                   </Typography>
                 </Box>
@@ -1264,8 +1264,8 @@ export default function CandidateResources() {
                       sx={{
                         p: 2.25,
                         borderRadius: '16px',
-                        border: '1px solid #E5E7EB',
-                        bgcolor: '#FFFFFF',
+                        border: '1px solid', borderColor: 'divider',
+                        bgcolor: 'background.paper',
                         height: '100%',
                         display: 'flex',
                         flexDirection: 'column',
@@ -1292,16 +1292,16 @@ export default function CandidateResources() {
                               borderRadius: '6px'
                             }}
                           />
-                          <Typography sx={{ fontSize: 11, color: '#9CA3AF', fontWeight: 600 }}>
+                          <Typography sx={{ fontSize: 11, color: 'text.secondary', fontWeight: 600 }}>
                             {kit.downloads}
                           </Typography>
                         </Stack>
 
-                        <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827', mb: 0.75 }}>
+                        <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary', mb: 0.75 }}>
                           {kit.title}
                         </Typography>
 
-                        <Typography sx={{ fontSize: 12.5, color: '#6B7280', lineHeight: 1.5, mb: 2 }}>
+                        <Typography sx={{ fontSize: 12.5, color: 'text.secondary', lineHeight: 1.5, mb: 2 }}>
                           {kit.description}
                         </Typography>
                       </Box>
@@ -1318,9 +1318,9 @@ export default function CandidateResources() {
                               fontWeight: 700,
                               fontSize: 12,
                               borderColor: '#D1D5DB',
-                              color: '#374151',
+                              color: 'text.primary',
                               borderRadius: '8px',
-                              '&:hover': { borderColor: '#530EF0', color: '#530EF0', bgcolor: '#F3EDFF' }
+                              '&:hover': { borderColor: '#530EF0', color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
                             }}
                           >
                             View Guide
@@ -1355,7 +1355,7 @@ export default function CandidateResources() {
             {/* Section 2: Latest Articles */}
             <Box>
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
                   Latest Articles
                 </Typography>
                 <Typography
@@ -1387,8 +1387,8 @@ export default function CandidateResources() {
                     onClick={() => setActiveArticleModal(art)}
                     sx={{
                       borderRadius: '16px',
-                      border: '1px solid #F1F5F9',
-                      bgcolor: '#FFFFFF',
+                      border: '1px solid', borderColor: 'divider',
+                      bgcolor: 'background.paper',
                       overflow: 'hidden',
                       cursor: 'pointer',
                       display: 'flex',
@@ -1430,7 +1430,7 @@ export default function CandidateResources() {
                         sx={{
                           fontWeight: 800,
                           fontSize: 14,
-                          color: '#111827',
+                          color: 'text.primary',
                           lineHeight: 1.35,
                           mb: 0.75,
                           display: '-webkit-box',
@@ -1445,7 +1445,7 @@ export default function CandidateResources() {
                       <Typography
                         sx={{
                           fontSize: 12,
-                          color: '#6B7280',
+                          color: 'text.secondary',
                           lineHeight: 1.45,
                           mb: 2,
                           flex: 1,
@@ -1458,7 +1458,7 @@ export default function CandidateResources() {
                         {art.excerpt}
                       </Typography>
 
-                      <Stack direction="row" alignItems="center" spacing={1.5} sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+                      <Stack direction="row" alignItems="center" spacing={1.5} sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                         <Stack direction="row" alignItems="center" spacing={0.4}>
                           <CalendarOutlined style={{ fontSize: 11 }} />
                           <Typography sx={{ fontSize: 11.5, color: 'inherit' }}>{art.date}</Typography>
@@ -1484,13 +1484,13 @@ export default function CandidateResources() {
                 sx={{
                   p: 3,
                   borderRadius: '16px',
-                  border: '1px solid #F1F5F9',
-                  bgcolor: '#FFFFFF',
+                  border: '1px solid', borderColor: 'divider',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                 }}
               >
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>
                     Career Tools
                   </Typography>
                   <Typography
@@ -1520,7 +1520,7 @@ export default function CandidateResources() {
                         borderRadius: '10px',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
-                        '&:hover': { bgcolor: '#F8F9FE' }
+                        '&:hover': { bgcolor: 'background.default' }
                       }}
                     >
                       <Stack direction="row" alignItems="center" spacing={1.5} sx={{ minWidth: 0, flex: 1 }}>
@@ -1540,15 +1540,15 @@ export default function CandidateResources() {
                           {tool.icon}
                         </Box>
                         <Box sx={{ minWidth: 0 }}>
-                          <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             {tool.title}
                           </Typography>
-                          <Typography sx={{ fontSize: 11.5, color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          <Typography sx={{ fontSize: 11.5, color: 'text.secondary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             {tool.desc}
                           </Typography>
                         </Box>
                       </Stack>
-                      <RightOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />
+                      <RightOutlined style={{ fontSize: 11, color: 'text.secondary' }} />
                     </Stack>
                   ))}
                 </Stack>
@@ -1572,10 +1572,10 @@ export default function CandidateResources() {
                     <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#530EF0', letterSpacing: '0.8px', textTransform: 'uppercase', mb: 0.5 }}>
                       STAY UPDATED
                     </Typography>
-                    <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827', mb: 0.5, lineHeight: 1.3 }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary', mb: 0.5, lineHeight: 1.3 }}>
                       Get the Latest Career Tips & Job Insights
                     </Typography>
-                    <Typography sx={{ fontSize: 12, color: '#6B7280', lineHeight: 1.4 }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', lineHeight: 1.4 }}>
                       Join our newsletter and never miss important updates.
                     </Typography>
                   </Box>
@@ -1586,7 +1586,7 @@ export default function CandidateResources() {
                       width: 52,
                       height: 52,
                       borderRadius: '14px',
-                      bgcolor: '#FFFFFF',
+                      bgcolor: 'background.paper',
                       boxShadow: '0 4px 12px rgba(83, 14, 240, 0.15)',
                       display: 'flex',
                       alignItems: 'center',
@@ -1609,14 +1609,14 @@ export default function CandidateResources() {
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          <MailOutlined style={{ color: '#9CA3AF', fontSize: 14 }} />
+                          <MailOutlined style={{ color: 'text.secondary', fontSize: 14 }} />
                         </InputAdornment>
                       )
                     }}
                     sx={{
-                      bgcolor: '#FFFFFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '8px',
-                      '& .MuiOutlinedInput-notchedOutline': { borderColor: '#E5E7EB' },
+                      '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' },
                       '& input': { fontSize: 13 }
                     }}
                   />
@@ -1647,12 +1647,12 @@ export default function CandidateResources() {
                 sx={{
                   p: 3,
                   borderRadius: '16px',
-                  border: '1px solid #F1F5F9',
-                  bgcolor: '#FFFFFF',
+                  border: '1px solid', borderColor: 'divider',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                 }}
               >
-                <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827', mb: 2 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary', mb: 2 }}>
                   Popular Topics
                 </Typography>
 
@@ -1676,13 +1676,13 @@ export default function CandidateResources() {
                         setSnackbar({ open: true, message: `Filtered articles for "${topic}"`, severity: 'info' });
                       }}
                       sx={{
-                        bgcolor: '#F3F4F6',
-                        color: '#4B5563',
+                        bgcolor: 'action.hover',
+                        color: 'text.secondary',
                         fontSize: 12,
                         fontWeight: 500,
                         borderRadius: '8px',
                         cursor: 'pointer',
-                        '&:hover': { bgcolor: '#F3EDFF', color: '#530EF0' }
+                        '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
                       }}
                     />
                   ))}
@@ -1705,7 +1705,7 @@ export default function CandidateResources() {
       >
         {activeArticleModal && (
           <>
-            <DialogTitle sx={{ fontWeight: 800, fontSize: 20, color: '#111827', pr: 5 }}>
+            <DialogTitle sx={{ fontWeight: 800, fontSize: 20, color: 'text.primary', pr: 5 }}>
               {activeArticleModal.title}
             </DialogTitle>
             <DialogContent dividers sx={{ p: 3 }}>
@@ -1720,14 +1720,14 @@ export default function CandidateResources() {
                   mb: 3
                 }}
               />
-              <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2, color: '#6B7280', fontSize: 13 }}>
+              <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2, color: 'text.secondary', fontSize: 13 }}>
                 <Typography sx={{ fontWeight: 700, color: '#530EF0' }}>By TraceU Career Experts</Typography>
                 <Typography>•</Typography>
                 <Typography>{activeArticleModal.date}</Typography>
                 <Typography>•</Typography>
                 <Typography>{activeArticleModal.readTime}</Typography>
               </Stack>
-              <Typography sx={{ fontSize: 14.5, lineHeight: 1.7, color: '#374151', whiteSpace: 'pre-line' }}>
+              <Typography sx={{ fontSize: 14.5, lineHeight: 1.7, color: 'text.primary', whiteSpace: 'pre-line' }}>
                 {activeArticleModal.content || activeArticleModal.excerpt}
               </Typography>
             </DialogContent>
@@ -1763,7 +1763,7 @@ export default function CandidateResources() {
       >
         {activeToolkitModal && (
           <>
-            <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <Stack direction="row" alignItems="center" spacing={1.5}>
                 <FilePdfOutlined style={{ color: '#530EF0', fontSize: 20 }} />
                 <span>{activeToolkitModal.title}</span>
@@ -1775,19 +1775,19 @@ export default function CandidateResources() {
               />
             </DialogTitle>
             <DialogContent dividers sx={{ p: 2.5 }}>
-              <Typography sx={{ fontSize: 13, color: '#4B5563', mb: 2 }}>
+              <Typography sx={{ fontSize: 13, color: 'text.secondary', mb: 2 }}>
                 {activeToolkitModal.description}
               </Typography>
               <Box
                 component="pre"
                 sx={{
                   p: 2.5,
-                  bgcolor: '#F8FAFC',
+                  bgcolor: 'background.default',
                   borderRadius: '12px',
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid', borderColor: 'divider',
                   fontSize: 12.5,
                   fontFamily: 'monospace',
-                  color: '#1E293B',
+                  color: 'text.primary',
                   whiteSpace: 'pre-wrap',
                   wordBreak: 'break-word',
                   maxHeight: 420,
@@ -1802,14 +1802,14 @@ export default function CandidateResources() {
                 variant="outlined"
                 startIcon={<CopyOutlined />}
                 onClick={() => handleCopyText(activeToolkitModal.content, activeToolkitModal.title)}
-                sx={{ textTransform: 'none', fontWeight: 700, borderColor: '#D1D5DB', color: '#374151', borderRadius: '8px' }}
+                sx={{ textTransform: 'none', fontWeight: 700, borderColor: '#D1D5DB', color: 'text.primary', borderRadius: '8px' }}
               >
                 Copy to Clipboard
               </Button>
               <Stack direction="row" spacing={1.5}>
                 <Button
                   onClick={() => setActiveToolkitModal(null)}
-                  sx={{ textTransform: 'none', color: '#6B7280', fontWeight: 600 }}
+                  sx={{ textTransform: 'none', color: 'text.secondary', fontWeight: 600 }}
                 >
                   Close
                 </Button>
@@ -1839,7 +1839,7 @@ export default function CandidateResources() {
       >
         {activeToolModal && (
           <>
-            <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+            <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
               ✨ {activeToolModal.title}
             </DialogTitle>
             <DialogContent dividers sx={{ p: 3 }}>
@@ -1860,21 +1860,21 @@ export default function CandidateResources() {
                       </Box>
                     </Stack>
                   </Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', mb: 1 }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>
                     ATS Checklist Breakdown:
                   </Typography>
                   <Stack spacing={1}>
                     <Stack direction="row" alignItems="center" spacing={1}>
                       <CheckOutlined style={{ color: '#10B981', fontSize: 14 }} />
-                      <Typography sx={{ fontSize: 12.5, color: '#374151' }}>Single column layout without nested tables or columns</Typography>
+                      <Typography sx={{ fontSize: 12.5, color: 'text.primary' }}>Single column layout without nested tables or columns</Typography>
                     </Stack>
                     <Stack direction="row" alignItems="center" spacing={1}>
                       <CheckOutlined style={{ color: '#10B981', fontSize: 14 }} />
-                      <Typography sx={{ fontSize: 12.5, color: '#374151' }}>Quantified metric accomplishments (e.g., &quot;decreased latency by 35%&quot;)</Typography>
+                      <Typography sx={{ fontSize: 12.5, color: 'text.primary' }}>Quantified metric accomplishments (e.g., &quot;decreased latency by 35%&quot;)</Typography>
                     </Stack>
                     <Stack direction="row" alignItems="center" spacing={1}>
                       <CheckOutlined style={{ color: '#10B981', fontSize: 14 }} />
-                      <Typography sx={{ fontSize: 12.5, color: '#374151' }}>Standard section headers: Summary, Skills, Experience, Education</Typography>
+                      <Typography sx={{ fontSize: 12.5, color: 'text.primary' }}>Standard section headers: Summary, Skills, Experience, Education</Typography>
                     </Stack>
                   </Stack>
                 </Box>
@@ -1882,7 +1882,7 @@ export default function CandidateResources() {
 
               {activeToolModal.id === 'cover-letter' && (
                 <Box>
-                  <Typography sx={{ fontSize: 13, color: '#6B7280', mb: 2 }}>
+                  <Typography sx={{ fontSize: 13, color: 'text.secondary', mb: 2 }}>
                     Generate a tailored cover letter customized for your target company and role.
                   </Typography>
                   <Grid container spacing={1.5} sx={{ mb: 2 }}>
@@ -1909,12 +1909,12 @@ export default function CandidateResources() {
                     component="pre"
                     sx={{
                       p: 2,
-                      bgcolor: '#F8FAFC',
+                      bgcolor: 'background.default',
                       borderRadius: '10px',
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid', borderColor: 'divider',
                       fontSize: 11.5,
                       fontFamily: 'monospace',
-                      color: '#1E293B',
+                      color: 'text.primary',
                       whiteSpace: 'pre-wrap',
                       maxHeight: 180,
                       overflowY: 'auto'
@@ -1927,24 +1927,24 @@ export default function CandidateResources() {
 
               {activeToolModal.id === 'salary-insights' && (
                 <Box>
-                  <Typography sx={{ fontSize: 13, color: '#6B7280', mb: 2 }}>
+                  <Typography sx={{ fontSize: 13, color: 'text.secondary', mb: 2 }}>
                     Live compensation benchmarks across tier-1 Indian tech hubs (Bengaluru, Hyderabad, Pune).
                   </Typography>
-                  <Box sx={{ border: '1px solid #E5E7EB', borderRadius: '10px', overflow: 'hidden' }}>
-                    <Box sx={{ p: 1.5, bgcolor: '#F9FAFB', borderBottom: '1px solid #E5E7EB', display: 'flex', justifyContent: 'space-between' }}>
-                      <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#4B5563' }}>ROLE / EXPERIENCE</Typography>
-                      <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#4B5563' }}>MEDIAN CTC</Typography>
+                  <Box sx={{ border: '1px solid', borderColor: 'divider', borderRadius: '10px', overflow: 'hidden' }}>
+                    <Box sx={{ p: 1.5, bgcolor: 'background.default', borderBottom: '1px solid', borderColor: 'divider', display: 'flex', justifyContent: 'space-between' }}>
+                      <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.secondary' }}>ROLE / EXPERIENCE</Typography>
+                      <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.secondary' }}>MEDIAN CTC</Typography>
                     </Box>
                     <Box sx={{ p: 1.5, borderBottom: '1px solid #F3F4F6', display: 'flex', justifyContent: 'space-between' }}>
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#111827' }}>Frontend Dev (1-3 yrs)</Typography>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>Frontend Dev (1-3 yrs)</Typography>
                       <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#530EF0' }}>₹8.5L - ₹14.0L</Typography>
                     </Box>
                     <Box sx={{ p: 1.5, borderBottom: '1px solid #F3F4F6', display: 'flex', justifyContent: 'space-between' }}>
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#111827' }}>Senior SDE (3-6 yrs)</Typography>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>Senior SDE (3-6 yrs)</Typography>
                       <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#530EF0' }}>₹18.0L - ₹28.0L</Typography>
                     </Box>
                     <Box sx={{ p: 1.5, display: 'flex', justifyContent: 'space-between' }}>
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#111827' }}>Lead Architect (7+ yrs)</Typography>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>Lead Architect (7+ yrs)</Typography>
                       <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#530EF0' }}>₹32.0L - ₹55.0L</Typography>
                     </Box>
                   </Box>
@@ -1953,14 +1953,14 @@ export default function CandidateResources() {
 
               {activeToolModal.id !== 'resume-builder' && activeToolModal.id !== 'cover-letter' && activeToolModal.id !== 'salary-insights' && (
                 <Box>
-                  <Typography sx={{ fontSize: 13.5, color: '#4B5563', mb: 2 }}>
+                  <Typography sx={{ fontSize: 13.5, color: 'text.secondary', mb: 2 }}>
                     {activeToolModal.desc}
                   </Typography>
-                  <Box sx={{ p: 2, bgcolor: '#F8F9FE', borderRadius: '10px', border: '1px solid #E9D5FF' }}>
+                  <Box sx={{ p: 2, bgcolor: 'background.default', borderRadius: '10px', border: '1px solid #E9D5FF' }}>
                     <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#530EF0', mb: 0.5 }}>
                       ✓ Instant AI Simulation Active
                     </Typography>
-                    <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>
+                    <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                       Pre-populated with verified questions, scenarios, and candidate grading rubrics.
                     </Typography>
                   </Box>
@@ -1968,7 +1968,7 @@ export default function CandidateResources() {
               )}
             </DialogContent>
             <DialogActions sx={{ p: 2 }}>
-              <Button onClick={() => setActiveToolModal(null)} sx={{ textTransform: 'none', color: '#6B7280' }}>Close</Button>
+              <Button onClick={() => setActiveToolModal(null)} sx={{ textTransform: 'none', color: 'text.secondary' }}>Close</Button>
               {activeToolModal.id === 'cover-letter' && (
                 <Button
                   variant="outlined"

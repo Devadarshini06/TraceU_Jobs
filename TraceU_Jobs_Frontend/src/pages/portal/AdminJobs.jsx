@@ -642,10 +642,10 @@ export default function AdminJobs() {
             label="Closed"
             size="small"
             sx={{
-              bgcolor: '#f3f4f6',
-              color: '#6b7280',
+              bgcolor: 'action.hover',
+              color: 'text.secondary',
               fontWeight: 500, fontSize: 11,
-              border: '1px solid #e5e7eb'
+              border: '1px solid', borderColor: 'divider'
             }}
           />
         );
@@ -691,13 +691,13 @@ export default function AdminJobs() {
             <Typography
               variant="h1"
               sx={{
-                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
                 mb: 0.5
               }}
             >
               Job Management
             </Typography>
-            <Typography sx={{ color: '#6b7280', fontSize: 13, lineHeight: 1.45 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 13, lineHeight: 1.45 }}>
               Create, edit, preview and publish job vacancies on the careers portal and job boards.
             </Typography>
           </Box>
@@ -728,9 +728,9 @@ export default function AdminJobs() {
               disabled={syncingBoards}
               onClick={handlePublishToJobBoards}
               sx={{
-                color: '#334155',
-                borderColor: '#E2E8F0',
-                bgcolor: '#FFFFFF',
+                color: 'text.primary',
+                borderColor: 'divider',
+                bgcolor: 'background.paper',
                 fontWeight: 600,
                 fontSize: 14,
                 textTransform: 'none',
@@ -739,7 +739,7 @@ export default function AdminJobs() {
                 minHeight: 40,
                 whiteSpace: 'nowrap',
                 px: 2,
-                '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+                '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
               }}
             >
               Publish to Job Boards
@@ -759,7 +759,7 @@ export default function AdminJobs() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -778,9 +778,9 @@ export default function AdminJobs() {
               <Chip label="↑ 12%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Total Jobs</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{totalCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Across all departments</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Total Jobs</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{totalCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Across all departments</Typography>
             </Box>
           </Card>
         </Grid>
@@ -792,7 +792,7 @@ export default function AdminJobs() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -811,9 +811,9 @@ export default function AdminJobs() {
               <Chip label="↑ 20%" size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Published</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{publishedCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Visible on careers portal</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Published</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{publishedCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Visible on careers portal</Typography>
             </Box>
           </Card>
         </Grid>
@@ -825,7 +825,7 @@ export default function AdminJobs() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -844,9 +844,9 @@ export default function AdminJobs() {
               <Chip label="↓ 25%" size="small" sx={{ bgcolor: 'rgba(239, 68, 68, 0.08)', color: '#EF4444', fontWeight: 500, fontSize: 11, height: 22, borderRadius: '6px' }} />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Draft</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{draftCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Not yet published</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Draft</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{draftCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Not yet published</Typography>
             </Box>
           </Card>
         </Grid>
@@ -858,7 +858,7 @@ export default function AdminJobs() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -874,12 +874,12 @@ export default function AdminJobs() {
               <Box sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
                 <PauseCircleOutlined />
               </Box>
-              <Typography sx={{ color: '#9ca3af', fontSize: 13, fontWeight: 700 }}>—</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 700 }}>—</Typography>
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Paused</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{pausedCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Temporarily on hold</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Paused</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{pausedCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>Temporarily on hold</Typography>
             </Box>
           </Card>
         </Grid>
@@ -891,7 +891,7 @@ export default function AdminJobs() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -907,12 +907,12 @@ export default function AdminJobs() {
               <Box sx={{ width: 38, height: 38, borderRadius: '10px', bgcolor: '#ecfdf5', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
                 <CheckCircleOutlined />
               </Box>
-              <Typography sx={{ color: '#9ca3af', fontSize: 13, fontWeight: 700 }}>—</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 700 }}>—</Typography>
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Closed</Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>{closedCount}</Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>No active closures</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>Closed</Typography>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>{closedCount}</Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>No active closures</Typography>
             </Box>
           </Card>
         </Grid>
@@ -924,9 +924,9 @@ export default function AdminJobs() {
       <Grid container spacing={3} alignItems="flex-start">
         {/* LEFT COLUMN: TABLE CARD */}
         <Grid size={{ xs: 12, lg: selectedJob ? 7.8 : 12 }}>
-          <Card sx={{ borderRadius: '16px', border: '1px solid #f1f5f9', boxShadow: '0 1px 4px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
+          <Card sx={{ borderRadius: '16px', border: '1px solid', borderColor: 'divider', boxShadow: '0 1px 4px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
             {/* Status Tabs Bar */}
-            <Box sx={{ px: 2.5, pt: 1.5, borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+            <Box sx={{ px: 2.5, pt: 1.5, borderBottom: '1px solid', borderColor: 'divider', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
               <Tabs
                 value={statusTab}
                 onChange={(e, val) => setStatusTab(val)}
@@ -937,7 +937,7 @@ export default function AdminJobs() {
                     textTransform: 'none',
                     fontWeight: 700,
                     fontSize: 13,
-                    color: '#6b7280',
+                    color: 'text.secondary',
                     px: 1.75
                   },
                   '& .Mui-selected': {
@@ -957,13 +957,13 @@ export default function AdminJobs() {
                 <Tab value="Closed" label={`Closed (${closedCount})`} />
               </Tabs>
 
-              <Typography sx={{ fontSize: 12, color: '#6b7280', fontWeight: 600 }}>
-                Sort by: <strong style={{ color: '#111827' }}>Newest first ⌵</strong>
+              <Typography sx={{ fontSize: 12, color: 'text.secondary', fontWeight: 600 }}>
+                Sort by: <strong style={{ color: 'text.primary' }}>Newest first ⌵</strong>
               </Typography>
             </Box>
 
             {/* Search & Multi Filters */}
-            <Box sx={{ p: 2, px: 2.5, borderBottom: '1px solid #f1f5f9' }}>
+            <Box sx={{ p: 2, px: 2.5, borderBottom: '1px solid', borderColor: 'divider' }}>
               <Grid container spacing={1.5} alignItems="center">
                 <Grid size={{ xs: 12, md: 5 }}>
                   <TextField
@@ -975,7 +975,7 @@ export default function AdminJobs() {
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          <SearchOutlined style={{ color: '#9ca3af', fontSize: 15 }} />
+                          <SearchOutlined style={{ color: 'text.secondary', fontSize: 15 }} />
                         </InputAdornment>
                       )
                     }}
@@ -1020,7 +1020,7 @@ export default function AdminJobs() {
                       color: '#6929e2',
                       borderColor: '#ddd6fe',
                       py: 0.9,
-                      '&:hover': { bgcolor: '#faf5ff', borderColor: '#6929e2' }
+                      '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#6929e2' }
                     }}
                   >
                     More Filters
@@ -1051,7 +1051,7 @@ export default function AdminJobs() {
                     size="small"
                     sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, fontSize: 12, height: 24 }}
                   />
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Bulk Actions:
                   </Typography>
                 </Stack>
@@ -1073,7 +1073,7 @@ export default function AdminJobs() {
                         setSnackbar({ open: true, message: err.message || 'Failed to pause selected jobs', severity: 'error' });
                       }
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Pause ({selectedRows.length})
                   </Button>
@@ -1093,7 +1093,7 @@ export default function AdminJobs() {
                         setSnackbar({ open: true, message: err.message || 'Failed to close selected jobs', severity: 'error' });
                       }
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Close
                   </Button>
@@ -1101,7 +1101,7 @@ export default function AdminJobs() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Exporting data for ${selectedRows.length} jobs...`, severity: 'success' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Export
                   </Button>
@@ -1129,7 +1129,7 @@ export default function AdminJobs() {
                   <Button
                     size="small"
                     onClick={() => setSelectedRows([])}
-                    sx={{ textTransform: 'none', color: '#6B7280', fontSize: 12, ml: 1 }}
+                    sx={{ textTransform: 'none', color: 'text.secondary', fontSize: 12, ml: 1 }}
                   >
                     Deselect All
                   </Button>
@@ -1140,7 +1140,7 @@ export default function AdminJobs() {
             {/* Table */}
             <TableContainer sx={{ minHeight: 460 }}>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
                     <TableCell padding="checkbox">
                       <Checkbox
@@ -1150,15 +1150,15 @@ export default function AdminJobs() {
                         onChange={handleSelectAll}
                       />
                     </TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Job Title</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Department</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Location</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Type</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Applications</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Status</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Posted On</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Source</TableCell>
-                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Actions</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Job Title</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Department</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Location</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Type</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Applications</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Status</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Posted On</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Source</TableCell>
+                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase' }}>Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -1172,7 +1172,7 @@ export default function AdminJobs() {
                         sx={{
                           cursor: 'pointer',
                           bgcolor: isSelected ? '#faf5ff' : 'inherit',
-                          '&:hover': { bgcolor: isSelected ? '#f5eeff' : '#f8fafc' },
+                          '&:hover': { bgcolor: isSelected ? 'rgba(139, 92, 246, 0.16)' : 'action.hover' },
                           transition: 'background-color 0.15s ease'
                         }}
                       >
@@ -1202,26 +1202,26 @@ export default function AdminJobs() {
                               {'</>'}
                             </Box>
                             <Box>
-                              <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                              <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                                 {job.title}
                               </Typography>
-                              <Typography sx={{ fontSize: 11, color: '#6b7280' }}>
+                              <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                                 {job.id}
                               </Typography>
                             </Box>
                           </Stack>
                         </TableCell>
-                        <TableCell sx={{ fontSize: 12.5, color: '#374151' }}>{job.dept}</TableCell>
-                        <TableCell sx={{ fontSize: 12, color: '#6b7280' }}>
+                        <TableCell sx={{ fontSize: 12.5, color: 'text.primary' }}>{job.dept}</TableCell>
+                        <TableCell sx={{ fontSize: 12, color: 'text.secondary' }}>
                           <Stack direction="row" spacing={0.5} alignItems="center">
                             <EnvironmentOutlined style={{ fontSize: 11 }} />
                             <span>{job.location}</span>
                           </Stack>
                         </TableCell>
-                        <TableCell sx={{ fontSize: 12, color: '#6b7280' }}>{job.type}</TableCell>
-                        <TableCell sx={{ fontSize: 13, fontWeight: 700, color: '#111827' }}>{job.apps}</TableCell>
+                        <TableCell sx={{ fontSize: 12, color: 'text.secondary' }}>{job.type}</TableCell>
+                        <TableCell sx={{ fontSize: 13, fontWeight: 700, color: 'text.primary' }}>{job.apps}</TableCell>
                         <TableCell>{getStatusChip(job.status)}</TableCell>
-                        <TableCell sx={{ fontSize: 12, color: '#64748b' }}>{job.postedOn}</TableCell>
+                        <TableCell sx={{ fontSize: 12, color: 'text.secondary' }}>{job.postedOn}</TableCell>
                         <TableCell>
                           <Chip
                             label={job.source}
@@ -1243,7 +1243,7 @@ export default function AdminJobs() {
                               setMenuTargetJob(job);
                             }}
                           >
-                            <MoreOutlined style={{ color: '#94a3b8' }} />
+                            <MoreOutlined style={{ color: 'text.secondary' }} />
                           </IconButton>
                         </TableCell>
                       </TableRow>
@@ -1254,8 +1254,8 @@ export default function AdminJobs() {
             </TableContainer>
 
             {/* Pagination footer */}
-            <Box sx={{ p: 2, px: 2.5, borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <Typography sx={{ fontSize: 12.5, color: '#64748b' }}>
+            <Box sx={{ p: 2, px: 2.5, borderTop: '1px solid', borderColor: 'divider', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                 Showing 1-{filteredJobs.length} of {jobs.length} jobs
               </Typography>
               <Pagination
@@ -1284,7 +1284,7 @@ export default function AdminJobs() {
                 }}
               >
                 <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 1 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 18, color: '#111827', lineHeight: 1.25 }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary', lineHeight: 1.25 }}>
                     {selectedJob.title}
                   </Typography>
                   <Stack direction="row" spacing={0.5} alignItems="center">
@@ -1293,45 +1293,45 @@ export default function AdminJobs() {
                       size="small"
                       sx={{ bgcolor: '#ecfdf5', color: '#059669', fontWeight: 700, fontSize: 11, border: '1px solid #a7f3d0' }}
                     />
-                    <IconButton size="small" onClick={() => setSelectedJob(null)} sx={{ color: '#6b7280', '&:hover': { color: '#111827', bgcolor: 'rgba(0,0,0,0.04)' } }}>
+                    <IconButton size="small" onClick={() => setSelectedJob(null)} sx={{ color: 'text.secondary', '&:hover': { color: 'text.primary', bgcolor: 'rgba(0,0,0,0.04)' } }}>
                       <CloseOutlined style={{ fontSize: 12 }} />
                     </IconButton>
                   </Stack>
                 </Stack>
-                <Typography sx={{ fontSize: 12, color: '#6b7280', mb: 1 }}>
+                <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 1 }}>
                   {selectedJob.id}
                 </Typography>
                 <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap">
                   <Stack direction="row" spacing={0.5} alignItems="center">
                     <TeamOutlined style={{ fontSize: 12, color: '#7c3aed' }} />
-                    <Typography sx={{ fontSize: 12, color: '#4b5563', fontWeight: 600 }}>{selectedJob.dept}</Typography>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', fontWeight: 600 }}>{selectedJob.dept}</Typography>
                   </Stack>
                   <Stack direction="row" spacing={0.5} alignItems="center">
                     <EnvironmentOutlined style={{ fontSize: 12, color: '#7c3aed' }} />
-                    <Typography sx={{ fontSize: 12, color: '#4b5563', fontWeight: 600 }}>{selectedJob.location}</Typography>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', fontWeight: 600 }}>{selectedJob.location}</Typography>
                   </Stack>
-                  <Typography sx={{ fontSize: 12, color: '#6b7280' }}>• {selectedJob.type}</Typography>
+                  <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>• {selectedJob.type}</Typography>
                 </Stack>
 
                 {/* 3 Metrics */}
                 <Grid container spacing={1.5} sx={{ mt: 2, pt: 1.5, borderTop: '1px dashed #d8b4fe' }}>
                   <Grid size={{ xs: 4 }}>
-                    <Typography sx={{ fontSize: 11, color: '#6b7280' }}>Applications</Typography>
-                    <Typography sx={{ fontSize: 16, fontWeight: 800, color: '#111827' }}>{selectedJob.apps}</Typography>
+                    <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>Applications</Typography>
+                    <Typography sx={{ fontSize: 16, fontWeight: 800, color: 'text.primary' }}>{selectedJob.apps}</Typography>
                   </Grid>
                   <Grid size={{ xs: 4 }}>
-                    <Typography sx={{ fontSize: 11, color: '#6b7280' }}>Posted</Typography>
-                    <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#111827' }}>{selectedJob.postedOn}</Typography>
+                    <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>Posted</Typography>
+                    <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary' }}>{selectedJob.postedOn}</Typography>
                   </Grid>
                   <Grid size={{ xs: 4 }}>
-                    <Typography sx={{ fontSize: 11, color: '#6b7280' }}>Views</Typography>
-                    <Typography sx={{ fontSize: 16, fontWeight: 800, color: '#111827' }}>{selectedJob.views}</Typography>
+                    <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>Views</Typography>
+                    <Typography sx={{ fontSize: 16, fontWeight: 800, color: 'text.primary' }}>{selectedJob.views}</Typography>
                   </Grid>
                 </Grid>
               </Box>
 
               {/* Tabs */}
-              <Box sx={{ borderBottom: '1px solid #f1f5f9' }}>
+              <Box sx={{ borderBottom: '1px solid', borderColor: 'divider' }}>
                 <Tabs
                   value={previewTab}
                   onChange={(e, val) => setPreviewTab(val)}
@@ -1350,10 +1350,10 @@ export default function AdminJobs() {
               {/* Content body */}
               <Box sx={{ p: 2.5 }}>
                 {/* Description */}
-                <Typography sx={{ fontWeight: 800, fontSize: 14, color: '#111827', mb: 1 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 14, color: 'text.primary', mb: 1 }}>
                   Job Description
                 </Typography>
-                <Typography sx={{ fontSize: 12.5, color: '#4b5563', lineHeight: 1.6, mb: 1 }}>
+                <Typography sx={{ fontSize: 12.5, color: 'text.secondary', lineHeight: 1.6, mb: 1 }}>
                   {selectedJob.desc}
                 </Typography>
                 <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#6929e2', cursor: 'pointer', mb: 2.5 }}>
@@ -1361,19 +1361,19 @@ export default function AdminJobs() {
                 </Typography>
 
                 {/* Requirements */}
-                <Typography sx={{ fontWeight: 800, fontSize: 14, color: '#111827', mb: 1.5 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 14, color: 'text.primary', mb: 1.5 }}>
                   Key Requirements
                 </Typography>
                 <Stack spacing={1} sx={{ mb: 3 }}>
                   {selectedJob.requirements.length === 0 ? (
-                    <Typography sx={{ fontSize: 12, color: '#9ca3af' }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                       No requirements added yet. Click Edit Job to add requirements.
                     </Typography>
                   ) : (
                     selectedJob.requirements.map((req, i) => (
                       <Stack key={i} direction="row" spacing={1} alignItems="flex-start">
                         <CheckOutlined style={{ color: '#059669', fontSize: 13, marginTop: 3, flexShrink: 0 }} />
-                        <Typography sx={{ fontSize: 12, color: '#374151' }}>
+                        <Typography sx={{ fontSize: 12, color: 'text.primary' }}>
                           {req}
                         </Typography>
                       </Stack>
@@ -1405,7 +1405,7 @@ export default function AdminJobs() {
                     startIcon={<ShareAltOutlined />}
                     onClick={() => handleShareJob(selectedJob)}
                     sx={{
-                      color: '#4b5563',
+                      color: 'text.secondary',
                       borderColor: '#d1d5db',
                       fontWeight: 700,
                       fontSize: 12.5,
@@ -1498,7 +1498,7 @@ export default function AdminJobs() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>Create New Job</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>Create New Job</DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2.5}>
             <TextField
@@ -1580,7 +1580,7 @@ export default function AdminJobs() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           Edit Job Requisition — {editJobForm?.id}
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1692,7 +1692,7 @@ export default function AdminJobs() {
           )}
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
-          <Button onClick={() => setEditDialogOpen(false)} disabled={savingEdit} sx={{ textTransform: 'none', color: '#6b7280' }}>
+          <Button onClick={() => setEditDialogOpen(false)} disabled={savingEdit} sx={{ textTransform: 'none', color: 'text.secondary' }}>
             Cancel
           </Button>
           <Button
@@ -1715,16 +1715,16 @@ export default function AdminJobs() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 17, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 17, color: 'text.primary' }}>
           Delete Job Posting?
         </DialogTitle>
         <DialogContent sx={{ pt: 1 }}>
-          <Typography sx={{ fontSize: 13.5, color: '#4b5563' }}>
+          <Typography sx={{ fontSize: 13.5, color: 'text.secondary' }}>
             Are you sure you want to delete <strong>{deleteConfirmJob?.id}</strong> ({deleteConfirmJob?.title})? This action cannot be undone.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
-          <Button onClick={() => setDeleteConfirmJob(null)} disabled={deleting} sx={{ textTransform: 'none', color: '#6b7280' }}>
+          <Button onClick={() => setDeleteConfirmJob(null)} disabled={deleting} sx={{ textTransform: 'none', color: 'text.secondary' }}>
             Cancel
           </Button>
           <Button

@@ -1007,13 +1007,13 @@ export default function AdminTalentPool() {
             <Typography
               variant="h1"
               sx={{
-                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
                 mb: 0.5
               }}
             >
               Talent Pool Management
             </Typography>
-            <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
               Build and manage a reusable pool of qualified candidates for future opportunities.
             </Typography>
           </Box>
@@ -1045,8 +1045,8 @@ export default function AdminTalentPool() {
               startIcon={<UploadOutlined />}
               onClick={() => setOpenImportDialog(true)}
               sx={{
-                borderColor: '#E2E8F0',
-                color: '#334155',
+                borderColor: 'divider',
+                color: 'text.primary',
                 fontWeight: 600,
                 borderRadius: '8px',
                 height: 40,
@@ -1054,8 +1054,8 @@ export default function AdminTalentPool() {
                 px: 2,
                 whiteSpace: 'nowrap',
                 textTransform: 'none',
-                bgcolor: '#FFF',
-                '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+                bgcolor: 'background.paper',
+                '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
               }}
             >
               Import Candidates
@@ -1111,7 +1111,7 @@ export default function AdminTalentPool() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -1154,13 +1154,13 @@ export default function AdminTalentPool() {
                   }}
                 />
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.title}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.count}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                 {kpi.subtitle}
               </Typography>
             </Card>
@@ -1177,7 +1177,7 @@ export default function AdminTalentPool() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               overflow: 'hidden'
             }}
           >
@@ -1205,7 +1205,7 @@ export default function AdminTalentPool() {
                     textTransform: 'none',
                     fontWeight: 600,
                     fontSize: 13.5,
-                    color: '#6B7280',
+                    color: 'text.secondary',
                     minHeight: 48,
                     '&.Mui-selected': { color: '#530EF0' }
                   }
@@ -1220,9 +1220,9 @@ export default function AdminTalentPool() {
               <Button
                 size="small"
                 onClick={(e) => setSortMenuAnchor(e.currentTarget)}
-                sx={{ color: '#6B7280', fontWeight: 500, my: 1, textTransform: 'none', fontSize: 12.5 }}
+                sx={{ color: 'text.secondary', fontWeight: 500, my: 1, textTransform: 'none', fontSize: 12.5 }}
               >
-                Sort by: <strong style={{ marginLeft: 4, color: '#111827' }}>{sortBy} ⌵</strong>
+                Sort by: <strong style={{ marginLeft: 4, color: 'text.primary' }}>{sortBy} ⌵</strong>
               </Button>
               <Menu
                 anchorEl={sortMenuAnchor}
@@ -1245,7 +1245,7 @@ export default function AdminTalentPool() {
             </Box>
 
             {/* Filter Row */}
-            <Box sx={{ p: 2, bgcolor: '#FAFAFB', borderBottom: '1px solid #F3F4F6' }}>
+            <Box sx={{ p: 2, bgcolor: 'background.default', borderBottom: '1px solid #F3F4F6' }}>
               <Grid container spacing={1.5} alignItems="center">
                 <Grid size={{ xs: 12, sm: 4, md: 4 }}>
                   <TextField
@@ -1257,15 +1257,15 @@ export default function AdminTalentPool() {
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          <SearchOutlined style={{ color: '#9CA3AF' }} />
+                          <SearchOutlined style={{ color: 'text.secondary' }} />
                         </InputAdornment>
                       )
                     }}
                     sx={{
-                      bgcolor: '#FFF',
+                      bgcolor: 'background.paper',
                       '& .MuiOutlinedInput-root': {
                         borderRadius: '8px',
-                        '& fieldset': { borderColor: '#E5E7EB' }
+                        '& fieldset': { borderColor: 'divider' }
                       }
                     }}
                   />
@@ -1278,10 +1278,10 @@ export default function AdminTalentPool() {
                     value={skillFilter}
                     onChange={(e) => setSkillFilter(e.target.value)}
                     sx={{
-                      bgcolor: '#FFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '8px',
                       fontSize: 13,
-                      '& fieldset': { borderColor: '#E5E7EB' }
+                      '& fieldset': { borderColor: 'divider' }
                     }}
                   >
                     <MenuItem value="All">All Skills</MenuItem>
@@ -1301,10 +1301,10 @@ export default function AdminTalentPool() {
                     value={experienceFilter}
                     onChange={(e) => setExperienceFilter(e.target.value)}
                     sx={{
-                      bgcolor: '#FFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '8px',
                       fontSize: 13,
-                      '& fieldset': { borderColor: '#E5E7EB' }
+                      '& fieldset': { borderColor: 'divider' }
                     }}
                   >
                     <MenuItem value="All">All Experience</MenuItem>
@@ -1320,10 +1320,10 @@ export default function AdminTalentPool() {
                     value={locationFilter}
                     onChange={(e) => setLocationFilter(e.target.value)}
                     sx={{
-                      bgcolor: '#FFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '8px',
                       fontSize: 13,
-                      '& fieldset': { borderColor: '#E5E7EB' }
+                      '& fieldset': { borderColor: 'divider' }
                     }}
                   >
                     <MenuItem value="All">All Locations</MenuItem>
@@ -1342,10 +1342,10 @@ export default function AdminTalentPool() {
                     value={availabilityFilter}
                     onChange={(e) => setAvailabilityFilter(e.target.value)}
                     sx={{
-                      bgcolor: '#FFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '8px',
                       fontSize: 13,
-                      '& fieldset': { borderColor: '#E5E7EB' }
+                      '& fieldset': { borderColor: 'divider' }
                     }}
                   >
                     <MenuItem value="All">Availability</MenuItem>
@@ -1379,7 +1379,7 @@ export default function AdminTalentPool() {
                     size="small"
                     sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, fontSize: 12, height: 24 }}
                   />
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Bulk Actions:
                   </Typography>
                 </Stack>
@@ -1397,7 +1397,7 @@ export default function AdminTalentPool() {
                     size="small"
                     variant="outlined"
                     onClick={() => setOpenContactDialog(true)}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Send Bulk Message
                   </Button>
@@ -1405,7 +1405,7 @@ export default function AdminTalentPool() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Exporting ${selectedIds.length} talent profiles...`, severity: 'info' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Export Profiles
                   </Button>
@@ -1421,7 +1421,7 @@ export default function AdminTalentPool() {
                   <Button
                     size="small"
                     onClick={() => setSelectedIds([])}
-                    sx={{ textTransform: 'none', color: '#6B7280', fontSize: 12, ml: 1 }}
+                    sx={{ textTransform: 'none', color: 'text.secondary', fontSize: 12, ml: 1 }}
                   >
                     Deselect All
                   </Button>
@@ -1432,7 +1432,7 @@ export default function AdminTalentPool() {
             {/* Candidates Table */}
             <TableContainer sx={{ overflowX: 'auto' }}>
               <Table size="medium">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
                     <TableCell padding="checkbox" sx={{ pl: 2 }}>
                       <Checkbox
@@ -1443,31 +1443,31 @@ export default function AdminTalentPool() {
                         sx={{ color: '#D1D5DB', '&.Mui-checked': { color: '#530EF0' } }}
                       />
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Candidate
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Current Role
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Experience
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Key Skills
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Location
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Source
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Availability
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Added On
                     </TableCell>
-                    <TableCell align="right" sx={{ pr: 2, color: '#6B7280', fontWeight: 600, fontSize: 12 }}>
+                    <TableCell align="right" sx={{ pr: 2, color: 'text.secondary', fontWeight: 600, fontSize: 12 }}>
                       Actions
                     </TableCell>
                   </TableRow>
@@ -1485,7 +1485,7 @@ export default function AdminTalentPool() {
                         sx={{
                           cursor: 'pointer',
                           bgcolor: isSelected ? 'rgba(83, 14, 240, 0.04)' : 'transparent',
-                          '&:hover': { bgcolor: isSelected ? 'rgba(83, 14, 240, 0.07)' : '#F9FAFB' }
+                          '&:hover': { bgcolor: isSelected ? 'rgba(139, 92, 246, 0.16)' : 'action.hover' }
                         }}
                       >
                         <TableCell padding="checkbox" sx={{ pl: 2, verticalAlign: 'middle' }} onClick={(e) => e.stopPropagation()}>
@@ -1501,10 +1501,10 @@ export default function AdminTalentPool() {
                           <Stack direction="row" spacing={1.5} alignItems="center">
                             <Avatar src={cand.avatar} alt={cand.name} sx={{ width: 36, height: 36 }} />
                             <Box>
-                              <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13.5, lineHeight: 1.3 }}>
+                              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5, lineHeight: 1.3 }}>
                                 {cand.name}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, lineHeight: 1.2 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.2 }}>
                                 {cand.email}
                               </Typography>
                             </Box>
@@ -1512,13 +1512,13 @@ export default function AdminTalentPool() {
                         </TableCell>
 
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <Typography variant="body2" sx={{ color: '#374151', fontSize: 13, whiteSpace: 'nowrap' }}>
+                          <Typography variant="body2" sx={{ color: 'text.primary', fontSize: 13, whiteSpace: 'nowrap' }}>
                             {cand.role}
                           </Typography>
                         </TableCell>
 
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <Typography variant="body2" sx={{ color: '#4B5563', fontSize: 13, whiteSpace: 'nowrap' }}>
+                          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13, whiteSpace: 'nowrap' }}>
                             {cand.exp}
                           </Typography>
                         </TableCell>
@@ -1533,8 +1533,8 @@ export default function AdminTalentPool() {
                                 sx={{
                                   fontSize: 11,
                                   height: 22,
-                                  bgcolor: '#F3F4F6',
-                                  color: '#374151',
+                                  bgcolor: 'action.hover',
+                                  color: 'text.primary',
                                   borderRadius: '4px'
                                 }}
                               />
@@ -1546,8 +1546,8 @@ export default function AdminTalentPool() {
                                 sx={{
                                   fontSize: 11,
                                   height: 22,
-                                  bgcolor: '#E5E7EB',
-                                  color: '#4B5563',
+                                  bgcolor: 'divider',
+                                  color: 'text.secondary',
                                   borderRadius: '4px'
                                 }}
                               />
@@ -1556,7 +1556,7 @@ export default function AdminTalentPool() {
                         </TableCell>
 
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <Typography variant="body2" sx={{ color: '#4B5563', fontSize: 13, whiteSpace: 'nowrap' }}>
+                          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13, whiteSpace: 'nowrap' }}>
                             {cand.location}
                           </Typography>
                         </TableCell>
@@ -1564,7 +1564,7 @@ export default function AdminTalentPool() {
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                           <Stack direction="row" spacing={0.8} alignItems="center">
                             {cand.source === 'LinkedIn' && <LinkedinFilled style={{ color: '#0A66C2', fontSize: 14 }} />}
-                            <Typography variant="body2" sx={{ color: '#4B5563', fontSize: 13, whiteSpace: 'nowrap' }}>
+                            <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13, whiteSpace: 'nowrap' }}>
                               {cand.source}
                             </Typography>
                           </Stack>
@@ -1596,14 +1596,14 @@ export default function AdminTalentPool() {
                         </TableCell>
 
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, whiteSpace: 'nowrap' }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, whiteSpace: 'nowrap' }}>
                             {cand.addedOn}
                           </Typography>
                         </TableCell>
 
                         <TableCell align="right" sx={{ pr: 2, verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                           <IconButton size="small" onClick={(e) => handleOpenMenu(e, cand)}>
-                            <MoreOutlined style={{ color: '#9CA3AF' }} />
+                            <MoreOutlined style={{ color: 'text.secondary' }} />
                           </IconButton>
                         </TableCell>
                       </TableRow>
@@ -1624,7 +1624,7 @@ export default function AdminTalentPool() {
                 flexWrap: 'wrap'
               }}
             >
-              <Typography variant="caption" sx={{ color: '#6B7280' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 Showing {filteredCandidates.length === 0 ? 0 : (page - 1) * rowsPerPage + 1}-{Math.min(page * rowsPerPage, filteredCandidates.length)} of {filteredCandidates.length} candidates
               </Typography>
               <Pagination
@@ -1649,7 +1649,7 @@ export default function AdminTalentPool() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 overflow: 'hidden',
                 position: 'sticky',
                 top: 20
@@ -1660,7 +1660,7 @@ export default function AdminTalentPool() {
                 <IconButton
                   size="small"
                   onClick={() => setSelectedCandidate(null)}
-                  sx={{ position: 'absolute', top: 16, right: 16, color: '#9CA3AF' }}
+                  sx={{ position: 'absolute', top: 16, right: 16, color: 'text.secondary' }}
                 >
                   <CloseOutlined style={{ fontSize: 13 }} />
                 </IconButton>
@@ -1673,7 +1673,7 @@ export default function AdminTalentPool() {
                   />
                   <Box sx={{ pr: 3 }}>
                     <Stack direction="row" spacing={1} alignItems="center">
-                      <Typography variant="h5" sx={{ fontWeight: 700, color: '#111827', fontSize: '1.15rem' }}>
+                      <Typography variant="h5" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1.15rem' }}>
                         {selectedCandidate.name}
                       </Typography>
                       <Chip
@@ -1689,10 +1689,10 @@ export default function AdminTalentPool() {
                         }}
                       />
                     </Stack>
-                    <Typography variant="body2" sx={{ color: '#4B5563', fontWeight: 500, fontSize: 13.5 }}>
+                    <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, fontSize: 13.5 }}>
                       {selectedCandidate.role}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.3 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.3 }}>
                       <EnvironmentOutlined style={{ fontSize: 11 }} /> {selectedCandidate.location} • {selectedCandidate.exp}
                     </Typography>
                   </Box>
@@ -1701,14 +1701,14 @@ export default function AdminTalentPool() {
                 {/* Contact Links */}
                 <Stack spacing={0.6} sx={{ mt: 2, pt: 1.5, borderTop: '1px solid #F3F4F6' }}>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <MailOutlined style={{ color: '#9CA3AF', fontSize: 13 }} />
+                    <MailOutlined style={{ color: 'text.secondary', fontSize: 13 }} />
                     <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 500, fontSize: 12.5 }}>
                       {selectedCandidate.email}
                     </Typography>
                   </Stack>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <PhoneOutlined style={{ color: '#9CA3AF', fontSize: 13 }} />
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12.5 }}>
+                    <PhoneOutlined style={{ color: 'text.secondary', fontSize: 13 }} />
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5 }}>
                       {selectedCandidate.phone}
                     </Typography>
                   </Stack>
@@ -1748,14 +1748,14 @@ export default function AdminTalentPool() {
                       setDetailTab(3);
                     }}
                     sx={{
-                      borderColor: '#E5E7EB',
-                      color: '#374151',
+                      borderColor: 'divider',
+                      color: 'text.primary',
                       fontSize: 13,
                       fontWeight: 600,
                       borderRadius: '8px',
                       textTransform: 'none',
                       py: 0.8,
-                      '&:hover': { borderColor: '#D1D5DB', bgcolor: '#F9FAFB' }
+                      '&:hover': { borderColor: '#D1D5DB', bgcolor: 'background.default' }
                     }}
                   >
                     Add Note
@@ -1765,14 +1765,14 @@ export default function AdminTalentPool() {
                     variant="outlined"
                     onClick={() => setOpenApplicationDialog(true)}
                     sx={{
-                      borderColor: '#E5E7EB',
-                      color: '#374151',
+                      borderColor: 'divider',
+                      color: 'text.primary',
                       fontSize: 13,
                       fontWeight: 600,
                       borderRadius: '8px',
                       textTransform: 'none',
                       py: 0.8,
-                      '&:hover': { borderColor: '#D1D5DB', bgcolor: '#F9FAFB' }
+                      '&:hover': { borderColor: '#D1D5DB', bgcolor: 'background.default' }
                     }}
                   >
                     Add to Application
@@ -1793,7 +1793,7 @@ export default function AdminTalentPool() {
                       fontSize: 12.5,
                       textTransform: 'none',
                       fontWeight: 600,
-                      color: '#6B7280',
+                      color: 'text.secondary',
                       '&.Mui-selected': { color: '#530EF0' }
                     }
                   }}
@@ -1811,10 +1811,10 @@ export default function AdminTalentPool() {
                   <Stack spacing={2.2}>
                     {/* About */}
                     <Box>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13, mb: 0.6 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13, mb: 0.6 }}>
                         About
                       </Typography>
-                      <Typography variant="body2" sx={{ color: '#4B5563', fontSize: 12.5, lineHeight: 1.6 }}>
+                      <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 12.5, lineHeight: 1.6 }}>
                         {selectedCandidate.about}
                       </Typography>
                     </Box>
@@ -1822,31 +1822,31 @@ export default function AdminTalentPool() {
                     {/* Quick Badges in light tinted boxes */}
                     <Grid container spacing={1}>
                       <Grid size={{ xs: 4 }}>
-                        <Box sx={{ p: 1.2, bgcolor: '#F9FAFB', border: '1px solid #F3F4F6', borderRadius: '8px', textAlign: 'center' }}>
-                          <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block' }}>
+                        <Box sx={{ p: 1.2, bgcolor: 'background.default', border: '1px solid #F3F4F6', borderRadius: '8px', textAlign: 'center' }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block' }}>
                             Availability
                           </Typography>
-                          <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5, mt: 0.2 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5, mt: 0.2 }}>
                             {selectedCandidate.noticePeriod || selectedCandidate.availability}
                           </Typography>
                         </Box>
                       </Grid>
                       <Grid size={{ xs: 4 }}>
-                        <Box sx={{ p: 1.2, bgcolor: '#F9FAFB', border: '1px solid #F3F4F6', borderRadius: '8px', textAlign: 'center' }}>
-                          <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block' }}>
+                        <Box sx={{ p: 1.2, bgcolor: 'background.default', border: '1px solid #F3F4F6', borderRadius: '8px', textAlign: 'center' }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block' }}>
                             Expected Salary
                           </Typography>
-                          <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5, mt: 0.2 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5, mt: 0.2 }}>
                             {selectedCandidate.salary}
                           </Typography>
                         </Box>
                       </Grid>
                       <Grid size={{ xs: 4 }}>
-                        <Box sx={{ p: 1.2, bgcolor: '#F9FAFB', border: '1px solid #F3F4F6', borderRadius: '8px', textAlign: 'center' }}>
-                          <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block' }}>
+                        <Box sx={{ p: 1.2, bgcolor: 'background.default', border: '1px solid #F3F4F6', borderRadius: '8px', textAlign: 'center' }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block' }}>
                             Location
                           </Typography>
-                          <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 12, mt: 0.2 }} noWrap>
+                          <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12, mt: 0.2 }} noWrap>
                             {selectedCandidate.location}
                           </Typography>
                         </Box>
@@ -1856,7 +1856,7 @@ export default function AdminTalentPool() {
                     {/* Skills */}
                     <Box>
                       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
-                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13 }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13 }}>
                           Skills
                         </Typography>
                         <Button
@@ -1888,17 +1888,17 @@ export default function AdminTalentPool() {
 
                     {/* Education */}
                     <Box>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13, mb: 0.8 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13, mb: 0.8 }}>
                         Education
                       </Typography>
-                      <Box sx={{ p: 1.4, bgcolor: '#F9FAFB', borderRadius: '8px', border: '1px solid #F3F4F6' }}>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13 }}>
+                      <Box sx={{ p: 1.4, bgcolor: 'background.default', borderRadius: '8px', border: '1px solid #F3F4F6' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13 }}>
                           {selectedCandidate.education.degree}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#6B7280', display: 'block', fontSize: 12 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', fontSize: 12 }}>
                           {selectedCandidate.education.school}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                           {selectedCandidate.education.period}
                         </Typography>
                       </Box>
@@ -1906,17 +1906,17 @@ export default function AdminTalentPool() {
 
                     {/* Experience */}
                     <Box>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13, mb: 0.8 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13, mb: 0.8 }}>
                         Experience
                       </Typography>
-                      <Box sx={{ p: 1.4, bgcolor: '#F9FAFB', borderRadius: '8px', border: '1px solid #F3F4F6' }}>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13 }}>
+                      <Box sx={{ p: 1.4, bgcolor: 'background.default', borderRadius: '8px', border: '1px solid #F3F4F6' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13 }}>
                           {selectedCandidate.experience.title}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#6B7280', display: 'block', fontSize: 12 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', fontSize: 12 }}>
                           {selectedCandidate.experience.company}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                           {selectedCandidate.experience.period}
                         </Typography>
                       </Box>
@@ -1924,14 +1924,14 @@ export default function AdminTalentPool() {
 
                     {/* Resume Card */}
                     <Box>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13, mb: 0.8 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13, mb: 0.8 }}>
                         Resume
                       </Typography>
                       <Box
                         sx={{
                           p: 1.4,
-                          bgcolor: '#FFF',
-                          border: '1px solid #E5E7EB',
+                          bgcolor: 'background.paper',
+                          border: '1px solid', borderColor: 'divider',
                           borderRadius: '8px',
                           display: 'flex',
                           alignItems: 'center',
@@ -1941,10 +1941,10 @@ export default function AdminTalentPool() {
                         <Stack direction="row" spacing={1.2} alignItems="center" sx={{ cursor: 'pointer' }} onClick={() => setResumeViewerOpen(true)}>
                           <FilePdfOutlined style={{ fontSize: 24, color: '#EF4444' }} />
                           <Box>
-                            <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5, '&:hover': { color: '#530EF0', textDecoration: 'underline' } }}>
+                            <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5, '&:hover': { color: '#530EF0', textDecoration: 'underline' } }}>
                               {selectedCandidate.resumeName}
                             </Typography>
-                            <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                               {selectedCandidate.resumeSize} • Uploaded on {selectedCandidate.addedOn}
                             </Typography>
                           </Box>
@@ -1960,8 +1960,8 @@ export default function AdminTalentPool() {
                               py: 0.3,
                               px: 1,
                               borderRadius: '6px',
-                              borderColor: '#E5E7EB',
-                              color: '#374151',
+                              borderColor: 'divider',
+                              color: 'text.primary',
                               textTransform: 'none'
                             }}
                           >
@@ -1977,7 +1977,7 @@ export default function AdminTalentPool() {
                                 setResumeViewerOpen(true);
                               }
                             }}
-                            sx={{ color: '#6B7280' }}
+                            sx={{ color: 'text.secondary' }}
                           >
                             <DownloadOutlined style={{ fontSize: 14 }} />
                           </IconButton>
@@ -1990,10 +1990,10 @@ export default function AdminTalentPool() {
                 {detailTab === 1 && (
                   <Box sx={{ textAlign: 'center', py: 4 }}>
                     <FilePdfOutlined style={{ fontSize: 48, color: '#EF4444', marginBottom: 12 }} />
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827' }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                       {selectedCandidate.resumeName}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#6B7280', display: 'block', mb: 2 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 2 }}>
                       {selectedCandidate.resumeSize} • Parsed & verified by AI Studio
                     </Typography>
                     <Stack direction="row" spacing={1} justifyContent="center">
@@ -2019,19 +2019,19 @@ export default function AdminTalentPool() {
 
                 {detailTab === 2 && (
                   <Stack spacing={2}>
-                    <Box sx={{ p: 1.5, bgcolor: '#F9FAFB', borderRadius: '8px' }}>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Box sx={{ p: 1.5, bgcolor: 'background.default', borderRadius: '8px' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         Oct 21, 2025 • 10:30 AM
                       </Typography>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13 }}>
                         Added to Talent Pool from LinkedIn
                       </Typography>
                     </Box>
-                    <Box sx={{ p: 1.5, bgcolor: '#F9FAFB', borderRadius: '8px' }}>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Box sx={{ p: 1.5, bgcolor: 'background.default', borderRadius: '8px' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         Oct 21, 2025 • 11:00 AM
                       </Typography>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13 }}>
                         AI Match Score computed: 94% match for Software Engineer
                       </Typography>
                     </Box>
@@ -2048,7 +2048,7 @@ export default function AdminTalentPool() {
                       size="small"
                       value={newNoteText}
                       onChange={(e) => setNewNoteText(e.target.value)}
-                      sx={{ bgcolor: '#FFF' }}
+                      sx={{ bgcolor: 'background.paper' }}
                     />
                     <Button
                       variant="contained"
@@ -2058,11 +2058,11 @@ export default function AdminTalentPool() {
                       Post Note
                     </Button>
                     {(candidateNotes[selectedCandidate.id] || []).map((nt, idx) => (
-                      <Box key={idx} sx={{ p: 1.5, bgcolor: '#F9FAFB', borderRadius: '8px', border: '1px solid #F3F4F6' }}>
-                        <Typography variant="body2" sx={{ color: '#374151', fontSize: 13 }}>
+                      <Box key={idx} sx={{ p: 1.5, bgcolor: 'background.default', borderRadius: '8px', border: '1px solid #F3F4F6' }}>
+                        <Typography variant="body2" sx={{ color: 'text.primary', fontSize: 13 }}>
                           {nt}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#9CA3AF', mt: 0.5, display: 'block' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', mt: 0.5, display: 'block' }}>
                           By Admin • Today
                         </Typography>
                       </Box>
@@ -2356,7 +2356,7 @@ export default function AdminTalentPool() {
                 p: 2,
                 border: `1.5px dashed ${addPoolErrors.resume ? '#EF4444' : '#D1D5DB'}`,
                 borderRadius: '10px',
-                bgcolor: '#F9FAFB',
+                bgcolor: 'background.default',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -2364,7 +2364,7 @@ export default function AdminTalentPool() {
               }}
             >
               <Box>
-                <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>
+                <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>
                   Resume (PDF / DOC / DOCX) *
                 </Typography>
                 <Typography variant="caption" sx={{ color: addPoolErrors.resume ? '#EF4444' : '#6B7280' }}>
@@ -2411,7 +2411,7 @@ export default function AdminTalentPool() {
               setAddPoolErrors({});
               setResumeFile(null);
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>
@@ -2445,21 +2445,21 @@ export default function AdminTalentPool() {
               border: '2px dashed #D1D5DB',
               borderRadius: '12px',
               textAlign: 'center',
-              bgcolor: '#F9FAFB'
+              bgcolor: 'background.default'
             }}
           >
             <UploadOutlined style={{ fontSize: 36, color: '#530EF0', marginBottom: 12 }} />
-            <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>
+            <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>
               {importFileName ? `${importFileName} (${parsedImportRows.length} rows)` : 'Upload CSV or Excel spreadsheet'}
             </Typography>
-            <Typography variant="caption" sx={{ color: '#9CA3AF', display: 'block', mt: 0.5 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
               Columns should include: Name, Email, Phone, Skills, Role, Experience
             </Typography>
             <Button
               component="label"
               variant="outlined"
               size="small"
-              sx={{ mt: 2, textTransform: 'none', borderColor: '#E5E7EB', color: '#374151' }}
+              sx={{ mt: 2, textTransform: 'none', borderColor: 'divider', color: 'text.primary' }}
             >
               Choose File
               <input type="file" hidden accept=".csv,.xlsx,.xls" onChange={handleImportFileChange} />
@@ -2473,7 +2473,7 @@ export default function AdminTalentPool() {
               setImportFileName('');
               setParsedImportRows([]);
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>
@@ -2493,7 +2493,7 @@ export default function AdminTalentPool() {
         <DialogTitle sx={{ fontWeight: 700 }}>Contact {selectedCandidate?.name}</DialogTitle>
         <DialogContent dividers>
           <Stack spacing={2} sx={{ pt: 1 }}>
-            <Typography variant="body2" sx={{ color: '#6B7280', fontSize: 13.5 }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13.5 }}>
               Recipient: <strong>{selectedCandidate?.email}</strong>
             </Typography>
             <TextField
@@ -2516,7 +2516,7 @@ export default function AdminTalentPool() {
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: 3, py: 2 }}>
-          <Button onClick={() => setOpenContactDialog(false)} sx={{ textTransform: 'none', color: '#6B7280' }}>
+          <Button onClick={() => setOpenContactDialog(false)} sx={{ textTransform: 'none', color: 'text.secondary' }}>
             Cancel
           </Button>
           <Button
@@ -2534,7 +2534,7 @@ export default function AdminTalentPool() {
         <DialogTitle sx={{ fontWeight: 700 }}>Map Candidate to Job</DialogTitle>
         <DialogContent dividers>
           <Stack spacing={2} sx={{ pt: 1 }}>
-            <Typography variant="body2" sx={{ color: '#6B7280', fontSize: 13.5 }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13.5 }}>
               Assign <strong>{selectedCandidate?.name || `${selectedIds.length} selected candidate(s)`}</strong> to an active requisition or vacancy:
             </Typography>
             <Select
@@ -2559,7 +2559,7 @@ export default function AdminTalentPool() {
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: 3, py: 2 }}>
-          <Button onClick={() => setOpenApplicationDialog(false)} sx={{ textTransform: 'none', color: '#6B7280' }}>
+          <Button onClick={() => setOpenApplicationDialog(false)} sx={{ textTransform: 'none', color: 'text.secondary' }}>
             Cancel
           </Button>
           <Button

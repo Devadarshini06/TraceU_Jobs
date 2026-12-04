@@ -377,14 +377,14 @@ export default function HrCandidates() {
           <Typography
             variant="h1"
             sx={{
-              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
               
               mb: 0.5
             }}
           >
             Candidate Management
           </Typography>
-          <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+          <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
             Manage candidate profiles, resumes, skills, qualifications and application history.
           </Typography>
         </Box>
@@ -416,9 +416,9 @@ export default function HrCandidates() {
             startIcon={<UploadOutlined />}
             onClick={() => setSnackbar({ open: true, message: 'Opening candidate import wizard...', severity: 'info' })}
             sx={{
-              borderColor: '#E2E8F0',
-              color: '#334155',
-              bgcolor: '#FFFFFF',
+              borderColor: 'divider',
+              color: 'text.primary',
+              bgcolor: 'background.paper',
               fontWeight: 600,
               fontSize: 14,
               borderRadius: '8px',
@@ -427,7 +427,7 @@ export default function HrCandidates() {
               textTransform: 'none',
               px: 2,
               whiteSpace: 'nowrap',
-              '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+              '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
             }}
           >
             Import Candidates
@@ -447,7 +447,7 @@ export default function HrCandidates() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -481,13 +481,13 @@ export default function HrCandidates() {
                   }}
                 />
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.label}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.count}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                 {kpi.sub}
               </Typography>
             </Card>
@@ -498,7 +498,7 @@ export default function HrCandidates() {
       {/* ========================================================================= */}
       {/* 3. TABS & FILTER BAR                                                     */}
       {/* ========================================================================= */}
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2, borderBottom: '1px solid #E5E7EB', pb: 1, flexWrap: 'wrap', gap: 1 }}>
+      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2, borderBottom: '1px solid', borderColor: 'divider', pb: 1, flexWrap: 'wrap', gap: 1 }}>
         <Stack direction="row" spacing={3}>
           {[
             { id: 'All', label: 'All Candidates (248)' },
@@ -525,7 +525,7 @@ export default function HrCandidates() {
           ))}
         </Stack>
 
-        <Select size="small" value={sortBy} onChange={(e) => setSortBy(e.target.value)} sx={{ borderRadius: '10px', fontSize: 13, bgcolor: '#FFF' }}>
+        <Select size="small" value={sortBy} onChange={(e) => setSortBy(e.target.value)} sx={{ borderRadius: '10px', fontSize: 13, bgcolor: 'background.paper' }}>
           <MenuItem value="Recently Added">Sort by: Recently Added</MenuItem>
           <MenuItem value="Name">Sort by: Name</MenuItem>
           <MenuItem value="Experience">Sort by: Experience</MenuItem>
@@ -533,7 +533,7 @@ export default function HrCandidates() {
       </Stack>
 
       {/* Filter Row */}
-      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: '#FFF', mb: 2.5 }}>
+      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', mb: 2.5 }}>
         <Grid container spacing={1.5} alignItems="center">
           <Grid size={{ xs: 12, md: 4.5 }}>
             <TextField
@@ -545,7 +545,7 @@ export default function HrCandidates() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchOutlined style={{ color: '#9CA3AF' }} />
+                    <SearchOutlined style={{ color: 'text.secondary' }} />
                   </InputAdornment>
                 )
               }}
@@ -588,7 +588,7 @@ export default function HrCandidates() {
               variant="outlined"
               startIcon={<FilterOutlined />}
               onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-              sx={{ borderColor: '#E5E7EB', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
+              sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
             >
               More
             </Button>
@@ -602,7 +602,7 @@ export default function HrCandidates() {
       <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 2.5, alignItems: 'flex-start', width: '100%' }}>
         {/* Table Container */}
         <Box sx={{ flex: 1, minWidth: 0, width: '100%' }}>
-          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
+          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
             {/* Bulk Actions Toolbar */}
             {selectedRows.length > 0 && (
               <Box
@@ -624,7 +624,7 @@ export default function HrCandidates() {
                     size="small"
                     sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, fontSize: 12, height: 24 }}
                   />
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Bulk Actions:
                   </Typography>
                 </Stack>
@@ -637,7 +637,7 @@ export default function HrCandidates() {
                       setCandidates(candidates.map((c) => (selectedRows.includes(c.id) ? { ...c, status: 'Shortlisted' } : c)));
                       setSnackbar({ open: true, message: `Shortlisted ${selectedRows.length} candidates!`, severity: 'success' });
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Shortlist ({selectedRows.length})
                   </Button>
@@ -648,7 +648,7 @@ export default function HrCandidates() {
                       setCandidates(candidates.map((c) => (selectedRows.includes(c.id) ? { ...c, status: 'Interview' } : c)));
                       setSnackbar({ open: true, message: `Moved ${selectedRows.length} candidates to Interview!`, severity: 'info' });
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Move to Interview
                   </Button>
@@ -656,7 +656,7 @@ export default function HrCandidates() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Sending bulk message to ${selectedRows.length} candidates...`, severity: 'info' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Email
                   </Button>
@@ -664,7 +664,7 @@ export default function HrCandidates() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Exporting profiles for ${selectedRows.length} candidates...`, severity: 'success' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Export
                   </Button>
@@ -685,7 +685,7 @@ export default function HrCandidates() {
                   <Button
                     size="small"
                     onClick={() => setSelectedRows([])}
-                    sx={{ textTransform: 'none', color: '#6B7280', fontSize: 12, fontWeight: 600 }}
+                    sx={{ textTransform: 'none', color: 'text.secondary', fontSize: 12, fontWeight: 600 }}
                   >
                     Deselect All
                   </Button>
@@ -695,7 +695,7 @@ export default function HrCandidates() {
 
             <TableContainer>
               <Table size="medium">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
                     <TableCell padding="checkbox">
                       <Checkbox
@@ -705,15 +705,15 @@ export default function HrCandidates() {
                         onChange={handleSelectAll}
                       />
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Candidate</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Current Role</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Experience</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Key Skills</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Location</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Source</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Status</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Added On</TableCell>
-                    <TableCell align="right" sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Candidate</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Current Role</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Experience</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Key Skills</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Location</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Source</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Status</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Added On</TableCell>
+                    <TableCell align="right" sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -741,30 +741,30 @@ export default function HrCandidates() {
                           <Stack direction="row" spacing={1.2} alignItems="center">
                             <Avatar src={cand.avatar} sx={{ width: 32, height: 32 }} />
                             <Box>
-                              <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, lineHeight: 1.3 }}>
+                              <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, lineHeight: 1.3 }}>
                                 {cand.name}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, lineHeight: 1.2 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, lineHeight: 1.2 }}>
                                 {cand.email}
                               </Typography>
                             </Box>
                           </Stack>
                         </TableCell>
-                        <TableCell sx={{ fontSize: 13, color: '#1F2937', fontWeight: 600, verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.role}</TableCell>
-                        <TableCell sx={{ fontSize: 13, color: '#6B7280', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.exp}</TableCell>
+                        <TableCell sx={{ fontSize: 13, color: 'text.primary', fontWeight: 600, verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.role}</TableCell>
+                        <TableCell sx={{ fontSize: 13, color: 'text.secondary', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.exp}</TableCell>
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                           <Stack direction="row" spacing={0.5} alignItems="center">
                             {cand.skills.map((sk) => (
-                              <Chip key={sk} label={sk} size="small" sx={{ height: 20, fontSize: 11, bgcolor: '#F3F4F6', color: '#374151' }} />
+                              <Chip key={sk} label={sk} size="small" sx={{ height: 20, fontSize: 11, bgcolor: 'action.hover', color: 'text.primary' }} />
                             ))}
                             {cand.moreSkills && (
-                              <Chip label={`+${cand.moreSkills}`} size="small" sx={{ height: 20, fontSize: 11, bgcolor: '#F3F4F6', color: '#6B7280' }} />
+                              <Chip label={`+${cand.moreSkills}`} size="small" sx={{ height: 20, fontSize: 11, bgcolor: 'action.hover', color: 'text.secondary' }} />
                             )}
                           </Stack>
                         </TableCell>
-                        <TableCell sx={{ fontSize: 13, color: '#4B5563', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.location}</TableCell>
+                        <TableCell sx={{ fontSize: 13, color: 'text.secondary', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.location}</TableCell>
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <Chip label={cand.source} size="small" sx={{ height: 22, fontSize: 11, fontWeight: 600, bgcolor: '#F9FAFB', color: '#4B5563' }} />
+                          <Chip label={cand.source} size="small" sx={{ height: 22, fontSize: 11, fontWeight: 600, bgcolor: 'background.default', color: 'text.secondary' }} />
                         </TableCell>
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                           <Chip
@@ -787,9 +787,9 @@ export default function HrCandidates() {
                             }}
                           />
                         </TableCell>
-                        <TableCell sx={{ fontSize: 12.5, color: '#6B7280', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.addedOn}</TableCell>
+                        <TableCell sx={{ fontSize: 12.5, color: 'text.secondary', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.addedOn}</TableCell>
                         <TableCell align="right" sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Candidate options for ${cand.name} opened`, severity: 'info' })}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                          <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Candidate options for ${cand.name} opened`, severity: 'info' })}><MoreOutlined style={{ color: 'text.secondary' }} /></IconButton>
                         </TableCell>
                       </TableRow>
                     );
@@ -799,7 +799,7 @@ export default function HrCandidates() {
             </TableContainer>
 
             <Box sx={{ p: 2, borderTop: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography variant="caption" sx={{ color: '#6B7280' }}>Showing 1-10 of 248 candidates</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>Showing 1-10 of 248 candidates</Typography>
               <Pagination count={5} size="small" sx={{ '& .Mui-selected': { bgcolor: '#530EF0 !important', color: '#FFF' } }} />
             </Box>
           </Card>
@@ -810,27 +810,27 @@ export default function HrCandidates() {
         {/* ======================================================================= */}
         {selectedCand && (
           <Box sx={{ width: { xs: '100%', lg: 380 }, flexShrink: 0 }}>
-            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
+            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
               {/* Header */}
               <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 1.5 }}>
                 <Stack direction="row" spacing={1.5} alignItems="center">
                   <Avatar src={selectedCand.avatar} sx={{ width: 44, height: 44 }} />
                   <Box>
                     <Stack direction="row" spacing={0.8} alignItems="center">
-                      <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#111827', fontSize: 14 }}>
+                      <Typography variant="subtitle1" sx={{ fontWeight: 800, color: 'text.primary', fontSize: 14 }}>
                         {selectedCand.name}
                       </Typography>
                       <Chip label={selectedCand.status} size="small" sx={{ height: 20, fontSize: 11, fontWeight: 700, bgcolor: 'rgba(16, 185, 129, 0.1)', color: '#10B981' }} />
                     </Stack>
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block' }}>
                       {selectedCand.role}
                     </Typography>
                   </Box>
                 </Stack>
-                <IconButton size="small" onClick={() => setSelectedCand(null)}><CloseOutlined style={{ color: '#9CA3AF', fontSize: 12 }} /></IconButton>
+                <IconButton size="small" onClick={() => setSelectedCand(null)}><CloseOutlined style={{ color: 'text.secondary', fontSize: 12 }} /></IconButton>
               </Stack>
 
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block', mb: 0.5 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 0.5 }}>
                 📍 {selectedCand.location} • 💼 {selectedCand.exp}
               </Typography>
               <Typography variant="caption" sx={{ color: '#530EF0', fontSize: 12, display: 'block', mb: 0.5 }}>
@@ -855,7 +855,7 @@ export default function HrCandidates() {
                   size="small"
                   variant="outlined"
                   onClick={() => setSnackbar({ open: true, message: `Contact email initiated to ${selectedCand.email}`, severity: 'info' })}
-                  sx={{ borderColor: '#E5E7EB', color: '#374151', textTransform: 'none', borderRadius: '8px', fontSize: 12 }}
+                  sx={{ borderColor: 'divider', color: 'text.primary', textTransform: 'none', borderRadius: '8px', fontSize: 12 }}
                 >
                   Contact
                 </Button>
@@ -863,7 +863,7 @@ export default function HrCandidates() {
                   size="small"
                   variant="outlined"
                   onClick={() => setSnackbar({ open: true, message: `${selectedCand.name} added to active job pipeline!`, severity: 'success' })}
-                  sx={{ borderColor: '#E5E7EB', color: '#374151', textTransform: 'none', borderRadius: '8px', fontSize: 12, whiteSpace: 'nowrap' }}
+                  sx={{ borderColor: 'divider', color: 'text.primary', textTransform: 'none', borderRadius: '8px', fontSize: 12, whiteSpace: 'nowrap' }}
                 >
                   Add to Application
                 </Button>
@@ -877,7 +877,7 @@ export default function HrCandidates() {
                   borderBottom: '1px solid #F3F4F6',
                   mb: 2,
                   '& .MuiTabs-indicator': { bgcolor: '#530EF0' },
-                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: '#6B7280', '&.Mui-selected': { color: '#530EF0' } }
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
                 }}
               >
                 <Tab label="Overview" />
@@ -891,10 +891,10 @@ export default function HrCandidates() {
                 <Stack spacing={2}>
                   {/* About */}
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, mb: 0.5, display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, mb: 0.5, display: 'block' }}>
                       About
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, lineHeight: 1.4, display: 'block' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4, display: 'block' }}>
                       {selectedCand.about || 'Passionate professional with strong domain experience and proven technical results.'}
                     </Typography>
                   </Box>
@@ -902,21 +902,21 @@ export default function HrCandidates() {
                   {/* 3 stat cards */}
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 4 }}>
-                      <Box sx={{ p: 1, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6' }}>
-                        <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: '0.66rem', display: 'block' }}>Availability</Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>{selectedCand.availability || 'Immediate'}</Typography>
+                      <Box sx={{ p: 1, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.66rem', display: 'block' }}>Availability</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>{selectedCand.availability || 'Immediate'}</Typography>
                       </Box>
                     </Grid>
                     <Grid size={{ xs: 4 }}>
-                      <Box sx={{ p: 1, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6' }}>
-                        <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: '0.66rem', display: 'block' }}>Expected Salary</Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>{selectedCand.salary || '₹8 - 14 LPA'}</Typography>
+                      <Box sx={{ p: 1, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.66rem', display: 'block' }}>Expected Salary</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>{selectedCand.salary || '₹8 - 14 LPA'}</Typography>
                       </Box>
                     </Grid>
                     <Grid size={{ xs: 4 }}>
-                      <Box sx={{ p: 1, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6' }}>
-                        <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: '0.66rem', display: 'block' }}>Preferred Location</Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11 }}>{selectedCand.prefLocation || selectedCand.location}</Typography>
+                      <Box sx={{ p: 1, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.66rem', display: 'block' }}>Preferred Location</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11 }}>{selectedCand.prefLocation || selectedCand.location}</Typography>
                       </Box>
                     </Grid>
                   </Grid>
@@ -924,11 +924,11 @@ export default function HrCandidates() {
                   {/* Key Skills */}
                   <Box>
                     <Box sx={{ mb: 1 }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>Key Skills</Typography>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>Key Skills</Typography>
                     </Box>
                     <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap>
                       {(selectedCand.skills || ['React', 'Node.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS']).map((sk) => (
-                        <Chip key={sk} label={sk} size="small" sx={{ height: 22, fontSize: 11, bgcolor: '#F3F4F6' }} />
+                        <Chip key={sk} label={sk} size="small" sx={{ height: 22, fontSize: 11, bgcolor: 'action.hover' }} />
                       ))}
                     </Stack>
                   </Box>
@@ -936,16 +936,16 @@ export default function HrCandidates() {
                   {/* Experience */}
                   <Box>
                     <Box sx={{ mb: 0.5 }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>Experience</Typography>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>Experience</Typography>
                     </Box>
-                    <Box sx={{ p: 1.2, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6' }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', display: 'block' }}>
+                    <Box sx={{ p: 1.2, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block' }}>
                         {selectedCand.experience?.title || selectedCand.role}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                         {selectedCand.experience?.company || 'TechSolutions Pvt. Ltd.'}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         {selectedCand.experience?.period || `${selectedCand.exp} experience`}
                       </Typography>
                     </Box>
@@ -954,16 +954,16 @@ export default function HrCandidates() {
                   {/* Education */}
                   <Box>
                     <Box sx={{ mb: 0.5 }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>Education</Typography>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>Education</Typography>
                     </Box>
-                    <Box sx={{ p: 1.2, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6' }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', display: 'block' }}>
+                    <Box sx={{ p: 1.2, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block' }}>
                         {selectedCand.education?.degree || 'Bachelor of Engineering / B.Tech'}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                         {selectedCand.education?.school || 'Anna University, Chennai'}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         {selectedCand.education?.period || '2019 - 2023'}
                       </Typography>
                     </Box>
@@ -974,16 +974,16 @@ export default function HrCandidates() {
               {/* Tab 1: Resume */}
               {drawerTab === 1 && (
                 <Stack spacing={2}>
-                  <Box sx={{ p: 2, borderRadius: '12px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
+                  <Box sx={{ p: 2, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
                     <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
                       <Box sx={{ width: 42, height: 42, borderRadius: '10px', bgcolor: '#FEE2E2', color: '#DC2626', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>
                         <FilePdfOutlined />
                       </Box>
                       <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13, textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13, textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
                           {selectedCand.resumeName || `${selectedCand.name.replace(/\s+/g, '_')}_Resume.pdf`}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                           {selectedCand.resumeSize || '2.2 MB'} • Uploaded {selectedCand.addedOn}
                         </Typography>
                       </Box>
@@ -1005,7 +1005,7 @@ export default function HrCandidates() {
                         variant="outlined"
                         startIcon={<EyeOutlined />}
                         onClick={() => setResumeViewerCandidate(selectedCand)}
-                        sx={{ borderColor: '#E5E7EB', color: '#374151', fontWeight: 600, fontSize: 12, textTransform: 'none', borderRadius: '8px' }}
+                        sx={{ borderColor: 'divider', color: 'text.primary', fontWeight: 600, fontSize: 12, textTransform: 'none', borderRadius: '8px' }}
                       >
                         Preview
                       </Button>
@@ -1021,21 +1021,21 @@ export default function HrCandidates() {
               {/* Tab 2: Applications */}
               {drawerTab === 2 && (
                 <Stack spacing={1.5}>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13 }}>
                     Active Applications ({selectedCand.name})
                   </Typography>
                   {[
                     { title: selectedCand.role, code: 'JOB-0012', stage: selectedCand.status, date: selectedCand.addedOn },
                     { title: 'Full Stack Engineer', code: 'JOB-0008', stage: 'Screening', date: 'Oct 14, 2025' }
                   ].map((app, idx) => (
-                    <Box key={idx} sx={{ p: 1.5, borderRadius: '10px', bgcolor: '#F9FAFB', border: '1px solid #F3F4F6' }}>
+                    <Box key={idx} sx={{ p: 1.5, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 12.5, color: '#111827' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 12.5, color: 'text.primary' }}>
                           {app.title}
                         </Typography>
                         <Chip label={app.stage} size="small" sx={{ height: 20, fontSize: 10.5, fontWeight: 700 }} />
                       </Stack>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         {app.code} • Applied {app.date}
                       </Typography>
                     </Box>
@@ -1046,14 +1046,14 @@ export default function HrCandidates() {
               {/* Tab 3: Notes */}
               {drawerTab === 3 && (
                 <Stack spacing={1.5}>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13 }}>
                     Internal HR Evaluation Notes
                   </Typography>
-                  <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: '#F9FAFB', border: '1px solid #F3F4F6' }}>
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, display: 'block', mb: 0.5 }}>
+                  <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 0.5 }}>
                       "Candidate showed strong problem-solving skills in initial screening. Recommended for technical round with Hiring Manager."
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                       Added by HR Recruiter • Oct 22, 2025
                     </Typography>
                   </Box>
@@ -1090,7 +1090,7 @@ export default function HrCandidates() {
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: 'text.primary' }}>
           Add New Candidate
         </DialogTitle>
         <DialogContent>
@@ -1160,7 +1160,7 @@ export default function HrCandidates() {
               setOpenNewDialog(false);
               setNewCandErrors({});
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>

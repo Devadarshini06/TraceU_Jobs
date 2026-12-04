@@ -257,14 +257,14 @@ export default function AdminAiStudio() {
             <Typography
               variant="h1"
               sx={{
-                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
                 
                 mb: 0.5
               }}
             >
               AI Recruitment Studio
             </Typography>
-            <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
               Your AI assistant for faster, smarter and more accurate hiring.
             </Typography>
           </Box>
@@ -317,7 +317,7 @@ export default function AdminAiStudio() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -347,10 +347,10 @@ export default function AdminAiStudio() {
                 >
                   {feat.icon}
                 </Box>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, mb: 0.5 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, mb: 0.5 }}>
                   {feat.title}
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, lineHeight: 1.4, display: 'block' }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, lineHeight: 1.4, display: 'block' }}>
                   {feat.desc}
                 </Typography>
               </Box>
@@ -368,7 +368,7 @@ export default function AdminAiStudio() {
           borderRadius: '16px',
           border: '1px solid #F3F4F6',
           boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-          bgcolor: '#FFF',
+          bgcolor: 'background.paper',
           mb: 3
         }}
       >
@@ -383,7 +383,7 @@ export default function AdminAiStudio() {
               textTransform: 'none',
               fontWeight: 600,
               fontSize: 13.5,
-              color: '#6B7280',
+              color: 'text.secondary',
               minHeight: 48,
               '&.Mui-selected': { color: '#530EF0' }
             }
@@ -418,7 +418,7 @@ export default function AdminAiStudio() {
                   width: 52,
                   height: 52,
                   borderRadius: '50%',
-                  bgcolor: '#FFF',
+                  bgcolor: 'background.paper',
                   color: '#530EF0',
                   display: 'flex',
                   alignItems: 'center',
@@ -430,13 +430,13 @@ export default function AdminAiStudio() {
                 <CloudUploadOutlined style={{ fontSize: 26 }} />
               </Box>
 
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, mb: 0.5 }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, mb: 0.5 }}>
                 Drag & drop resumes or documents here
               </Typography>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block', mb: 1 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 1 }}>
                 or click to upload
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block', mb: 2 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block', mb: 2 }}>
                 Supported formats: PDF, DOC, DOCX, JPG, PNG (Max 10 MB)
               </Typography>
 
@@ -476,11 +476,11 @@ export default function AdminAiStudio() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                bgcolor: '#FFF'
+                bgcolor: 'background.paper'
               }}
             >
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Candidate Resumes
                 </Typography>
                 <Typography
@@ -494,7 +494,7 @@ export default function AdminAiStudio() {
 
               <Stack spacing={1.5}>
                 {uploads.length === 0 ? (
-                  <Typography variant="caption" sx={{ color: '#9CA3AF', py: 2, textAlign: 'center' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', py: 2, textAlign: 'center' }}>
                     No candidates found in database yet.
                   </Typography>
                 ) : (
@@ -527,12 +527,12 @@ export default function AdminAiStudio() {
                           <Box sx={{ overflow: 'hidden' }}>
                             <Typography
                               variant="body2"
-                              sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5 }}
+                              sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5 }}
                               noWrap
                             >
                               {up.name}
                             </Typography>
-                            <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block' }}>
+                            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block' }}>
                               {up.size} • {up.status} • {up.time}
                             </Typography>
                           </Box>
@@ -557,7 +557,7 @@ export default function AdminAiStudio() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               overflow: 'hidden'
             }}
           >
@@ -578,7 +578,7 @@ export default function AdminAiStudio() {
               </Typography>
 
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <Typography variant="caption" sx={{ color: '#94A3B8', fontSize: 12 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   1 / 2
                 </Typography>
                 <Stack direction="row" spacing={0.5} alignItems="center">
@@ -616,7 +616,7 @@ export default function AdminAiStudio() {
               <Grid size={{ xs: 12, md: 6.5 }}
                 sx={{
                   p: 2.5,
-                  bgcolor: '#FAFAFB',
+                  bgcolor: 'background.default',
                   borderRight: { md: '1px solid #F3F4F6' },
                   maxHeight: 620,
                   overflowY: 'auto'
@@ -624,64 +624,64 @@ export default function AdminAiStudio() {
               >
                 <Box
                   sx={{
-                    bgcolor: '#FFF',
+                    bgcolor: 'background.paper',
                     p: 2.5,
                     borderRadius: '8px',
                     boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-                    border: '1px solid #E5E7EB'
+                    border: '1px solid', borderColor: 'divider'
                   }}
                 >
                   {/* Candidate Header */}
                   <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
                     <Avatar src={avatar1} sx={{ width: 44, height: 44 }} />
                     <Box>
-                      <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', fontSize: 14 }}>
+                      <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 14 }}>
                         {extractedInfo.name || 'No Candidate Selected'}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontWeight: 500, fontSize: 12 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500, fontSize: 12 }}>
                         {extractedInfo.role || '—'}
                       </Typography>
                     </Box>
                   </Stack>
 
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11, display: 'block', mb: 1.5 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block', mb: 1.5 }}>
                     {extractedInfo.email || '—'} {extractedInfo.phone ? `• ${extractedInfo.phone}` : ''}
                     <br />
                     {extractedInfo.location || '—'}
                   </Typography>
 
                   {/* Summary */}
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     Profile Overview
                   </Typography>
-                  <Typography variant="body2" sx={{ color: '#4B5563', fontSize: 11.5, lineHeight: 1.5, my: 0.8 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 11.5, lineHeight: 1.5, my: 0.8 }}>
                     {selectedCandidate
                       ? `${extractedInfo.name} (${extractedInfo.role || 'Candidate'}) with ${extractedInfo.exp || 'relevant'} experience, located in ${extractedInfo.location || 'N/A'}.`
                       : 'Select a candidate from the list to view their parsed resume details.'}
                   </Typography>
 
                   {/* Experience */}
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', mt: 1.5 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', mt: 1.5 }}>
                     Experience
                   </Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 12, mt: 0.5 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12, mt: 0.5 }}>
                     {extractedInfo.role || '—'} • {extractedInfo.exp || '—'}
                   </Typography>
 
                   {/* Skills */}
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', mt: 1.5 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', mt: 1.5 }}>
                     Skills
                   </Typography>
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 0.5 }}>
                     {extractedInfo.skills.length === 0 ? (
-                      <Typography variant="caption" sx={{ color: '#9CA3AF' }}>No skills listed</Typography>
+                      <Typography variant="caption" sx={{ color: 'text.secondary' }}>No skills listed</Typography>
                     ) : (
                       extractedInfo.skills.map((s) => (
                         <Chip
                           key={s}
                           label={s}
                           size="small"
-                          sx={{ fontSize: 11, height: 20, bgcolor: '#F3F4F6', color: '#374151' }}
+                          sx={{ fontSize: 11, height: 20, bgcolor: 'action.hover', color: 'text.primary' }}
                         />
                       ))
                     )}
@@ -692,7 +692,7 @@ export default function AdminAiStudio() {
               {/* Extracted Information Panel */}
               <Grid size={{ xs: 12, md: 5.5 }} sx={{ p: 2.5, maxHeight: 620, overflowY: 'auto' }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                     Extracted Information
                   </Typography>
                   <Button
@@ -706,16 +706,16 @@ export default function AdminAiStudio() {
 
                 <Stack spacing={1.2}>
                   <Box>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                       Full Name
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5 }}>
                       {extractedInfo.name}
                     </Typography>
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                       Email
                     </Typography>
                     <Typography variant="body2" sx={{ fontWeight: 500, color: '#530EF0', fontSize: 12.5 }}>
@@ -724,37 +724,37 @@ export default function AdminAiStudio() {
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                       Phone
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#374151', fontSize: 12.5 }}>
+                    <Typography variant="body2" sx={{ color: 'text.primary', fontSize: 12.5 }}>
                       {extractedInfo.phone}
                     </Typography>
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                       Location
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#374151', fontSize: 12.5 }}>
+                    <Typography variant="body2" sx={{ color: 'text.primary', fontSize: 12.5 }}>
                       {extractedInfo.location}
                     </Typography>
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                       Current Role
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5 }}>
                       {extractedInfo.role}
                     </Typography>
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                       Total Experience
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#374151', fontSize: 12.5 }}>
+                    <Typography variant="body2" sx={{ color: 'text.primary', fontSize: 12.5 }}>
                       {extractedInfo.exp}
                     </Typography>
                   </Box>
@@ -762,13 +762,13 @@ export default function AdminAiStudio() {
                   {/* Key Skills */}
                   <Box sx={{ pt: 1, borderTop: '1px solid #F3F4F6' }}>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         Key Skills ({extractedInfo.skills.length} found)
                       </Typography>
                     </Stack>
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 0.8 }}>
                       {extractedInfo.skills.length === 0 ? (
-                        <Typography variant="caption" sx={{ color: '#9CA3AF' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                           No skills recorded
                         </Typography>
                       ) : (
@@ -806,12 +806,12 @@ export default function AdminAiStudio() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                bgcolor: '#FFF'
+                bgcolor: 'background.paper'
               }}
             >
               <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.5 }}>
                 <ThunderboltOutlined style={{ color: '#530EF0', fontSize: 16 }} />
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   AI Insights & Suggestions
                 </Typography>
               </Stack>
@@ -819,35 +819,35 @@ export default function AdminAiStudio() {
               <Stack spacing={1.2}>
                 <Stack direction="row" spacing={1} alignItems="flex-start">
                   <CheckCircleFilled style={{ color: '#10B981', fontSize: 14, marginTop: 3 }} />
-                  <Typography variant="caption" sx={{ color: '#374151', fontSize: 12, lineHeight: 1.4 }}>
+                  <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12, lineHeight: 1.4 }}>
                     Good match for Software Engineer roles
                   </Typography>
                 </Stack>
 
                 <Stack direction="row" spacing={1} alignItems="flex-start">
                   <InfoCircleFilled style={{ color: '#3B82F6', fontSize: 14, marginTop: 3 }} />
-                  <Typography variant="caption" sx={{ color: '#374151', fontSize: 12, lineHeight: 1.4 }}>
+                  <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12, lineHeight: 1.4 }}>
                     2 relevant projects found in resume
                   </Typography>
                 </Stack>
 
                 <Stack direction="row" spacing={1} alignItems="flex-start">
                   <InfoCircleFilled style={{ color: '#3B82F6', fontSize: 14, marginTop: 3 }} />
-                  <Typography variant="caption" sx={{ color: '#374151', fontSize: 12, lineHeight: 1.4 }}>
+                  <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12, lineHeight: 1.4 }}>
                     Consider adding more details about cloud experience (AWS, Azure)
                   </Typography>
                 </Stack>
 
                 <Stack direction="row" spacing={1} alignItems="flex-start">
                   <WarningFilled style={{ color: '#F59E0B', fontSize: 14, marginTop: 3 }} />
-                  <Typography variant="caption" sx={{ color: '#374151', fontSize: 12, lineHeight: 1.4 }}>
+                  <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12, lineHeight: 1.4 }}>
                     Missing salary expectation
                   </Typography>
                 </Stack>
 
                 <Stack direction="row" spacing={1} alignItems="flex-start">
                   <InfoCircleFilled style={{ color: '#3B82F6', fontSize: 14, marginTop: 3 }} />
-                  <Typography variant="caption" sx={{ color: '#374151', fontSize: 12, lineHeight: 1.4 }}>
+                  <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12, lineHeight: 1.4 }}>
                     Resume is well structured and clear
                   </Typography>
                 </Stack>
@@ -861,10 +861,10 @@ export default function AdminAiStudio() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                bgcolor: '#FFF'
+                bgcolor: 'background.paper'
               }}
             >
-              <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 1.5 }}>
+              <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 1.5 }}>
                 Job Match Analysis
               </Typography>
 
@@ -899,10 +899,10 @@ export default function AdminAiStudio() {
                       justifyContent: 'center'
                     }}
                   >
-                    <Typography variant="h6" sx={{ fontWeight: 800, color: '#111827', fontSize: 14 }}>
+                    <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary', fontSize: 14 }}>
                       92%
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontSize: '0.62rem' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.62rem' }}>
                       Match
                     </Typography>
                   </Box>
@@ -913,72 +913,72 @@ export default function AdminAiStudio() {
               <Stack spacing={1.2}>
                 <Box>
                   <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.3 }}>
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                       Skills Match
                     </Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#111827', fontSize: 11.5 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 11.5 }}>
                       95%
                     </Typography>
                   </Stack>
                   <LinearProgress
                     variant="determinate"
                     value={95}
-                    sx={{ height: 6, borderRadius: 3, bgcolor: '#F3F4F6', '& .MuiLinearProgress-bar': { bgcolor: '#10B981' } }}
+                    sx={{ height: 6, borderRadius: 3, bgcolor: 'action.hover', '& .MuiLinearProgress-bar': { bgcolor: '#10B981' } }}
                   />
                 </Box>
 
                 <Box>
                   <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.3 }}>
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                       Experience
                     </Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#111827', fontSize: 11.5 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 11.5 }}>
                       88%
                     </Typography>
                   </Stack>
                   <LinearProgress
                     variant="determinate"
                     value={88}
-                    sx={{ height: 6, borderRadius: 3, bgcolor: '#F3F4F6', '& .MuiLinearProgress-bar': { bgcolor: '#0D9488' } }}
+                    sx={{ height: 6, borderRadius: 3, bgcolor: 'action.hover', '& .MuiLinearProgress-bar': { bgcolor: '#0D9488' } }}
                   />
                 </Box>
 
                 <Box>
                   <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.3 }}>
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                       Education
                     </Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#111827', fontSize: 11.5 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 11.5 }}>
                       90%
                     </Typography>
                   </Stack>
                   <LinearProgress
                     variant="determinate"
                     value={90}
-                    sx={{ height: 6, borderRadius: 3, bgcolor: '#F3F4F6', '& .MuiLinearProgress-bar': { bgcolor: '#3B82F6' } }}
+                    sx={{ height: 6, borderRadius: 3, bgcolor: 'action.hover', '& .MuiLinearProgress-bar': { bgcolor: '#3B82F6' } }}
                   />
                 </Box>
 
                 <Box>
                   <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.3 }}>
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                       Other Factors
                     </Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#111827', fontSize: 11.5 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 11.5 }}>
                       85%
                     </Typography>
                   </Stack>
                   <LinearProgress
                     variant="determinate"
                     value={85}
-                    sx={{ height: 6, borderRadius: 3, bgcolor: '#F3F4F6', '& .MuiLinearProgress-bar': { bgcolor: '#F97316' } }}
+                    sx={{ height: 6, borderRadius: 3, bgcolor: 'action.hover', '& .MuiLinearProgress-bar': { bgcolor: '#F97316' } }}
                   />
                 </Box>
               </Stack>
 
               {/* Matched Skills */}
               <Box sx={{ mt: 2, pt: 1.5, borderTop: '1px solid #F3F4F6' }}>
-                <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151', fontSize: 11.5, display: 'block', mb: 0.8 }}>
+                <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5, display: 'block', mb: 0.8 }}>
                   Matched Skills (8/10)
                 </Typography>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
@@ -996,7 +996,7 @@ export default function AdminAiStudio() {
 
               {/* Missing / Partial Skills */}
               <Box sx={{ mt: 1.5 }}>
-                <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151', fontSize: 11.5, display: 'block', mb: 0.8 }}>
+                <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5, display: 'block', mb: 0.8 }}>
                   Missing / Partial Skills (2)
                 </Typography>
                 <Stack direction="row" spacing={0.8}>
@@ -1021,11 +1021,11 @@ export default function AdminAiStudio() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                bgcolor: '#FFF'
+                bgcolor: 'background.paper'
               }}
             >
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Similar Candidates
                 </Typography>
                 <Typography
@@ -1039,7 +1039,7 @@ export default function AdminAiStudio() {
 
               <Stack spacing={1.5}>
                 {similarCandidates.length === 0 ? (
-                  <Typography variant="caption" sx={{ color: '#9CA3AF' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     No other candidates in database.
                   </Typography>
                 ) : (
@@ -1048,10 +1048,10 @@ export default function AdminAiStudio() {
                       <Stack direction="row" spacing={1} alignItems="center">
                         <Avatar src={cand.avatar} sx={{ width: 32, height: 32 }} />
                         <Box>
-                          <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5 }}>
                             {cand.name}
                           </Typography>
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11 }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                             {cand.role} • {cand.exp} • {cand.loc}
                           </Typography>
                         </Box>
@@ -1073,8 +1073,8 @@ export default function AdminAiStudio() {
                           py: 0.2,
                           px: 1,
                           borderRadius: '6px',
-                          borderColor: '#E5E7EB',
-                          color: '#374151',
+                          borderColor: 'divider',
+                          color: 'text.primary',
                           textTransform: 'none'
                         }}
                       >
@@ -1139,7 +1139,7 @@ export default function AdminAiStudio() {
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: 3, py: 2 }}>
-          <Button onClick={() => setOpenEditDialog(false)} sx={{ textTransform: 'none', color: '#6B7280' }}>
+          <Button onClick={() => setOpenEditDialog(false)} sx={{ textTransform: 'none', color: 'text.secondary' }}>
             Cancel
           </Button>
           <Button

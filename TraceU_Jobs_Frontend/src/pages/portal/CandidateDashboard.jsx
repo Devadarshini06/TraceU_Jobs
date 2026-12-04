@@ -466,7 +466,7 @@ export default function CandidateDashboard() {
   }, [jobsList, searchTitle, searchLocation, searchExperience, workModes, expLevels, salaryBands, jobTypes, sortBy]);
 
   return (
-    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
+    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
       {/* ========================================================================= */}
       {/* 1. TOP NAVBAR HEADER                                                      */}
       {/* ========================================================================= */}
@@ -476,8 +476,8 @@ export default function CandidateDashboard() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, md: 5 },
           height: 70,
           display: 'flex',
@@ -537,7 +537,7 @@ export default function CandidateDashboard() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -551,7 +551,7 @@ export default function CandidateDashboard() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -565,7 +565,7 @@ export default function CandidateDashboard() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -579,7 +579,7 @@ export default function CandidateDashboard() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -603,11 +603,11 @@ export default function CandidateDashboard() {
             onClick={() => navigate('/candidate/saved')}
             sx={{
               cursor: 'pointer',
-              color: '#4B5563',
+              color: 'text.secondary',
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' }
+              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 15 }} />
@@ -627,16 +627,16 @@ export default function CandidateDashboard() {
               p: 0.5,
               pr: 1.25,
               borderRadius: '24px',
-              border: '1px solid #E5E7EB',
+              border: '1px solid', borderColor: 'divider',
               transition: 'all 0.15s ease',
-              '&:hover': { borderColor: '#530EF0', bgcolor: '#F9FAFB' }
+              '&:hover': { borderColor: '#530EF0', bgcolor: 'background.default' }
             }}
           >
             <Avatar src={avatarCandidate} sx={{ width: 32, height: 32 }} />
-            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: '#111827', display: { xs: 'none', sm: 'block' } }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: 'text.primary', display: { xs: 'none', sm: 'block' } }}>
               {getGreeting()}, Candidate
             </Typography>
-            <DownOutlined style={{ fontSize: 10, color: '#6B7280' }} />
+            <DownOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
           </Stack>
 
           {/* Profile Dropdown Menu */}
@@ -646,9 +646,9 @@ export default function CandidateDashboard() {
             onClose={() => setProfileAnchor(null)}
             PaperProps={{ sx: { borderRadius: '12px', minWidth: 200, boxShadow: '0 8px 24px rgba(0,0,0,0.08)', mt: 1 } }}
           >
-            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid #F1F5F9' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>Candidate</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>candidate@gmail.com</Typography>
+            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>Candidate</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>candidate@gmail.com</Typography>
             </Box>
             <MenuItem onClick={() => { setProfileAnchor(null); navigate('/candidate'); }} sx={{ fontSize: 13, py: 1 }}>
               <UserOutlined style={{ marginRight: 10, color: '#530EF0' }} /> My Profile
@@ -690,7 +690,7 @@ export default function CandidateDashboard() {
                 sx={{
                   fontWeight: 900,
                   fontSize: { xs: 30, sm: 40, md: 46 },
-                  color: '#111827',
+                  color: 'text.primary',
                   letterSpacing: '-0.025em',
                   lineHeight: 1.15,
                   mb: 1.5
@@ -715,7 +715,7 @@ export default function CandidateDashboard() {
               <Typography
                 sx={{
                   fontSize: { xs: 14, sm: 15.5 },
-                  color: '#4B5563',
+                  color: 'text.secondary',
                   mb: 3.5,
                   lineHeight: 1.5
                 }}
@@ -729,8 +729,8 @@ export default function CandidateDashboard() {
                 sx={{
                   p: 1,
                   borderRadius: '18px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #E5E7EB',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   boxShadow: '0 8px 30px rgba(83, 14, 240, 0.08)',
                   display: 'flex',
                   flexDirection: { xs: 'column', md: 'row' },
@@ -742,9 +742,9 @@ export default function CandidateDashboard() {
                 {/* Search Input 1: Job Title / Skills / Company */}
                 <Box sx={{ flex: 1.5, width: '100%', px: 1.5, py: 0.5 }}>
                   <Stack direction="row" alignItems="center" spacing={1.2}>
-                    <SearchOutlined style={{ fontSize: 18, color: '#9CA3AF' }} />
+                    <SearchOutlined style={{ fontSize: 18, color: 'text.secondary' }} />
                     <Box sx={{ width: '100%' }}>
-                      <Typography sx={{ fontWeight: 700, fontSize: 12, color: '#374151', lineHeight: 1.2 }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 12, color: 'text.primary', lineHeight: 1.2 }}>
                         Job title, skills or company
                       </Typography>
                       <TextField
@@ -753,7 +753,7 @@ export default function CandidateDashboard() {
                         value={searchTitle}
                         onChange={(e) => setSearchTitle(e.target.value)}
                         fullWidth
-                        InputProps={{ disableUnderline: true, sx: { fontSize: 13, color: '#111827', pt: 0.2 } }}
+                        InputProps={{ disableUnderline: true, sx: { fontSize: 13, color: 'text.primary', pt: 0.2 } }}
                       />
                     </Box>
                   </Stack>
@@ -764,9 +764,9 @@ export default function CandidateDashboard() {
                 {/* Search Input 2: Location */}
                 <Box sx={{ flex: 1.2, width: '100%', px: 1.5, py: 0.5 }}>
                   <Stack direction="row" alignItems="center" spacing={1.2}>
-                    <EnvironmentOutlined style={{ fontSize: 18, color: '#9CA3AF' }} />
+                    <EnvironmentOutlined style={{ fontSize: 18, color: 'text.secondary' }} />
                     <Box sx={{ width: '100%' }}>
-                      <Typography sx={{ fontWeight: 700, fontSize: 12, color: '#374151', lineHeight: 1.2 }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 12, color: 'text.primary', lineHeight: 1.2 }}>
                         Location
                       </Typography>
                       <TextField
@@ -775,7 +775,7 @@ export default function CandidateDashboard() {
                         value={searchLocation}
                         onChange={(e) => setSearchLocation(e.target.value)}
                         fullWidth
-                        InputProps={{ disableUnderline: true, sx: { fontSize: 13, color: '#111827', pt: 0.2 } }}
+                        InputProps={{ disableUnderline: true, sx: { fontSize: 13, color: 'text.primary', pt: 0.2 } }}
                       />
                     </Box>
                   </Stack>
@@ -786,16 +786,16 @@ export default function CandidateDashboard() {
                 {/* Search Input 3: Experience Dropdown */}
                 <Box sx={{ flex: 1, width: '100%', px: 1.5, py: 0.5 }}>
                   <Stack direction="row" alignItems="center" spacing={1.2}>
-                    <ShopOutlined style={{ fontSize: 18, color: '#9CA3AF' }} />
+                    <ShopOutlined style={{ fontSize: 18, color: 'text.secondary' }} />
                     <Box sx={{ width: '100%', cursor: 'pointer' }}>
-                      <Typography sx={{ fontWeight: 700, fontSize: 12, color: '#374151', lineHeight: 1.2 }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 12, color: 'text.primary', lineHeight: 1.2 }}>
                         Experience
                       </Typography>
                       <Stack direction="row" alignItems="center" justifyContent="space-between">
-                        <Typography sx={{ fontSize: 13, color: '#111827', pt: 0.2 }}>
+                        <Typography sx={{ fontSize: 13, color: 'text.primary', pt: 0.2 }}>
                           {searchExperience}
                         </Typography>
-                        <DownOutlined style={{ fontSize: 10, color: '#6B7280' }} />
+                        <DownOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
                       </Stack>
                     </Box>
                   </Stack>
@@ -826,7 +826,7 @@ export default function CandidateDashboard() {
 
               {/* Trending Searches Row */}
               <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap" useFlexGap sx={{ mt: 1 }}>
-                <Typography sx={{ fontWeight: 600, fontSize: 12.5, color: '#6B7280', mr: 0.5 }}>
+                <Typography sx={{ fontWeight: 600, fontSize: 12.5, color: 'text.secondary', mr: 0.5 }}>
                   Trending Searches:
                 </Typography>
                 {[
@@ -848,18 +848,18 @@ export default function CandidateDashboard() {
                       setSnackbar({ open: true, message: `Filtering by "${item}"`, severity: 'info' });
                     }}
                     sx={{
-                      bgcolor: '#FFFFFF',
-                      border: '1px solid #E5E7EB',
+                      bgcolor: 'background.paper',
+                      border: '1px solid', borderColor: 'divider',
                       borderRadius: '20px',
                       fontSize: 12,
                       fontWeight: 600,
-                      color: '#4B5563',
+                      color: 'text.secondary',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                       '&:hover': {
                         borderColor: '#530EF0',
                         color: '#530EF0',
-                        bgcolor: '#F3EDFF'
+                        bgcolor: 'rgba(139, 92, 246, 0.12)'
                       }
                     }}
                   />
@@ -883,7 +883,7 @@ export default function CandidateDashboard() {
                   height: '100%',
                   borderRadius: '20px',
                   overflow: 'hidden',
-                  bgcolor: '#ffffff',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 16px 36px rgba(83, 14, 240, 0.12)',
                   border: '1px solid #EDE9FE',
                   p: 1,
@@ -926,14 +926,14 @@ export default function CandidateDashboard() {
               sx={{
                 p: 2.5,
                 borderRadius: '16px',
-                bgcolor: '#FFFFFF',
-                border: '1px solid #F1F5F9',
+                bgcolor: 'background.paper',
+                border: '1px solid', borderColor: 'divider',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
               }}
             >
               {/* Filters Header */}
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2, pb: 1.5, borderBottom: '1px solid #F3F4F6' }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary' }}>
                   Filters
                 </Typography>
                 <Typography
@@ -959,43 +959,43 @@ export default function CandidateDashboard() {
                   onClick={() => toggleFilterSection('workMode')}
                   sx={{ cursor: 'pointer', mb: 1 }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#1F2937' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                     Work Mode
                   </Typography>
-                  {expandedFilters.workMode ? <UpOutlined style={{ fontSize: 11, color: '#9CA3AF' }} /> : <DownOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />}
+                  {expandedFilters.workMode ? <UpOutlined style={{ fontSize: 11, color: 'text.secondary' }} /> : <DownOutlined style={{ fontSize: 11, color: 'text.secondary' }} />}
                 </Stack>
                 {expandedFilters.workMode && (
                   <FormGroup>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={workModes.all} onChange={(e) => setWorkModes({ ...workModes, all: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>All</Typography>}
+                        label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>All</Typography>}
                         sx={{ m: 0 }}
                       />
                     </Stack>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={workModes.onsite} onChange={(e) => setWorkModes({ ...workModes, all: false, onsite: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>On-site</Typography>}
+                        label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>On-site</Typography>}
                         sx={{ m: 0 }}
                       />
-                      <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>12,340</Typography>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>12,340</Typography>
                     </Stack>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={workModes.remote} onChange={(e) => setWorkModes({ ...workModes, all: false, remote: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>Remote</Typography>}
+                        label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Remote</Typography>}
                         sx={{ m: 0 }}
                       />
-                      <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>8,920</Typography>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>8,920</Typography>
                     </Stack>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={workModes.hybrid} onChange={(e) => setWorkModes({ ...workModes, all: false, hybrid: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>Hybrid</Typography>}
+                        label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Hybrid</Typography>}
                         sx={{ m: 0 }}
                       />
-                      <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>6,450</Typography>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>6,450</Typography>
                     </Stack>
                   </FormGroup>
                 )}
@@ -1012,17 +1012,17 @@ export default function CandidateDashboard() {
                   onClick={() => toggleFilterSection('experience')}
                   sx={{ cursor: 'pointer', mb: 1 }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#1F2937' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                     Experience
                   </Typography>
-                  {expandedFilters.experience ? <UpOutlined style={{ fontSize: 11, color: '#9CA3AF' }} /> : <DownOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />}
+                  {expandedFilters.experience ? <UpOutlined style={{ fontSize: 11, color: 'text.secondary' }} /> : <DownOutlined style={{ fontSize: 11, color: 'text.secondary' }} />}
                 </Stack>
                 {expandedFilters.experience && (
                   <FormGroup>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={expLevels.any} onChange={(e) => setExpLevels({ ...expLevels, any: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>Any Experience</Typography>}
+                        label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Any Experience</Typography>}
                         sx={{ m: 0 }}
                       />
                     </Stack>
@@ -1036,10 +1036,10 @@ export default function CandidateDashboard() {
                       <Stack key={item.key} direction="row" justifyContent="space-between" alignItems="center">
                         <FormControlLabel
                           control={<Checkbox size="small" checked={expLevels[item.key]} onChange={(e) => setExpLevels({ ...expLevels, any: false, [item.key]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                          label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>{item.label}</Typography>}
+                          label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{item.label}</Typography>}
                           sx={{ m: 0 }}
                         />
-                        <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>{item.count}</Typography>
+                        <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>{item.count}</Typography>
                       </Stack>
                     ))}
                   </FormGroup>
@@ -1057,20 +1057,20 @@ export default function CandidateDashboard() {
                   onClick={() => toggleFilterSection('salary')}
                   sx={{ cursor: 'pointer', mb: 1 }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#1F2937' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                     Salary (Annual)
                   </Typography>
-                  {expandedFilters.salary ? <UpOutlined style={{ fontSize: 11, color: '#9CA3AF' }} /> : <DownOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />}
+                  {expandedFilters.salary ? <UpOutlined style={{ fontSize: 11, color: 'text.secondary' }} /> : <DownOutlined style={{ fontSize: 11, color: 'text.secondary' }} />}
                 </Stack>
                 {expandedFilters.salary && (
                   <FormGroup>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={salaryBands.any} onChange={(e) => setSalaryBands({ ...salaryBands, any: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>Any Salary</Typography>}
+                        label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Any Salary</Typography>}
                         sx={{ m: 0 }}
                       />
-                      <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>5,340</Typography>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>5,340</Typography>
                     </Stack>
                     {[
                       { key: 'zeroThree', label: '0 - 3 LPA', count: '8,920' },
@@ -1082,10 +1082,10 @@ export default function CandidateDashboard() {
                       <Stack key={item.key} direction="row" justifyContent="space-between" alignItems="center">
                         <FormControlLabel
                           control={<Checkbox size="small" checked={salaryBands[item.key]} onChange={(e) => setSalaryBands({ ...salaryBands, any: false, [item.key]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                          label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>{item.label}</Typography>}
+                          label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{item.label}</Typography>}
                           sx={{ m: 0 }}
                         />
-                        <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>{item.count}</Typography>
+                        <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>{item.count}</Typography>
                       </Stack>
                     ))}
                   </FormGroup>
@@ -1103,28 +1103,28 @@ export default function CandidateDashboard() {
                   onClick={() => toggleFilterSection('jobType')}
                   sx={{ cursor: 'pointer', mb: 1 }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#1F2937' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                     Job Type
                   </Typography>
-                  {expandedFilters.jobType ? <UpOutlined style={{ fontSize: 11, color: '#9CA3AF' }} /> : <DownOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />}
+                  {expandedFilters.jobType ? <UpOutlined style={{ fontSize: 11, color: 'text.secondary' }} /> : <DownOutlined style={{ fontSize: 11, color: 'text.secondary' }} />}
                 </Stack>
                 {expandedFilters.jobType && (
                   <FormGroup>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={jobTypes.fullTime} onChange={(e) => setJobTypes({ ...jobTypes, fullTime: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>Full Time</Typography>}
+                        label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Full Time</Typography>}
                         sx={{ m: 0 }}
                       />
-                      <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>20,120</Typography>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>20,120</Typography>
                     </Stack>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={jobTypes.partTime} onChange={(e) => setJobTypes({ ...jobTypes, partTime: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 13, color: '#4B5563' }}>Part Time</Typography>}
+                        label={<Typography sx={{ fontSize: 13, color: 'text.secondary' }}>Part Time</Typography>}
                         sx={{ m: 0 }}
                       />
-                      <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>2,450</Typography>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>2,450</Typography>
                     </Stack>
                   </FormGroup>
                 )}
@@ -1138,7 +1138,7 @@ export default function CandidateDashboard() {
           <Box sx={{ flex: 1, minWidth: 0 }}>
             {/* Header: Jobs count + Sort */}
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-              <Typography sx={{ fontWeight: 800, fontSize: 17, color: '#111827' }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 17, color: 'text.primary' }}>
                 {jobsLoading ? 'Loading jobs...' : `${filteredJobs.length} ${filteredJobs.length === 1 ? 'Job' : 'Jobs'} Found`}
               </Typography>
 
@@ -1153,15 +1153,15 @@ export default function CandidateDashboard() {
                   px: 1.5,
                   py: 0.75,
                   borderRadius: '20px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #E5E7EB',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   transition: 'all 0.15s ease',
                   '&:hover': { borderColor: '#530EF0' }
                 }}
               >
-                <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>Sort by:</Typography>
-                <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#111827' }}>{sortBy}</Typography>
-                <DownOutlined style={{ fontSize: 9, color: '#6B7280' }} />
+                <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>Sort by:</Typography>
+                <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary' }}>{sortBy}</Typography>
+                <DownOutlined style={{ fontSize: 9, color: 'text.secondary' }} />
               </Stack>
 
               <Menu anchorEl={sortAnchor} open={Boolean(sortAnchor)} onClose={() => setSortAnchor(null)}>
@@ -1184,8 +1184,8 @@ export default function CandidateDashboard() {
                     sx={{
                       p: { xs: 2, sm: 2.5 },
                       borderRadius: '16px',
-                      bgcolor: '#FFFFFF',
-                      border: '1px solid #F1F5F9',
+                      bgcolor: 'background.paper',
+                      border: '1px solid', borderColor: 'divider',
                       boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
                       transition: 'all 0.2s ease',
                       '&:hover': {
@@ -1202,8 +1202,8 @@ export default function CandidateDashboard() {
                           width: 48,
                           height: 48,
                           borderRadius: '12px',
-                          bgcolor: '#FAFAFB',
-                          border: '1px solid #F1F5F9',
+                          bgcolor: 'background.default',
+                          border: '1px solid', borderColor: 'divider',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1233,7 +1233,7 @@ export default function CandidateDashboard() {
                                 }}
                               />
                             )}
-                            <Typography sx={{ fontWeight: 800, fontSize: { xs: 15, sm: 16.5 }, color: '#111827', lineHeight: 1.3 }}>
+                            <Typography sx={{ fontWeight: 800, fontSize: { xs: 15, sm: 16.5 }, color: 'text.primary', lineHeight: 1.3 }}>
                               {job.title}
                             </Typography>
                           </Box>
@@ -1255,16 +1255,16 @@ export default function CandidateDashboard() {
 
                         {/* Company & Rating */}
                         <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.25 }}>
-                          <Typography sx={{ fontWeight: 600, fontSize: 13, color: '#374151' }}>
+                          <Typography sx={{ fontWeight: 600, fontSize: 13, color: 'text.primary' }}>
                             {job.company}
                           </Typography>
                           <Stack direction="row" alignItems="center" spacing={0.4}>
                             <StarFilled style={{ fontSize: 11, color: '#F59E0B' }} />
-                            <Typography sx={{ fontWeight: 700, fontSize: 12, color: '#111827' }}>
+                            <Typography sx={{ fontWeight: 700, fontSize: 12, color: 'text.primary' }}>
                               {job.rating}
                             </Typography>
                           </Stack>
-                          <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>
+                          <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                             ({job.reviews})
                           </Typography>
                         </Stack>
@@ -1272,20 +1272,20 @@ export default function CandidateDashboard() {
                         {/* Metadata row (Location, Experience, Salary, Mode) */}
                         <Stack direction="row" alignItems="center" spacing={{ xs: 1.5, sm: 2.5 }} flexWrap="wrap" useFlexGap sx={{ mb: 1.8 }}>
                           <Stack direction="row" alignItems="center" spacing={0.6}>
-                            <EnvironmentOutlined style={{ fontSize: 13, color: '#6B7280' }} />
-                            <Typography sx={{ fontSize: 12.5, color: '#4B5563' }}>{job.location}</Typography>
+                            <EnvironmentOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
+                            <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{job.location}</Typography>
                           </Stack>
                           <Stack direction="row" alignItems="center" spacing={0.6}>
-                            <ShopOutlined style={{ fontSize: 13, color: '#6B7280' }} />
-                            <Typography sx={{ fontSize: 12.5, color: '#4B5563' }}>{job.experience}</Typography>
+                            <ShopOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
+                            <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{job.experience}</Typography>
                           </Stack>
                           <Stack direction="row" alignItems="center" spacing={0.6}>
-                            <DollarOutlined style={{ fontSize: 13, color: '#6B7280' }} />
-                            <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#111827' }}>{job.salary}</Typography>
+                            <DollarOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
+                            <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>{job.salary}</Typography>
                           </Stack>
                           <Stack direction="row" alignItems="center" spacing={0.6}>
                             <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: '#530EF0' }} />
-                            <Typography sx={{ fontSize: 12.5, color: '#4B5563' }}>{job.workMode}</Typography>
+                            <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{job.workMode}</Typography>
                           </Stack>
                         </Stack>
 
@@ -1299,8 +1299,8 @@ export default function CandidateDashboard() {
                                 label={tag}
                                 size="small"
                                 sx={{
-                                  bgcolor: '#F3F4F6',
-                                  color: '#4B5563',
+                                  bgcolor: 'action.hover',
+                                  color: 'text.secondary',
                                   fontWeight: 500,
                                   fontSize: 11.5,
                                   height: 24,
@@ -1313,8 +1313,8 @@ export default function CandidateDashboard() {
                                 label={`+${job.extraTagsCount} more`}
                                 size="small"
                                 sx={{
-                                  bgcolor: '#F9FAFB',
-                                  color: '#6B7280',
+                                  bgcolor: 'background.default',
+                                  color: 'text.secondary',
                                   fontSize: 11.5,
                                   height: 24,
                                   borderRadius: '6px'
@@ -1366,8 +1366,8 @@ export default function CandidateDashboard() {
                 sx={{
                   p: 2.5,
                   borderRadius: '16px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #F1F5F9',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}
               >
@@ -1388,11 +1388,11 @@ export default function CandidateDashboard() {
                   >
                     🔔
                   </Box>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                     Get Job Alerts
                   </Typography>
                 </Stack>
-                <Typography sx={{ fontSize: 12, color: '#6B7280', mb: 2, lineHeight: 1.45 }}>
+                <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 2, lineHeight: 1.45 }}>
                   Be the first to know about new job openings that match your profile.
                 </Typography>
                 <Button
@@ -1407,7 +1407,7 @@ export default function CandidateDashboard() {
                     textTransform: 'none',
                     borderRadius: '8px',
                     py: 0.8,
-                    '&:hover': { bgcolor: '#F3EDFF', borderColor: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#530EF0' }
                   }}
                 >
                   Create Job Alert
@@ -1420,8 +1420,8 @@ export default function CandidateDashboard() {
                 sx={{
                   p: 2.5,
                   borderRadius: '16px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #F1F5F9',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}
               >
@@ -1442,11 +1442,11 @@ export default function CandidateDashboard() {
                   >
                     📄
                   </Box>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                     Upload Resume
                   </Typography>
                 </Stack>
-                <Typography sx={{ fontSize: 12, color: '#6B7280', mb: 2, lineHeight: 1.45 }}>
+                <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 2, lineHeight: 1.45 }}>
                   Increase your chances of getting hired with a complete profile.
                 </Typography>
                 <Button
@@ -1461,7 +1461,7 @@ export default function CandidateDashboard() {
                     textTransform: 'none',
                     borderRadius: '8px',
                     py: 0.8,
-                    '&:hover': { bgcolor: '#F3EDFF', borderColor: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#530EF0' }
                   }}
                 >
                   Upload Resume
@@ -1474,8 +1474,8 @@ export default function CandidateDashboard() {
                 sx={{
                   p: 2.5,
                   borderRadius: '16px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #F1F5F9',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}
               >
@@ -1497,7 +1497,7 @@ export default function CandidateDashboard() {
                     >
                       👑
                     </Box>
-                    <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                       TraceU Pro
                     </Typography>
                   </Stack>
@@ -1515,7 +1515,7 @@ export default function CandidateDashboard() {
                   />
                 </Stack>
 
-                <Typography sx={{ fontSize: 12, color: '#6B7280', mb: 2, lineHeight: 1.45 }}>
+                <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 2, lineHeight: 1.45 }}>
                   Get noticed by top recruiters and access exclusive job opportunities.
                 </Typography>
 
@@ -1531,7 +1531,7 @@ export default function CandidateDashboard() {
                       <Box sx={{ width: 16, height: 16, borderRadius: '50%', bgcolor: '#530EF0', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10 }}>
                         ✓
                       </Box>
-                      <Typography sx={{ fontSize: 12, color: '#374151', fontWeight: 500 }}>
+                      <Typography sx={{ fontSize: 12, color: 'text.primary', fontWeight: 500 }}>
                         {feat}
                       </Typography>
                     </Stack>
@@ -1550,7 +1550,7 @@ export default function CandidateDashboard() {
                     textTransform: 'none',
                     borderRadius: '8px',
                     py: 0.8,
-                    '&:hover': { bgcolor: '#F3EDFF', borderColor: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#530EF0' }
                   }}
                 >
                   Upgrade to Premium
@@ -1563,13 +1563,13 @@ export default function CandidateDashboard() {
                 sx={{
                   p: 2.5,
                   borderRadius: '16px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #F1F5F9',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}
               >
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                     Top Companies Hiring
                   </Typography>
                   <Typography
@@ -1607,8 +1607,8 @@ export default function CandidateDashboard() {
                       sx={{
                         p: 1.25,
                         borderRadius: '10px',
-                        border: '1px solid #F1F5F9',
-                        bgcolor: '#FAFAFB',
+                        border: '1px solid', borderColor: 'divider',
+                        bgcolor: 'background.default',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
@@ -1618,7 +1618,7 @@ export default function CandidateDashboard() {
                         transition: 'all 0.15s ease',
                         '&:hover': {
                           borderColor: '#530EF0',
-                          bgcolor: '#FFFFFF',
+                          bgcolor: 'background.paper',
                           transform: 'translateY(-2px)'
                         }
                       }}
@@ -1626,10 +1626,10 @@ export default function CandidateDashboard() {
                       <Box sx={{ height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 0.5 }}>
                         {comp.logo}
                       </Box>
-                      <Typography sx={{ fontWeight: 700, fontSize: 12, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 12, color: 'text.primary' }}>
                         {comp.name}
                       </Typography>
-                      <Typography sx={{ fontSize: 10.5, color: '#9CA3AF' }}>
+                      <Typography sx={{ fontSize: 10.5, color: 'text.secondary' }}>
                         {comp.jobs}
                       </Typography>
                     </Box>
@@ -1661,12 +1661,12 @@ export default function CandidateDashboard() {
 
       {/* 2. Job Alert Dialog */}
       <Dialog open={alertModalOpen} onClose={() => setAlertModalOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           🔔 Create Job Alert
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2}>
-            <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+            <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
               We will send daily or weekly job digests tailored directly to your preferences.
             </Typography>
             <TextField label="Alert Keyword" defaultValue="Software Engineer, React" fullWidth size="small" />
@@ -1690,7 +1690,7 @@ export default function CandidateDashboard() {
 
       {/* 3. Upload Resume Dialog */}
       <Dialog open={uploadModalOpen} onClose={() => setUploadModalOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           📄 Upload Candidate Resume
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1705,10 +1705,10 @@ export default function CandidateDashboard() {
             }}
           >
             <Box sx={{ fontSize: 32, mb: 1 }}>📤</Box>
-            <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#111827' }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'text.primary' }}>
               Drop your resume here or Browse
             </Typography>
-            <Typography sx={{ fontSize: 11.5, color: '#9CA3AF', mt: 0.5 }}>
+            <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mt: 0.5 }}>
               Supports PDF, DOCX (Max 10 MB)
             </Typography>
           </Box>
@@ -1730,17 +1730,17 @@ export default function CandidateDashboard() {
 
       {/* 4. TraceU Pro Dialog */}
       <Dialog open={proModalOpen} onClose={() => setProModalOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           👑 Upgrade to TraceU Pro
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={1.5}>
-            <Typography sx={{ fontSize: 13, color: '#4B5563', mb: 1 }}>
+            <Typography sx={{ fontSize: 13, color: 'text.secondary', mb: 1 }}>
               Get 3x more recruiter profile views and direct interview invitations.
             </Typography>
             <Box sx={{ p: 2, borderRadius: '12px', bgcolor: '#F3EDFF', textAlign: 'center' }}>
               <Typography sx={{ fontWeight: 900, fontSize: 26, color: '#530EF0' }}>
-                ₹499 <span style={{ fontSize: 13, fontWeight: 500, color: '#6B7280' }}>/ month</span>
+                ₹499 <span style={{ fontSize: 13, fontWeight: 500, color: 'text.secondary' }}>/ month</span>
               </Typography>
               <Typography sx={{ fontSize: 11.5, color: '#7C3AED', mt: 0.25 }}>7 days risk-free trial</Typography>
             </Box>

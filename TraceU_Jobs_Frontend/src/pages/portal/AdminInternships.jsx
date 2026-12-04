@@ -527,13 +527,13 @@ export default function AdminInternships() {
             <Typography
               variant="h1"
               sx={{
-                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
                 mb: 0.5
               }}
             >
               Internship Program
             </Typography>
-            <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
               Manage internship opportunities, student applications and company partnerships.
             </Typography>
           </Box>
@@ -565,8 +565,8 @@ export default function AdminInternships() {
               startIcon={<ExportOutlined />}
               onClick={() => navigate('/candidate/internships')}
               sx={{
-                borderColor: '#E2E8F0',
-                color: '#334155',
+                borderColor: 'divider',
+                color: 'text.primary',
                 fontWeight: 600,
                 borderRadius: '8px',
                 height: 40,
@@ -574,8 +574,8 @@ export default function AdminInternships() {
                 px: 2,
                 whiteSpace: 'nowrap',
                 textTransform: 'none',
-                bgcolor: '#FFF',
-                '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+                bgcolor: 'background.paper',
+                '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
               }}
             >
               View on Career Portal
@@ -631,7 +631,7 @@ export default function AdminInternships() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -674,13 +674,13 @@ export default function AdminInternships() {
                   }}
                 />
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.title}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.count}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                 {kpi.subtitle}
               </Typography>
             </Card>
@@ -697,7 +697,7 @@ export default function AdminInternships() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               overflow: 'hidden'
             }}
           >
@@ -725,7 +725,7 @@ export default function AdminInternships() {
                     textTransform: 'none',
                     fontWeight: 600,
                     fontSize: 13.5,
-                    color: '#6B7280',
+                    color: 'text.secondary',
                     minHeight: 48,
                     '&.Mui-selected': { color: '#530EF0' }
                   }
@@ -741,9 +741,9 @@ export default function AdminInternships() {
               <Button
                 size="small"
                 onClick={(e) => setSortAnchor(e.currentTarget)}
-                sx={{ color: '#6B7280', fontWeight: 500, my: 1, textTransform: 'none', fontSize: 12.5 }}
+                sx={{ color: 'text.secondary', fontWeight: 500, my: 1, textTransform: 'none', fontSize: 12.5 }}
               >
-                Sort by: <strong style={{ marginLeft: 4, color: '#111827' }}>{sortBy} ⌵</strong>
+                Sort by: <strong style={{ marginLeft: 4, color: 'text.primary' }}>{sortBy} ⌵</strong>
               </Button>
               <Menu anchorEl={sortAnchor} open={Boolean(sortAnchor)} onClose={() => setSortAnchor(null)}>
                 {['Newest first', 'Most Applications', 'Title (A-Z)'].map((opt) => (
@@ -762,7 +762,7 @@ export default function AdminInternships() {
             </Box>
 
             {/* Filter Bar */}
-            <Box sx={{ p: 2, bgcolor: '#FAFAFB', borderBottom: '1px solid #F3F4F6' }}>
+            <Box sx={{ p: 2, bgcolor: 'background.default', borderBottom: '1px solid #F3F4F6' }}>
               <Grid container spacing={1.5} alignItems="center">
                 <Grid size={{ xs: 12, sm: 4, md: 4.5 }}>
                   <TextField
@@ -774,15 +774,15 @@ export default function AdminInternships() {
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          <SearchOutlined style={{ color: '#9CA3AF' }} />
+                          <SearchOutlined style={{ color: 'text.secondary' }} />
                         </InputAdornment>
                       )
                     }}
                     sx={{
-                      bgcolor: '#FFF',
+                      bgcolor: 'background.paper',
                       '& .MuiOutlinedInput-root': {
                         borderRadius: '8px',
-                        '& fieldset': { borderColor: '#E5E7EB' }
+                        '& fieldset': { borderColor: 'divider' }
                       }
                     }}
                   />
@@ -795,10 +795,10 @@ export default function AdminInternships() {
                     value={locationFilter}
                     onChange={(e) => setLocationFilter(e.target.value)}
                     sx={{
-                      bgcolor: '#FFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '8px',
                       fontSize: 13,
-                      '& fieldset': { borderColor: '#E5E7EB' }
+                      '& fieldset': { borderColor: 'divider' }
                     }}
                   >
                     <MenuItem value="All">All Locations</MenuItem>
@@ -818,10 +818,10 @@ export default function AdminInternships() {
                     value={workModeFilter}
                     onChange={(e) => setWorkModeFilter(e.target.value)}
                     sx={{
-                      bgcolor: '#FFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '8px',
                       fontSize: 13,
-                      '& fieldset': { borderColor: '#E5E7EB' }
+                      '& fieldset': { borderColor: 'divider' }
                     }}
                   >
                     <MenuItem value="All">All Work Modes</MenuItem>
@@ -838,10 +838,10 @@ export default function AdminInternships() {
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
                     sx={{
-                      bgcolor: '#FFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '8px',
                       fontSize: 13,
-                      '& fieldset': { borderColor: '#E5E7EB' }
+                      '& fieldset': { borderColor: 'divider' }
                     }}
                   >
                     <MenuItem value="All">All Statuses</MenuItem>
@@ -857,43 +857,43 @@ export default function AdminInternships() {
             {/* Internships Table */}
             <TableContainer sx={{ overflowX: 'auto' }}>
               <Table size="medium">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase', pl: 2.5 }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase', pl: 2.5 }}>
                       Internship Title
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Company
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Location
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Duration
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Stipend
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Applications
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Status
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Posted On
                     </TableCell>
-                    <TableCell align="right" sx={{ pr: 2.5, color: '#6B7280', fontWeight: 600, fontSize: 12 }}>
+                    <TableCell align="right" sx={{ pr: 2.5, color: 'text.secondary', fontWeight: 600, fontSize: 12 }}>
                       Actions
                     </TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {filteredInternships.map((intern) => (
-                    <TableRow key={intern.id} hover sx={{ '&:hover': { bgcolor: '#F9FAFB' } }}>
+                    <TableRow key={intern.id} hover sx={{ '&:hover': { bgcolor: 'background.default' } }}>
                       <TableCell sx={{ pl: 2.5 }}>
                         <Box>
-                          <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13.5 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5 }}>
                             {intern.title}
                           </Typography>
                           <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mt: 0.5 }}>
@@ -905,8 +905,8 @@ export default function AdminInternships() {
                                 sx={{
                                   fontSize: 11,
                                   height: 20,
-                                  bgcolor: '#F3F4F6',
-                                  color: '#4B5563',
+                                  bgcolor: 'action.hover',
+                                  color: 'text.secondary',
                                   borderRadius: '4px'
                                 }}
                               />
@@ -918,8 +918,8 @@ export default function AdminInternships() {
                                 sx={{
                                   fontSize: 11,
                                   height: 20,
-                                  bgcolor: '#E5E7EB',
-                                  color: '#4B5563',
+                                  bgcolor: 'divider',
+                                  color: 'text.secondary',
                                   borderRadius: '4px'
                                 }}
                               />
@@ -942,32 +942,32 @@ export default function AdminInternships() {
                           >
                             {intern.companyShort}
                           </Avatar>
-                          <Typography variant="body2" sx={{ color: '#374151', fontSize: 13, fontWeight: 500 }}>
+                          <Typography variant="body2" sx={{ color: 'text.primary', fontSize: 13, fontWeight: 500 }}>
                             {intern.company}
                           </Typography>
                         </Stack>
                       </TableCell>
 
                       <TableCell>
-                        <Typography variant="body2" sx={{ color: '#4B5563', fontSize: 13 }}>
+                        <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13 }}>
                           {intern.location}
                         </Typography>
                       </TableCell>
 
                       <TableCell>
-                        <Typography variant="body2" sx={{ color: '#4B5563', fontSize: 13 }}>
+                        <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13 }}>
                           {intern.duration}
                         </Typography>
                       </TableCell>
 
                       <TableCell>
-                        <Typography variant="body2" sx={{ color: '#111827', fontWeight: 600, fontSize: 13 }}>
+                        <Typography variant="body2" sx={{ color: 'text.primary', fontWeight: 600, fontSize: 13 }}>
                           {intern.stipend}
                         </Typography>
                       </TableCell>
 
                       <TableCell>
-                        <Typography variant="body2" sx={{ color: '#111827', fontWeight: 600, fontSize: 13 }}>
+                        <Typography variant="body2" sx={{ color: 'text.primary', fontWeight: 600, fontSize: 13 }}>
                           {intern.applications}
                         </Typography>
                       </TableCell>
@@ -1002,14 +1002,14 @@ export default function AdminInternships() {
                       </TableCell>
 
                       <TableCell>
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5 }}>
                           {intern.postedOn}
                         </Typography>
                       </TableCell>
 
                       <TableCell align="right" sx={{ pr: 2.5 }}>
                         <IconButton size="small" onClick={(e) => handleOpenMenu(e, intern)}>
-                          <MoreOutlined style={{ color: '#9CA3AF' }} />
+                          <MoreOutlined style={{ color: 'text.secondary' }} />
                         </IconButton>
                       </TableCell>
                     </TableRow>
@@ -1029,7 +1029,7 @@ export default function AdminInternships() {
                 flexWrap: 'wrap'
               }}
             >
-              <Typography variant="caption" sx={{ color: '#6B7280' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 Showing {filteredInternships.length === 0 ? 0 : (page - 1) * rowsPerPage + 1}-{Math.min(page * rowsPerPage, filteredInternships.length)} of {filteredInternships.length} internships
               </Typography>
               <Pagination
@@ -1062,10 +1062,10 @@ export default function AdminInternships() {
               }}
             >
               <Box sx={{ maxWidth: '65%' }}>
-                <Typography variant="h5" sx={{ fontWeight: 700, color: '#111827', fontSize: '1.1rem', mb: 0.8 }}>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1.1rem', mb: 0.8 }}>
                   Reach Top Talent Through Internships
                 </Typography>
-                <Typography variant="body2" sx={{ color: '#6B7280', fontSize: 13, lineHeight: 1.5, mb: 2 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13, lineHeight: 1.5, mb: 2 }}>
                   Connect with motivated students and build your future workforce.
                 </Typography>
                 <Button
@@ -1115,10 +1115,10 @@ export default function AdminInternships() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                bgcolor: '#FFF'
+                bgcolor: 'background.paper'
               }}
             >
-              <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 2 }}>
+              <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 2 }}>
                 Applications Overview
               </Typography>
 
@@ -1201,10 +1201,10 @@ export default function AdminInternships() {
                         justifyContent: 'center'
                       }}
                     >
-                      <Typography variant="h6" sx={{ fontWeight: 800, color: '#111827', fontSize: '1rem', lineHeight: 1 }}>
+                      <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary', fontSize: '1rem', lineHeight: 1 }}>
                         {totalApplicationsCount}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         Total
                       </Typography>
                     </Box>
@@ -1226,11 +1226,11 @@ export default function AdminInternships() {
                         <Stack key={st.label} direction="row" justifyContent="space-between" alignItems="center">
                           <Stack direction="row" spacing={1} alignItems="center">
                             <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: st.color }} />
-                            <Typography variant="body2" sx={{ color: '#4B5563', fontSize: 12.5 }}>
+                            <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 12.5 }}>
                               {st.label}
                             </Typography>
                           </Stack>
-                          <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5 }}>
                             {st.count} ({pct}%)
                           </Typography>
                         </Stack>
@@ -1248,11 +1248,11 @@ export default function AdminInternships() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                bgcolor: '#FFF'
+                bgcolor: 'background.paper'
               }}
             >
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Quick Actions
                 </Typography>
                 <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
@@ -1270,7 +1270,7 @@ export default function AdminInternships() {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
-                    '&:hover': { bgcolor: '#F9FAFB' }
+                    '&:hover': { bgcolor: 'background.default' }
                   }}
                 >
                   <Stack direction="row" spacing={1.5} alignItems="center">
@@ -1289,15 +1289,15 @@ export default function AdminInternships() {
                       <PlusOutlined style={{ fontSize: 16 }} />
                     </Box>
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13 }}>
                         Create Internship
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                         Post a new internship opportunity
                       </Typography>
                     </Box>
                   </Stack>
-                  <RightOutlined style={{ fontSize: 12, color: '#9CA3AF' }} />
+                  <RightOutlined style={{ fontSize: 12, color: 'text.secondary' }} />
                 </Box>
 
                 <Box
@@ -1309,7 +1309,7 @@ export default function AdminInternships() {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
-                    '&:hover': { bgcolor: '#F9FAFB' }
+                    '&:hover': { bgcolor: 'background.default' }
                   }}
                 >
                   <Stack direction="row" spacing={1.5} alignItems="center">
@@ -1328,15 +1328,15 @@ export default function AdminInternships() {
                       <FileDoneOutlined style={{ fontSize: 16 }} />
                     </Box>
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13 }}>
                         Manage Applications
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                         Review and shortlist students
                       </Typography>
                     </Box>
                   </Stack>
-                  <RightOutlined style={{ fontSize: 12, color: '#9CA3AF' }} />
+                  <RightOutlined style={{ fontSize: 12, color: 'text.secondary' }} />
                 </Box>
 
                 <Box
@@ -1348,7 +1348,7 @@ export default function AdminInternships() {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
-                    '&:hover': { bgcolor: '#F9FAFB' }
+                    '&:hover': { bgcolor: 'background.default' }
                   }}
                 >
                   <Stack direction="row" spacing={1.5} alignItems="center">
@@ -1367,15 +1367,15 @@ export default function AdminInternships() {
                       <BankOutlined style={{ fontSize: 16 }} />
                     </Box>
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13 }}>
                         Invite Company
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                         Add a new company partner
                       </Typography>
                     </Box>
                   </Stack>
-                  <RightOutlined style={{ fontSize: 12, color: '#9CA3AF' }} />
+                  <RightOutlined style={{ fontSize: 12, color: 'text.secondary' }} />
                 </Box>
 
                 <Box
@@ -1387,7 +1387,7 @@ export default function AdminInternships() {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
-                    '&:hover': { bgcolor: '#F9FAFB' }
+                    '&:hover': { bgcolor: 'background.default' }
                   }}
                 >
                   <Stack direction="row" spacing={1.5} alignItems="center">
@@ -1406,15 +1406,15 @@ export default function AdminInternships() {
                       <SettingOutlined style={{ fontSize: 16 }} />
                     </Box>
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13 }}>
                         Internship Settings
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                         Configure forms and eligibility rules
                       </Typography>
                     </Box>
                   </Stack>
-                  <RightOutlined style={{ fontSize: 12, color: '#9CA3AF' }} />
+                  <RightOutlined style={{ fontSize: 12, color: 'text.secondary' }} />
                 </Box>
               </Stack>
             </Card>
@@ -1426,11 +1426,11 @@ export default function AdminInternships() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                bgcolor: '#FFF'
+                bgcolor: 'background.paper'
               }}
             >
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Recent Activity
                 </Typography>
                 <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
@@ -1440,7 +1440,7 @@ export default function AdminInternships() {
 
               <Stack spacing={1.8}>
                 {recentActivity.length === 0 ? (
-                  <Typography variant="caption" sx={{ color: '#9CA3AF' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     No recent internship activity yet.
                   </Typography>
                 ) : (
@@ -1463,10 +1463,10 @@ export default function AdminInternships() {
                         {act.entity_type === 'internship_company' ? <BankOutlined /> : <ReadOutlined />}
                       </Box>
                       <Box sx={{ flex: 1 }}>
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13 }}>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13 }}>
                           {act.title}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                           {act.description}
                         </Typography>
                       </Box>
@@ -1672,7 +1672,7 @@ export default function AdminInternships() {
               setOpenCreateDialog(false);
               resetCreateForm();
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>
@@ -1742,7 +1742,7 @@ export default function AdminInternships() {
               setOpenCompanyDialog(false);
               setInviteCompanyErrors({});
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>

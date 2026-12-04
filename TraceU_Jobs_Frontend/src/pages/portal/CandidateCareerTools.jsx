@@ -119,7 +119,7 @@ const RESUME_TEMPLATES = [
     headerColor: '#1E40AF',
     layout: 'Header Banner + Two Columns',
     previewSvg: (
-      <Box sx={{ width: '100%', height: 110, bgcolor: '#FFFFFF', p: 1, borderRadius: '4px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ width: '100%', height: 110, bgcolor: 'background.paper', p: 1, borderRadius: '4px', border: '1px solid', borderColor: 'divider', display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ height: 18, bgcolor: '#DBEAFE', borderRadius: '2px', mb: 0.75, display: 'flex', alignItems: 'center', px: 0.5, gap: 0.5 }}>
           <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#3B82F6' }} />
           <Box sx={{ width: 30, height: 4, bgcolor: '#1D4ED8', borderRadius: '1px' }} />
@@ -133,7 +133,7 @@ const RESUME_TEMPLATES = [
             <Box sx={{ width: '75%', height: 4, bgcolor: '#94A3B8', mb: 0.5, borderRadius: '1px' }} />
             <Box sx={{ width: '95%', height: 3, bgcolor: '#CBD5E1', borderRadius: '1px' }} />
           </Box>
-          <Box sx={{ width: 32, bgcolor: '#F8FAFC', p: 0.4, borderRadius: '2px' }}>
+          <Box sx={{ width: 32, bgcolor: 'background.default', p: 0.4, borderRadius: '2px' }}>
             <Box sx={{ width: '100%', height: 3, bgcolor: '#94A3B8', mb: 0.5, borderRadius: '1px' }} />
             <Box sx={{ width: '80%', height: 2, bgcolor: '#CBD5E1', mb: 0.5, borderRadius: '1px' }} />
             <Box sx={{ width: '90%', height: 2, bgcolor: '#CBD5E1', mb: 0.5, borderRadius: '1px' }} />
@@ -150,7 +150,7 @@ const RESUME_TEMPLATES = [
     headerColor: '#0F172A',
     layout: 'Left Blue Sidebar + Right Content',
     previewSvg: (
-      <Box sx={{ width: '100%', height: 110, bgcolor: '#FFFFFF', p: 1, borderRadius: '4px', border: '1px solid #E2E8F0', display: 'flex' }}>
+      <Box sx={{ width: '100%', height: 110, bgcolor: 'background.paper', p: 1, borderRadius: '4px', border: '1px solid', borderColor: 'divider', display: 'flex' }}>
         <Box sx={{ width: 32, bgcolor: '#0284C7', p: 0.5, borderRadius: '2px 0 0 2px', display: 'flex', flexDirection: 'column' }}>
           <Box sx={{ width: 12, height: 12, borderRadius: '50%', bgcolor: '#E0F2FE', mb: 1, alignSelf: 'center' }} />
           <Box sx={{ width: '100%', height: 3, bgcolor: '#BAE6FD', mb: 0.5, borderRadius: '1px' }} />
@@ -176,7 +176,7 @@ const RESUME_TEMPLATES = [
     headerColor: '#EC4899',
     layout: 'Salmon Pink Header + Clean Columns',
     previewSvg: (
-      <Box sx={{ width: '100%', height: 110, bgcolor: '#FFFFFF', p: 1, borderRadius: '4px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ width: '100%', height: 110, bgcolor: 'background.paper', p: 1, borderRadius: '4px', border: '1px solid', borderColor: 'divider', display: 'flex', flexDirection: 'column' }}>
         <Stack direction="row" spacing={0.75} alignItems="center" sx={{ mb: 1, pb: 0.5, borderBottom: '1px solid #FCE7F3' }}>
           <Box sx={{ width: 14, height: 14, borderRadius: '50%', bgcolor: '#F472B6' }} />
           <Box>
@@ -207,7 +207,7 @@ const RESUME_TEMPLATES = [
     headerColor: '#111827',
     layout: 'Monochrome Clean Typography',
     previewSvg: (
-      <Box sx={{ width: '100%', height: 110, bgcolor: '#FFFFFF', p: 1, borderRadius: '4px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ width: '100%', height: 110, bgcolor: 'background.paper', p: 1, borderRadius: '4px', border: '1px solid', borderColor: 'divider', display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ textAlign: 'center', mb: 1 }}>
           <Box sx={{ width: 50, height: 5, bgcolor: '#111827', mx: 'auto', mb: 0.4, borderRadius: '1px' }} />
           <Box sx={{ width: 35, height: 2.5, bgcolor: '#6B7280', mx: 'auto', borderRadius: '1px' }} />
@@ -228,11 +228,11 @@ const RESUME_TEMPLATES = [
     headerColor: '#0F172A',
     layout: 'Dark Executive Header & Grid',
     previewSvg: (
-      <Box sx={{ width: '100%', height: 110, bgcolor: '#FFFFFF', p: 1, borderRadius: '4px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ width: '100%', height: 110, bgcolor: 'background.paper', p: 1, borderRadius: '4px', border: '1px solid', borderColor: 'divider', display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ height: 22, bgcolor: '#0F172A', borderRadius: '2px', mb: 0.75, display: 'flex', alignItems: 'center', px: 0.6, gap: 0.5 }}>
           <Box sx={{ width: 10, height: 10, borderRadius: '2px', bgcolor: '#E2E8F0' }} />
           <Box>
-            <Box sx={{ width: 35, height: 3.5, bgcolor: '#FFFFFF', mb: 0.2, borderRadius: '1px' }} />
+            <Box sx={{ width: 35, height: 3.5, bgcolor: 'background.paper', mb: 0.2, borderRadius: '1px' }} />
             <Box sx={{ width: 25, height: 2, bgcolor: '#94A3B8', borderRadius: '1px' }} />
           </Box>
         </Box>
@@ -296,7 +296,7 @@ export default function CandidateCareerTools() {
   };
 
   return (
-    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
+    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
       {/* ========================================================================= */}
       {/* 1. TOP NAVBAR HEADER                                                      */}
       {/* ========================================================================= */}
@@ -306,8 +306,8 @@ export default function CandidateCareerTools() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, md: 5 },
           height: 70,
           display: 'flex',
@@ -341,7 +341,7 @@ export default function CandidateCareerTools() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -355,7 +355,7 @@ export default function CandidateCareerTools() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -369,7 +369,7 @@ export default function CandidateCareerTools() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -383,7 +383,7 @@ export default function CandidateCareerTools() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -433,11 +433,11 @@ export default function CandidateCareerTools() {
             onClick={() => navigate('/candidate/saved')}
             sx={{
               cursor: 'pointer',
-              color: '#4B5563',
+              color: 'text.secondary',
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' }
+              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 14 }} />
@@ -457,16 +457,16 @@ export default function CandidateCareerTools() {
               p: 0.5,
               pr: 1.25,
               borderRadius: '24px',
-              border: '1px solid #E5E7EB',
+              border: '1px solid', borderColor: 'divider',
               transition: 'all 0.15s ease',
-              '&:hover': { borderColor: '#530EF0', bgcolor: '#F9FAFB' }
+              '&:hover': { borderColor: '#530EF0', bgcolor: 'background.default' }
             }}
           >
             <Avatar src={avatarCandidate} sx={{ width: 32, height: 32 }} />
-            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: '#111827', display: { xs: 'none', sm: 'block' } }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: 'text.primary', display: { xs: 'none', sm: 'block' } }}>
               {getGreeting()}, Candidate
             </Typography>
-            <DownOutlined style={{ fontSize: 10, color: '#6B7280' }} />
+            <DownOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
           </Stack>
 
           {/* Profile Menu */}
@@ -483,9 +483,9 @@ export default function CandidateCareerTools() {
               }
             }}
           >
-            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid #F1F5F9' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>Candidate</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>candidate@gmail.com</Typography>
+            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>Candidate</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>candidate@gmail.com</Typography>
             </Box>
             <MenuItem onClick={() => { setProfileAnchor(null); navigate('/candidate'); }} sx={{ fontSize: 13, py: 1 }}>
               <UserOutlined style={{ marginRight: 10, color: '#530EF0' }} /> My Profile
@@ -512,8 +512,8 @@ export default function CandidateCareerTools() {
       {/* ========================================================================= */}
       <Box
         sx={{
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, sm: 4, md: 5 },
           pt: { xs: 4, md: 5 },
           pb: 4,
@@ -549,7 +549,7 @@ export default function CandidateCareerTools() {
                 fontSize: { xs: 32, sm: 42, md: 50 },
                 fontWeight: 800,
                 lineHeight: 1.15,
-                color: '#111827',
+                color: 'text.primary',
                 letterSpacing: '-0.8px',
                 mb: 2
               }}
@@ -560,7 +560,7 @@ export default function CandidateCareerTools() {
             <Typography
               sx={{
                 fontSize: { xs: 14.5, sm: 16 },
-                color: '#6B7280',
+                color: 'text.secondary',
                 lineHeight: 1.6,
                 maxWidth: 620
               }}
@@ -585,7 +585,7 @@ export default function CandidateCareerTools() {
                 height: '100%',
                 borderRadius: '20px',
                 overflow: 'hidden',
-                bgcolor: '#ffffff',
+                bgcolor: 'background.paper',
                 boxShadow: '0 16px 36px rgba(83, 14, 240, 0.12)',
                 border: '1px solid #EDE9FE',
                 p: 1,
@@ -639,7 +639,7 @@ export default function CandidateCareerTools() {
                   p: 2,
                   borderRadius: '14px',
                   border: isSelected ? '1.5px solid #530EF0' : '1px solid #F1F5F9',
-                  bgcolor: isSelected ? '#FAF7FF' : '#FFFFFF',
+                  bgcolor: isSelected ? 'rgba(139, 92, 246, 0.14)' : 'background.paper',
                   cursor: 'pointer',
                   transition: 'all 0.18s ease',
                   boxShadow: isSelected ? '0 4px 14px rgba(83, 14, 240, 0.1)' : '0 1px 3px rgba(0,0,0,0.02)',
@@ -668,10 +668,10 @@ export default function CandidateCareerTools() {
                       {tool.icon}
                     </Box>
                     <Box sx={{ minWidth: 0 }}>
-                      <Typography sx={{ fontWeight: 800, fontSize: 13, color: isSelected ? '#530EF0' : '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <Typography sx={{ fontWeight: 800, fontSize: 13, color: isSelected ? 'primary.main' : 'text.primary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {tool.title}
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <Typography sx={{ fontSize: 11, color: 'text.secondary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {tool.sub}
                       </Typography>
                     </Box>
@@ -679,7 +679,7 @@ export default function CandidateCareerTools() {
                   {isSelected ? (
                     <ArrowRightOutlined style={{ fontSize: 12, color: '#530EF0' }} />
                   ) : (
-                    <RightOutlined style={{ fontSize: 10, color: '#9CA3AF' }} />
+                    <RightOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
                   )}
                 </Stack>
               </Card>
@@ -703,8 +703,8 @@ export default function CandidateCareerTools() {
               sx={{
                 p: { xs: 3, md: 4.5 },
                 borderRadius: '20px',
-                border: '1px solid #F1F5F9',
-                bgcolor: '#FFFFFF',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: 'background.paper',
                 boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
                 mb: 4,
                 position: 'relative',
@@ -732,7 +732,7 @@ export default function CandidateCareerTools() {
                     sx={{
                       fontSize: { xs: 26, sm: 32, md: 36 },
                       fontWeight: 800,
-                      color: '#111827',
+                      color: 'text.primary',
                       lineHeight: 1.2,
                       mb: 1.75
                     }}
@@ -744,7 +744,7 @@ export default function CandidateCareerTools() {
                   <Typography
                     sx={{
                       fontSize: 14,
-                      color: '#6B7280',
+                      color: 'text.secondary',
                       lineHeight: 1.55,
                       mb: 3,
                       maxWidth: 480
@@ -789,9 +789,9 @@ export default function CandidateCareerTools() {
                         label={badge.label}
                         size="small"
                         sx={{
-                          bgcolor: '#F8F9FE',
+                          bgcolor: 'background.default',
                           border: '1px solid #E9D5FF',
-                          color: '#4B5563',
+                          color: 'text.secondary',
                           fontSize: 12,
                           fontWeight: 600,
                           borderRadius: '8px',
@@ -837,7 +837,7 @@ export default function CandidateCareerTools() {
                       right: 15,
                       width: 200,
                       height: 240,
-                      bgcolor: '#FFFFFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '8px',
                       border: '1px solid #CBD5E1',
                       boxShadow: '0 4px 15px rgba(0,0,0,0.06)',
@@ -872,7 +872,7 @@ export default function CandidateCareerTools() {
                   >
                     <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', mb: 1 }}>
                       <Box sx={{ width: 16, height: 16, borderRadius: '50%', bgcolor: '#38BDF8' }} />
-                      <Box sx={{ width: 50, height: 4, bgcolor: '#FFFFFF', borderRadius: '1px' }} />
+                      <Box sx={{ width: 50, height: 4, bgcolor: 'background.paper', borderRadius: '1px' }} />
                     </Box>
                     <Box sx={{ width: '100%', height: 2, bgcolor: '#334155', mb: 0.5 }} />
                     <Box sx={{ width: '85%', height: 2, bgcolor: '#334155', mb: 0.5 }} />
@@ -887,7 +887,7 @@ export default function CandidateCareerTools() {
                       left: 0,
                       width: 220,
                       height: 260,
-                      bgcolor: '#FFFFFF',
+                      bgcolor: 'background.paper',
                       borderRadius: '10px',
                       border: '1.5px solid #E2E8F0',
                       boxShadow: '0 12px 30px rgba(83, 14, 240, 0.12)',
@@ -897,28 +897,28 @@ export default function CandidateCareerTools() {
                       flexDirection: 'column'
                     }}
                   >
-                    <Stack direction="row" spacing={1.25} alignItems="center" sx={{ mb: 1.5, pb: 1, borderBottom: '1px solid #F1F5F9' }}>
+                    <Stack direction="row" spacing={1.25} alignItems="center" sx={{ mb: 1.5, pb: 1, borderBottom: '1px solid', borderColor: 'divider' }}>
                       <Avatar src={avatarCandidate} sx={{ width: 34, height: 34 }} />
                       <Box>
-                        <Typography sx={{ fontWeight: 800, fontSize: 13, color: '#111827' }}>
+                        <Typography sx={{ fontWeight: 800, fontSize: 13, color: 'text.primary' }}>
                           Arjun Kumar
                         </Typography>
                         <Typography sx={{ fontSize: 10, color: '#530EF0', fontWeight: 600 }}>
                           Software Engineer
                         </Typography>
-                        <Typography sx={{ fontSize: 8.5, color: '#9CA3AF' }}>
+                        <Typography sx={{ fontSize: 8.5, color: 'text.secondary' }}>
                           📍 Bengaluru, India
                         </Typography>
                       </Box>
                     </Stack>
 
-                    <Typography sx={{ fontSize: 9.5, fontWeight: 700, color: '#374151', mb: 0.5 }}>
+                    <Typography sx={{ fontSize: 9.5, fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                       Summary
                     </Typography>
                     <Box sx={{ width: '100%', height: 3, bgcolor: '#CBD5E1', mb: 0.5, borderRadius: '1px' }} />
                     <Box sx={{ width: '90%', height: 3, bgcolor: '#CBD5E1', mb: 1.5, borderRadius: '1px' }} />
 
-                    <Typography sx={{ fontSize: 9.5, fontWeight: 700, color: '#374151', mb: 0.5 }}>
+                    <Typography sx={{ fontSize: 9.5, fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                       Experience
                     </Typography>
                     <Box sx={{ width: '100%', height: 3, bgcolor: '#CBD5E1', mb: 0.5, borderRadius: '1px' }} />
@@ -932,7 +932,7 @@ export default function CandidateCareerTools() {
             {/* Popular Resume Templates */}
             <Box>
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 17, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 17, color: 'text.primary' }}>
                   Popular Resume Templates
                 </Typography>
                 <Typography
@@ -971,7 +971,7 @@ export default function CandidateCareerTools() {
                         p: 1.25,
                         borderRadius: '12px',
                         border: isSelected ? '2px solid #530EF0' : '1px solid #E5E7EB',
-                        bgcolor: '#FFFFFF',
+                        bgcolor: 'background.paper',
                         cursor: 'pointer',
                         transition: 'all 0.18s ease',
                         boxShadow: isSelected ? '0 6px 18px rgba(83, 14, 240, 0.12)' : '0 1px 3px rgba(0,0,0,0.02)',
@@ -983,7 +983,7 @@ export default function CandidateCareerTools() {
                       }}
                     >
                       {tpl.previewSvg}
-                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: isSelected ? '#530EF0' : '#111827', mt: 1 }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: isSelected ? 'primary.main' : 'text.primary', mt: 1 }}>
                         {tpl.name}
                       </Typography>
                     </Box>
@@ -1004,8 +1004,8 @@ export default function CandidateCareerTools() {
                 sx={{
                   p: 3,
                   borderRadius: '18px',
-                  border: '1px solid #F1F5F9',
-                  bgcolor: '#FFFFFF',
+                  border: '1px solid', borderColor: 'divider',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                 }}
               >
@@ -1026,10 +1026,10 @@ export default function CandidateCareerTools() {
                     <UploadOutlined style={{ fontSize: 20 }} />
                   </Box>
                   <Box>
-                    <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827' }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary' }}>
                       Already have a resume?
                     </Typography>
-                    <Typography sx={{ fontSize: 12, color: '#6B7280', lineHeight: 1.4 }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', lineHeight: 1.4 }}>
                       Get AI-powered feedback and improve your resume instantly.
                     </Typography>
                   </Box>
@@ -1042,7 +1042,7 @@ export default function CandidateCareerTools() {
                     p: 3,
                     border: '1.5px dashed #CBD5E1',
                     borderRadius: '12px',
-                    bgcolor: '#F8F9FE',
+                    bgcolor: 'background.default',
                     textAlign: 'center',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
@@ -1069,10 +1069,10 @@ export default function CandidateCareerTools() {
                   >
                     <UploadOutlined style={{ fontSize: 18 }} />
                   </Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', mb: 0.5 }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 0.5 }}>
                     Drag and drop your resume here
                   </Typography>
-                  <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>
+                  <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                     PDF, DOC or DOCX (Max 5MB)
                   </Typography>
                 </Box>
@@ -1087,7 +1087,7 @@ export default function CandidateCareerTools() {
                     py: 1.1,
                     borderRadius: '8px',
                     textTransform: 'none',
-                    '&:hover': { bgcolor: '#F3EDFF', borderColor: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#530EF0' }
                   }}
                 >
                   Upload Resume
@@ -1109,7 +1109,7 @@ export default function CandidateCareerTools() {
               >
                 <Stack direction="row" spacing={1.5} alignItems="flex-start" sx={{ mb: 2 }}>
                   <Box sx={{ flex: 1 }}>
-                    <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827', mb: 1.5 }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary', mb: 1.5 }}>
                       Get AI Career Recommendations
                     </Typography>
 
@@ -1122,7 +1122,7 @@ export default function CandidateCareerTools() {
                       ].map((item) => (
                         <Stack key={item} direction="row" alignItems="center" spacing={1}>
                           <CheckOutlined style={{ fontSize: 12, color: '#530EF0', fontWeight: 800 }} />
-                          <Typography sx={{ fontSize: 12, color: '#374151', fontWeight: 500 }}>
+                          <Typography sx={{ fontSize: 12, color: 'text.primary', fontWeight: 500 }}>
                             {item}
                           </Typography>
                         </Stack>
@@ -1136,7 +1136,7 @@ export default function CandidateCareerTools() {
                       width: 58,
                       height: 58,
                       borderRadius: '50%',
-                      bgcolor: '#FFFFFF',
+                      bgcolor: 'background.paper',
                       boxShadow: '0 4px 14px rgba(83, 14, 240, 0.15)',
                       display: 'flex',
                       alignItems: 'center',
@@ -1190,8 +1190,8 @@ export default function CandidateCareerTools() {
               sx={{
                 p: 3,
                 borderRadius: '16px',
-                border: '1px solid #F1F5F9',
-                bgcolor: '#FFFFFF',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: 'background.paper',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -1221,10 +1221,10 @@ export default function CandidateCareerTools() {
               <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.6px', mb: 0.5 }}>
                 INTERVIEW PREPARATION
               </Typography>
-              <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827', mb: 1 }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary', mb: 1 }}>
                 Practice for Your Next Interview
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: '#6B7280', lineHeight: 1.45, mb: 2.5, flex: 1 }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.secondary', lineHeight: 1.45, mb: 2.5, flex: 1 }}>
                 Access 1,000+ interview questions with expert answers and tips.
               </Typography>
               <Typography
@@ -1241,8 +1241,8 @@ export default function CandidateCareerTools() {
               sx={{
                 p: 3,
                 borderRadius: '16px',
-                border: '1px solid #F1F5F9',
-                bgcolor: '#FFFFFF',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: 'background.paper',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -1272,10 +1272,10 @@ export default function CandidateCareerTools() {
               <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#10B981', textTransform: 'uppercase', letterSpacing: '0.6px', mb: 0.5 }}>
                 SKILL ASSESSMENT
               </Typography>
-              <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827', mb: 1 }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary', mb: 1 }}>
                 Test & Improve Your Skills
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: '#6B7280', lineHeight: 1.45, mb: 2.5, flex: 1 }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.secondary', lineHeight: 1.45, mb: 2.5, flex: 1 }}>
                 Take skill tests and get certified to stand out to employers.
               </Typography>
               <Typography
@@ -1292,8 +1292,8 @@ export default function CandidateCareerTools() {
               sx={{
                 p: 3,
                 borderRadius: '16px',
-                border: '1px solid #F1F5F9',
-                bgcolor: '#FFFFFF',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: 'background.paper',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -1323,10 +1323,10 @@ export default function CandidateCareerTools() {
               <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#7C3AED', textTransform: 'uppercase', letterSpacing: '0.6px', mb: 0.5 }}>
                 SALARY INSIGHTS
               </Typography>
-              <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827', mb: 1 }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary', mb: 1 }}>
                 Know Your Market Value
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: '#6B7280', lineHeight: 1.45, mb: 2.5, flex: 1 }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.secondary', lineHeight: 1.45, mb: 2.5, flex: 1 }}>
                 Explore salary trends for different roles and locations.
               </Typography>
               <Typography
@@ -1343,8 +1343,8 @@ export default function CandidateCareerTools() {
               sx={{
                 p: 3,
                 borderRadius: '16px',
-                border: '1px solid #F1F5F9',
-                bgcolor: '#FFFFFF',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: 'background.paper',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -1374,10 +1374,10 @@ export default function CandidateCareerTools() {
               <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.6px', mb: 0.5 }}>
                 CAREER GUIDANCE
               </Typography>
-              <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827', mb: 1 }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary', mb: 1 }}>
                 Plan Your Career Path
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: '#6B7280', lineHeight: 1.45, mb: 2.5, flex: 1 }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.secondary', lineHeight: 1.45, mb: 2.5, flex: 1 }}>
                 Get personalized career advice and explore growth opportunities.
               </Typography>
               <Typography
@@ -1403,12 +1403,12 @@ export default function CandidateCareerTools() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '18px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 20, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 20, color: 'text.primary' }}>
           📄 AI Resume Builder ({selectedTemplate.toUpperCase()} Template)
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2.5}>
-            <Typography sx={{ fontSize: 13, color: '#6B7280' }}>
+            <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
               Fill in your details or use our AI auto-generation based on your TraceU candidate profile.
             </Typography>
 
@@ -1464,18 +1464,18 @@ export default function CandidateCareerTools() {
               size="small"
             />
 
-            <Box sx={{ p: 2, bgcolor: '#F8F9FE', borderRadius: '10px', border: '1px solid #E9D5FF' }}>
+            <Box sx={{ p: 2, bgcolor: 'background.default', borderRadius: '10px', border: '1px solid #E9D5FF' }}>
               <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#530EF0', mb: 0.5 }}>
                 ✓ Live ATS Optimization Active
               </Typography>
-              <Typography sx={{ fontSize: 12, color: '#4B5563' }}>
+              <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                 Your resume currently meets 94% of applicant tracking criteria for Indian and Global tech employers.
               </Typography>
             </Box>
           </Stack>
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
-          <Button onClick={() => setBuilderModalOpen(false)} sx={{ textTransform: 'none', color: '#6B7280' }}>Cancel</Button>
+          <Button onClick={() => setBuilderModalOpen(false)} sx={{ textTransform: 'none', color: 'text.secondary' }}>Cancel</Button>
           <Button
             variant="contained"
             onClick={() => {
@@ -1497,7 +1497,7 @@ export default function CandidateCareerTools() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           📤 AI Resume Scanner & Reviewer
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1508,7 +1508,7 @@ export default function CandidateCareerTools() {
             <Typography sx={{ fontWeight: 700, fontSize: 14 }}>
               Upload your existing resume to get an instant ATS score.
             </Typography>
-            <Typography sx={{ fontSize: 12, color: '#6B7280' }}>
+            <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
               We analyze keyword density, formatting compliance, and impact metrics.
             </Typography>
 
@@ -1543,7 +1543,7 @@ export default function CandidateCareerTools() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           🤖 AI Career Assistant
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1552,7 +1552,7 @@ export default function CandidateCareerTools() {
               <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#530EF0', mb: 0.5 }}>
                 Personalized Career Growth Roadmap for Candidate
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: '#374151', lineHeight: 1.5 }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.primary', lineHeight: 1.5 }}>
                 1. <strong>Target Role:</strong> Senior Full Stack Developer (Bengaluru / Hybrid)<br />
                 2. <strong>Recommended Salary Range:</strong> ₹18 - 25 LPA based on 3+ years experience.<br />
                 3. <strong>Skill Booster:</strong> Complete GraphQL and System Design certification to increase interview shortlists by 38%.
@@ -1586,11 +1586,11 @@ export default function CandidateCareerTools() {
       >
         {toolDetailModal && (
           <>
-            <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+            <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
               🚀 {toolDetailModal.title}
             </DialogTitle>
             <DialogContent dividers sx={{ p: 3 }}>
-              <Typography sx={{ fontSize: 13.5, color: '#4B5563', lineHeight: 1.5 }}>
+              <Typography sx={{ fontSize: 13.5, color: 'text.secondary', lineHeight: 1.5 }}>
                 {toolDetailModal.desc}
               </Typography>
             </DialogContent>

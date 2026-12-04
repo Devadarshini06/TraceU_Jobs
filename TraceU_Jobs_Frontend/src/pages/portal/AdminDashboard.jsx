@@ -293,13 +293,13 @@ export default function AdminDashboard() {
           <Typography
             variant="h1"
             sx={{
-              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
               mb: 0.5
             }}
           >
             {getGreeting()}, Admin 👋
           </Typography>
-          <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+          <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
             Here's what's happening with your recruitment today.
           </Typography>
         </Box>
@@ -310,11 +310,11 @@ export default function AdminDashboard() {
             variant="outlined"
             onClick={(e) => setPeriodAnchor(e.currentTarget)}
             startIcon={<CalendarOutlined style={{ color: '#530EF0' }} />}
-            endIcon={<DownOutlined style={{ fontSize: 10, color: '#9ca3af' }} />}
+            endIcon={<DownOutlined style={{ fontSize: 10, color: 'text.secondary' }} />}
             sx={{
-              borderColor: '#e5e7eb',
-              bgcolor: '#ffffff',
-              color: '#374151',
+              borderColor: 'divider',
+              bgcolor: 'background.paper',
+              color: 'text.primary',
               fontWeight: 600,
               fontSize: 13.5,
               textTransform: 'none',
@@ -324,7 +324,7 @@ export default function AdminDashboard() {
               px: 2,
               whiteSpace: 'nowrap',
               boxShadow: '0 2px 6px rgba(0,0,0,0.03)',
-              '&:hover': { bgcolor: '#f9fafb', borderColor: '#d1d5db' }
+              '&:hover': { bgcolor: 'background.default', borderColor: '#d1d5db' }
             }}
           >
             {selectedPeriod}
@@ -367,7 +367,7 @@ export default function AdminDashboard() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -409,13 +409,13 @@ export default function AdminDashboard() {
                   />
                 )}
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.title}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.count}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                 {kpi.subtitle}
               </Typography>
             </Card>
@@ -434,7 +434,7 @@ export default function AdminDashboard() {
             sx={{
               p: 3,
               borderRadius: '20px',
-              bgcolor: '#ffffff',
+              bgcolor: 'background.paper',
               border: '1px solid #f0f2f5',
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.02)',
               height: '100%'
@@ -443,10 +443,10 @@ export default function AdminDashboard() {
             {/* Pipeline Header */}
             <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 3 }}>
               <Box>
-                <Typography sx={{ fontSize: 17, fontWeight: 800, color: '#111827' }}>
+                <Typography sx={{ fontSize: 17, fontWeight: 800, color: 'text.primary' }}>
                   Hiring Pipeline
                 </Typography>
-                <Typography sx={{ fontSize: 12.5, color: '#9ca3af' }}>
+                <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                   Total applications across all active jobs
                 </Typography>
               </Box>
@@ -457,8 +457,8 @@ export default function AdminDashboard() {
                 endIcon={<DownOutlined style={{ fontSize: 10 }} />}
                 onClick={(e) => setPeriodAnchor(e.currentTarget)}
                 sx={{
-                  borderColor: '#e5e7eb',
-                  color: '#4b5563',
+                  borderColor: 'divider',
+                  color: 'text.secondary',
                   textTransform: 'none',
                   fontSize: 12,
                   fontWeight: 600,
@@ -504,20 +504,20 @@ export default function AdminDashboard() {
                               bgcolor: stage.color
                             }}
                           />
-                          <Typography sx={{ fontSize: 13, fontWeight: 600, color: '#374151' }}>
+                          <Typography sx={{ fontSize: 13, fontWeight: 600, color: 'text.primary' }}>
                             {stage.label}
                           </Typography>
                         </Stack>
                         <Stack direction="row" spacing={1}>
-                          <Typography sx={{ fontSize: 13, fontWeight: 700, color: '#111827' }}>
+                          <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'text.primary' }}>
                             {stage.count}
                           </Typography>
-                          <Typography sx={{ fontSize: 12, color: '#9ca3af', width: 34, textAlign: 'right' }}>
+                          <Typography sx={{ fontSize: 12, color: 'text.secondary', width: 34, textAlign: 'right' }}>
                             {stage.pct}
                           </Typography>
                         </Stack>
                       </Stack>
-                      <Box sx={{ width: '100%', bgcolor: '#f3f4f6', height: 8, borderRadius: 4, overflow: 'hidden' }}>
+                      <Box sx={{ width: '100%', bgcolor: 'action.hover', height: 8, borderRadius: 4, overflow: 'hidden' }}>
                         <Box
                           sx={{
                             width: stage.pct,
@@ -535,15 +535,15 @@ export default function AdminDashboard() {
 
               {/* Right Dual-Line SVG Graph */}
               <Grid size={{ xs: 12, md: 7 }}>
-                <Box sx={{ p: 2, bgcolor: '#fafbff', borderRadius: '16px', border: '1px solid #f0f2f8' }}>
+                <Box sx={{ p: 2, bgcolor: 'background.default', borderRadius: '16px', border: '1px solid', borderColor: 'divider' }}>
                   {/* Legend */}
                   <Stack direction="row" spacing={3} sx={{ mb: 2 }}>
                     <Stack direction="row" alignItems="center" spacing={1}>
                       <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#6929e2' }} />
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#374151' }}>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>
                         Applications
                       </Typography>
-                      <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#111827' }}>
+                      <Typography sx={{ fontSize: 14, fontWeight: 800, color: 'text.primary' }}>
                         486
                       </Typography>
                       <Typography sx={{ fontSize: 11.5, fontWeight: 700, color: '#059669' }}>
@@ -553,10 +553,10 @@ export default function AdminDashboard() {
 
                     <Stack direction="row" alignItems="center" spacing={1}>
                       <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#10b981' }} />
-                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#374151' }}>
+                      <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.primary' }}>
                         Hires
                       </Typography>
-                      <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#111827' }}>
+                      <Typography sx={{ fontSize: 14, fontWeight: 800, color: 'text.primary' }}>
                         5
                       </Typography>
                       <Typography sx={{ fontSize: 11.5, fontWeight: 700, color: '#059669' }}>
@@ -601,7 +601,7 @@ export default function AdminDashboard() {
                     {/* X-axis labels */}
                     <Stack direction="row" justifyContent="space-between" sx={{ mt: 1, px: 1 }}>
                       {trendPoints.slice(0, 6).map((pt) => (
-                        <Typography key={pt.date} sx={{ fontSize: 11, color: '#9ca3af' }}>
+                        <Typography key={pt.date} sx={{ fontSize: 11, color: 'text.secondary' }}>
                           {pt.date}
                         </Typography>
                       ))}
@@ -677,13 +677,13 @@ export default function AdminDashboard() {
               sx={{
                 p: 2.5,
                 borderRadius: '18px',
-                bgcolor: '#ffffff',
+                bgcolor: 'background.paper',
                 border: '1px solid #f0f2f5',
                 boxShadow: '0 4px 16px rgba(0, 0, 0, 0.02)'
               }}
             >
               <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
-                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#111827' }}>
+                <Typography sx={{ fontSize: 15, fontWeight: 800, color: 'text.primary' }}>
                   Quick Actions
                 </Typography>
                 <Typography
@@ -740,7 +740,7 @@ export default function AdminDashboard() {
                       borderRadius: '12px',
                       cursor: 'pointer',
                       transition: 'background-color 0.15s ease',
-                      '&:hover': { bgcolor: '#f9fafb' }
+                      '&:hover': { bgcolor: 'background.default' }
                     }}
                   >
                     <Stack direction="row" alignItems="center" spacing={1.5}>
@@ -760,15 +760,15 @@ export default function AdminDashboard() {
                         {act.icon}
                       </Box>
                       <Box>
-                        <Typography sx={{ fontSize: 13, fontWeight: 700, color: '#111827' }}>
+                        <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'text.primary' }}>
                           {act.title}
                         </Typography>
-                        <Typography sx={{ fontSize: 11.5, color: '#6b7280' }}>
+                        <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                           {act.desc}
                         </Typography>
                       </Box>
                     </Stack>
-                    <RightOutlined style={{ fontSize: 11, color: '#9ca3af' }} />
+                    <RightOutlined style={{ fontSize: 11, color: 'text.secondary' }} />
                   </Stack>
                 ))}
               </Stack>
@@ -788,14 +788,14 @@ export default function AdminDashboard() {
             sx={{
               p: 2.25,
               borderRadius: '18px',
-              bgcolor: '#ffffff',
+              bgcolor: 'background.paper',
               border: '1px solid #f0f2f5',
               boxShadow: '0 4px 16px rgba(0, 0, 0, 0.02)',
               height: '100%'
             }}
           >
             <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
-              <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: '#111827' }}>
+              <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: 'text.primary' }}>
                 Recent Applications
               </Typography>
               <Typography onClick={() => navigate('/admin/applications')} sx={{ fontSize: 11.5, fontWeight: 700, color: '#6929e2', cursor: 'pointer' }}>
@@ -807,16 +807,16 @@ export default function AdminDashboard() {
               <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Candidate</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Role</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Stage</TableCell>
-                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Time</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Candidate</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Role</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Stage</TableCell>
+                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Time</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {recentApplications.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={4} align="center" sx={{ py: 3, fontSize: 12, color: '#9ca3af' }}>
+                      <TableCell colSpan={4} align="center" sx={{ py: 3, fontSize: 12, color: 'text.secondary' }}>
                         {loading ? 'Loading...' : 'No recent applications yet'}
                       </TableCell>
                     </TableRow>
@@ -826,12 +826,12 @@ export default function AdminDashboard() {
                       <TableCell sx={{ px: 0.5, py: 1.1 }}>
                         <Stack direction="row" alignItems="center" spacing={0.75}>
                           <Avatar src={cand.avatar} sx={{ width: 24, height: 24 }} />
-                          <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#111827', whiteSpace: 'nowrap' }}>
+                          <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', whiteSpace: 'nowrap' }}>
                             {cand.name}
                           </Typography>
                         </Stack>
                       </TableCell>
-                      <TableCell sx={{ px: 0.5, py: 1.1, fontSize: 11.5, color: '#6b7280', whiteSpace: 'nowrap' }}>
+                      <TableCell sx={{ px: 0.5, py: 1.1, fontSize: 11.5, color: 'text.secondary', whiteSpace: 'nowrap' }}>
                         {cand.role}
                       </TableCell>
                       <TableCell sx={{ px: 0.5, py: 1.1 }}>
@@ -847,7 +847,7 @@ export default function AdminDashboard() {
                           }}
                         />
                       </TableCell>
-                      <TableCell align="right" sx={{ px: 0.5, py: 1.1, fontSize: 10.5, color: '#9ca3af' }}>
+                      <TableCell align="right" sx={{ px: 0.5, py: 1.1, fontSize: 10.5, color: 'text.secondary' }}>
                         {cand.time}
                       </TableCell>
                     </TableRow>
@@ -865,14 +865,14 @@ export default function AdminDashboard() {
             sx={{
               p: 2.25,
               borderRadius: '18px',
-              bgcolor: '#ffffff',
+              bgcolor: 'background.paper',
               border: '1px solid #f0f2f5',
               boxShadow: '0 4px 16px rgba(0, 0, 0, 0.02)',
               height: '100%'
             }}
           >
             <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
-              <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: '#111827' }}>
+              <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: 'text.primary' }}>
                 Upcoming Interviews
               </Typography>
               <Typography onClick={() => navigate('/admin/applications')} sx={{ fontSize: 11.5, fontWeight: 700, color: '#6929e2', cursor: 'pointer' }}>
@@ -884,15 +884,15 @@ export default function AdminDashboard() {
               <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Candidate</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Role</TableCell>
-                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Schedule</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Candidate</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Role</TableCell>
+                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Schedule</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {upcomingInterviews.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={3} align="center" sx={{ py: 3, fontSize: 12, color: '#9ca3af' }}>
+                      <TableCell colSpan={3} align="center" sx={{ py: 3, fontSize: 12, color: 'text.secondary' }}>
                         {loading ? 'Loading...' : 'No upcoming interviews scheduled'}
                       </TableCell>
                     </TableRow>
@@ -902,15 +902,15 @@ export default function AdminDashboard() {
                       <TableCell sx={{ px: 0.5, py: 1.1 }}>
                         <Stack direction="row" alignItems="center" spacing={0.75}>
                           <Avatar src={item.avatar} sx={{ width: 24, height: 24 }} />
-                          <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#111827', whiteSpace: 'nowrap' }}>
+                          <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', whiteSpace: 'nowrap' }}>
                             {item.name}
                           </Typography>
                         </Stack>
                       </TableCell>
-                      <TableCell sx={{ px: 0.5, py: 1.1, fontSize: 11.5, color: '#6b7280', whiteSpace: 'nowrap' }}>
+                      <TableCell sx={{ px: 0.5, py: 1.1, fontSize: 11.5, color: 'text.secondary', whiteSpace: 'nowrap' }}>
                         {item.role}
                       </TableCell>
-                      <TableCell align="right" sx={{ px: 0.5, py: 1.1, fontSize: 11, fontWeight: 600, color: '#4b5563', whiteSpace: 'nowrap' }}>
+                      <TableCell align="right" sx={{ px: 0.5, py: 1.1, fontSize: 11, fontWeight: 600, color: 'text.secondary', whiteSpace: 'nowrap' }}>
                         {item.time}
                       </TableCell>
                     </TableRow>
@@ -928,14 +928,14 @@ export default function AdminDashboard() {
             sx={{
               p: 2.25,
               borderRadius: '18px',
-              bgcolor: '#ffffff',
+              bgcolor: 'background.paper',
               border: '1px solid #f0f2f5',
               boxShadow: '0 4px 16px rgba(0, 0, 0, 0.02)',
               height: '100%'
             }}
           >
             <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
-              <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: '#111827' }}>
+              <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: 'text.primary' }}>
                 Top Jobs by Applications
               </Typography>
               <Typography onClick={() => navigate('/admin/jobs')} sx={{ fontSize: 11.5, fontWeight: 700, color: '#6929e2', cursor: 'pointer' }}>
@@ -947,15 +947,15 @@ export default function AdminDashboard() {
               <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Job Title</TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Apps</TableCell>
-                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: '#9ca3af', px: 0.5 }}>Views</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Job Title</TableCell>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Apps</TableCell>
+                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', px: 0.5 }}>Views</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {topJobs.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={3} align="center" sx={{ py: 3, fontSize: 12, color: '#9ca3af' }}>
+                      <TableCell colSpan={3} align="center" sx={{ py: 3, fontSize: 12, color: 'text.secondary' }}>
                         {loading ? 'Loading...' : 'No jobs posted yet'}
                       </TableCell>
                     </TableRow>
@@ -963,14 +963,14 @@ export default function AdminDashboard() {
                     topJobs.map((job) => (
                       <TableRow key={job.id || job.title} hover sx={{ cursor: 'pointer' }} onClick={() => navigate('/admin/jobs')}>
                         <TableCell sx={{ px: 0.5, py: 1.1 }}>
-                          <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#111827', whiteSpace: 'nowrap' }}>
+                          <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', whiteSpace: 'nowrap' }}>
                             • {job.title}
                           </Typography>
                         </TableCell>
-                        <TableCell sx={{ px: 0.5, py: 1.1, fontSize: 11.5, fontWeight: 600, color: '#4b5563' }}>
+                        <TableCell sx={{ px: 0.5, py: 1.1, fontSize: 11.5, fontWeight: 600, color: 'text.secondary' }}>
                           {job.apps}
                         </TableCell>
-                        <TableCell align="right" sx={{ px: 0.5, py: 1.1, fontSize: 11.5, color: '#6b7280' }}>
+                        <TableCell align="right" sx={{ px: 0.5, py: 1.1, fontSize: 11.5, color: 'text.secondary' }}>
                           {job.views}
                         </TableCell>
                       </TableRow>
@@ -989,14 +989,14 @@ export default function AdminDashboard() {
             sx={{
               p: 2.25,
               borderRadius: '18px',
-              bgcolor: '#ffffff',
+              bgcolor: 'background.paper',
               border: '1px solid #f0f2f5',
               boxShadow: '0 4px 16px rgba(0, 0, 0, 0.02)',
               height: '100%'
             }}
           >
             <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
-              <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: '#111827' }}>
+              <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: 'text.primary' }}>
                 Recent Activity
               </Typography>
               <Typography onClick={() => navigate('/admin/settings?tab=audit')} sx={{ fontSize: 11.5, fontWeight: 700, color: '#6929e2', cursor: 'pointer' }}>
@@ -1006,7 +1006,7 @@ export default function AdminDashboard() {
 
             <Stack spacing={1.6}>
               {recentActivities.length === 0 ? (
-                <Typography sx={{ fontSize: 12, color: '#9ca3af', py: 2, textAlign: 'center' }}>
+                <Typography sx={{ fontSize: 12, color: 'text.secondary', py: 2, textAlign: 'center' }}>
                   {loading ? 'Loading...' : 'No recent activity yet'}
                 </Typography>
               ) : (
@@ -1023,14 +1023,14 @@ export default function AdminDashboard() {
                     }}
                   />
                   <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-                    <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#111827', lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {act.title}
                     </Typography>
-                    <Typography sx={{ fontSize: 11, color: '#6b7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <Typography sx={{ fontSize: 11, color: 'text.secondary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {act.desc}
                     </Typography>
                   </Box>
-                  <Typography sx={{ fontSize: 10.5, color: '#9ca3af', flexShrink: 0 }}>
+                  <Typography sx={{ fontSize: 10.5, color: 'text.secondary', flexShrink: 0 }}>
                     {act.time}
                   </Typography>
                 </Stack>
@@ -1048,7 +1048,7 @@ export default function AdminDashboard() {
         sx={{
           p: 3,
           borderRadius: '20px',
-          bgcolor: '#ffffff',
+          bgcolor: 'background.paper',
           border: '1px solid #f0f2f5',
           boxShadow: '0 4px 20px rgba(0, 0, 0, 0.02)'
         }}
@@ -1068,7 +1068,7 @@ export default function AdminDashboard() {
           >
             <ClockCircleOutlined />
           </Box>
-          <Typography sx={{ fontSize: 16, fontWeight: 800, color: '#111827' }}>
+          <Typography sx={{ fontSize: 16, fontWeight: 800, color: 'text.primary' }}>
             Recruitment Insights
           </Typography>
         </Stack>
@@ -1078,27 +1078,27 @@ export default function AdminDashboard() {
           <Grid size={{ xs: 12, md: 7 }}>
             <Grid container spacing={2}>
               <Grid size={{ xs: 6, sm: 3 }}>
-                <Typography sx={{ fontSize: 11.5, color: '#6b7280', mb: 0.5 }}>Time to Hire</Typography>
-                <Typography sx={{ fontSize: 22, fontWeight: 800, color: '#111827' }}>{insights.time_to_hire_days ?? 0} days</Typography>
-                <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: '#6b7280' }}>Avg from applied to hired</Typography>
+                <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mb: 0.5 }}>Time to Hire</Typography>
+                <Typography sx={{ fontSize: 22, fontWeight: 800, color: 'text.primary' }}>{insights.time_to_hire_days ?? 0} days</Typography>
+                <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: 'text.secondary' }}>Avg from applied to hired</Typography>
               </Grid>
 
               <Grid size={{ xs: 6, sm: 3 }}>
-                <Typography sx={{ fontSize: 11.5, color: '#6b7280', mb: 0.5 }}>Time to Fill</Typography>
-                <Typography sx={{ fontSize: 22, fontWeight: 800, color: '#111827' }}>{insights.time_to_fill_days ?? 0} days</Typography>
-                <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: '#6b7280' }}>Avg requisition fill time</Typography>
+                <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mb: 0.5 }}>Time to Fill</Typography>
+                <Typography sx={{ fontSize: 22, fontWeight: 800, color: 'text.primary' }}>{insights.time_to_fill_days ?? 0} days</Typography>
+                <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: 'text.secondary' }}>Avg requisition fill time</Typography>
               </Grid>
 
               <Grid size={{ xs: 6, sm: 3 }}>
-                <Typography sx={{ fontSize: 11.5, color: '#6b7280', mb: 0.5 }}>Offer Acceptance Rate</Typography>
-                <Typography sx={{ fontSize: 22, fontWeight: 800, color: '#111827' }}>{insights.offer_acceptance_rate ?? 0}%</Typography>
-                <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: '#6b7280' }}>Hired vs offered</Typography>
+                <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mb: 0.5 }}>Offer Acceptance Rate</Typography>
+                <Typography sx={{ fontSize: 22, fontWeight: 800, color: 'text.primary' }}>{insights.offer_acceptance_rate ?? 0}%</Typography>
+                <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: 'text.secondary' }}>Hired vs offered</Typography>
               </Grid>
 
               <Grid size={{ xs: 6, sm: 3 }}>
-                <Typography sx={{ fontSize: 11.5, color: '#6b7280', mb: 0.5 }}>Top Source</Typography>
+                <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mb: 0.5 }}>Top Source</Typography>
                 <Typography sx={{ fontSize: 20, fontWeight: 800, color: '#0077b5' }}>{insights.top_source || 'N/A'}</Typography>
-                <Typography sx={{ fontSize: 11.5, color: '#6b7280' }}>Primary candidate source</Typography>
+                <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>Primary candidate source</Typography>
               </Grid>
             </Grid>
           </Grid>
@@ -1106,24 +1106,24 @@ export default function AdminDashboard() {
           {/* Applications by Source Bars */}
           <Grid size={{ xs: 12, md: 5 }}>
             <Box sx={{ pl: { md: 3 }, borderLeft: { md: '1px solid #f0f2f5' } }}>
-              <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#374151', mb: 1.5 }}>
+              <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary', mb: 1.5 }}>
                 Applications by Source
               </Typography>
               <Stack spacing={1}>
                 {(insights.applications_by_source || []).length === 0 ? (
-                  <Typography sx={{ fontSize: 12, color: '#9ca3af' }}>
+                  <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                     {loading ? 'Loading...' : 'No application source data yet'}
                   </Typography>
                 ) : (
                   (insights.applications_by_source || []).map((src) => (
                     <Stack key={src.source} direction="row" alignItems="center" spacing={2}>
-                      <Typography sx={{ fontSize: 11.5, color: '#6b7280', width: 120 }}>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary', width: 120 }}>
                         {src.source}
                       </Typography>
-                      <Box sx={{ flexGrow: 1, bgcolor: '#f3f4f6', height: 7, borderRadius: 4, overflow: 'hidden' }}>
+                      <Box sx={{ flexGrow: 1, bgcolor: 'action.hover', height: 7, borderRadius: 4, overflow: 'hidden' }}>
                         <Box sx={{ width: `${Math.min(100, Number(src.percentage) || 0)}%`, height: '100%', bgcolor: '#6929e2', borderRadius: 4 }} />
                       </Box>
-                      <Typography sx={{ fontSize: 11.5, fontWeight: 700, color: '#111827', width: 38, textAlign: 'right' }}>
+                      <Typography sx={{ fontSize: 11.5, fontWeight: 700, color: 'text.primary', width: 38, textAlign: 'right' }}>
                         {src.percentage}%
                       </Typography>
                     </Stack>

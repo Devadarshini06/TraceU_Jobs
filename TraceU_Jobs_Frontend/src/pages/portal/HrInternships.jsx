@@ -180,14 +180,14 @@ export default function HrInternships() {
           <Typography
             variant="h1"
             sx={{
-              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
               
               mb: 0.5
             }}
           >
             Internship Management
           </Typography>
-          <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+          <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
             Create, manage and track internship opportunities. Find and nurture the next generation of talent.
           </Typography>
         </Box>
@@ -198,9 +198,9 @@ export default function HrInternships() {
             startIcon={<ExportOutlined />}
             onClick={() => window.open('https://careers.traceu.com/internships', '_blank')}
             sx={{
-              borderColor: '#E2E8F0',
-              color: '#334155',
-              bgcolor: '#FFFFFF',
+              borderColor: 'divider',
+              color: 'text.primary',
+              bgcolor: 'background.paper',
               fontWeight: 600,
               fontSize: 14,
               borderRadius: '8px',
@@ -209,7 +209,7 @@ export default function HrInternships() {
               textTransform: 'none',
               px: 2,
               whiteSpace: 'nowrap',
-              '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+              '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
             }}
           >
             View on Careers Portal
@@ -250,7 +250,7 @@ export default function HrInternships() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -286,13 +286,13 @@ export default function HrInternships() {
                   />
                 )}
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.label}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.count}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                 {kpi.sub}
               </Typography>
             </Card>
@@ -303,7 +303,7 @@ export default function HrInternships() {
       {/* ========================================================================= */}
       {/* 3. TABS & FILTER BAR                                                     */}
       {/* ========================================================================= */}
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2, borderBottom: '1px solid #E5E7EB', pb: 1, flexWrap: 'wrap', gap: 1 }}>
+      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2, borderBottom: '1px solid', borderColor: 'divider', pb: 1, flexWrap: 'wrap', gap: 1 }}>
         <Stack direction="row" spacing={3}>
           {[
             { id: 'All', label: 'All Internships (24)' },
@@ -329,14 +329,14 @@ export default function HrInternships() {
           ))}
         </Stack>
 
-        <Select size="small" value={sortBy} onChange={(e) => setSortBy(e.target.value)} sx={{ borderRadius: '10px', fontSize: 13, bgcolor: '#FFF' }}>
+        <Select size="small" value={sortBy} onChange={(e) => setSortBy(e.target.value)} sx={{ borderRadius: '10px', fontSize: 13, bgcolor: 'background.paper' }}>
           <MenuItem value="Newest first">Sort by: Newest first</MenuItem>
           <MenuItem value="Applications">Sort by: Most Applications</MenuItem>
         </Select>
       </Stack>
 
       {/* Filters Row */}
-      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: '#FFF', mb: 2.5 }}>
+      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', mb: 2.5 }}>
         <Grid container spacing={1.5} alignItems="center">
           <Grid size={{ xs: 12, md: 5 }}>
             <TextField
@@ -348,7 +348,7 @@ export default function HrInternships() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchOutlined style={{ color: '#9CA3AF' }} />
+                    <SearchOutlined style={{ color: 'text.secondary' }} />
                   </InputAdornment>
                 )
               }}
@@ -390,7 +390,7 @@ export default function HrInternships() {
               variant="outlined"
               startIcon={<FilterOutlined />}
               onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-              sx={{ borderColor: '#E5E7EB', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
+              sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
             >
               More
             </Button>
@@ -404,7 +404,7 @@ export default function HrInternships() {
       <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 2.5, alignItems: 'flex-start', width: '100%' }}>
         {/* Table Container */}
         <Box sx={{ flex: 1, minWidth: 0, width: '100%' }}>
-          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
+          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
             {/* Bulk Actions Toolbar */}
             {selectedRows.length > 0 && (
               <Box
@@ -426,7 +426,7 @@ export default function HrInternships() {
                     size="small"
                     sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, fontSize: 12, height: 24 }}
                   />
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Bulk Actions:
                   </Typography>
                 </Stack>
@@ -439,7 +439,7 @@ export default function HrInternships() {
                       setInternships(internships.map((i) => (selectedRows.includes(i.id) ? { ...i, status: 'Paused' } : i)));
                       setSnackbar({ open: true, message: `Paused ${selectedRows.length} internships!`, severity: 'info' });
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Pause ({selectedRows.length})
                   </Button>
@@ -450,7 +450,7 @@ export default function HrInternships() {
                       setInternships(internships.map((i) => (selectedRows.includes(i.id) ? { ...i, status: 'Closed' } : i)));
                       setSnackbar({ open: true, message: `Closed ${selectedRows.length} internships!`, severity: 'info' });
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Close
                   </Button>
@@ -458,7 +458,7 @@ export default function HrInternships() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Exporting data for ${selectedRows.length} internships...`, severity: 'success' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Export
                   </Button>
@@ -479,7 +479,7 @@ export default function HrInternships() {
                   <Button
                     size="small"
                     onClick={() => setSelectedRows([])}
-                    sx={{ textTransform: 'none', color: '#6B7280', fontSize: 12, fontWeight: 600 }}
+                    sx={{ textTransform: 'none', color: 'text.secondary', fontSize: 12, fontWeight: 600 }}
                   >
                     Deselect All
                   </Button>
@@ -489,7 +489,7 @@ export default function HrInternships() {
 
             <TableContainer>
               <Table size="medium">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
                     <TableCell padding="checkbox">
                       <Checkbox
@@ -499,14 +499,14 @@ export default function HrInternships() {
                         onChange={handleSelectAll}
                       />
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Internship Title</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Department</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Location</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Duration</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Applications</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Status</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Posted On</TableCell>
-                    <TableCell align="right" sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Internship Title</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Department</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Location</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Duration</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Applications</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Status</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Posted On</TableCell>
+                    <TableCell align="right" sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -536,7 +536,7 @@ export default function HrInternships() {
                               <CodeOutlined />
                             </Box>
                             <Box>
-                              <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
+                              <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                                 {item.title}
                               </Typography>
                               <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, fontSize: 11.5 }}>
@@ -545,10 +545,10 @@ export default function HrInternships() {
                             </Box>
                           </Stack>
                         </TableCell>
-                        <TableCell sx={{ fontSize: 13, color: '#4B5563' }}>{item.dept}</TableCell>
-                        <TableCell sx={{ fontSize: 13, color: '#4B5563' }}>{item.location}</TableCell>
-                        <TableCell sx={{ fontSize: 13, color: '#4B5563' }}>{item.duration}</TableCell>
-                        <TableCell sx={{ fontSize: 13.5, fontWeight: 700, color: '#111827' }}>{item.applications}</TableCell>
+                        <TableCell sx={{ fontSize: 13, color: 'text.secondary' }}>{item.dept}</TableCell>
+                        <TableCell sx={{ fontSize: 13, color: 'text.secondary' }}>{item.location}</TableCell>
+                        <TableCell sx={{ fontSize: 13, color: 'text.secondary' }}>{item.duration}</TableCell>
+                        <TableCell sx={{ fontSize: 13.5, fontWeight: 700, color: 'text.primary' }}>{item.applications}</TableCell>
                         <TableCell>
                           <Chip
                             label={item.status}
@@ -568,9 +568,9 @@ export default function HrInternships() {
                             }}
                           />
                         </TableCell>
-                        <TableCell sx={{ fontSize: 12.5, color: '#6B7280' }}>{item.postedOn}</TableCell>
+                        <TableCell sx={{ fontSize: 12.5, color: 'text.secondary' }}>{item.postedOn}</TableCell>
                         <TableCell align="right">
-                          <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Internship options for ${item.title} opened`, severity: 'info' })}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                          <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Internship options for ${item.title} opened`, severity: 'info' })}><MoreOutlined style={{ color: 'text.secondary' }} /></IconButton>
                         </TableCell>
                       </TableRow>
                     );
@@ -580,7 +580,7 @@ export default function HrInternships() {
             </TableContainer>
 
             <Box sx={{ p: 2, borderTop: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography variant="caption" sx={{ color: '#6B7280' }}>Showing 1-10 of 24 internships</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>Showing 1-10 of 24 internships</Typography>
               <Pagination count={3} size="small" sx={{ '& .Mui-selected': { bgcolor: '#530EF0 !important', color: '#FFF' } }} />
             </Box>
           </Card>
@@ -591,7 +591,7 @@ export default function HrInternships() {
         {/* ======================================================================= */}
         {selectedInternship && (
           <Box sx={{ width: { xs: '100%', lg: 380 }, flexShrink: 0 }}>
-            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
+            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
               {/* Header */}
               <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 1.5 }}>
                 <Stack direction="row" spacing={1} alignItems="center">
@@ -607,13 +607,13 @@ export default function HrInternships() {
                     sx={{ height: 20, fontSize: 11, fontWeight: 700, bgcolor: 'rgba(16, 185, 129, 0.1)', color: '#10B981' }}
                   />
                 </Stack>
-                <IconButton size="small" onClick={() => setSelectedInternship(null)}><CloseOutlined style={{ color: '#9CA3AF', fontSize: 12 }} /></IconButton>
+                <IconButton size="small" onClick={() => setSelectedInternship(null)}><CloseOutlined style={{ color: 'text.secondary', fontSize: 12 }} /></IconButton>
               </Stack>
 
-              <Typography variant="h6" sx={{ fontWeight: 800, color: '#111827', fontSize: '1.05rem', mb: 0.5 }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary', fontSize: '1.05rem', mb: 0.5 }}>
                 {selectedInternship.title}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block', mb: 2 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 2 }}>
                 🏢 {selectedInternship.dept} • 📍 {selectedInternship.location} • ⏱️ {selectedInternship.duration}
               </Typography>
 
@@ -625,7 +625,7 @@ export default function HrInternships() {
                 <Button size="small" variant="outlined" onClick={() => navigate('/hr/applications')} sx={{ borderColor: '#530EF0', color: '#530EF0', textTransform: 'none', borderRadius: '8px', fontSize: 12, whiteSpace: 'nowrap' }}>
                   View Applications (142)
                 </Button>
-                <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Share link for ${selectedInternship.title} copied to clipboard!`, severity: 'success' })} sx={{ border: '1px solid #E5E7EB', borderRadius: '8px' }}><ShareAltOutlined style={{ color: '#6B7280' }} /></IconButton>
+                <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Share link for ${selectedInternship.title} copied to clipboard!`, severity: 'success' })} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: '8px' }}><ShareAltOutlined style={{ color: 'text.secondary' }} /></IconButton>
               </Stack>
 
               {/* Subtabs */}
@@ -636,7 +636,7 @@ export default function HrInternships() {
                   borderBottom: '1px solid #F3F4F6',
                   mb: 2,
                   '& .MuiTabs-indicator': { bgcolor: '#530EF0' },
-                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: '#6B7280', '&.Mui-selected': { color: '#530EF0' } }
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 60, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
                 }}
               >
                 <Tab label="Overview" />
@@ -649,7 +649,7 @@ export default function HrInternships() {
                 <Stack spacing={2}>
                   {/* Key Details */}
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, mb: 1, display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, mb: 1, display: 'block' }}>
                       📋 Key Details
                     </Typography>
                     <Stack spacing={0.8}>
@@ -663,8 +663,8 @@ export default function HrInternships() {
                         { label: 'Status', value: selectedInternship.status }
                       ].map((item, i) => (
                         <Stack key={i} direction="row" justifyContent="space-between">
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>{item.label}</Typography>
-                          <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 12 }}>{item.value}</Typography>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>{item.label}</Typography>
+                          <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12 }}>{item.value}</Typography>
                         </Stack>
                       ))}
                     </Stack>
@@ -673,7 +673,7 @@ export default function HrInternships() {
                   {/* Application Stats */}
                   <Box>
                     <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                         📊 Application Stats
                       </Typography>
                       <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 500, fontSize: 11, cursor: 'pointer' }}>View All &rarr;</Typography>
@@ -688,10 +688,10 @@ export default function HrInternships() {
                       ].map((s) => (
                         <Box key={s.stage}>
                           <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.3 }}>
-                            <Typography variant="caption" sx={{ fontSize: 11.5, color: '#4B5563' }}>{s.stage}</Typography>
-                            <Typography variant="caption" sx={{ fontSize: 11.5, fontWeight: 700, color: '#111827' }}>{s.count} <span style={{ color: '#9CA3AF' }}>({s.pct})</span></Typography>
+                            <Typography variant="caption" sx={{ fontSize: 11.5, color: 'text.secondary' }}>{s.stage}</Typography>
+                            <Typography variant="caption" sx={{ fontSize: 11.5, fontWeight: 700, color: 'text.primary' }}>{s.count} <span style={{ color: 'text.secondary' }}>({s.pct})</span></Typography>
                           </Stack>
-                          <Box sx={{ width: '100%', height: 6, borderRadius: 3, bgcolor: '#F3F4F6' }}>
+                          <Box sx={{ width: '100%', height: 6, borderRadius: 3, bgcolor: 'action.hover' }}>
                             <Box sx={{ width: s.w, height: '100%', borderRadius: 3, bgcolor: s.color }} />
                           </Box>
                         </Box>
@@ -711,7 +711,7 @@ export default function HrInternships() {
                         setSelectedInternship(prev => ({ ...prev, status: 'Paused' }));
                         setSnackbar({ open: true, message: `Paused ${selectedInternship.title}`, severity: 'info' });
                       }}
-                      sx={{ borderColor: '#E5E7EB', color: '#374151', textTransform: 'none', borderRadius: '8px', fontSize: 12 }}
+                      sx={{ borderColor: 'divider', color: 'text.primary', textTransform: 'none', borderRadius: '8px', fontSize: 12 }}
                     >
                       Pause Internship
                     </Button>
@@ -735,7 +735,7 @@ export default function HrInternships() {
 
               {drawerTab !== 0 && (
                 <Box sx={{ p: 2, textAlign: 'center' }}>
-                  <Typography variant="caption" sx={{ color: '#9CA3AF' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     Information for {drawerTab === 1 ? 'Detailed Description' : drawerTab === 2 ? 'Eligibility Requirements' : 'Custom Application Questions'}.
                   </Typography>
                 </Box>
@@ -755,7 +755,7 @@ export default function HrInternships() {
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: 'text.primary' }}>
           Create New Internship Opportunity
         </DialogTitle>
         <DialogContent>
@@ -822,7 +822,7 @@ export default function HrInternships() {
               setOpenNewDialog(false);
               setInternErrors({});
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>

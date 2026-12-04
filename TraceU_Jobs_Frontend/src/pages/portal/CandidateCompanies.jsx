@@ -412,7 +412,7 @@ export default function CandidateCompanies() {
   }, [searchQuery, companiesList, selectedIndustries, selectedLocations, selectedTypes, sortBy]);
 
   return (
-    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
+    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
       {/* ========================================================================= */}
       {/* 1. TOP NAVBAR HEADER                                                      */}
       {/* ========================================================================= */}
@@ -422,8 +422,8 @@ export default function CandidateCompanies() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, md: 5 },
           height: 70,
           display: 'flex',
@@ -457,7 +457,7 @@ export default function CandidateCompanies() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -497,7 +497,7 @@ export default function CandidateCompanies() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -511,7 +511,7 @@ export default function CandidateCompanies() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -525,7 +525,7 @@ export default function CandidateCompanies() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -549,11 +549,11 @@ export default function CandidateCompanies() {
             onClick={() => navigate('/candidate/saved')}
             sx={{
               cursor: 'pointer',
-              color: '#4B5563',
+              color: 'text.secondary',
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' }
+              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 15 }} />
@@ -573,16 +573,16 @@ export default function CandidateCompanies() {
               p: 0.5,
               pr: 1.25,
               borderRadius: '24px',
-              border: '1px solid #E5E7EB',
+              border: '1px solid', borderColor: 'divider',
               transition: 'all 0.15s ease',
-              '&:hover': { borderColor: '#530EF0', bgcolor: '#F9FAFB' }
+              '&:hover': { borderColor: '#530EF0', bgcolor: 'background.default' }
             }}
           >
             <Avatar src={avatarCandidate} sx={{ width: 32, height: 32 }} />
-            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: '#111827', display: { xs: 'none', sm: 'block' } }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: 'text.primary', display: { xs: 'none', sm: 'block' } }}>
               {getGreeting()}, Candidate
             </Typography>
-            <DownOutlined style={{ fontSize: 10, color: '#6B7280' }} />
+            <DownOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
           </Stack>
 
           {/* Profile Menu */}
@@ -592,9 +592,9 @@ export default function CandidateCompanies() {
             onClose={() => setProfileAnchor(null)}
             PaperProps={{ sx: { borderRadius: '12px', minWidth: 200, boxShadow: '0 8px 24px rgba(0,0,0,0.08)', mt: 1 } }}
           >
-            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid #F1F5F9' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>Candidate</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>candidate@gmail.com</Typography>
+            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>Candidate</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>candidate@gmail.com</Typography>
             </Box>
             <MenuItem onClick={() => { setProfileAnchor(null); navigate('/candidate'); }} sx={{ fontSize: 13, py: 1 }}>
               <UserOutlined style={{ marginRight: 10, color: '#530EF0' }} /> My Profile
@@ -641,7 +641,7 @@ export default function CandidateCompanies() {
                 sx={{
                   fontWeight: 900,
                   fontSize: { xs: 32, sm: 42, md: 48 },
-                  color: '#111827',
+                  color: 'text.primary',
                   letterSpacing: '-0.025em',
                   lineHeight: 1.15,
                   mb: 1.5
@@ -663,7 +663,7 @@ export default function CandidateCompanies() {
               </Typography>
 
               {/* Subtitle */}
-              <Typography sx={{ fontSize: 15, color: '#4B5563', mb: 3.5, lineHeight: 1.5 }}>
+              <Typography sx={{ fontSize: 15, color: 'text.secondary', mb: 3.5, lineHeight: 1.5 }}>
                 Discover the best companies, explore their culture, insights, and find the right opportunities for your career.
               </Typography>
 
@@ -673,8 +673,8 @@ export default function CandidateCompanies() {
                 sx={{
                   p: 1,
                   borderRadius: '16px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #E5E7EB',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   boxShadow: '0 8px 30px rgba(83, 14, 240, 0.08)',
                   display: 'flex',
                   alignItems: 'center',
@@ -682,14 +682,14 @@ export default function CandidateCompanies() {
                   mb: 2.5
                 }}
               >
-                <SearchOutlined style={{ fontSize: 18, color: '#9CA3AF', marginLeft: 12 }} />
+                <SearchOutlined style={{ fontSize: 18, color: 'text.secondary', marginLeft: 12 }} />
                 <TextField
                   variant="standard"
                   placeholder="Search companies by name, industry or location"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   fullWidth
-                  InputProps={{ disableUnderline: true, sx: { fontSize: 13.5, color: '#111827' } }}
+                  InputProps={{ disableUnderline: true, sx: { fontSize: 13.5, color: 'text.primary' } }}
                 />
                 <Button
                   variant="contained"
@@ -714,7 +714,7 @@ export default function CandidateCompanies() {
 
               {/* Popular Searches */}
               <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap" useFlexGap>
-                <Typography sx={{ fontWeight: 600, fontSize: 12.5, color: '#6B7280', mr: 0.5 }}>
+                <Typography sx={{ fontWeight: 600, fontSize: 12.5, color: 'text.secondary', mr: 0.5 }}>
                   Popular Searches:
                 </Typography>
                 {[
@@ -737,18 +737,18 @@ export default function CandidateCompanies() {
                       setSnackbar({ open: true, message: `Filtering companies by "${item}"`, severity: 'info' });
                     }}
                     sx={{
-                      bgcolor: '#FFFFFF',
-                      border: '1px solid #E5E7EB',
+                      bgcolor: 'background.paper',
+                      border: '1px solid', borderColor: 'divider',
                       borderRadius: '20px',
                       fontSize: 12,
                       fontWeight: 600,
-                      color: '#4B5563',
+                      color: 'text.secondary',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                       '&:hover': {
                         borderColor: '#530EF0',
                         color: '#530EF0',
-                        bgcolor: '#F3EDFF'
+                        bgcolor: 'rgba(139, 92, 246, 0.12)'
                       }
                     }}
                   />
@@ -771,7 +771,7 @@ export default function CandidateCompanies() {
                   height: '100%',
                   borderRadius: '20px',
                   overflow: 'hidden',
-                  bgcolor: '#ffffff',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 16px 36px rgba(83, 14, 240, 0.12)',
                   border: '1px solid #EDE9FE',
                   p: 1,
@@ -814,14 +814,14 @@ export default function CandidateCompanies() {
               sx={{
                 p: 2.5,
                 borderRadius: '16px',
-                bgcolor: '#FFFFFF',
-                border: '1px solid #F1F5F9',
+                bgcolor: 'background.paper',
+                border: '1px solid', borderColor: 'divider',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
               }}
             >
               {/* Header */}
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2, pb: 1.5, borderBottom: '1px solid #F3F4F6' }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary' }}>
                   Filters
                 </Typography>
                 <Typography
@@ -834,7 +834,7 @@ export default function CandidateCompanies() {
 
               {/* 1. Industry */}
               <Box sx={{ mb: 2.5 }}>
-                <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#1F2937', mb: 1 }}>
+                <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary', mb: 1 }}>
                   Industry
                 </Typography>
                 <TextField
@@ -846,10 +846,10 @@ export default function CandidateCompanies() {
                   InputProps={{
                     startAdornment: (
                       <InputAdornment position="start">
-                        <SearchOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
+                        <SearchOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
                       </InputAdornment>
                     ),
-                    sx: { borderRadius: '8px', fontSize: 12.5, bgcolor: '#FAFAFB', mb: 1 }
+                    sx: { borderRadius: '8px', fontSize: 12.5, bgcolor: 'background.default', mb: 1 }
                   }}
                 />
                 <FormGroup>
@@ -865,10 +865,10 @@ export default function CandidateCompanies() {
                     <Stack key={ind.label} direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={Boolean(selectedIndustries[ind.label])} onChange={(e) => setSelectedIndustries({ ...selectedIndustries, [ind.label]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 12.5, color: '#4B5563' }}>{ind.label}</Typography>}
+                        label={<Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{ind.label}</Typography>}
                         sx={{ m: 0 }}
                       />
-                      <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>{ind.count}</Typography>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>{ind.count}</Typography>
                     </Stack>
                   ))}
                 </FormGroup>
@@ -881,7 +881,7 @@ export default function CandidateCompanies() {
 
               {/* 2. Location */}
               <Box sx={{ mb: 2.5 }}>
-                <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#1F2937', mb: 1 }}>
+                <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary', mb: 1 }}>
                   Location
                 </Typography>
                 <TextField
@@ -893,10 +893,10 @@ export default function CandidateCompanies() {
                   InputProps={{
                     startAdornment: (
                       <InputAdornment position="start">
-                        <SearchOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
+                        <SearchOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
                       </InputAdornment>
                     ),
-                    sx: { borderRadius: '8px', fontSize: 12.5, bgcolor: '#FAFAFB', mb: 1 }
+                    sx: { borderRadius: '8px', fontSize: 12.5, bgcolor: 'background.default', mb: 1 }
                   }}
                 />
                 <FormGroup>
@@ -912,10 +912,10 @@ export default function CandidateCompanies() {
                     <Stack key={loc.label} direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={Boolean(selectedLocations[loc.label])} onChange={(e) => setSelectedLocations({ ...selectedLocations, [loc.label]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 12.5, color: '#4B5563' }}>{loc.label}</Typography>}
+                        label={<Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{loc.label}</Typography>}
                         sx={{ m: 0 }}
                       />
-                      <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>{loc.count}</Typography>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>{loc.count}</Typography>
                     </Stack>
                   ))}
                 </FormGroup>
@@ -925,7 +925,7 @@ export default function CandidateCompanies() {
 
               {/* 3. Company Type */}
               <Box>
-                <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#1F2937', mb: 1 }}>
+                <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary', mb: 1 }}>
                   Company Type
                 </Typography>
                 <FormGroup>
@@ -938,10 +938,10 @@ export default function CandidateCompanies() {
                     <Stack key={type.label} direction="row" justifyContent="space-between" alignItems="center">
                       <FormControlLabel
                         control={<Checkbox size="small" checked={Boolean(selectedTypes[type.label])} onChange={(e) => setSelectedTypes({ ...selectedTypes, [type.label]: e.target.checked })} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                        label={<Typography sx={{ fontSize: 12.5, color: '#4B5563' }}>{type.label}</Typography>}
+                        label={<Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{type.label}</Typography>}
                         sx={{ m: 0 }}
                       />
-                      <Typography sx={{ fontSize: 11.5, color: '#9CA3AF' }}>{type.count}</Typography>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>{type.count}</Typography>
                     </Stack>
                   ))}
                 </FormGroup>
@@ -956,10 +956,10 @@ export default function CandidateCompanies() {
             {/* Header: Count + Sort */}
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2.5 }}>
               <Box>
-                <Typography sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
                   {filteredCompanies.length === INITIAL_COMPANIES.length ? '5,000+ Companies' : `${filteredCompanies.length} Companies`}
                 </Typography>
-                <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                   Explore company profiles, reviews, jobs and more.
                 </Typography>
               </Box>
@@ -975,15 +975,15 @@ export default function CandidateCompanies() {
                   px: 1.5,
                   py: 0.75,
                   borderRadius: '20px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #E5E7EB',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   transition: 'all 0.15s ease',
                   '&:hover': { borderColor: '#530EF0' }
                 }}
               >
-                <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>Sort by:</Typography>
-                <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#111827' }}>{sortBy}</Typography>
-                <DownOutlined style={{ fontSize: 9, color: '#6B7280' }} />
+                <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>Sort by:</Typography>
+                <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary' }}>{sortBy}</Typography>
+                <DownOutlined style={{ fontSize: 9, color: 'text.secondary' }} />
               </Stack>
 
               <Menu anchorEl={sortAnchor} open={Boolean(sortAnchor)} onClose={() => setSortAnchor(null)}>
@@ -1011,8 +1011,8 @@ export default function CandidateCompanies() {
                     elevation={0}
                     sx={{
                       borderRadius: '16px',
-                      bgcolor: '#FFFFFF',
-                      border: '1px solid #F1F5F9',
+                      bgcolor: 'background.paper',
+                      border: '1px solid', borderColor: 'divider',
                       boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
                       overflow: 'hidden',
                       display: 'flex',
@@ -1049,8 +1049,8 @@ export default function CandidateCompanies() {
                           width: 48,
                           height: 48,
                           borderRadius: '12px',
-                          bgcolor: '#FFFFFF',
-                          border: '1px solid #E5E7EB',
+                          bgcolor: 'background.paper',
+                          border: '1px solid', borderColor: 'divider',
                           boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
                           display: 'flex',
                           alignItems: 'center',
@@ -1066,36 +1066,36 @@ export default function CandidateCompanies() {
                     <Box sx={{ p: 2, pt: 3.8, flex: 1, display: 'flex', flexDirection: 'column' }}>
                       {/* Company Name & Rating */}
                       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 0.5 }}>
-                        <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827' }}>
+                        <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary' }}>
                           {comp.name}
                         </Typography>
                         <Stack direction="row" alignItems="center" spacing={0.5}>
                           <StarFilled style={{ fontSize: 12, color: '#F59E0B' }} />
-                          <Typography sx={{ fontWeight: 800, fontSize: 12.5, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 12.5, color: 'text.primary' }}>
                             {comp.rating}
                           </Typography>
-                          <Typography sx={{ fontSize: 11, color: '#9CA3AF' }}>
+                          <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                             ({comp.reviews})
                           </Typography>
                         </Stack>
                       </Stack>
 
                       {/* Category */}
-                      <Typography sx={{ fontSize: 12, color: '#6B7280', mb: 1.5 }}>
+                      <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 1.5 }}>
                         {comp.category}
                       </Typography>
 
                       {/* Details (Location & Size) */}
                       <Stack spacing={0.6} sx={{ mb: 2 }}>
                         <Stack direction="row" spacing={0.8} alignItems="center">
-                          <EnvironmentOutlined style={{ fontSize: 12.5, color: '#9CA3AF' }} />
-                          <Typography sx={{ fontSize: 12, color: '#4B5563' }}>
+                          <EnvironmentOutlined style={{ fontSize: 12.5, color: 'text.secondary' }} />
+                          <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                             {comp.location}
                           </Typography>
                         </Stack>
                         <Stack direction="row" spacing={0.8} alignItems="center">
-                          <ShopOutlined style={{ fontSize: 12.5, color: '#9CA3AF' }} />
-                          <Typography sx={{ fontSize: 12, color: '#4B5563' }}>
+                          <ShopOutlined style={{ fontSize: 12.5, color: 'text.secondary' }} />
+                          <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                             {comp.employees}
                           </Typography>
                         </Stack>
@@ -1126,7 +1126,7 @@ export default function CandidateCompanies() {
                           startIcon={isFollowed ? <HeartFilled style={{ color: '#EF4444' }} /> : <HeartOutlined />}
                           sx={{
                             borderColor: isFollowed ? '#EF4444' : '#E5E7EB',
-                            color: isFollowed ? '#EF4444' : '#4B5563',
+                            color: isFollowed ? '#EF4444' : 'text.secondary',
                             bgcolor: isFollowed ? '#FEF2F2' : 'transparent',
                             textTransform: 'none',
                             fontSize: 12,
@@ -1137,7 +1137,7 @@ export default function CandidateCompanies() {
                             '&:hover': {
                               borderColor: '#530EF0',
                               color: '#530EF0',
-                              bgcolor: '#F3EDFF'
+                              bgcolor: 'rgba(139, 92, 246, 0.12)'
                             }
                           }}
                         >
@@ -1162,13 +1162,13 @@ export default function CandidateCompanies() {
                 sx={{
                   p: 2.2,
                   borderRadius: '16px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #F1F5F9',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}
               >
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                     Top Rated Companies
                   </Typography>
                   <Typography
@@ -1198,23 +1198,23 @@ export default function CandidateCompanies() {
                         borderRadius: '8px',
                         cursor: 'pointer',
                         transition: 'bgcolor 0.15s ease',
-                        '&:hover': { bgcolor: '#F9FAFB' }
+                        '&:hover': { bgcolor: 'background.default' }
                       }}
                     >
                       <Stack direction="row" spacing={1.2} alignItems="center">
                         <Box sx={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           {c.logo}
                         </Box>
-                        <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                        <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                           {c.name}
                         </Typography>
                       </Stack>
                       <Stack direction="row" spacing={0.4} alignItems="center">
                         <StarFilled style={{ fontSize: 11, color: '#F59E0B' }} />
-                        <Typography sx={{ fontWeight: 700, fontSize: 12, color: '#111827' }}>
+                        <Typography sx={{ fontWeight: 700, fontSize: 12, color: 'text.primary' }}>
                           {c.rating}
                         </Typography>
-                        <Typography sx={{ fontSize: 11, color: '#9CA3AF' }}>
+                        <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                           ({c.reviews})
                         </Typography>
                       </Stack>
@@ -1229,12 +1229,12 @@ export default function CandidateCompanies() {
                 sx={{
                   p: 2.2,
                   borderRadius: '16px',
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #F1F5F9',
+                  bgcolor: 'background.paper',
+                  border: '1px solid', borderColor: 'divider',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}
               >
-                <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827', mb: 2 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary', mb: 2 }}>
                   Explore by Company Type
                 </Typography>
 
@@ -1256,22 +1256,22 @@ export default function CandidateCompanies() {
                         p: 1,
                         borderRadius: '10px',
                         cursor: 'pointer',
-                        bgcolor: '#FAFAFB',
+                        bgcolor: 'background.default',
                         transition: 'all 0.15s ease',
-                        '&:hover': { bgcolor: '#F3EDFF', color: '#530EF0' }
+                        '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
                       }}
                     >
                       <Stack direction="row" spacing={1.2} alignItems="center">
                         <Box sx={{ fontSize: 15 }}>{item.icon}</Box>
-                        <Typography sx={{ fontWeight: 600, fontSize: 13, color: '#374151' }}>
+                        <Typography sx={{ fontWeight: 600, fontSize: 13, color: 'text.primary' }}>
                           {item.label}
                         </Typography>
                       </Stack>
                       <Stack direction="row" spacing={0.5} alignItems="center">
-                        <Typography sx={{ fontSize: 12, color: '#6B7280' }}>
+                        <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                           {item.count}
                         </Typography>
-                        <RightOutlined style={{ fontSize: 9, color: '#9CA3AF' }} />
+                        <RightOutlined style={{ fontSize: 9, color: 'text.secondary' }} />
                       </Stack>
                     </Stack>
                   ))}
@@ -1306,12 +1306,12 @@ export default function CandidateCompanies() {
                   >
                     🔔
                   </Box>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827', lineHeight: 1.3 }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary', lineHeight: 1.3 }}>
                     Get Notified When Your Dream Company is Hiring
                   </Typography>
                 </Stack>
 
-                <Typography sx={{ fontSize: 12, color: '#6B7280', mb: 2.2, lineHeight: 1.45 }}>
+                <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 2.2, lineHeight: 1.45 }}>
                   Create job alerts and never miss an opportunity from your favorite companies.
                 </Typography>
 
@@ -1353,12 +1353,12 @@ export default function CandidateCompanies() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           🔔 Company Job Alert
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2}>
-            <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+            <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
               Select target companies and receive instant email digests whenever they publish openings.
             </Typography>
             <TextField

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import PropTypes from 'prop-types';
+import { fetchUserTheme, saveUserTheme } from 'api/theme';
 
 const BRAND_STORAGE_KEY = 'traceu_custom_brand';
 
@@ -20,7 +21,8 @@ const BrandContext = createContext({
   setPrimaryColor: () => {},
   setCompanyLogo: () => {},
   setCompanyName: () => {},
-  setThemeMode: () => {}
+  setThemeMode: () => {},
+  toggleThemeMode: () => {}
 });
 
 export function BrandProvider({ children }) {
@@ -28,10 +30,13 @@ export function BrandProvider({ children }) {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         const stored = window.localStorage.getItem(BRAND_STORAGE_KEY);
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          return { ...DEFAULT_BRAND, ...parsed };
-        }
+        const storedMode = window.localStorage.getItem('traceu_theme_mode');
+        const parsed = stored ? JSON.parse(stored) : {};
+        return {
+          ...DEFAULT_BRAND,
+          ...parsed,
+          ...(storedMode === 'dark' || storedMode === 'light' ? { themeMode: storedMode } : {})
+        };
       }
     } catch (e) {
       console.warn('Failed to parse stored brand settings:', e);
@@ -69,11 +74,36 @@ export function BrandProvider({ children }) {
       .then((res) => (res.ok ? res.json() : null))
       .then((payload) => {
         if (payload?.success && payload?.data) {
-          syncBrand(payload.data);
+          const serverBrand = { ...payload.data };
+          try {
+            const savedMode = window.localStorage.getItem('traceu_theme_mode');
+            if (savedMode === 'dark' || savedMode === 'light') {
+              serverBrand.themeMode = savedMode;
+            }
+          } catch {
+            // ignore
+          }
+          syncBrand(serverBrand);
+        }
+      })
+      .catch(() => {});
+
+    fetchUserTheme()
+      .then((mode) => {
+        if (mode === 'dark' || mode === 'light') {
+          syncBrand({ themeMode: mode });
         }
       })
       .catch(() => {});
   }, [syncBrand]);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      const mode = brand.themeMode === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', mode);
+      document.documentElement.style.colorScheme = mode;
+    }
+  }, [brand.themeMode]);
 
   const resetBrand = useCallback(() => {
     setBrand(DEFAULT_BRAND);
@@ -103,8 +133,15 @@ export function BrandProvider({ children }) {
   }, [updateBrand]);
 
   const setThemeMode = useCallback((mode) => {
-    updateBrand({ themeMode: mode });
+    const normalized = mode === 'dark' ? 'dark' : 'light';
+    updateBrand({ themeMode: normalized });
+    saveUserTheme(normalized).catch(() => {});
   }, [updateBrand]);
+
+  const toggleThemeMode = useCallback(() => {
+    const next = brand.themeMode === 'dark' ? 'light' : 'dark';
+    setThemeMode(next);
+  }, [brand.themeMode, setThemeMode]);
 
   // Listen for storage changes across tabs or window events
   useEffect(() => {
@@ -145,7 +182,8 @@ export function BrandProvider({ children }) {
         setPrimaryColor,
         setCompanyLogo,
         setCompanyName,
-        setThemeMode
+        setThemeMode,
+        toggleThemeMode
       }}
     >
       {children}
@@ -167,7 +205,8 @@ export function useBrand() {
       setPrimaryColor: () => {},
       setCompanyLogo: () => {},
       setCompanyName: () => {},
-      setThemeMode: () => {}
+      setThemeMode: () => {},
+      toggleThemeMode: () => {}
     };
   }
   return context;

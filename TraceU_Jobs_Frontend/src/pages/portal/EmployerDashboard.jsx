@@ -148,11 +148,11 @@ export default function EmployerDashboard() {
       </Box>
 
       {/* Hiring Pipeline Tracker */}
-      <MainCard sx={{ mb: 3.5, bgcolor: '#ffffff' }}>
+      <MainCard sx={{ mb: 3.5, bgcolor: 'background.paper' }}>
         <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>
           Live Hiring Pipeline
         </Typography>
-        <Typography variant="body2" sx={{ color: '#6b7280', mb: 3 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
           Real-time progression of all candidate applications across active company vacancies
         </Typography>
 
@@ -177,13 +177,13 @@ export default function EmployerDashboard() {
                 <Typography variant="caption" sx={{ fontWeight: 700, color: stage.color, display: 'block', mb: 0.5 }}>
                   STAGE 0{idx + 1}
                 </Typography>
-                <Typography variant="h3" sx={{ fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                <Typography variant="h3" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                   {stage.count}
                 </Typography>
-                <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', fontSize: 13, mb: 0.5 }}>
+                <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13, mb: 0.5 }}>
                   {stage.label}
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6b7280' }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   {stage.change}
                 </Typography>
               </Box>
@@ -220,14 +220,14 @@ export default function EmployerDashboard() {
                   sx={{
                     p: 2,
                     borderRadius: '12px',
-                    border: '1px solid #e5e7eb',
-                    bgcolor: '#fafafa',
+                    border: '1px solid', borderColor: 'divider',
+                    bgcolor: 'background.default',
                     transition: 'all 0.2s',
-                    '&:hover': { bgcolor: '#ffffff', borderColor: '#9333ea', boxShadow: '0 4px 12px rgba(147,51,234,0.08)' }
+                    '&:hover': { bgcolor: 'background.paper', borderColor: '#9333ea', boxShadow: '0 4px 12px rgba(147,51,234,0.08)' }
                   }}
                 >
                   <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827' }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                       {job.title}
                     </Typography>
                     <Chip label={job.status} size="small" color="success" />
@@ -235,7 +235,7 @@ export default function EmployerDashboard() {
                   <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 1.5 }}>
                     <Chip label={job.dept} size="small" variant="outlined" />
                     <Chip label={job.type} size="small" variant="outlined" />
-                    <Typography variant="caption" sx={{ color: '#6b7280', fontWeight: 600 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
                       {job.apps} Total Applicants
                     </Typography>
                     <Typography variant="caption" sx={{ color: '#9333ea', fontWeight: 700 }}>
@@ -265,7 +265,7 @@ export default function EmployerDashboard() {
                   <Typography variant="h5" sx={{ fontWeight: 700 }}>
                     AI Studio — Top Matched Candidates
                   </Typography>
-                  <Typography variant="caption" sx={{ color: '#6b7280' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     Ranked by AI matching score against active job requirements
                   </Typography>
                 </Box>
@@ -280,8 +280,8 @@ export default function EmployerDashboard() {
                   sx={{
                     p: 2,
                     borderRadius: '12px',
-                    border: '1px solid #e5e7eb',
-                    bgcolor: '#ffffff',
+                    border: '1px solid', borderColor: 'divider',
+                    bgcolor: 'background.paper',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -293,13 +293,13 @@ export default function EmployerDashboard() {
                       {cand.name.charAt(0)}
                     </Avatar>
                     <Box>
-                      <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827' }}>
+                      <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         {cand.name}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6b7280', display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
                         {cand.role} • {cand.exp} experience
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#4b5563', fontWeight: 500 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
                         {cand.skills}
                       </Typography>
                     </Box>

@@ -26,7 +26,7 @@ import Transitions from 'components/@extended/Transitions';
 import IconButton from 'components/@extended/IconButton';
 import getGreeting from 'utils/getGreeting';
 import { adminLogout, clearAdminSession, getStoredAdminUser } from 'api/adminAuth';
-import { employerLogout } from 'api/employerAuth';
+import { employerLogout, getStoredEmployer } from 'api/employerAuth';
 
 // assets
 import LogoutOutlined from '@ant-design/icons/LogoutOutlined';
@@ -63,13 +63,16 @@ export default function Profile() {
   let displayName = 'Admin';
   let displayRole = 'Administrator';
   let userAvatar = avatar1;
-  const isAdminPortal = !path.includes('/hr') && !path.includes('/employer') && !path.includes('/candidate');
+  const isHrPortal = path.startsWith('/hr') || path.startsWith('/employer');
+  const isCandidatePortal = !path.startsWith('/admin') && !isHrPortal && (path === '/candidate' || path.startsWith('/candidate/'));
+  const isAdminPortal = !isHrPortal && !isCandidatePortal;
 
-  if (path.includes('/hr') || path.includes('/employer')) {
-    displayName = 'HR';
-    displayRole = 'HR Manager';
-    userAvatar = avatar3;
-  } else if (path.includes('/candidate')) {
+  if (isHrPortal) {
+    const storedEmployer = getStoredEmployer();
+    displayName = storedEmployer?.name || 'HR';
+    displayRole = storedEmployer?.role || 'HR Manager';
+    userAvatar = storedEmployer?.avatar_url || avatar3;
+  } else if (isCandidatePortal) {
     displayName = 'Candidate';
     displayRole = 'Job Seeker';
     userAvatar = avatar2;
@@ -131,10 +134,10 @@ export default function Profile() {
         <Stack direction="row" sx={{ gap: 1.25, alignItems: 'center', p: 0.5 }}>
           <Avatar alt="profile user" src={userAvatar} size="sm" sx={{ width: 34, height: 34 }} />
           <Box sx={{ textAlign: 'left', display: { xs: 'none', sm: 'block' } }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2, color: '#111827', fontSize: 13, whiteSpace: 'nowrap' }}>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2, color: 'text.primary', fontSize: 13, whiteSpace: 'nowrap' }}>
               {displayName}
             </Typography>
-            <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, whiteSpace: 'nowrap', display: 'block' }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, whiteSpace: 'nowrap', display: 'block' }}>
               {displayRole}
             </Typography>
           </Box>

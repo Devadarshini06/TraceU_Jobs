@@ -89,10 +89,10 @@ export default function NavCard() {
           {portalConfig.icon}
         </Box>
         <Box>
-          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827' }}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
             {portalConfig.name}
           </Typography>
-          <Typography variant="caption" sx={{ color: '#6b7280', display: 'block' }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
             {portalConfig.role}
           </Typography>
         </Box>
@@ -108,11 +108,11 @@ export default function NavCard() {
             textTransform: 'none',
             borderRadius: '8px',
             borderColor: '#d1d5db',
-            color: '#4b5563',
+            color: 'text.secondary',
             '&:hover': {
               borderColor: '#6929e2',
               color: '#6929e2',
-              bgcolor: '#ffffff'
+              bgcolor: 'background.paper'
             }
           }}
         >

@@ -592,10 +592,10 @@ export default function AdminRequisitions() {
             label="Draft"
             size="small"
             sx={{
-              bgcolor: '#f3f4f6',
-              color: '#4b5563',
+              bgcolor: 'action.hover',
+              color: 'text.secondary',
               fontWeight: 500, fontSize: 11,
-              border: '1px solid #e5e7eb'
+              border: '1px solid', borderColor: 'divider'
             }}
           />
         );
@@ -665,13 +665,13 @@ export default function AdminRequisitions() {
             <Typography
               variant="h1"
               sx={{
-                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
                 mb: 0.5
               }}
             >
               Requisition Management
             </Typography>
-            <Typography sx={{ color: '#6b7280', fontSize: 13, lineHeight: 1.45, maxWidth: 640 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 13, lineHeight: 1.45, maxWidth: 640 }}>
               Manage hiring requests, approvals and move requisitions to jobs. Jobs posted on your company careers website can also be automatically synchronized into TraceU Jobs.
             </Typography>
           </Box>
@@ -712,7 +712,7 @@ export default function AdminRequisitions() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%',
               display: 'flex',
               flexDirection: 'column',
@@ -738,13 +738,13 @@ export default function AdminRequisitions() {
               />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>
                 Total Requisitions
               </Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>
                 {requisitions.length}
               </Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>
                 Across all departments
               </Typography>
             </Box>
@@ -759,7 +759,7 @@ export default function AdminRequisitions() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%',
               display: 'flex',
               flexDirection: 'column',
@@ -780,13 +780,13 @@ export default function AdminRequisitions() {
               </Box>
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>
                 Pending Approval
               </Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>
                 {requisitions.filter((r) => r.status === 'Pending Approval').length}
               </Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>
                 Awaiting manager / HR approval
               </Typography>
             </Box>
@@ -801,7 +801,7 @@ export default function AdminRequisitions() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%',
               display: 'flex',
               flexDirection: 'column',
@@ -827,13 +827,13 @@ export default function AdminRequisitions() {
               />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>
                 Approved
               </Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>
                 {requisitions.filter((r) => r.status === 'Approved').length}
               </Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>
                 Ready for job creation
               </Typography>
             </Box>
@@ -848,7 +848,7 @@ export default function AdminRequisitions() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-              bgcolor: '#FFF',
+              bgcolor: 'background.paper',
               height: '100%',
               display: 'flex',
               flexDirection: 'column',
@@ -874,13 +874,13 @@ export default function AdminRequisitions() {
               />
             </Stack>
             <Box sx={{ mt: 1.5 }}>
-              <Typography sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block', mb: 0.25 }}>
                 Converted to Jobs
               </Typography>
-              <Typography sx={{ fontWeight: 700, fontSize: 28, color: '#111827', lineHeight: 1 }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 28, color: 'text.primary', lineHeight: 1 }}>
                 {requisitions.filter((r) => r.status === 'Converted to Job').length}
               </Typography>
-              <Typography sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, mt: 0.5 }}>
+              <Typography sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, mt: 0.5 }}>
                 Published and active
               </Typography>
             </Box>
@@ -900,13 +900,13 @@ export default function AdminRequisitions() {
           <Card
             sx={{
               borderRadius: '16px',
-              border: '1px solid #f1f5f9',
+              border: '1px solid', borderColor: 'divider',
               boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
               overflow: 'hidden'
             }}
           >
             {/* Search & Filters Bar */}
-            <Box sx={{ p: 2, px: 2.5, borderBottom: '1px solid #f1f5f9' }}>
+            <Box sx={{ p: 2, px: 2.5, borderBottom: '1px solid', borderColor: 'divider' }}>
               <Grid container spacing={1.5} alignItems="center">
                 {/* Search Bar */}
                 <Grid size={{ xs: 12, md: 5.5 }}>
@@ -919,7 +919,7 @@ export default function AdminRequisitions() {
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          <SearchOutlined style={{ color: '#9ca3af', fontSize: 15 }} />
+                          <SearchOutlined style={{ color: 'text.secondary', fontSize: 15 }} />
                         </InputAdornment>
                       )
                     }}
@@ -927,7 +927,7 @@ export default function AdminRequisitions() {
                       '& .MuiOutlinedInput-root': {
                         borderRadius: '10px',
                         fontSize: 13,
-                        bgcolor: '#ffffff'
+                        bgcolor: 'background.paper'
                       }
                     }}
                   />
@@ -944,8 +944,8 @@ export default function AdminRequisitions() {
                       borderRadius: '10px',
                       fontSize: 12.5,
                       fontWeight: 600,
-                      color: '#374151',
-                      bgcolor: '#ffffff'
+                      color: 'text.primary',
+                      bgcolor: 'background.paper'
                     }}
                   >
                     <MenuItem value="ALL">All Departments</MenuItem>
@@ -969,8 +969,8 @@ export default function AdminRequisitions() {
                       borderRadius: '10px',
                       fontSize: 12.5,
                       fontWeight: 600,
-                      color: '#374151',
-                      bgcolor: '#ffffff'
+                      color: 'text.primary',
+                      bgcolor: 'background.paper'
                     }}
                   >
                     <MenuItem value="ALL">All Statuses</MenuItem>
@@ -993,8 +993,8 @@ export default function AdminRequisitions() {
                       borderRadius: '10px',
                       fontSize: 12.5,
                       fontWeight: 600,
-                      color: '#374151',
-                      bgcolor: '#ffffff'
+                      color: 'text.primary',
+                      bgcolor: 'background.paper'
                     }}
                   >
                     <MenuItem value="7">Last 7 days</MenuItem>
@@ -1009,33 +1009,33 @@ export default function AdminRequisitions() {
             {/* Requisitions Table */}
             <TableContainer sx={{ minHeight: 480 }}>
               <Table size="medium">
-                <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Requisition ID
                     </TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Job Title
                     </TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Department
                     </TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Vacancies
                     </TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Hiring Manager
                     </TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Source
                     </TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Status
                     </TableCell>
-                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <TableCell sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Created On
                     </TableCell>
-                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <TableCell align="right" sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Actions
                     </TableCell>
                   </TableRow>
@@ -1070,7 +1070,7 @@ export default function AdminRequisitions() {
                           >
                             {req.badge}
                           </Box>
-                          <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                             {req.id}
                           </Typography>
                         </Stack>
@@ -1078,24 +1078,24 @@ export default function AdminRequisitions() {
 
                       {/* Job Title */}
                       <TableCell>
-                        <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>
+                        <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                           {req.title}
                         </Typography>
-                        <Typography sx={{ fontSize: 11.5, color: '#6b7280' }}>
+                        <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                           {req.type}
                         </Typography>
                       </TableCell>
 
                       {/* Department */}
                       <TableCell>
-                        <Typography sx={{ fontSize: 13, color: '#374151', fontWeight: 500 }}>
+                        <Typography sx={{ fontSize: 13, color: 'text.primary', fontWeight: 500 }}>
                           {req.dept}
                         </Typography>
                       </TableCell>
 
                       {/* Vacancies */}
                       <TableCell>
-                        <Typography sx={{ fontSize: 13, fontWeight: 700, color: '#111827' }}>
+                        <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'text.primary' }}>
                           {req.vacancies}
                         </Typography>
                       </TableCell>
@@ -1105,10 +1105,10 @@ export default function AdminRequisitions() {
                         <Stack direction="row" spacing={1.25} alignItems="center">
                           <Avatar src={req.managerAvatar} sx={{ width: 28, height: 28 }} />
                           <Box>
-                            <Typography sx={{ fontWeight: 700, fontSize: 12.5, color: '#111827' }}>
+                            <Typography sx={{ fontWeight: 700, fontSize: 12.5, color: 'text.primary' }}>
                               {req.manager}
                             </Typography>
-                            <Typography sx={{ fontSize: 11, color: '#9ca3af' }}>
+                            <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                               {req.managerRole}
                             </Typography>
                           </Box>
@@ -1153,7 +1153,7 @@ export default function AdminRequisitions() {
 
                       {/* Created On */}
                       <TableCell>
-                        <Typography sx={{ fontSize: 12, color: '#64748b' }}>
+                        <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                           {req.createdOn}
                         </Typography>
                       </TableCell>
@@ -1167,7 +1167,7 @@ export default function AdminRequisitions() {
                             setSelectedReq(req);
                           }}
                         >
-                          <MoreOutlined style={{ color: '#94a3b8' }} />
+                          <MoreOutlined style={{ color: 'text.secondary' }} />
                         </IconButton>
                       </TableCell>
                     </TableRow>
@@ -1176,7 +1176,7 @@ export default function AdminRequisitions() {
                   {filteredRequisitions.length === 0 && (
                     <TableRow>
                       <TableCell colSpan={9} align="center" sx={{ py: 6 }}>
-                        <Typography sx={{ color: '#6b7280', fontSize: 14 }}>
+                        <Typography sx={{ color: 'text.secondary', fontSize: 14 }}>
                           No requisitions found matching current filters.
                         </Typography>
                       </TableCell>
@@ -1191,7 +1191,7 @@ export default function AdminRequisitions() {
               sx={{
                 p: 2,
                 px: 2.5,
-                borderTop: '1px solid #f1f5f9',
+                borderTop: '1px solid', borderColor: 'divider',
                 display: 'flex',
                 flexDirection: { xs: 'column', sm: 'row' },
                 justifyContent: 'space-between',
@@ -1199,7 +1199,7 @@ export default function AdminRequisitions() {
                 gap: 1.5
               }}
             >
-              <Typography sx={{ fontSize: 12.5, color: '#64748b' }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                 Showing 1-{filteredRequisitions.length} of {requisitions.length} requisitions
               </Typography>
               <Pagination
@@ -1253,7 +1253,7 @@ export default function AdminRequisitions() {
                   >
                     <LinkOutlined />
                   </Box>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                     Careers Website Sync
                   </Typography>
                 </Stack>
@@ -1269,7 +1269,7 @@ export default function AdminRequisitions() {
                 />
               </Stack>
 
-              <Typography sx={{ fontSize: 12, color: '#6b7280', mb: 1.75 }}>
+              <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 1.75 }}>
                 Your company careers website is connected to automatically sync job postings.
               </Typography>
 
@@ -1279,8 +1279,8 @@ export default function AdminRequisitions() {
                   p: 1.2,
                   px: 1.5,
                   borderRadius: '10px',
-                  bgcolor: '#f8fafc',
-                  border: '1px solid #e2e8f0',
+                  bgcolor: 'background.default',
+                  border: '1px solid', borderColor: 'divider',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -1294,7 +1294,7 @@ export default function AdminRequisitions() {
                     sx={{
                       fontSize: 12.5,
                       fontWeight: 700,
-                      color: '#1e293b',
+                      color: 'text.primary',
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis'
@@ -1306,7 +1306,7 @@ export default function AdminRequisitions() {
                 <Tooltip title="Copy link">
                   <IconButton
                     size="small"
-                    sx={{ p: 0.25, color: '#94a3b8', flexShrink: 0 }}
+                    sx={{ p: 0.25, color: 'text.secondary', flexShrink: 0 }}
                     onClick={() => {
                       navigator.clipboard?.writeText(careersSync.website_url || 'https://careers.traceu.com');
                       setSnackbar({ open: true, message: 'URL copied to clipboard!', severity: 'info' });
@@ -1324,7 +1324,7 @@ export default function AdminRequisitions() {
                 alignItems="center"
                 sx={{ mb: 1.75 }}
               >
-                <Typography sx={{ fontSize: 11, color: '#64748b' }}>
+                <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                   Last synced:{' '}
                   {careersSync.last_synced_at
                     ? new Date(careersSync.last_synced_at).toLocaleString('en-US', {
@@ -1398,11 +1398,11 @@ export default function AdminRequisitions() {
                       }
                     }}
                   />
-                  <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: '#374151', whiteSpace: 'nowrap' }}>
+                  <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: 'text.primary', whiteSpace: 'nowrap' }}>
                     Auto-sync (Every 6h)
                   </Typography>
                   <Tooltip title="TraceU automatically polls your careers site every 6 hours for newly published jobs.">
-                    <InfoCircleOutlined style={{ fontSize: 11, color: '#9ca3af', cursor: 'pointer' }} />
+                    <InfoCircleOutlined style={{ fontSize: 11, color: 'text.secondary', cursor: 'pointer' }} />
                   </Tooltip>
                 </Stack>
 
@@ -1421,7 +1421,7 @@ export default function AdminRequisitions() {
                     flexShrink: 0,
                     py: 0.5,
                     px: 1.25,
-                    '&:hover': { borderColor: '#6929e2', bgcolor: '#faf5ff' }
+                    '&:hover': { borderColor: '#6929e2', bgcolor: 'rgba(139, 92, 246, 0.12)' }
                   }}
                 >
                   Review Imported Jobs
@@ -1448,11 +1448,11 @@ export default function AdminRequisitions() {
                   sx={{
                     p: 2.25,
                     borderRadius: '16px',
-                    border: '1px solid #f1f5f9',
+                    border: '1px solid', borderColor: 'divider',
                     boxShadow: '0 1px 4px rgba(0,0,0,0.04)'
                   }}
                 >
-                  <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827', mb: 1.5 }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary', mb: 1.5 }}>
                     Requisition Status
                   </Typography>
 
@@ -1519,10 +1519,10 @@ export default function AdminRequisitions() {
                           textAlign: 'center'
                         }}
                       >
-                        <Typography sx={{ fontWeight: 800, fontSize: 19, color: '#111827', lineHeight: 1 }}>
+                        <Typography sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary', lineHeight: 1 }}>
                           {total}
                         </Typography>
-                        <Typography sx={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>
+                        <Typography sx={{ fontSize: 10, color: 'text.secondary', fontWeight: 600 }}>
                           Total
                         </Typography>
                       </Box>
@@ -1533,9 +1533,9 @@ export default function AdminRequisitions() {
                       <Stack direction="row" alignItems="center" justifyContent="space-between">
                         <Stack direction="row" spacing={0.75} alignItems="center">
                           <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#8b5cf6' }} />
-                          <Typography sx={{ fontSize: 12, color: '#374151', fontWeight: 600 }}>Draft</Typography>
+                          <Typography sx={{ fontSize: 12, color: 'text.primary', fontWeight: 600 }}>Draft</Typography>
                         </Stack>
-                        <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#111827' }}>
+                        <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary' }}>
                           {draftCount} ({pct(draftCount)}%)
                         </Typography>
                       </Stack>
@@ -1543,9 +1543,9 @@ export default function AdminRequisitions() {
                       <Stack direction="row" alignItems="center" justifyContent="space-between">
                         <Stack direction="row" spacing={0.75} alignItems="center">
                           <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#f59e0b' }} />
-                          <Typography sx={{ fontSize: 12, color: '#374151', fontWeight: 600 }}>Pending Approval</Typography>
+                          <Typography sx={{ fontSize: 12, color: 'text.primary', fontWeight: 600 }}>Pending Approval</Typography>
                         </Stack>
-                        <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#111827' }}>
+                        <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary' }}>
                           {pendingCount} ({pct(pendingCount)}%)
                         </Typography>
                       </Stack>
@@ -1553,9 +1553,9 @@ export default function AdminRequisitions() {
                       <Stack direction="row" alignItems="center" justifyContent="space-between">
                         <Stack direction="row" spacing={0.75} alignItems="center">
                           <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#10b981' }} />
-                          <Typography sx={{ fontSize: 12, color: '#374151', fontWeight: 600 }}>Approved</Typography>
+                          <Typography sx={{ fontSize: 12, color: 'text.primary', fontWeight: 600 }}>Approved</Typography>
                         </Stack>
-                        <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#111827' }}>
+                        <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary' }}>
                           {approvedCount} ({pct(approvedCount)}%)
                         </Typography>
                       </Stack>
@@ -1563,9 +1563,9 @@ export default function AdminRequisitions() {
                       <Stack direction="row" alignItems="center" justifyContent="space-between">
                         <Stack direction="row" spacing={0.75} alignItems="center">
                           <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#ef4444' }} />
-                          <Typography sx={{ fontSize: 12, color: '#374151', fontWeight: 600 }}>Rejected</Typography>
+                          <Typography sx={{ fontSize: 12, color: 'text.primary', fontWeight: 600 }}>Rejected</Typography>
                         </Stack>
-                        <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#111827' }}>
+                        <Typography sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary' }}>
                           {rejectedCount} ({pct(rejectedCount)}%)
                         </Typography>
                       </Stack>
@@ -1580,12 +1580,12 @@ export default function AdminRequisitions() {
               sx={{
                 p: 2.25,
                 borderRadius: '16px',
-                border: '1px solid #f1f5f9',
+                border: '1px solid', borderColor: 'divider',
                 boxShadow: '0 1px 4px rgba(0,0,0,0.04)'
               }}
             >
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.75 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>
                   Quick Actions
                 </Typography>
                 <Button
@@ -1604,13 +1604,13 @@ export default function AdminRequisitions() {
                   sx={{
                     p: 1.25,
                     borderRadius: '12px',
-                    border: '1px solid #f1f5f9',
+                    border: '1px solid', borderColor: 'divider',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: '#faf5ff', borderColor: '#ddd6fe' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#ddd6fe' }
                   }}
                 >
                   <Stack direction="row" spacing={1.25} alignItems="center">
@@ -1630,15 +1630,15 @@ export default function AdminRequisitions() {
                       <PlusOutlined />
                     </Box>
                     <Box>
-                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                         Create Requisition
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: '#6b7280' }}>
+                      <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                         Start a new hiring request
                       </Typography>
                     </Box>
                   </Stack>
-                  <RightOutlined style={{ fontSize: 11, color: '#9ca3af' }} />
+                  <RightOutlined style={{ fontSize: 11, color: 'text.secondary' }} />
                 </Box>
 
                 {/* View Approval Workflow */}
@@ -1647,13 +1647,13 @@ export default function AdminRequisitions() {
                   sx={{
                     p: 1.25,
                     borderRadius: '12px',
-                    border: '1px solid #f1f5f9',
+                    border: '1px solid', borderColor: 'divider',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: '#faf5ff', borderColor: '#ddd6fe' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#ddd6fe' }
                   }}
                 >
                   <Stack direction="row" spacing={1.25} alignItems="center">
@@ -1673,15 +1673,15 @@ export default function AdminRequisitions() {
                       <CheckOutlined />
                     </Box>
                     <Box>
-                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                         View Approval Workflow
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: '#6b7280' }}>
+                      <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                         Check pending approvals
                       </Typography>
                     </Box>
                   </Stack>
-                  <RightOutlined style={{ fontSize: 11, color: '#9ca3af' }} />
+                  <RightOutlined style={{ fontSize: 11, color: 'text.secondary' }} />
                 </Box>
 
                 {/* View Templates */}
@@ -1690,13 +1690,13 @@ export default function AdminRequisitions() {
                   sx={{
                     p: 1.25,
                     borderRadius: '12px',
-                    border: '1px solid #f1f5f9',
+                    border: '1px solid', borderColor: 'divider',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: '#faf5ff', borderColor: '#ddd6fe' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#ddd6fe' }
                   }}
                 >
                   <Stack direction="row" spacing={1.25} alignItems="center">
@@ -1716,15 +1716,15 @@ export default function AdminRequisitions() {
                       <FileTextOutlined />
                     </Box>
                     <Box>
-                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                         View Templates
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: '#6b7280' }}>
+                      <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                         Use existing requisition templates
                       </Typography>
                     </Box>
                   </Stack>
-                  <RightOutlined style={{ fontSize: 11, color: '#9ca3af' }} />
+                  <RightOutlined style={{ fontSize: 11, color: 'text.secondary' }} />
                 </Box>
 
                 {/* Import from Careers Website */}
@@ -1733,13 +1733,13 @@ export default function AdminRequisitions() {
                   sx={{
                     p: 1.25,
                     borderRadius: '12px',
-                    border: '1px solid #f1f5f9',
+                    border: '1px solid', borderColor: 'divider',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: '#faf5ff', borderColor: '#ddd6fe' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#ddd6fe' }
                   }}
                 >
                   <Stack direction="row" spacing={1.25} alignItems="center">
@@ -1759,15 +1759,15 @@ export default function AdminRequisitions() {
                       <LinkOutlined />
                     </Box>
                     <Box>
-                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                         Import from Careers Website
                       </Typography>
-                      <Typography sx={{ fontSize: 11, color: '#6b7280' }}>
+                      <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                         Review and manage imported jobs
                       </Typography>
                     </Box>
                   </Stack>
-                  <RightOutlined style={{ fontSize: 11, color: '#9ca3af' }} />
+                  <RightOutlined style={{ fontSize: 11, color: 'text.secondary' }} />
                 </Box>
               </Stack>
             </Card>
@@ -1777,12 +1777,12 @@ export default function AdminRequisitions() {
               sx={{
                 p: 2.25,
                 borderRadius: '16px',
-                border: '1px solid #f1f5f9',
+                border: '1px solid', borderColor: 'divider',
                 boxShadow: '0 1px 4px rgba(0,0,0,0.04)'
               }}
             >
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.75 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>
                   Recent Activity
                 </Typography>
                 <Button
@@ -1796,7 +1796,7 @@ export default function AdminRequisitions() {
 
               <Stack spacing={1.75}>
                 {recentActivity.length === 0 ? (
-                  <Typography sx={{ fontSize: 12, color: '#64748b' }}>
+                  <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                     No recent requisition activity yet.
                   </Typography>
                 ) : (
@@ -1843,10 +1843,10 @@ export default function AdminRequisitions() {
                           {icon}
                         </Box>
                         <Box>
-                          <Typography sx={{ fontWeight: 700, fontSize: 12.5, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 700, fontSize: 12.5, color: 'text.primary' }}>
                             {item.title}
                           </Typography>
-                          <Typography sx={{ fontSize: 11, color: '#64748b' }}>
+                          <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                             {item.description ? `${item.description} • ` : ''}
                             {formatRelativeTime(item.created_at)}
                           </Typography>
@@ -1953,7 +1953,7 @@ export default function AdminRequisitions() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           {editingReq ? `Edit Requisition (${editingReq.id})` : 'Create New Requisition'}
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -2040,7 +2040,7 @@ export default function AdminRequisitions() {
               setCreateErrors({});
             }}
             disabled={submitting}
-            sx={{ textTransform: 'none', color: '#6b7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>
@@ -2073,7 +2073,7 @@ export default function AdminRequisitions() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           Pending Requisition Approvals
         </DialogTitle>
         <DialogContent dividers sx={{ p: 2.5 }}>
@@ -2086,7 +2086,7 @@ export default function AdminRequisitions() {
                   sx={{
                     p: 2,
                     borderRadius: '12px',
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid', borderColor: 'divider',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between'
@@ -2110,10 +2110,10 @@ export default function AdminRequisitions() {
                       {r.badge}
                     </Box>
                     <Box>
-                      <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                         {r.title} ({r.id})
                       </Typography>
-                      <Typography sx={{ fontSize: 11.5, color: '#64748b' }}>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                         {r.dept} • {r.vacancies} vacancies • Manager: {r.manager}
                       </Typography>
                     </Box>
@@ -2147,7 +2147,7 @@ export default function AdminRequisitions() {
               ))}
 
             {requisitions.filter((r) => r.status === 'Pending Approval').length === 0 && (
-              <Typography sx={{ color: '#64748b', fontSize: 13, textAlign: 'center', py: 3 }}>
+              <Typography sx={{ color: 'text.secondary', fontSize: 13, textAlign: 'center', py: 3 }}>
                 No pending approvals at this time. All requisitions are cleared!
               </Typography>
             )}
@@ -2168,31 +2168,31 @@ export default function AdminRequisitions() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           {viewDetailsReq?.id} • Requisition Details
         </DialogTitle>
         <DialogContent dividers sx={{ p: 2.5 }}>
           {viewDetailsReq && (
             <Stack spacing={1.5}>
               <Box>
-                <Typography sx={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Job Title</Typography>
-                <Typography sx={{ fontSize: 14, fontWeight: 700, color: '#111827' }}>{viewDetailsReq.title}</Typography>
+                <Typography sx={{ fontSize: 11, color: 'text.secondary', fontWeight: 600 }}>Job Title</Typography>
+                <Typography sx={{ fontSize: 14, fontWeight: 700, color: 'text.primary' }}>{viewDetailsReq.title}</Typography>
               </Box>
               <Box>
-                <Typography sx={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Department</Typography>
-                <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: '#374151' }}>{viewDetailsReq.dept}</Typography>
+                <Typography sx={{ fontSize: 11, color: 'text.secondary', fontWeight: 600 }}>Department</Typography>
+                <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: 'text.primary' }}>{viewDetailsReq.dept}</Typography>
               </Box>
               <Box>
-                <Typography sx={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Vacancies (Headcount)</Typography>
-                <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: '#374151' }}>{viewDetailsReq.vacancies}</Typography>
+                <Typography sx={{ fontSize: 11, color: 'text.secondary', fontWeight: 600 }}>Vacancies (Headcount)</Typography>
+                <Typography sx={{ fontSize: 13.5, fontWeight: 600, color: 'text.primary' }}>{viewDetailsReq.vacancies}</Typography>
               </Box>
               <Box>
-                <Typography sx={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Status</Typography>
+                <Typography sx={{ fontSize: 11, color: 'text.secondary', fontWeight: 600 }}>Status</Typography>
                 <Box sx={{ mt: 0.5 }}>{getStatusChip(viewDetailsReq.status)}</Box>
               </Box>
               <Box>
-                <Typography sx={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Created On</Typography>
-                <Typography sx={{ fontSize: 13, color: '#4b5563' }}>{viewDetailsReq.createdOn}</Typography>
+                <Typography sx={{ fontSize: 11, color: 'text.secondary', fontWeight: 600 }}>Created On</Typography>
+                <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>{viewDetailsReq.createdOn}</Typography>
               </Box>
             </Stack>
           )}
@@ -2222,16 +2222,16 @@ export default function AdminRequisitions() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 17, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 17, color: 'text.primary' }}>
           Delete Requisition?
         </DialogTitle>
         <DialogContent sx={{ pt: 1 }}>
-          <Typography sx={{ fontSize: 13.5, color: '#4b5563' }}>
+          <Typography sx={{ fontSize: 13.5, color: 'text.secondary' }}>
             Are you sure you want to delete <strong>{deleteConfirmReq?.id}</strong> ({deleteConfirmReq?.title})? This action cannot be undone.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
-          <Button onClick={() => setDeleteConfirmReq(null)} disabled={deleting} sx={{ textTransform: 'none', color: '#6b7280' }}>
+          <Button onClick={() => setDeleteConfirmReq(null)} disabled={deleting} sx={{ textTransform: 'none', color: 'text.secondary' }}>
             Cancel
           </Button>
           <Button
@@ -2260,7 +2260,7 @@ export default function AdminRequisitions() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           {syncDetailsDialogOpen ? 'Imported Jobs from Careers Site' : 'Requisition Templates'}
         </DialogTitle>
         <DialogContent dividers sx={{ p: 2.5 }}>
@@ -2268,20 +2268,20 @@ export default function AdminRequisitions() {
             <Alert severity="success" sx={{ borderRadius: '10px', fontSize: 12.5 }}>
               Connected to <strong>https://careers.traceu.com</strong>. Auto-sync active every 6 hours.
             </Alert>
-            <Typography sx={{ fontSize: 13, color: '#475569' }}>
+            <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
               The following roles were mapped into TraceU Jobs requisitions:
             </Typography>
-            <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: '#f8fafc', border: '1px solid #e2e8f0' }}>
+            <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
               <Typography sx={{ fontWeight: 700, fontSize: 13 }}>• Senior Software Engineer (REQ-0018)</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#64748b' }}>Imported Oct 21, 2025 • Auto-approved</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>Imported Oct 21, 2025 • Auto-approved</Typography>
             </Box>
-            <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: '#f8fafc', border: '1px solid #e2e8f0' }}>
+            <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
               <Typography sx={{ fontWeight: 700, fontSize: 13 }}>• Data Analyst (REQ-0016)</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#64748b' }}>Imported Oct 18, 2025 • Saved as Draft</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>Imported Oct 18, 2025 • Saved as Draft</Typography>
             </Box>
-            <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: '#f8fafc', border: '1px solid #e2e8f0' }}>
+            <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
               <Typography sx={{ fontWeight: 700, fontSize: 13 }}>• Machine Learning Engineer (REQ-0014)</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#64748b' }}>Imported Oct 14, 2025 • Converted to Job</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>Imported Oct 14, 2025 • Converted to Job</Typography>
             </Box>
           </Stack>
         </DialogContent>

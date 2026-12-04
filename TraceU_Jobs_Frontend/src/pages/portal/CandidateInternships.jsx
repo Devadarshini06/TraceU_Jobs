@@ -489,7 +489,7 @@ export default function CandidateInternships() {
   };
 
   return (
-    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
+    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
       {/* ========================================================================= */}
       {/* 1. TOP NAVBAR HEADER                                                      */}
       {/* ========================================================================= */}
@@ -499,8 +499,8 @@ export default function CandidateInternships() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, md: 5 },
           height: 70,
           display: 'flex',
@@ -534,7 +534,7 @@ export default function CandidateInternships() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -548,7 +548,7 @@ export default function CandidateInternships() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -588,7 +588,7 @@ export default function CandidateInternships() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -602,7 +602,7 @@ export default function CandidateInternships() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -626,11 +626,11 @@ export default function CandidateInternships() {
             onClick={() => navigate('/candidate/saved')}
             sx={{
               cursor: 'pointer',
-              color: '#4B5563',
+              color: 'text.secondary',
               px: 1,
               py: 0.6,
               borderRadius: '8px',
-              '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' }
+              '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
             }}
           >
             <BookOutlined style={{ fontSize: 14 }} />
@@ -650,16 +650,16 @@ export default function CandidateInternships() {
               p: 0.5,
               pr: 1.25,
               borderRadius: '24px',
-              border: '1px solid #E5E7EB',
+              border: '1px solid', borderColor: 'divider',
               transition: 'all 0.15s ease',
-              '&:hover': { borderColor: '#530EF0', bgcolor: '#F9FAFB' }
+              '&:hover': { borderColor: '#530EF0', bgcolor: 'background.default' }
             }}
           >
             <Avatar src={avatarCandidate} sx={{ width: 32, height: 32 }} />
-            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: '#111827', display: { xs: 'none', sm: 'block' } }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: 'text.primary', display: { xs: 'none', sm: 'block' } }}>
               {getGreeting()}, Candidate
             </Typography>
-            <DownOutlined style={{ fontSize: 10, color: '#6B7280' }} />
+            <DownOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
           </Stack>
 
           {/* Profile Dropdown */}
@@ -676,9 +676,9 @@ export default function CandidateInternships() {
               }
             }}
           >
-            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid #F1F5F9' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>Candidate</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>candidate@gmail.com</Typography>
+            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>Candidate</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>candidate@gmail.com</Typography>
             </Box>
             <MenuItem onClick={() => { setProfileAnchor(null); navigate('/candidate'); }} sx={{ fontSize: 13, py: 1 }}>
               <UserOutlined style={{ marginRight: 10, color: '#530EF0' }} /> My Profile
@@ -705,8 +705,8 @@ export default function CandidateInternships() {
       {/* ========================================================================= */}
       <Box
         sx={{
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, sm: 4, md: 5 },
           pt: { xs: 4, md: 5 },
           pb: 4,
@@ -744,7 +744,7 @@ export default function CandidateInternships() {
                 fontSize: { xs: 30, sm: 38, md: 44 },
                 fontWeight: 800,
                 lineHeight: 1.15,
-                color: '#111827',
+                color: 'text.primary',
                 letterSpacing: '-0.8px',
                 mb: 1.5
               }}
@@ -756,7 +756,7 @@ export default function CandidateInternships() {
             <Typography
               sx={{
                 fontSize: { xs: 14, sm: 15 },
-                color: '#6B7280',
+                color: 'text.secondary',
                 mb: 3.5,
                 lineHeight: 1.5,
                 maxWidth: 620
@@ -772,9 +772,9 @@ export default function CandidateInternships() {
                 p: { xs: 1.5, md: 1 },
                 pl: { md: 2 },
                 borderRadius: { xs: '16px', md: '50px' },
-                border: '1px solid #E5E7EB',
+                border: '1px solid', borderColor: 'divider',
                 boxShadow: '0 8px 30px rgba(83, 14, 240, 0.06)',
-                bgcolor: '#FFFFFF',
+                bgcolor: 'background.paper',
                 mb: 2.5
               }}
             >
@@ -785,9 +785,9 @@ export default function CandidateInternships() {
               >
                 {/* 1. Job Title, Skills or Company */}
                 <Stack direction="row" alignItems="center" spacing={1.25} sx={{ flex: 1.2, width: '100%', px: 1 }}>
-                  <SearchOutlined style={{ fontSize: 18, color: '#9CA3AF' }} />
+                  <SearchOutlined style={{ fontSize: 18, color: 'text.secondary' }} />
                   <Box sx={{ width: '100%' }}>
-                    <Typography sx={{ fontSize: 11, fontWeight: 700, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <Typography sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Internship Title or Skills
                     </Typography>
                     <TextField
@@ -797,7 +797,7 @@ export default function CandidateInternships() {
                       onChange={(e) => setSearchQuery(e.target.value)}
                       InputProps={{ disableUnderline: true }}
                       fullWidth
-                      sx={{ '& input': { fontSize: 13.5, fontWeight: 500, p: 0, color: '#111827' } }}
+                      sx={{ '& input': { fontSize: 13.5, fontWeight: 500, p: 0, color: 'text.primary' } }}
                     />
                   </Box>
                 </Stack>
@@ -806,9 +806,9 @@ export default function CandidateInternships() {
 
                 {/* 2. Location */}
                 <Stack direction="row" alignItems="center" spacing={1.25} sx={{ flex: 1, width: '100%', px: 1 }}>
-                  <EnvironmentOutlined style={{ fontSize: 18, color: '#9CA3AF' }} />
+                  <EnvironmentOutlined style={{ fontSize: 18, color: 'text.secondary' }} />
                   <Box sx={{ width: '100%' }}>
-                    <Typography sx={{ fontSize: 11, fontWeight: 700, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <Typography sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Location
                     </Typography>
                     <TextField
@@ -818,7 +818,7 @@ export default function CandidateInternships() {
                       onChange={(e) => setLocationQuery(e.target.value)}
                       InputProps={{ disableUnderline: true }}
                       fullWidth
-                      sx={{ '& input': { fontSize: 13.5, fontWeight: 500, p: 0, color: '#111827' } }}
+                      sx={{ '& input': { fontSize: 13.5, fontWeight: 500, p: 0, color: 'text.primary' } }}
                     />
                   </Box>
                 </Stack>
@@ -827,9 +827,9 @@ export default function CandidateInternships() {
 
                 {/* 3. Internship Type */}
                 <Stack direction="row" alignItems="center" spacing={1.25} sx={{ flex: 0.9, width: '100%', px: 1 }}>
-                  <ShopOutlined style={{ fontSize: 18, color: '#9CA3AF' }} />
+                  <ShopOutlined style={{ fontSize: 18, color: 'text.secondary' }} />
                   <Box sx={{ width: '100%' }}>
-                    <Typography sx={{ fontSize: 11, fontWeight: 700, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <Typography sx={{ fontSize: 11, fontWeight: 700, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                       Internship Type
                     </Typography>
                     <Select
@@ -840,7 +840,7 @@ export default function CandidateInternships() {
                       sx={{
                         fontSize: 13.5,
                         fontWeight: 600,
-                        color: '#111827',
+                        color: 'text.primary',
                         '& .MuiSelect-select': { p: 0, pr: '20px !important' }
                       }}
                     >
@@ -880,7 +880,7 @@ export default function CandidateInternships() {
 
             {/* Trending Searches */}
             <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap" useFlexGap sx={{ mt: 1 }}>
-              <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: '#6B7280' }}>
+              <Typography sx={{ fontSize: 12.5, fontWeight: 600, color: 'text.secondary' }}>
                 Trending Searches:
               </Typography>
               {[
@@ -899,13 +899,13 @@ export default function CandidateInternships() {
                   size="small"
                   onClick={() => setSearchQuery(term)}
                   sx={{
-                    bgcolor: '#F3F4F6',
-                    color: '#4B5563',
+                    bgcolor: 'action.hover',
+                    color: 'text.secondary',
                     fontSize: 12,
                     fontWeight: 500,
                     borderRadius: '8px',
                     cursor: 'pointer',
-                    '&:hover': { bgcolor: '#F3EDFF', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
                   }}
                 />
               ))}
@@ -928,7 +928,7 @@ export default function CandidateInternships() {
                 height: '100%',
                 borderRadius: '20px',
                 overflow: 'hidden',
-                bgcolor: '#ffffff',
+                bgcolor: 'background.paper',
                 boxShadow: '0 16px 36px rgba(83, 14, 240, 0.12)',
                 border: '1px solid #EDE9FE',
                 p: 1,
@@ -970,14 +970,14 @@ export default function CandidateInternships() {
               sx={{
                 p: 2.5,
                 borderRadius: '16px',
-                border: '1px solid #F1F5F9',
-                bgcolor: '#FFFFFF',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: 'background.paper',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
               }}
             >
               {/* Header */}
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: 16, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 16, color: 'text.primary' }}>
                   Filters
                 </Typography>
                 <Typography
@@ -1005,10 +1005,10 @@ export default function CandidateInternships() {
                   onClick={() => setOpenSections((p) => ({ ...p, type: !p.type }))}
                   sx={{ cursor: 'pointer', py: 0.5 }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                     Internship Type
                   </Typography>
-                  {openSections.type ? <UpOutlined style={{ fontSize: 11, color: '#9CA3AF' }} /> : <DownOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />}
+                  {openSections.type ? <UpOutlined style={{ fontSize: 11, color: 'text.secondary' }} /> : <DownOutlined style={{ fontSize: 11, color: 'text.secondary' }} />}
                 </Stack>
                 <Collapse in={openSections.type}>
                   <FormGroup sx={{ mt: 1 }}>
@@ -1034,8 +1034,8 @@ export default function CandidateInternships() {
                         }
                         label={
                           <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-                            <Typography sx={{ fontSize: 13, color: '#374151' }}>{item.label}</Typography>
-                            <Typography sx={{ fontSize: 12, color: '#9CA3AF', ml: 1 }}>{item.count}</Typography>
+                            <Typography sx={{ fontSize: 13, color: 'text.primary' }}>{item.label}</Typography>
+                            <Typography sx={{ fontSize: 12, color: 'text.secondary', ml: 1 }}>{item.count}</Typography>
                           </Box>
                         }
                         sx={{ ml: 0, mr: 0, width: '100%', justifyContent: 'space-between' }}
@@ -1056,10 +1056,10 @@ export default function CandidateInternships() {
                   onClick={() => setOpenSections((p) => ({ ...p, duration: !p.duration }))}
                   sx={{ cursor: 'pointer', py: 0.5 }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                     Duration
                   </Typography>
-                  {openSections.duration ? <UpOutlined style={{ fontSize: 11, color: '#9CA3AF' }} /> : <DownOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />}
+                  {openSections.duration ? <UpOutlined style={{ fontSize: 11, color: 'text.secondary' }} /> : <DownOutlined style={{ fontSize: 11, color: 'text.secondary' }} />}
                 </Stack>
                 <Collapse in={openSections.duration}>
                   <FormGroup sx={{ mt: 1 }}>
@@ -1081,8 +1081,8 @@ export default function CandidateInternships() {
                         }
                         label={
                           <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-                            <Typography sx={{ fontSize: 13, color: '#374151' }}>{item.label}</Typography>
-                            <Typography sx={{ fontSize: 12, color: '#9CA3AF', ml: 1 }}>{item.count}</Typography>
+                            <Typography sx={{ fontSize: 13, color: 'text.primary' }}>{item.label}</Typography>
+                            <Typography sx={{ fontSize: 12, color: 'text.secondary', ml: 1 }}>{item.count}</Typography>
                           </Box>
                         }
                         sx={{ ml: 0, mr: 0, width: '100%', justifyContent: 'space-between' }}
@@ -1103,10 +1103,10 @@ export default function CandidateInternships() {
                   onClick={() => setOpenSections((p) => ({ ...p, stipend: !p.stipend }))}
                   sx={{ cursor: 'pointer', py: 0.5 }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                     Stipend (Monthly)
                   </Typography>
-                  {openSections.stipend ? <UpOutlined style={{ fontSize: 11, color: '#9CA3AF' }} /> : <DownOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />}
+                  {openSections.stipend ? <UpOutlined style={{ fontSize: 11, color: 'text.secondary' }} /> : <DownOutlined style={{ fontSize: 11, color: 'text.secondary' }} />}
                 </Stack>
                 <Collapse in={openSections.stipend}>
                   <FormGroup sx={{ mt: 1 }}>
@@ -1129,8 +1129,8 @@ export default function CandidateInternships() {
                         }
                         label={
                           <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-                            <Typography sx={{ fontSize: 13, color: '#374151' }}>{item.label}</Typography>
-                            <Typography sx={{ fontSize: 12, color: '#9CA3AF', ml: 1 }}>{item.count}</Typography>
+                            <Typography sx={{ fontSize: 13, color: 'text.primary' }}>{item.label}</Typography>
+                            <Typography sx={{ fontSize: 12, color: 'text.secondary', ml: 1 }}>{item.count}</Typography>
                           </Box>
                         }
                         sx={{ ml: 0, mr: 0, width: '100%', justifyContent: 'space-between' }}
@@ -1151,10 +1151,10 @@ export default function CandidateInternships() {
                   onClick={() => setOpenSections((p) => ({ ...p, location: !p.location }))}
                   sx={{ cursor: 'pointer', py: 0.5 }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                     Location
                   </Typography>
-                  {openSections.location ? <UpOutlined style={{ fontSize: 11, color: '#9CA3AF' }} /> : <DownOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />}
+                  {openSections.location ? <UpOutlined style={{ fontSize: 11, color: 'text.secondary' }} /> : <DownOutlined style={{ fontSize: 11, color: 'text.secondary' }} />}
                 </Stack>
                 <Collapse in={openSections.location}>
                   <Box sx={{ mt: 1 }}>
@@ -1166,7 +1166,7 @@ export default function CandidateInternships() {
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <SearchOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
+                            <SearchOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
                           </InputAdornment>
                         )
                       }}
@@ -1176,7 +1176,7 @@ export default function CandidateInternships() {
                         '& .MuiOutlinedInput-root': {
                           borderRadius: '8px',
                           fontSize: 12.5,
-                          bgcolor: '#F9FAFB'
+                          bgcolor: 'background.default'
                         }
                       }}
                     />
@@ -1206,8 +1206,8 @@ export default function CandidateInternships() {
                             }
                             label={
                               <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-                                <Typography sx={{ fontSize: 13, color: '#374151' }}>{item.label}</Typography>
-                                <Typography sx={{ fontSize: 12, color: '#9CA3AF', ml: 1 }}>{item.count}</Typography>
+                                <Typography sx={{ fontSize: 13, color: 'text.primary' }}>{item.label}</Typography>
+                                <Typography sx={{ fontSize: 12, color: 'text.secondary', ml: 1 }}>{item.count}</Typography>
                               </Box>
                             }
                             sx={{ ml: 0, mr: 0, width: '100%', justifyContent: 'space-between' }}
@@ -1229,10 +1229,10 @@ export default function CandidateInternships() {
                   onClick={() => setOpenSections((p) => ({ ...p, category: !p.category }))}
                   sx={{ cursor: 'pointer', py: 0.5 }}
                 >
-                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                     Category
                   </Typography>
-                  {openSections.category ? <UpOutlined style={{ fontSize: 11, color: '#9CA3AF' }} /> : <DownOutlined style={{ fontSize: 11, color: '#9CA3AF' }} />}
+                  {openSections.category ? <UpOutlined style={{ fontSize: 11, color: 'text.secondary' }} /> : <DownOutlined style={{ fontSize: 11, color: 'text.secondary' }} />}
                 </Stack>
                 <Collapse in={openSections.category}>
                   <FormGroup sx={{ mt: 1 }}>
@@ -1254,8 +1254,8 @@ export default function CandidateInternships() {
                         }
                         label={
                           <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-                            <Typography sx={{ fontSize: 13, color: '#374151' }}>{item.label}</Typography>
-                            <Typography sx={{ fontSize: 12, color: '#9CA3AF', ml: 1 }}>{item.count}</Typography>
+                            <Typography sx={{ fontSize: 13, color: 'text.primary' }}>{item.label}</Typography>
+                            <Typography sx={{ fontSize: 12, color: 'text.secondary', ml: 1 }}>{item.count}</Typography>
                           </Box>
                         }
                         sx={{ ml: 0, mr: 0, width: '100%', justifyContent: 'space-between' }}
@@ -1278,13 +1278,13 @@ export default function CandidateInternships() {
               alignItems="center"
               sx={{ mb: 2.5 }}
             >
-              <Typography sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
                 2,340 Internships Found
               </Typography>
 
               {/* Sort by */}
               <Stack direction="row" alignItems="center" spacing={1}>
-                <Typography sx={{ fontSize: 13, color: '#6B7280', fontWeight: 500 }}>
+                <Typography sx={{ fontSize: 13, color: 'text.secondary', fontWeight: 500 }}>
                   Sort by:
                 </Typography>
                 <Select
@@ -1292,12 +1292,12 @@ export default function CandidateInternships() {
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                   sx={{
-                    bgcolor: '#FFFFFF',
+                    bgcolor: 'background.paper',
                     borderRadius: '8px',
                     fontSize: 13,
                     fontWeight: 600,
                     height: 36,
-                    '& .MuiOutlinedInput-notchedOutline': { borderColor: '#E5E7EB' }
+                    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' }
                   }}
                 >
                   <MenuItem value="Relevance">Relevance</MenuItem>
@@ -1320,8 +1320,8 @@ export default function CandidateInternships() {
                     sx={{
                       p: 3,
                       borderRadius: '16px',
-                      border: '1px solid #F1F5F9',
-                      bgcolor: '#FFFFFF',
+                      border: '1px solid', borderColor: 'divider',
+                      bgcolor: 'background.paper',
                       boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
                       transition: 'all 0.2s ease',
                       '&:hover': {
@@ -1338,11 +1338,11 @@ export default function CandidateInternships() {
                           width: 56,
                           height: 56,
                           borderRadius: '14px',
-                          border: '1px solid #F1F5F9',
+                          border: '1px solid', borderColor: 'divider',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          bgcolor: '#FAFAFA',
+                          bgcolor: 'background.default',
                           flexShrink: 0,
                           boxShadow: '0 2px 6px rgba(0,0,0,0.02)'
                         }}
@@ -1380,7 +1380,7 @@ export default function CandidateInternships() {
                               onClick={() => toggleSave(intern.id, intern.title)}
                               sx={{
                                 color: isSaved ? '#530EF0' : '#9CA3AF',
-                                '&:hover': { color: '#530EF0', bgcolor: '#F3EDFF' }
+                                '&:hover': { color: '#530EF0', bgcolor: 'rgba(139, 92, 246, 0.12)' }
                               }}
                             >
                               {isSaved ? <HeartFilled style={{ fontSize: 17, color: '#530EF0' }} /> : <HeartOutlined style={{ fontSize: 17 }} />}
@@ -1394,7 +1394,7 @@ export default function CandidateInternships() {
                           sx={{
                             fontSize: 18,
                             fontWeight: 800,
-                            color: '#111827',
+                            color: 'text.primary',
                             cursor: 'pointer',
                             mb: 0.5,
                             '&:hover': { color: '#530EF0' }
@@ -1406,15 +1406,15 @@ export default function CandidateInternships() {
 
                         {/* Company & Rating */}
                         <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.5 }}>
-                          <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#374151' }}>
+                          <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'text.primary' }}>
                             {intern.company}
                           </Typography>
                           <Stack direction="row" alignItems="center" spacing={0.4}>
                             <StarFilled style={{ fontSize: 12, color: '#F59E0B' }} />
-                            <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#111827' }}>
+                            <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary' }}>
                               {intern.rating}
                             </Typography>
-                            <Typography sx={{ fontSize: 12, color: '#6B7280' }}>
+                            <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                               ({intern.reviews})
                             </Typography>
                           </Stack>
@@ -1427,25 +1427,25 @@ export default function CandidateInternships() {
                           spacing={{ xs: 1.5, sm: 2.5 }}
                           flexWrap="wrap"
                           useFlexGap
-                          sx={{ mb: 2, color: '#4B5563', fontSize: 13 }}
+                          sx={{ mb: 2, color: 'text.secondary', fontSize: 13 }}
                         >
                           <Stack direction="row" alignItems="center" spacing={0.6}>
-                            <EnvironmentOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
+                            <EnvironmentOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
                             <Typography sx={{ fontSize: 13, color: 'inherit' }}>{intern.location}</Typography>
                           </Stack>
 
                           <Stack direction="row" alignItems="center" spacing={0.6}>
-                            <CalendarOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
+                            <CalendarOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
                             <Typography sx={{ fontSize: 13, color: 'inherit' }}>{intern.duration}</Typography>
                           </Stack>
 
                           <Stack direction="row" alignItems="center" spacing={0.6}>
-                            <DollarOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
-                            <Typography sx={{ fontSize: 13, color: '#111827', fontWeight: 600 }}>{intern.stipend}</Typography>
+                            <DollarOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
+                            <Typography sx={{ fontSize: 13, color: 'text.primary', fontWeight: 600 }}>{intern.stipend}</Typography>
                           </Stack>
 
                           <Stack direction="row" alignItems="center" spacing={0.6}>
-                            <ShopOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
+                            <ShopOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
                             <Typography sx={{ fontSize: 13, color: 'inherit' }}>{intern.workMode}</Typography>
                           </Stack>
                         </Stack>
@@ -1467,8 +1467,8 @@ export default function CandidateInternships() {
                                 label={tag}
                                 size="small"
                                 sx={{
-                                  bgcolor: '#F3F4F6',
-                                  color: '#4B5563',
+                                  bgcolor: 'action.hover',
+                                  color: 'text.secondary',
                                   fontSize: 11.5,
                                   fontWeight: 500,
                                   borderRadius: '6px'
@@ -1517,8 +1517,8 @@ export default function CandidateInternships() {
                 sx={{
                   p: 3,
                   borderRadius: '16px',
-                  border: '1px solid #F1F5F9',
-                  bgcolor: '#FFFFFF',
+                  border: '1px solid', borderColor: 'divider',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                 }}
               >
@@ -1539,10 +1539,10 @@ export default function CandidateInternships() {
                     🔔
                   </Box>
                   <Box>
-                    <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>
                       Get Internship Alerts
                     </Typography>
-                    <Typography sx={{ fontSize: 12, color: '#6B7280', lineHeight: 1.4 }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', lineHeight: 1.4 }}>
                       Be the first to know about new internships that match your profile.
                     </Typography>
                   </Box>
@@ -1559,7 +1559,7 @@ export default function CandidateInternships() {
                     py: 1,
                     borderRadius: '8px',
                     textTransform: 'none',
-                    '&:hover': { bgcolor: '#F3EDFF', borderColor: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#530EF0' }
                   }}
                 >
                   Create Alert
@@ -1572,13 +1572,13 @@ export default function CandidateInternships() {
                 sx={{
                   p: 3,
                   borderRadius: '16px',
-                  border: '1px solid #F1F5F9',
-                  bgcolor: '#FFFFFF',
+                  border: '1px solid', borderColor: 'divider',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                 }}
               >
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                     Top Companies Offering Internships
                   </Typography>
                   <Typography
@@ -1632,16 +1632,16 @@ export default function CandidateInternships() {
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        '&:hover': { borderColor: '#530EF0', bgcolor: '#F8F9FE', transform: 'scale(1.05)' }
+                        '&:hover': { borderColor: '#530EF0', bgcolor: 'background.default', transform: 'scale(1.05)' }
                       }}
                     >
                       <Box sx={{ height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 0.5 }}>
                         {comp.logo}
                       </Box>
-                      <Typography sx={{ fontSize: 10, fontWeight: 700, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', width: '100%' }}>
+                      <Typography sx={{ fontSize: 10, fontWeight: 700, color: 'text.primary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', width: '100%' }}>
                         {comp.name}
                       </Typography>
-                      <Typography sx={{ fontSize: 9.5, color: '#6B7280' }}>
+                      <Typography sx={{ fontSize: 9.5, color: 'text.secondary' }}>
                         {comp.count}
                       </Typography>
                     </Box>
@@ -1664,10 +1664,10 @@ export default function CandidateInternships() {
               >
                 <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1.5 }}>
                   <Box sx={{ flex: 1 }}>
-                    <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827', mb: 0.5 }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary', mb: 0.5 }}>
                       Boost Your Chances with AI
                     </Typography>
-                    <Typography sx={{ fontSize: 12, color: '#6B7280', lineHeight: 1.4 }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', lineHeight: 1.4 }}>
                       Get AI-powered resume suggestions and personalized internship recommendations.
                     </Typography>
                   </Box>
@@ -1678,7 +1678,7 @@ export default function CandidateInternships() {
                       width: 52,
                       height: 52,
                       borderRadius: '50%',
-                      bgcolor: '#FFFFFF',
+                      bgcolor: 'background.paper',
                       boxShadow: '0 4px 12px rgba(83, 14, 240, 0.15)',
                       display: 'flex',
                       alignItems: 'center',
@@ -1717,13 +1717,13 @@ export default function CandidateInternships() {
                 sx={{
                   p: 3,
                   borderRadius: '16px',
-                  border: '1px solid #F1F5F9',
-                  bgcolor: '#FFFFFF',
+                  border: '1px solid', borderColor: 'divider',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                 }}
               >
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                     Popular Internship Locations
                   </Typography>
                   <Typography
@@ -1762,7 +1762,7 @@ export default function CandidateInternships() {
                       sx={{
                         borderRadius: '10px',
                         overflow: 'hidden',
-                        border: '1px solid #F1F5F9',
+                        border: '1px solid', borderColor: 'divider',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
                         '&:hover': { borderColor: '#530EF0', transform: 'translateY(-2px)' }
@@ -1775,14 +1775,14 @@ export default function CandidateInternships() {
                           backgroundImage: `url(${item.img})`,
                           backgroundSize: 'cover',
                           backgroundPosition: 'center',
-                          bgcolor: '#E5E7EB'
+                          bgcolor: 'divider'
                         }}
                       />
-                      <Box sx={{ p: 0.75, bgcolor: '#FFFFFF', textAlign: 'center' }}>
-                        <Typography sx={{ fontWeight: 700, fontSize: 11, color: '#111827' }}>
+                      <Box sx={{ p: 0.75, bgcolor: 'background.paper', textAlign: 'center' }}>
+                        <Typography sx={{ fontWeight: 700, fontSize: 11, color: 'text.primary' }}>
                           {item.city}
                         </Typography>
-                        <Typography sx={{ fontSize: 9.5, color: '#6B7280' }}>
+                        <Typography sx={{ fontSize: 9.5, color: 'text.secondary' }}>
                           {item.count}
                         </Typography>
                       </Box>
@@ -1815,12 +1815,12 @@ export default function CandidateInternships() {
 
       {/* Internship Alerts Dialog */}
       <Dialog open={alertModalOpen} onClose={() => setAlertModalOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           🔔 Create Internship Alert
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2}>
-            <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+            <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
               We'll notify you whenever new internships matching your preferences are posted.
             </Typography>
             <TextField label="Internship Role / Keyword" placeholder="e.g. Software, UI/UX, Data Science" fullWidth size="small" />
@@ -1845,7 +1845,7 @@ export default function CandidateInternships() {
 
       {/* AI Job Match Dialog */}
       <Dialog open={aiModalOpen} onClose={() => setAiModalOpen(false)} maxWidth="sm" fullWidth PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}>
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           🤖 AI Internship & Resume Matcher
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
@@ -1857,22 +1857,22 @@ export default function CandidateInternships() {
                 </Typography>
                 <Chip label="94% Excellent" size="small" sx={{ bgcolor: '#10B981', color: '#FFF', fontWeight: 700 }} />
               </Stack>
-              <Typography sx={{ fontSize: 12.5, color: '#4B5563', lineHeight: 1.4 }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.secondary', lineHeight: 1.4 }}>
                 Based on your uploaded resume and skills in <strong>Python, React, and Data Structures</strong>, you are in the top 6% of applicants for Software Engineering Internships.
               </Typography>
             </Box>
 
-            <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#111827' }}>
+            <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'text.primary' }}>
               AI Recommendations to Boost Selection:
             </Typography>
             <Stack spacing={1}>
-              <Typography sx={{ fontSize: 12.5, color: '#374151' }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.primary' }}>
                 ✓ Add 1 deployed full-stack or machine learning project link to your GitHub.
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: '#374151' }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.primary' }}>
                 ✓ Highlight experience with Docker or cloud fundamentals (AWS/GCP).
               </Typography>
-              <Typography sx={{ fontSize: 12.5, color: '#374151' }}>
+              <Typography sx={{ fontSize: 12.5, color: 'text.primary' }}>
                 ✓ Apply to Google and Microsoft within the first 48 hours for 2.4x higher interview callback rates.
               </Typography>
             </Stack>

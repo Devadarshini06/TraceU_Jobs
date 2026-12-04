@@ -196,14 +196,14 @@ export default function HrApplications() {
           <Typography
             variant="h1"
             sx={{
-              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
               
               mb: 0.5
             }}
           >
             Application Management
           </Typography>
-          <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+          <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
             Review, screen and manage all job applications across your open positions.
           </Typography>
         </Box>
@@ -215,8 +215,8 @@ export default function HrApplications() {
             endIcon={<DownOutlined style={{ fontSize: 10 }} />}
             onClick={() => setSnackbar({ open: true, message: 'Exporting applications report...', severity: 'info' })}
             sx={{
-              borderColor: '#E5E7EB',
-              color: '#374151',
+              borderColor: 'divider',
+              color: 'text.primary',
               fontWeight: 600, fontSize: 14, borderRadius: '10px',
               textTransform: 'none',
               px: 2,
@@ -240,7 +240,7 @@ export default function HrApplications() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -273,13 +273,13 @@ export default function HrApplications() {
                   }}
                 />
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.label}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.count}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                 {kpi.sub}
               </Typography>
             </Card>
@@ -290,7 +290,7 @@ export default function HrApplications() {
       {/* ========================================================================= */}
       {/* 3. TABS & FILTER BAR                                                     */}
       {/* ========================================================================= */}
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2, borderBottom: '1px solid #E5E7EB', pb: 1, flexWrap: 'wrap', gap: 1 }}>
+      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2, borderBottom: '1px solid', borderColor: 'divider', pb: 1, flexWrap: 'wrap', gap: 1 }}>
         <Stack direction="row" spacing={2.5} sx={{ overflowX: 'auto', py: 0.5 }}>
           {[
             { id: 'All', label: 'All (486)' },
@@ -322,7 +322,7 @@ export default function HrApplications() {
         </Stack>
 
         <Stack direction="row" spacing={1} alignItems="center">
-          <Select size="small" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)} sx={{ borderRadius: '10px', fontSize: 13, bgcolor: '#FFF' }}>
+          <Select size="small" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)} sx={{ borderRadius: '10px', fontSize: 13, bgcolor: 'background.paper' }}>
             <MenuItem value="Last 30 days">Last 30 days</MenuItem>
             <MenuItem value="Last 90 days">Last 90 days</MenuItem>
             <MenuItem value="All Time">All Time</MenuItem>
@@ -331,7 +331,7 @@ export default function HrApplications() {
             variant="outlined"
             startIcon={<FilterOutlined />}
             onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-            sx={{ borderColor: '#E5E7EB', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1.5 }}
+            sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1.5 }}
           >
             More Filters
           </Button>
@@ -339,7 +339,7 @@ export default function HrApplications() {
       </Stack>
 
       {/* Filters Row */}
-      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: '#FFF', mb: 2.5 }}>
+      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', mb: 2.5 }}>
         <Grid container spacing={1.5} alignItems="center">
           <Grid size={{ xs: 12, md: 4.5 }}>
             <TextField
@@ -351,7 +351,7 @@ export default function HrApplications() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchOutlined style={{ color: '#9CA3AF' }} />
+                    <SearchOutlined style={{ color: 'text.secondary' }} />
                   </InputAdornment>
                 )
               }}
@@ -404,7 +404,7 @@ export default function HrApplications() {
       <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 2.5, alignItems: 'flex-start', width: '100%' }}>
         {/* Table Container */}
         <Box sx={{ flex: 1, minWidth: 0, width: '100%' }}>
-          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
+          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
             {/* Bulk Actions Toolbar */}
             {selectedRows.length > 0 && (
               <Box
@@ -426,7 +426,7 @@ export default function HrApplications() {
                     size="small"
                     sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, fontSize: 12, height: 24 }}
                   />
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Bulk Actions:
                   </Typography>
                 </Stack>
@@ -439,7 +439,7 @@ export default function HrApplications() {
                       setApplications(applications.map((a) => (selectedRows.includes(a.id) ? { ...a, stage: 'Shortlisted' } : a)));
                       setSnackbar({ open: true, message: `Shortlisted ${selectedRows.length} applications!`, severity: 'success' });
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Shortlist ({selectedRows.length})
                   </Button>
@@ -450,7 +450,7 @@ export default function HrApplications() {
                       setApplications(applications.map((a) => (selectedRows.includes(a.id) ? { ...a, stage: 'Interview' } : a)));
                       setSnackbar({ open: true, message: `Moved ${selectedRows.length} applications to Interview stage!`, severity: 'info' });
                     }}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Interview
                   </Button>
@@ -458,7 +458,7 @@ export default function HrApplications() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Sending email to ${selectedRows.length} candidates...`, severity: 'info' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Send Email
                   </Button>
@@ -466,7 +466,7 @@ export default function HrApplications() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Exporting ${selectedRows.length} resumes...`, severity: 'success' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Export Resumes
                   </Button>
@@ -486,7 +486,7 @@ export default function HrApplications() {
                   <Button
                     size="small"
                     onClick={() => setSelectedRows([])}
-                    sx={{ textTransform: 'none', color: '#6B7280', fontSize: 12, fontWeight: 600 }}
+                    sx={{ textTransform: 'none', color: 'text.secondary', fontSize: 12, fontWeight: 600 }}
                   >
                     Deselect All
                   </Button>
@@ -496,7 +496,7 @@ export default function HrApplications() {
 
             <TableContainer>
               <Table size="medium">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
                     <TableCell padding="checkbox">
                       <Checkbox
@@ -506,13 +506,13 @@ export default function HrApplications() {
                         onChange={handleSelectAll}
                       />
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Candidate</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Job Title</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Source</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Applied On</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Stage</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Match Score</TableCell>
-                    <TableCell align="right" sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Candidate</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Job Title</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Source</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Applied On</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Stage</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Match Score</TableCell>
+                    <TableCell align="right" sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -540,27 +540,27 @@ export default function HrApplications() {
                           <Stack direction="row" spacing={1.2} alignItems="center">
                             <Avatar src={app.avatar} sx={{ width: 32, height: 32 }} />
                             <Box>
-                              <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, lineHeight: 1.3 }}>
+                              <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, lineHeight: 1.3 }}>
                                 {app.name}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, lineHeight: 1.2 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, lineHeight: 1.2 }}>
                                 {app.email}
                               </Typography>
                             </Box>
                           </Stack>
                         </TableCell>
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13.5, lineHeight: 1.3 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5, lineHeight: 1.3 }}>
                             {app.role}
                           </Typography>
-                          <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, lineHeight: 1.2 }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, lineHeight: 1.2 }}>
                             {app.code}
                           </Typography>
                         </TableCell>
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <Chip label={app.source} size="small" sx={{ height: 22, fontSize: 11, fontWeight: 600, bgcolor: '#F9FAFB', color: '#4B5563' }} />
+                          <Chip label={app.source} size="small" sx={{ height: 22, fontSize: 11, fontWeight: 600, bgcolor: 'background.default', color: 'text.secondary' }} />
                         </TableCell>
-                        <TableCell sx={{ fontSize: 12.5, color: '#6B7280', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{app.appliedOn}</TableCell>
+                        <TableCell sx={{ fontSize: 12.5, color: 'text.secondary', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{app.appliedOn}</TableCell>
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                           <Chip
                             label={app.stage}
@@ -603,7 +603,7 @@ export default function HrApplications() {
                           </Box>
                         </TableCell>
                         <TableCell align="right" sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                          <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Application options for ${app.name} opened`, severity: 'info' })}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                          <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Application options for ${app.name} opened`, severity: 'info' })}><MoreOutlined style={{ color: 'text.secondary' }} /></IconButton>
                         </TableCell>
                       </TableRow>
                     );
@@ -613,7 +613,7 @@ export default function HrApplications() {
             </TableContainer>
 
             <Box sx={{ p: 2, borderTop: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography variant="caption" sx={{ color: '#6B7280' }}>Showing 1-10 of 486 applications</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>Showing 1-10 of 486 applications</Typography>
               <Pagination count={5} size="small" sx={{ '& .Mui-selected': { bgcolor: '#530EF0 !important', color: '#FFF' } }} />
             </Box>
           </Card>
@@ -624,27 +624,27 @@ export default function HrApplications() {
         {/* ======================================================================= */}
         {selectedApp && (
           <Box sx={{ width: { xs: '100%', lg: 380 }, flexShrink: 0 }}>
-            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
+            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
               {/* Header */}
               <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 1.5 }}>
                 <Stack direction="row" spacing={1.5} alignItems="center">
                   <Avatar src={selectedApp.avatar} sx={{ width: 44, height: 44 }} />
                   <Box>
                     <Stack direction="row" spacing={0.8} alignItems="center">
-                      <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#111827', fontSize: 14 }}>
+                      <Typography variant="subtitle1" sx={{ fontWeight: 800, color: 'text.primary', fontSize: 14 }}>
                         {selectedApp.name}
                       </Typography>
                       <Chip label={`${selectedApp.matchScore}% Match`} size="small" sx={{ height: 20, fontSize: 11, fontWeight: 700, bgcolor: 'rgba(16, 185, 129, 0.1)', color: '#10B981' }} />
                     </Stack>
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block' }}>
                       {selectedApp.role}
                     </Typography>
                   </Box>
                 </Stack>
-                <IconButton size="small" onClick={() => setSelectedApp(null)}><CloseOutlined style={{ color: '#9CA3AF', fontSize: 12 }} /></IconButton>
+                <IconButton size="small" onClick={() => setSelectedApp(null)}><CloseOutlined style={{ color: 'text.secondary', fontSize: 12 }} /></IconButton>
               </Stack>
 
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block', mb: 0.5 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 0.5 }}>
                 📍 {selectedApp.location || 'Bengaluru, Karnataka'} • 💼 {selectedApp.exp || '2+ years'}
               </Typography>
               <Typography variant="caption" sx={{ color: '#530EF0', fontSize: 12, display: 'block', mb: 0.5 }}>
@@ -682,7 +682,7 @@ export default function HrApplications() {
                   size="small"
                   variant="outlined"
                   onClick={() => setSnackbar({ open: true, message: `Candidate history and logs opened for ${selectedApp.name}`, severity: 'info' })}
-                  sx={{ borderColor: '#E5E7EB', color: '#374151', textTransform: 'none', borderRadius: '8px', fontSize: 12 }}
+                  sx={{ borderColor: 'divider', color: 'text.primary', textTransform: 'none', borderRadius: '8px', fontSize: 12 }}
                 >
                   More
                 </Button>
@@ -696,7 +696,7 @@ export default function HrApplications() {
                   borderBottom: '1px solid #F3F4F6',
                   mb: 2,
                   '& .MuiTabs-indicator': { bgcolor: '#530EF0' },
-                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 50, p: 0.8, color: '#6B7280', '&.Mui-selected': { color: '#530EF0' } }
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 12, minWidth: 50, p: 0.8, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
                 }}
               >
                 <Tab label="Overview" />
@@ -711,30 +711,30 @@ export default function HrApplications() {
                 <Stack spacing={2}>
                   {/* Application Details with Match Score circular gauge */}
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, mb: 1, display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, mb: 1, display: 'block' }}>
                       📋 Application Details
                     </Typography>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <Stack spacing={0.6} sx={{ flex: 1 }}>
                         <Stack direction="row" justifyContent="space-between">
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Applied On</Typography>
-                          <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>{selectedApp.appliedOn}</Typography>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Applied On</Typography>
+                          <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>{selectedApp.appliedOn}</Typography>
                         </Stack>
                         <Stack direction="row" justifyContent="space-between">
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Source</Typography>
-                          <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>{selectedApp.source}</Typography>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Source</Typography>
+                          <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>{selectedApp.source}</Typography>
                         </Stack>
                         <Stack direction="row" justifyContent="space-between">
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Application ID</Typography>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Application ID</Typography>
                           <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0', fontSize: 11.5 }}>{selectedApp.id}</Typography>
                         </Stack>
                         <Stack direction="row" justifyContent="space-between">
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Current Stage</Typography>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Current Stage</Typography>
                           <Chip label={selectedApp.stage} size="small" sx={{ height: 18, fontSize: '0.64rem', fontWeight: 700, bgcolor: 'rgba(16, 185, 129, 0.1)', color: '#10B981' }} />
                         </Stack>
                         <Stack direction="row" justifyContent="space-between">
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Applied For</Typography>
-                          <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>{selectedApp.role}</Typography>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Applied For</Typography>
+                          <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>{selectedApp.role}</Typography>
                         </Stack>
                       </Stack>
 
@@ -743,7 +743,7 @@ export default function HrApplications() {
                         <Typography sx={{ fontWeight: 800, fontSize: '1rem', color: '#10B981', lineHeight: 1 }}>
                           {selectedApp.matchScore}%
                         </Typography>
-                        <Typography sx={{ fontSize: '0.58rem', color: '#6B7280' }}>Match</Typography>
+                        <Typography sx={{ fontSize: '0.58rem', color: 'text.secondary' }}>Match</Typography>
                       </Box>
                     </Box>
                   </Box>
@@ -751,26 +751,26 @@ export default function HrApplications() {
                   {/* Skills */}
                   <Box>
                     <Box sx={{ mb: 1 }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>Skills</Typography>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>Skills</Typography>
                     </Box>
                     <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap>
                       {(selectedApp.skills || ['React', 'Node.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS']).map((sk) => (
-                        <Chip key={sk} label={sk} size="small" sx={{ height: 22, fontSize: 11, bgcolor: '#F3F4F6' }} />
+                        <Chip key={sk} label={sk} size="small" sx={{ height: 22, fontSize: 11, bgcolor: 'action.hover' }} />
                       ))}
                     </Stack>
                   </Box>
 
                   {/* Experience */}
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, mb: 0.5, display: 'block' }}>Experience</Typography>
-                    <Box sx={{ p: 1.2, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6' }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, mb: 0.5, display: 'block' }}>Experience</Typography>
+                    <Box sx={{ p: 1.2, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block' }}>
                         Software Engineer
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                         TechSolutions Pvt. Ltd.
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         Jun 2023 - Present • 2 yrs 4 mos
                       </Typography>
                     </Box>
@@ -778,15 +778,15 @@ export default function HrApplications() {
 
                   {/* Education */}
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, mb: 0.5, display: 'block' }}>Education</Typography>
-                    <Box sx={{ p: 1.2, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6' }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, mb: 0.5, display: 'block' }}>Education</Typography>
+                    <Box sx={{ p: 1.2, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block' }}>
                         B.E. in Computer Science
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                         Anna University, Chennai
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         2019 - 2023
                       </Typography>
                     </Box>
@@ -801,7 +801,7 @@ export default function HrApplications() {
                         variant="outlined"
                         startIcon={<DownloadOutlined />}
                         onClick={() => setSnackbar({ open: true, message: `Downloading ${selectedApp.name}'s resume...`, severity: 'success' })}
-                        sx={{ borderColor: '#E5E7EB', color: '#374151', textTransform: 'none', borderRadius: '8px', fontSize: 11.5 }}
+                        sx={{ borderColor: 'divider', color: 'text.primary', textTransform: 'none', borderRadius: '8px', fontSize: 11.5 }}
                       >
                         Download Resume
                       </Button>
@@ -825,7 +825,7 @@ export default function HrApplications() {
                         variant="outlined"
                         startIcon={<ShareAltOutlined />}
                         onClick={() => setSnackbar({ open: true, message: `Application details for ${selectedApp.name} shared with hiring team!`, severity: 'info' })}
-                        sx={{ borderColor: '#E5E7EB', color: '#374151', textTransform: 'none', borderRadius: '8px', fontSize: 11.5 }}
+                        sx={{ borderColor: 'divider', color: 'text.primary', textTransform: 'none', borderRadius: '8px', fontSize: 11.5 }}
                       >
                         Share
                       </Button>
@@ -853,16 +853,16 @@ export default function HrApplications() {
               {/* Tab 1: Resume */}
               {drawerTab === 1 && (
                 <Stack spacing={2}>
-                  <Box sx={{ p: 2, borderRadius: '12px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
+                  <Box sx={{ p: 2, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
                     <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
                       <Box sx={{ width: 42, height: 42, borderRadius: '10px', bgcolor: '#FEE2E2', color: '#DC2626', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>
                         <FilePdfOutlined />
                       </Box>
                       <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13, textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13, textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
                           {`${selectedApp.name.replace(/\s+/g, '_')}_Resume.pdf`}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                           2.4 MB • Applied on {selectedApp.appliedOn}
                         </Typography>
                       </Box>
@@ -884,7 +884,7 @@ export default function HrApplications() {
                         variant="outlined"
                         startIcon={<EyeOutlined />}
                         onClick={() => setSnackbar({ open: true, message: `Opening preview for ${selectedApp.name}'s resume...`, severity: 'info' })}
-                        sx={{ borderColor: '#E5E7EB', color: '#374151', fontWeight: 600, fontSize: 12, textTransform: 'none', borderRadius: '8px' }}
+                        sx={{ borderColor: 'divider', color: 'text.primary', fontWeight: 600, fontSize: 12, textTransform: 'none', borderRadius: '8px' }}
                       >
                         Preview
                       </Button>
@@ -900,30 +900,30 @@ export default function HrApplications() {
               {/* Tab 2: Full Application */}
               {drawerTab === 2 && (
                 <Stack spacing={1.5}>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13 }}>
                     Application Details & Metadata
                   </Typography>
-                  <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: '#F9FAFB', border: '1px solid #F3F4F6' }}>
+                  <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
                     <Stack spacing={0.75}>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Job Role</Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>{selectedApp.role}</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Job Role</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>{selectedApp.role}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Requisition Code</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Requisition Code</Typography>
                         <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0', fontSize: 11.5 }}>{selectedApp.code}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Candidate Email</Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>{selectedApp.email}</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Candidate Email</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>{selectedApp.email}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Contact Phone</Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>{selectedApp.phone}</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Contact Phone</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>{selectedApp.phone}</Typography>
                       </Stack>
                       <Stack direction="row" justifyContent="space-between">
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5 }}>Submission Source</Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 11.5 }}>{selectedApp.source}</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>Submission Source</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 11.5 }}>{selectedApp.source}</Typography>
                       </Stack>
                     </Stack>
                   </Box>
@@ -933,14 +933,14 @@ export default function HrApplications() {
               {/* Tab 3: Recruiter Notes */}
               {drawerTab === 3 && (
                 <Stack spacing={1.5}>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13 }}>
                     Internal HR Evaluation Notes
                   </Typography>
-                  <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: '#F9FAFB', border: '1px solid #F3F4F6' }}>
-                    <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, display: 'block', mb: 0.5 }}>
+                  <Box sx={{ p: 1.5, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 0.5 }}>
                       "Candidate resume screened against requirements. Strong cultural alignment and matches tech stack."
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                       Added by HR Recruiter • Oct 28, 2025
                     </Typography>
                   </Box>
@@ -966,18 +966,18 @@ export default function HrApplications() {
               {/* Tab 4: Activity */}
               {drawerTab === 4 && (
                 <Stack spacing={1.5}>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 13 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13 }}>
                     Timeline & Hiring Activity
                   </Typography>
                   {[
                     { action: 'Application Submitted', date: selectedApp.appliedOn, by: 'Applicant' },
                     { action: 'Screening Completed', date: 'Just now', by: 'System AI' }
                   ].map((act, i) => (
-                    <Box key={i} sx={{ p: 1.2, borderRadius: '8px', bgcolor: '#F9FAFB', border: '1px solid #F3F4F6' }}>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', display: 'block' }}>
+                    <Box key={i} sx={{ p: 1.2, borderRadius: '8px', bgcolor: 'background.default', border: '1px solid #F3F4F6' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block' }}>
                         {act.action}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         {act.date} • {act.by}
                       </Typography>
                     </Box>

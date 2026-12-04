@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 // material-ui
 import { createTheme, StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
+import GlobalStyles from '@mui/material/GlobalStyles';
 
 // project imports
 import Palette from './palette';
@@ -55,6 +56,77 @@ export default function ThemeCustomization({ children }) {
     <StyledEngineProvider injectFirst>
       <ThemeProvider theme={themes}>
         <CssBaseline enableColorScheme />
+        {themeMode === 'dark' && (
+          <GlobalStyles
+            styles={{
+              'html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] #root': {
+                backgroundColor: '#000000',
+                color: '#f8fafc'
+              },
+              'html[data-theme="dark"] .MuiPaper-root, html[data-theme="dark"] .MuiCard-root': {
+                backgroundColor: '#0d0d10',
+                color: '#f8fafc',
+                borderColor: '#27272a'
+              },
+              'html[data-theme="dark"] .MuiAppBar-root, html[data-theme="dark"] .MuiDrawer-paper': {
+                backgroundColor: '#09090b',
+                color: '#f8fafc',
+                borderColor: '#27272a'
+              },
+              'html[data-theme="dark"] .MuiTableHead-root, html[data-theme="dark"] .MuiTableHead-root .MuiTableCell-root': {
+                backgroundColor: '#141418',
+                color: '#e4e4e7'
+              },
+              'html[data-theme="dark"] .MuiTableCell-root': {
+                color: '#f4f4f5',
+                borderColor: '#27272a'
+              },
+              'html[data-theme="dark"] .MuiInputBase-root': {
+                color: '#f8fafc'
+              },
+              'html[data-theme="dark"] .MuiOutlinedInput-notchedOutline': {
+                borderColor: '#3f3f46'
+              },
+              'html[data-theme="dark"] .MuiDivider-root': {
+                borderColor: '#27272a'
+              },
+              'html[data-theme="dark"] .MuiTab-root': {
+                color: '#a1a1aa'
+              },
+              'html[data-theme="dark"] .MuiTab-root.Mui-selected': {
+                color: '#a78bfa'
+              },
+              'html[data-theme="dark"] .MuiInputLabel-root, html[data-theme="dark"] .MuiSelect-icon': {
+                color: '#a1a1aa'
+              },
+              'html[data-theme="dark"] .MuiFormLabel-root': {
+                color: '#e4e4e7'
+              },
+              'html[data-theme="dark"] svg line[stroke="#e5e7eb"], html[data-theme="dark"] svg line[stroke="#E5E7EB"], html[data-theme="dark"] svg line[stroke="#F3F4F6"]': {
+                stroke: '#27272a !important'
+              },
+              'html[data-theme="dark"] svg path[stroke="#E5E7EB"], html[data-theme="dark"] svg circle[stroke="#F3F4F6"]': {
+                stroke: '#27272a !important'
+              },
+              'html[data-theme="dark"] svg polyline[stroke="#6929e2"], html[data-theme="dark"] svg polyline[stroke="#530EF0"], html[data-theme="dark"] svg path[stroke="#530EF0"], html[data-theme="dark"] svg circle[stroke="#530EF0"]': {
+                stroke: '#a78bfa !important'
+              },
+              'html[data-theme="dark"] svg circle[fill="#530EF0"]': {
+                fill: '#a78bfa !important',
+                stroke: '#0d0d10 !important'
+              },
+              'html[data-theme="dark"] svg polyline[stroke="#10b981"], html[data-theme="dark"] svg polyline[stroke="#10B981"], html[data-theme="dark"] svg path[stroke="#10B981"]': {
+                stroke: '#34d399 !important'
+              },
+              'html[data-theme="dark"] svg text[fill="#111827"], html[data-theme="dark"] svg text[fill="#1E293B"]': {
+                fill: '#f8fafc !important'
+              },
+              'html[data-theme="dark"] svg text[fill="#9ca3af"], html[data-theme="dark"] svg text[fill="#9CA3AF"]': {
+                fill: '#a1a1aa !important'
+              }
+            }}
+          />
+        )}
         {children}
       </ThemeProvider>
     </StyledEngineProvider>

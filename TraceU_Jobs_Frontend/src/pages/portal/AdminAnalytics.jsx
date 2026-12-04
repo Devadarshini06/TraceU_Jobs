@@ -188,14 +188,14 @@ export default function AdminAnalytics() {
               sx={{
                 fontWeight: 700,
                 fontSize: { xs: 22, sm: 24 },
-                color: '#111827',
+                color: 'text.primary',
                 letterSpacing: '-0.3px',
                 mb: 0.5
               }}
             >
               Recruitment Analytics
             </Typography>
-            <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
               Comprehensive insights into hiring velocity, source effectiveness and talent acquisition performance.
             </Typography>
           </Box>
@@ -207,13 +207,13 @@ export default function AdminAnalytics() {
               onChange={(e) => setDateRange(e.target.value)}
               startAdornment={<CalendarOutlined style={{ marginRight: 8, color: '#530EF0' }} />}
               sx={{
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 borderRadius: '8px',
                 height: 40,
                 minHeight: 40,
                 fontSize: 13,
                 fontWeight: 500,
-                '& fieldset': { borderColor: '#E5E7EB' }
+                '& fieldset': { borderColor: 'divider' }
               }}
             >
               <MenuItem value="7d">Last 7 Days</MenuItem>
@@ -229,8 +229,8 @@ export default function AdminAnalytics() {
               onClick={handleExport}
               disabled={loading}
               sx={{
-                borderColor: '#E2E8F0',
-                color: '#334155',
+                borderColor: 'divider',
+                color: 'text.primary',
                 fontWeight: 600,
                 borderRadius: '8px',
                 height: 40,
@@ -238,8 +238,8 @@ export default function AdminAnalytics() {
                 px: 2,
                 whiteSpace: 'nowrap',
                 textTransform: 'none',
-                bgcolor: '#FFF',
-                '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+                bgcolor: 'background.paper',
+                '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
               }}
             >
               Export Report
@@ -271,7 +271,7 @@ export default function AdminAnalytics() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -303,10 +303,10 @@ export default function AdminAnalytics() {
                   }}
                 />
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.label}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.value}
               </Typography>
             </Card>
@@ -318,26 +318,26 @@ export default function AdminAnalytics() {
       <Grid container spacing={2} sx={{ mb: 3 }}>
         {/* Card 1: Applications Trend */}
         <Grid size={{ xs: 12, lg: 5 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: '#FFF', height: '100%' }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: 'background.paper', height: '100%' }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
               <Box>
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Applications & Hiring Trend
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   Volume over {RANGE_LABELS[dateRange]}
                 </Typography>
               </Box>
               <Stack direction="row" spacing={1.5} alignItems="center">
                 <Stack direction="row" spacing={0.6} alignItems="center">
                   <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#530EF0' }} />
-                  <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                     Applications ({kpis.total_applications})
                   </Typography>
                 </Stack>
                 <Stack direction="row" spacing={0.6} alignItems="center">
                   <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#10B981' }} />
-                  <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 11.5 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5 }}>
                     Hires ({kpis.hires_completed})
                   </Typography>
                 </Stack>
@@ -372,7 +372,7 @@ export default function AdminAnalytics() {
 
               <Stack direction="row" justifyContent="space-between" sx={{ mt: 0.5, px: 1 }}>
                 {trend.map((t, i) => (
-                  <Typography key={i} variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                  <Typography key={i} variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                     {t.label}
                   </Typography>
                 ))}
@@ -383,13 +383,13 @@ export default function AdminAnalytics() {
 
         {/* Card 2: Hiring Funnel */}
         <Grid size={{ xs: 12, lg: 4 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: '#FFF', height: '100%' }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: 'background.paper', height: '100%' }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
               <Box>
-                <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+                <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                   Hiring Funnel
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   Stage conversion progression
                 </Typography>
               </Box>
@@ -404,12 +404,12 @@ export default function AdminAnalytics() {
               {funnel.map((item, idx) => (
                 <Box key={idx}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 0.3 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', fontSize: 12 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12 }}>
                       {item.stage}
                     </Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 12 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12 }}>
                       {item.count}{' '}
-                      <span style={{ color: '#9CA3AF', fontWeight: 400 }}>({item.pct}%)</span>
+                      <span style={{ color: 'text.secondary', fontWeight: 400 }}>({item.pct}%)</span>
                     </Typography>
                   </Stack>
                   <LinearProgress
@@ -418,7 +418,7 @@ export default function AdminAnalytics() {
                     sx={{
                       height: 7,
                       borderRadius: 3,
-                      bgcolor: '#F3F4F6',
+                      bgcolor: 'action.hover',
                       '& .MuiLinearProgress-bar': { bgcolor: item.color, borderRadius: 3 }
                     }}
                   />
@@ -430,8 +430,8 @@ export default function AdminAnalytics() {
 
         {/* Card 3: Applications by Source Donut */}
         <Grid size={{ xs: 12, lg: 3 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: '#FFF', height: '100%' }}>
-            <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 2 }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: 'background.paper', height: '100%' }}>
+            <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 2 }}>
               Applications by Source
             </Typography>
 
@@ -467,10 +467,10 @@ export default function AdminAnalytics() {
                     justifyContent: 'center'
                   }}
                 >
-                  <Typography variant="h6" sx={{ fontWeight: 800, color: '#111827', fontSize: 14, lineHeight: 1 }}>
+                  <Typography variant="h6" sx={{ fontWeight: 800, color: 'text.primary', fontSize: 14, lineHeight: 1 }}>
                     {kpis.total_applications}
                   </Typography>
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: '0.62rem' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.62rem' }}>
                     Total
                   </Typography>
                 </Box>
@@ -478,7 +478,7 @@ export default function AdminAnalytics() {
             </Box>
 
             {sources.length === 0 ? (
-              <Typography variant="caption" sx={{ color: '#9CA3AF', display: 'block', textAlign: 'center' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', textAlign: 'center' }}>
                 No application sources in this range.
               </Typography>
             ) : (
@@ -487,11 +487,11 @@ export default function AdminAnalytics() {
                   <Stack key={idx} direction="row" justifyContent="space-between" alignItems="center">
                     <Stack direction="row" spacing={0.8} alignItems="center">
                       <Box sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: s.color }} />
-                      <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                         {s.name}
                       </Typography>
                     </Stack>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#111827', fontSize: 12 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12 }}>
                       {s.count} ({s.pct}%)
                     </Typography>
                   </Stack>
@@ -506,13 +506,13 @@ export default function AdminAnalytics() {
       <Grid container spacing={2.5}>
         {/* Hires by Department */}
         <Grid size={{ xs: 12, lg: 4 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: '#FFF', height: '100%' }}>
-            <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 2 }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: 'background.paper', height: '100%' }}>
+            <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 2 }}>
               Hires by Department
             </Typography>
 
             {departments.length === 0 ? (
-              <Typography variant="caption" sx={{ color: '#9CA3AF' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 No department hiring data in this range.
               </Typography>
             ) : (
@@ -520,10 +520,10 @@ export default function AdminAnalytics() {
                 {departments.map((row, idx) => (
                   <Box key={idx}>
                     <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.4 }}>
-                      <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', fontSize: 12 }}>
+                      <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12 }}>
                         {row.dept}
                       </Typography>
-                      <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 12 }}>
+                      <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12 }}>
                         {row.hires} hires ({row.applications} apps)
                       </Typography>
                     </Stack>
@@ -533,7 +533,7 @@ export default function AdminAnalytics() {
                       sx={{
                         height: 8,
                         borderRadius: 4,
-                        bgcolor: '#F3F4F6',
+                        bgcolor: 'action.hover',
                         '& .MuiLinearProgress-bar': { bgcolor: row.color, borderRadius: 4 }
                       }}
                     />
@@ -546,37 +546,37 @@ export default function AdminAnalytics() {
 
         {/* Top Performing Jobs Table */}
         <Grid size={{ xs: 12, lg: 4.8 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: '#FFF', height: '100%' }}>
-            <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 2 }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: 'background.paper', height: '100%' }}>
+            <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 2 }}>
               Top Performing Jobs
             </Typography>
 
             <TableContainer>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Job Title</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Dept</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Apps</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Hired</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5 }}>Avg Time</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Job Title</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Dept</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Apps</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Hired</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5 }}>Avg Time</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {topJobs.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={5} align="center" sx={{ py: 3, color: '#9CA3AF', fontSize: 12 }}>
+                      <TableCell colSpan={5} align="center" sx={{ py: 3, color: 'text.secondary', fontSize: 12 }}>
                         No applications recorded in this range.
                       </TableCell>
                     </TableRow>
                   ) : (
                     topJobs.map((job, idx) => (
                       <TableRow key={idx} hover>
-                        <TableCell sx={{ fontWeight: 600, color: '#111827', fontSize: 12.5 }}>{job.title}</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontSize: 12 }}>{job.dept}</TableCell>
-                        <TableCell sx={{ fontWeight: 600, color: '#111827', fontSize: 12 }}>{job.applications}</TableCell>
+                        <TableCell sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12.5 }}>{job.title}</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontSize: 12 }}>{job.dept}</TableCell>
+                        <TableCell sx={{ fontWeight: 600, color: 'text.primary', fontSize: 12 }}>{job.applications}</TableCell>
                         <TableCell sx={{ color: '#10B981', fontWeight: 700, fontSize: 12 }}>{job.hired}</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontSize: 12 }}>{job.avg_time}</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontSize: 12 }}>{job.avg_time}</TableCell>
                       </TableRow>
                     ))
                   )}
@@ -588,10 +588,10 @@ export default function AdminAnalytics() {
 
         {/* Recruitment Insights Card */}
         <Grid size={{ xs: 12, lg: 3.2 }}>
-          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: '#FFF', height: '100%' }}>
+          <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', bgcolor: 'background.paper', height: '100%' }}>
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.5 }}>
               <ThunderboltOutlined style={{ color: '#530EF0', fontSize: 16 }} />
-              <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16 }}>
+              <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                 Recruitment Insights
               </Typography>
             </Stack>
@@ -601,7 +601,7 @@ export default function AdminAnalytics() {
                 <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0', display: 'block', mb: 0.3 }}>
                   Hiring Velocity
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, lineHeight: 1.4 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4 }}>
                   Average time to hire is <strong>{insights.avg_time_to_hire_days ?? 0} days</strong> across {kpis.hires_completed} completed hire(s).
                 </Typography>
               </Box>
@@ -610,7 +610,7 @@ export default function AdminAnalytics() {
                 <Typography variant="caption" sx={{ fontWeight: 700, color: '#059669', display: 'block', mb: 0.3 }}>
                   Top Hiring Department
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, lineHeight: 1.4 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4 }}>
                   <strong>{insights.top_dept || 'N/A'}</strong> leads with <strong>{insights.top_dept_hires ?? 0}</strong> hire(s) and {insights.offer_acceptance_rate ?? 0}% offer acceptance.
                 </Typography>
               </Box>
@@ -619,7 +619,7 @@ export default function AdminAnalytics() {
                 <Typography variant="caption" sx={{ fontWeight: 700, color: '#2563EB', display: 'block', mb: 0.3 }}>
                   Top Application Source
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, lineHeight: 1.4 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.4 }}>
                   <strong>{insights.top_source || 'N/A'}</strong> is your highest-volume channel ({insights.top_source_conversion ?? 0}% hire conversion).
                 </Typography>
               </Box>

@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useId } from 'react';
+import { useBrand } from 'contexts/BrandContext';
 
 // ==============================|| TRACEU JOBS LOGO MARK ||============================== //
 
@@ -73,6 +74,8 @@ TraceULogoMark.propTypes = {
 };
 
 export function TraceUFullLogo({ height = 40, sx = {} }) {
+  const { themeMode } = useBrand();
+  const isDark = themeMode === 'dark';
   const numericHeight = typeof height === 'number' ? height : 38;
   const scale = numericHeight / 40;
 
@@ -100,7 +103,7 @@ export function TraceUFullLogo({ height = 40, sx = {} }) {
               fontSize: Math.round(20 * scale),
               letterSpacing: '-0.03em',
               lineHeight: 1.05,
-              color: '#1E1B4B',
+              color: isDark ? '#F8FAFC' : '#1E1B4B',
               whiteSpace: 'nowrap'
             }}
           >
@@ -134,7 +137,7 @@ export function TraceUFullLogo({ height = 40, sx = {} }) {
             fontWeight: 600,
             fontSize: Math.max(8, Math.round(8.5 * scale)),
             letterSpacing: '0.18em',
-            color: '#6B7280',
+            color: isDark ? '#A1A1AA' : '#6B7280',
             textTransform: 'uppercase',
             mt: `${Math.round(3 * scale)}px`,
             lineHeight: 1,

@@ -192,7 +192,7 @@ export default function HrSettings() {
           setProfile((prev) => ({ ...prev, ...sections.org }));
         }
         if (sections.branding) {
-          const b = sections.branding;
+          const { themeMode: _ignoredThemeMode, ...b } = sections.branding;
           if (b.companyName) setProfile((prev) => ({ ...prev, name: b.companyName }));
           if (b.companyLogo !== undefined) setCompanyLogoState(b.companyLogo);
           if (b.primaryColor) setBrandColor(b.primaryColor);
@@ -382,14 +382,14 @@ export default function HrSettings() {
             <Typography
               variant="h1"
               sx={{
-                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+                fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
                 
                 mb: 0.5
               }}
             >
               Company Settings
             </Typography>
-            <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
               Manage your company profile, branding, team permissions, and recruitment preferences.
             </Typography>
           </Box>
@@ -401,15 +401,15 @@ export default function HrSettings() {
               sx={{
                 textTransform: 'none',
                 fontWeight: 600,
-                color: '#334155',
-                borderColor: '#E2E8F0',
-                bgcolor: '#FFFFFF',
+                color: 'text.primary',
+                borderColor: 'divider',
+                bgcolor: 'background.paper',
                 borderRadius: '8px',
                 height: 40,
                 minHeight: 40,
                 px: 2,
                 whiteSpace: 'nowrap',
-                '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+                '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
               }}
             >
               Discard Changes
@@ -437,7 +437,7 @@ export default function HrSettings() {
       </Box>
 
       {/* Navigation Subtabs */}
-      <Box sx={{ borderBottom: '1px solid #E5E7EB', mb: 3 }}>
+      <Box sx={{ borderBottom: '1px solid', borderColor: 'divider', mb: 3 }}>
         <Tabs
           value={activeTab}
           onChange={(_, v) => setActiveTab(v)}
@@ -451,7 +451,7 @@ export default function HrSettings() {
               fontSize: 13.5,
               minHeight: 44,
               px: 2,
-              color: '#6B7280',
+              color: 'text.secondary',
               '&.Mui-selected': { color: '#530EF0' }
             },
             '& .MuiTabs-indicator': {
@@ -486,16 +486,16 @@ export default function HrSettings() {
                   border: '1px solid #F3F4F6'
                 }}
               >
-                <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+                <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                   Company Information
                 </Typography>
-                <Typography variant="body2" sx={{ color: '#6B7280', mb: 2.5 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
                   Update your organization details and contact info displayed to candidates.
                 </Typography>
 
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       Company Name *
                     </Typography>
                     <TextField
@@ -508,7 +508,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       Industry
                     </Typography>
                     <Select
@@ -527,7 +527,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       Company Size
                     </Typography>
                     <Select
@@ -546,7 +546,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       Company Website
                     </Typography>
                     <TextField
@@ -559,7 +559,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       Contact Email *
                     </Typography>
                     <TextField
@@ -570,7 +570,7 @@ export default function HrSettings() {
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <MailOutlined style={{ color: '#9CA3AF' }} />
+                            <MailOutlined style={{ color: 'text.secondary' }} />
                           </InputAdornment>
                         )
                       }}
@@ -579,7 +579,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       Contact Phone
                     </Typography>
                     <TextField
@@ -590,7 +590,7 @@ export default function HrSettings() {
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <PhoneOutlined style={{ color: '#9CA3AF' }} />
+                            <PhoneOutlined style={{ color: 'text.secondary' }} />
                           </InputAdornment>
                         )
                       }}
@@ -599,7 +599,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       Headquarters Address
                     </Typography>
                     <TextField
@@ -612,7 +612,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       About Company
                     </Typography>
                     <TextField
@@ -644,16 +644,16 @@ export default function HrSettings() {
                   onChange={handleHrLogoUpload}
                 />
 
-                <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+                <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                   Brand Identity & Assets
                 </Typography>
-                <Typography variant="body2" sx={{ color: '#6B7280', mb: 2.5 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
                   Customize the logo and branding shown across candidate job portals, headers, and email invites.
                 </Typography>
 
                 <Grid container spacing={3}>
                   <Grid size={{ xs: 12, md: 6 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 1.5 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 1.5 }}>
                       Company Logo
                     </Typography>
                     <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
@@ -664,7 +664,7 @@ export default function HrSettings() {
                           borderRadius: '12px',
                           bgcolor: companyLogoState ? '#FFF' : (brandColor || '#530EF0'),
                           color: '#fff',
-                          border: '1px solid #E5E7EB',
+                          border: '1px solid', borderColor: 'divider',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -716,13 +716,13 @@ export default function HrSettings() {
                             </Button>
                           )}
                         </Stack>
-                        <Typography variant="caption" sx={{ color: '#9CA3AF' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                           PNG, JPG, SVG or WebP (max 2MB)
                         </Typography>
                       </Stack>
                     </Stack>
 
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#4B5563', display: 'block', mb: 0.8 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary', display: 'block', mb: 0.8 }}>
                       Or Pick an Enterprise Preset Logo:
                     </Typography>
                     <Stack direction="row" spacing={0.8} flexWrap="wrap" useFlexGap>
@@ -737,8 +737,9 @@ export default function HrSettings() {
                           variant="outlined"
                           sx={{
                             fontSize: 11.5,
-                            borderColor: companyLogoState === preset.dataUri ? (brandColor || '#530EF0') : '#E5E7EB',
-                            bgcolor: companyLogoState === preset.dataUri ? `${(brandColor || '#530EF0')}15` : '#FFF',
+                            borderColor: companyLogoState === preset.dataUri ? (brandColor || '#530EF0') : 'divider',
+                            bgcolor: companyLogoState === preset.dataUri ? `${(brandColor || '#530EF0')}22` : 'background.paper',
+                            color: 'text.primary',
                             fontWeight: companyLogoState === preset.dataUri ? 700 : 500
                           }}
                         />
@@ -747,7 +748,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, md: 6 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 1.5 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 1.5 }}>
                       Brand Primary Color
                     </Typography>
                     <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
@@ -780,7 +781,7 @@ export default function HrSettings() {
                       ))}
                     </Stack>
 
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#4B5563', display: 'block', mb: 0.8 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary', display: 'block', mb: 0.8 }}>
                       Custom Color Picker:
                     </Typography>
                     <Stack direction="row" spacing={1} alignItems="center">
@@ -795,7 +796,7 @@ export default function HrSettings() {
                           width: 36,
                           height: 36,
                           borderRadius: 8,
-                          border: '1px solid #E5E7EB',
+                          border: '1px solid', borderColor: 'divider',
                           cursor: 'pointer',
                           padding: 2,
                           backgroundColor: '#FFF'
@@ -824,16 +825,16 @@ export default function HrSettings() {
                   border: '1px solid #F3F4F6'
                 }}
               >
-                <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+                <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                   Social Media Links
                 </Typography>
-                <Typography variant="body2" sx={{ color: '#6B7280', mb: 2.5 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
                   Displayed on public career openings and job posts.
                 </Typography>
 
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 4 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       LinkedIn
                     </Typography>
                     <TextField
@@ -853,7 +854,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 4 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       Twitter / X
                     </Typography>
                     <TextField
@@ -873,7 +874,7 @@ export default function HrSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 4 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                       GitHub
                     </Typography>
                     <TextField
@@ -906,11 +907,11 @@ export default function HrSettings() {
                   borderRadius: '16px',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
                   border: '1px solid #F3F4F6',
-                  bgcolor: '#ffffff'
+                  bgcolor: 'background.paper'
                 }}
               >
                 <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.5 }}>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827' }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                     Careers Page Preview
                   </Typography>
                   <Chip
@@ -925,27 +926,27 @@ export default function HrSettings() {
                   />
                 </Stack>
 
-                <Typography variant="body2" sx={{ color: '#6B7280', fontSize: 13, mb: 2 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13, mb: 2 }}>
                   Candidates visit this link to apply for your active jobs and internships.
                 </Typography>
 
                 {/* Browser Mockup Box */}
                 <Box
                   sx={{
-                    border: '1px solid #E5E7EB',
+                    border: '1px solid', borderColor: 'divider',
                     borderRadius: '12px',
                     overflow: 'hidden',
-                    bgcolor: '#F9FAFB',
+                    bgcolor: 'background.default',
                     mb: 2
                   }}
                 >
                   {/* Browser window header */}
                   <Box
                     sx={{
-                      bgcolor: '#F3F4F6',
+                      bgcolor: 'action.hover',
                       px: 1.5,
                       py: 1,
-                      borderBottom: '1px solid #E5E7EB',
+                      borderBottom: '1px solid', borderColor: 'divider',
                       display: 'flex',
                       alignItems: 'center',
                       gap: 0.8
@@ -958,13 +959,13 @@ export default function HrSettings() {
                       sx={{
                         ml: 1,
                         flex: 1,
-                        bgcolor: '#ffffff',
+                        bgcolor: 'background.paper',
                         px: 1.2,
                         py: 0.3,
                         borderRadius: '6px',
                         fontSize: 12,
-                        color: '#6B7280',
-                        border: '1px solid #E5E7EB',
+                        color: 'text.secondary',
+                        border: '1px solid', borderColor: 'divider',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap'
@@ -988,7 +989,7 @@ export default function HrSettings() {
                         component="img"
                         src={companyLogoState}
                         alt="Logo"
-                        sx={{ width: 36, height: 36, borderRadius: '8px', objectFit: 'contain', bgcolor: '#FFF', mx: 'auto', mb: 1, p: 0.3 }}
+                        sx={{ width: 36, height: 36, borderRadius: '8px', objectFit: 'contain', bgcolor: 'background.paper', mx: 'auto', mb: 1, p: 0.3 }}
                       />
                     )}
                     <Typography variant="subtitle2" sx={{ opacity: 0.9, fontSize: 12 }}>
@@ -1015,31 +1016,31 @@ export default function HrSettings() {
                     <Box
                       sx={{
                         p: 1.2,
-                        bgcolor: '#ffffff',
+                        bgcolor: 'background.paper',
                         borderRadius: '8px',
-                        border: '1px solid #E5E7EB',
+                        border: '1px solid', borderColor: 'divider',
                         mb: 1
                       }}
                     >
-                      <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                         Senior Software Engineer
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                         Bengaluru • Full-time • ₹12 - 18 LPA
                       </Typography>
                     </Box>
                     <Box
                       sx={{
                         p: 1.2,
-                        bgcolor: '#ffffff',
+                        bgcolor: 'background.paper',
                         borderRadius: '8px',
-                        border: '1px solid #E5E7EB'
+                        border: '1px solid', borderColor: 'divider'
                       }}
                     >
-                      <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                         Product Designer (UI/UX)
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                         Remote • Full-time • ₹10 - 15 LPA
                       </Typography>
                     </Box>
@@ -1089,7 +1090,7 @@ export default function HrSettings() {
                   border: '1px solid #F3F4F6'
                 }}
               >
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', mb: 2 }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', mb: 2 }}>
                   Quick Actions
                 </Typography>
 
@@ -1110,18 +1111,18 @@ export default function HrSettings() {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         cursor: 'pointer',
-                        bgcolor: '#F9FAFB',
+                        bgcolor: 'background.default',
                         transition: 'all 0.15s ease',
-                        '&:hover': { bgcolor: '#F3F4F6', transform: 'translateX(3px)' }
+                        '&:hover': { bgcolor: 'action.hover', transform: 'translateX(3px)' }
                       }}
                     >
                       <Stack direction="row" spacing={1.5} alignItems="center">
                         {item.icon}
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>
                           {item.label}
                         </Typography>
                       </Stack>
-                      <RightOutlined style={{ fontSize: 12, color: '#9CA3AF' }} />
+                      <RightOutlined style={{ fontSize: 12, color: 'text.secondary' }} />
                     </Box>
                   ))}
                 </Stack>
@@ -1134,16 +1135,16 @@ export default function HrSettings() {
       {/* TAB 1: Careers Page Settings */}
       {activeTab === 1 && (
         <Card sx={{ p: 3, borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #F3F4F6' }}>
-          <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
             Careers Page Configuration
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6B7280', mb: 3 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
             Customize your public talent portal hero banner, culture highlight section, and application privacy policy.
           </Typography>
 
           <Grid container spacing={3}>
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                 Custom Subdomain URL
               </Typography>
               <TextField
@@ -1159,7 +1160,7 @@ export default function HrSettings() {
             </Grid>
 
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                 Careers Page Title
               </Typography>
               <TextField
@@ -1172,7 +1173,7 @@ export default function HrSettings() {
             </Grid>
 
             <Grid size={{ xs: 12 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                 Careers Headline & Introduction
               </Typography>
               <TextField
@@ -1212,10 +1213,10 @@ export default function HrSettings() {
         <Card sx={{ p: 3, borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #F3F4F6' }}>
           <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2.5 }}>
             <Box>
-              <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827' }}>
+              <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary' }}>
                 Team Members & Collaborators
               </Typography>
-              <Typography variant="body2" sx={{ color: '#6B7280' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 Manage recruiters, hiring managers, and interviewers in your workspace.
               </Typography>
             </Box>
@@ -1229,15 +1230,15 @@ export default function HrSettings() {
             </Button>
           </Stack>
 
-          <TableContainer sx={{ border: '1px solid #E5E7EB', borderRadius: '12px' }}>
+          <TableContainer sx={{ border: '1px solid', borderColor: 'divider', borderRadius: '12px' }}>
             <Table>
-              <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+              <TableHead sx={{ bgcolor: 'background.default' }}>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 600, color: '#4B5563', py: 1.5 }}>Member</TableCell>
-                  <TableCell sx={{ fontWeight: 600, color: '#4B5563', py: 1.5 }}>Email</TableCell>
-                  <TableCell sx={{ fontWeight: 600, color: '#4B5563', py: 1.5 }}>Role</TableCell>
-                  <TableCell sx={{ fontWeight: 600, color: '#4B5563', py: 1.5 }}>Status</TableCell>
-                  <TableCell align="right" sx={{ fontWeight: 600, color: '#4B5563', py: 1.5 }}>
+                  <TableCell sx={{ fontWeight: 600, color: 'text.secondary', py: 1.5 }}>Member</TableCell>
+                  <TableCell sx={{ fontWeight: 600, color: 'text.secondary', py: 1.5 }}>Email</TableCell>
+                  <TableCell sx={{ fontWeight: 600, color: 'text.secondary', py: 1.5 }}>Role</TableCell>
+                  <TableCell sx={{ fontWeight: 600, color: 'text.secondary', py: 1.5 }}>Status</TableCell>
+                  <TableCell align="right" sx={{ fontWeight: 600, color: 'text.secondary', py: 1.5 }}>
                     Actions
                   </TableCell>
                 </TableRow>
@@ -1248,12 +1249,12 @@ export default function HrSettings() {
                     <TableCell sx={{ py: 1.5 }}>
                       <Stack direction="row" spacing={1.5} alignItems="center">
                         <Avatar src={member.avatar} sx={{ width: 32, height: 32 }} />
-                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>
                           {member.name}
                         </Typography>
                       </Stack>
                     </TableCell>
-                    <TableCell sx={{ py: 1.5, color: '#6B7280', fontSize: 13.5 }}>{member.email}</TableCell>
+                    <TableCell sx={{ py: 1.5, color: 'text.secondary', fontSize: 13.5 }}>{member.email}</TableCell>
                     <TableCell sx={{ py: 1.5 }}>
                       <Chip
                         label={member.role}
@@ -1288,7 +1289,7 @@ export default function HrSettings() {
                               setSnackbar({ open: true, message: err.message || 'Failed to update member', severity: 'error' });
                             }
                           }}
-                          sx={{ color: '#6B7280' }}
+                          sx={{ color: 'text.secondary' }}
                         >
                           <EditOutlined style={{ fontSize: 14 }} />
                         </IconButton>
@@ -1322,10 +1323,10 @@ export default function HrSettings() {
       {/* TAB 3: Roles & Permissions */}
       {activeTab === 3 && (
         <Card sx={{ p: 3, borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #F3F4F6' }}>
-          <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
             Roles & Access Permissions
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6B7280', mb: 3 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
             Configure default access capabilities across roles for jobs, requisitions, and candidate PII.
           </Typography>
 
@@ -1360,22 +1361,22 @@ export default function HrSettings() {
                 <Box
                   sx={{
                     p: 2.5,
-                    border: '1px solid #E5E7EB',
+                    border: '1px solid', borderColor: 'divider',
                     borderRadius: '12px',
-                    bgcolor: '#FFFFFF',
+                    bgcolor: 'background.paper',
                     '&:hover': { borderColor: '#530EF0' }
                   }}
                 >
                   <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827' }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
                       {r.role}
                     </Typography>
                     <Chip label={r.badge} size="small" sx={{ bgcolor: '#F3EBFF', color: '#530EF0', fontWeight: 600, fontSize: 12 }} />
                   </Stack>
-                  <Typography variant="body2" sx={{ color: '#6B7280', mb: 1.5, minHeight: 40 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5, minHeight: 40 }}>
                     {r.desc}
                   </Typography>
-                  <Typography variant="caption" sx={{ color: '#9CA3AF', fontWeight: 600 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
                     Assigned to: {r.users}
                   </Typography>
                 </Box>
@@ -1388,10 +1389,10 @@ export default function HrSettings() {
       {/* TAB 4: Notifications */}
       {activeTab === 4 && (
         <Card sx={{ p: 3, borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #F3F4F6' }}>
-          <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
             Email & In-App Notification Alerts
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6B7280', mb: 3 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
             Choose what recruitment events trigger instant notifications.
           </Typography>
 
@@ -1411,16 +1412,16 @@ export default function HrSettings() {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   p: 2,
-                  bgcolor: '#F9FAFB',
+                  bgcolor: 'background.default',
                   borderRadius: '12px',
                   border: '1px solid #F3F4F6'
                 }}
               >
                 <Box sx={{ pr: 2 }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827' }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                     {n.title}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: '#6B7280', fontSize: 13 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13 }}>
                     {n.desc}
                   </Typography>
                 </Box>
@@ -1451,10 +1452,10 @@ export default function HrSettings() {
       {/* TAB 5: Integrations */}
       {activeTab === 5 && (
         <Card sx={{ p: 3, borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #F3F4F6' }}>
-          <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
             Integrations & Job Board Connectors
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6B7280', mb: 3 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
             Connect job portals, calendars, and communications tools to sync applications and interviews.
           </Typography>
 
@@ -1464,7 +1465,7 @@ export default function HrSettings() {
                 <Box
                   sx={{
                     p: 2.5,
-                    border: '1px solid #E5E7EB',
+                    border: '1px solid', borderColor: 'divider',
                     borderRadius: '12px',
                     display: 'flex',
                     flexDirection: 'column',
@@ -1473,7 +1474,7 @@ export default function HrSettings() {
                   }}
                 >
                   <Stack direction="row" spacing={2} alignItems="flex-start">
-                    <Box sx={{ p: 1, bgcolor: '#F3F4F6', borderRadius: '8px' }}>
+                    <Box sx={{ p: 1, bgcolor: 'action.hover', borderRadius: '8px' }}>
                       {integ.id === 'linkedin' ? (
                         <LinkedinFilled style={{ fontSize: 24, color: '#0A66C2' }} />
                       ) : (
@@ -1482,21 +1483,21 @@ export default function HrSettings() {
                     </Box>
                     <Box>
                       <Stack direction="row" spacing={1} alignItems="center">
-                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827' }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                           {integ.name}
                         </Typography>
                         <Chip
                           label={integ.status}
                           size="small"
                           sx={{
-                            bgcolor: integ.status === 'Connected' ? '#ECFDF5' : '#F3F4F6',
+                            bgcolor: integ.status === 'Connected' ? 'rgba(16, 185, 129, 0.14)' : 'action.hover',
                             color: integ.status === 'Connected' ? '#059669' : '#6B7280',
                             fontWeight: 600,
                             fontSize: 11
                           }}
                         />
                       </Stack>
-                      <Typography variant="body2" sx={{ color: '#6B7280', fontSize: 13, mt: 0.5 }}>
+                      <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13, mt: 0.5 }}>
                         {integ.desc}
                       </Typography>
                     </Box>
@@ -1528,11 +1529,11 @@ export default function HrSettings() {
                         textTransform: 'none',
                         fontWeight: 600,
                         borderRadius: '6px',
-                        color: integ.status === 'Connected' ? '#4B5563' : '#fff',
+                        color: integ.status === 'Connected' ? 'text.primary' : '#fff',
                         bgcolor: integ.status === 'Connected' ? 'transparent' : '#530EF0',
-                        borderColor: '#E5E7EB',
+                        borderColor: 'divider',
                         '&:hover': {
-                          bgcolor: integ.status === 'Connected' ? '#F9FAFB' : '#420bc2'
+                          bgcolor: integ.status === 'Connected' ? 'action.hover' : '#420bc2'
                         }
                       }}
                     >
@@ -1549,16 +1550,16 @@ export default function HrSettings() {
       {/* TAB 6: Preferences */}
       {activeTab === 6 && (
         <Card sx={{ p: 3, borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #F3F4F6' }}>
-          <Typography variant="h6" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
             Recruitment Preferences & Defaults
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6B7280', mb: 3 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
             Configure default currency, time zones, date formats, and auto-archive timelines.
           </Typography>
 
           <Grid container spacing={3}>
             <Grid size={{ xs: 12, sm: 6 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                 Default Currency
               </Typography>
               <Select
@@ -1576,7 +1577,7 @@ export default function HrSettings() {
             </Grid>
 
             <Grid size={{ xs: 12, sm: 6 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                 Timezone
               </Typography>
               <Select
@@ -1594,7 +1595,7 @@ export default function HrSettings() {
             </Grid>
 
             <Grid size={{ xs: 12, sm: 6 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                 Auto-Archive Inactive Candidates
               </Typography>
               <Select
@@ -1612,7 +1613,7 @@ export default function HrSettings() {
             </Grid>
 
             <Grid size={{ xs: 12, sm: 6 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', mb: 0.8 }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', mb: 0.8 }}>
                 Default Interview Duration
               </Typography>
               <Select
@@ -1717,7 +1718,7 @@ export default function HrSettings() {
           </Stack>
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
-          <Button onClick={() => setOpenInviteModal(false)} sx={{ textTransform: 'none', color: '#6B7280' }}>
+          <Button onClick={() => setOpenInviteModal(false)} sx={{ textTransform: 'none', color: 'text.secondary' }}>
             Cancel
           </Button>
           <Button

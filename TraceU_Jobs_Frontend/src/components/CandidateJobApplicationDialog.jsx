@@ -302,7 +302,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
       PaperProps={{
         sx: {
           borderRadius: '20px',
-          bgcolor: '#FFFFFF',
+          bgcolor: 'background.paper',
           boxShadow: '0 25px 60px rgba(83, 14, 240, 0.16)',
           overflow: 'hidden'
         }
@@ -328,33 +328,33 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
               sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, fontSize: 11, height: 22 }}
             />
             {job?.id && (
-              <Typography variant="caption" sx={{ color: '#6B7280', fontWeight: 600 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
                 Job ID: {job.id}
               </Typography>
             )}
           </Stack>
-          <Typography variant="h4" sx={{ fontWeight: 800, fontSize: { xs: 18, sm: 20 }, color: '#111827' }}>
+          <Typography variant="h4" sx={{ fontWeight: 800, fontSize: { xs: 18, sm: 20 }, color: 'text.primary' }}>
             Apply for {job?.title || 'Open Position'}
           </Typography>
-          <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+          <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
             🏢 {job?.company || 'Hiring Organization'} • 📍 {job?.location || 'India / Remote'} • 💼{' '}
             {job?.experience || 'Experience as required'}
           </Typography>
         </Box>
 
-        <IconButton onClick={handleModalClose} size="small" sx={{ color: '#6B7280', bgcolor: '#FFF' }}>
+        <IconButton onClick={handleModalClose} size="small" sx={{ color: 'text.secondary', bgcolor: 'background.paper' }}>
           <CloseOutlined style={{ fontSize: 13 }} />
         </IconButton>
       </DialogTitle>
 
       {/* Progress Bar & Stepper Indicator */}
       {!isSubmitted && (
-        <Box sx={{ bgcolor: '#FFF', px: { xs: 2, sm: 3 }, pt: 2, pb: 1, borderBottom: '1px solid #F1F5F9' }}>
+        <Box sx={{ bgcolor: 'background.paper', px: { xs: 2, sm: 3 }, pt: 2, pb: 1, borderBottom: '1px solid #F1F5F9' }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
             <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#530EF0' }}>
               Step {activeStep + 1} of {STEPS.length}: {STEPS[activeStep]}
             </Typography>
-            <Typography sx={{ fontWeight: 600, fontSize: 12, color: '#64748B' }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 12, color: 'text.secondary' }}>
               {Math.round(((activeStep + 1) / STEPS.length) * 100)}% Completed
             </Typography>
           </Stack>
@@ -434,11 +434,11 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
               <CheckCircleFilled />
             </Box>
 
-            <Typography variant="h3" sx={{ fontWeight: 800, color: '#111827', mb: 1 }}>
+            <Typography variant="h3" sx={{ fontWeight: 800, color: 'text.primary', mb: 1 }}>
               Application Submitted Successfully!
             </Typography>
 
-            <Typography sx={{ color: '#4B5563', fontSize: 14, maxWidth: 520, mx: 'auto', mb: 3 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: 14, maxWidth: 520, mx: 'auto', mb: 3 }}>
               Your profile, resume, and screening answers have been submitted to{' '}
               <strong>{job?.company || 'the hiring team'}</strong>.
             </Typography>
@@ -458,7 +458,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             >
               <Stack spacing={1.2}>
                 <Stack direction="row" justifyContent="space-between">
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                     Application ID:
                   </Typography>
                   <Typography variant="caption" sx={{ fontWeight: 800, color: '#530EF0', fontSize: 12.5 }}>
@@ -466,15 +466,15 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                   </Typography>
                 </Stack>
                 <Stack direction="row" justifyContent="space-between">
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                     Position:
                   </Typography>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#111827', fontSize: 12 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12 }}>
                     {job?.title || 'Open Position'}
                   </Typography>
                 </Stack>
                 <Stack direction="row" justifyContent="space-between">
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                     Status:
                   </Typography>
                   <Chip
@@ -484,7 +484,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                   />
                 </Stack>
                 <Stack direction="row" justifyContent="space-between">
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                     Expected Review Time:
                   </Typography>
                   <Typography variant="caption" sx={{ fontWeight: 600, color: '#059669', fontSize: 12 }}>
@@ -521,10 +521,10 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             {activeStep === 0 && (
               <Stack spacing={2.5}>
                 <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                     1. Personal Information
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Enter your contact details so the employer and recruiting coordinator can reach you directly.
                   </Typography>
                 </Box>
@@ -556,7 +556,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <MailOutlined style={{ color: '#9CA3AF', fontSize: 13 }} />
+                            <MailOutlined style={{ color: 'text.secondary', fontSize: 13 }} />
                           </InputAdornment>
                         )
                       }}
@@ -576,7 +576,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <PhoneOutlined style={{ color: '#9CA3AF', fontSize: 13 }} />
+                            <PhoneOutlined style={{ color: 'text.secondary', fontSize: 13 }} />
                           </InputAdornment>
                         )
                       }}
@@ -625,7 +625,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <GlobalOutlined style={{ color: '#9CA3AF', fontSize: 13 }} />
+                            <GlobalOutlined style={{ color: 'text.secondary', fontSize: 13 }} />
                           </InputAdornment>
                         )
                       }}
@@ -641,10 +641,10 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             {activeStep === 1 && (
               <Stack spacing={2.5}>
                 <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                     2. Education Background
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Provide details on your highest academic qualification, degree, college, and grade score.
                   </Typography>
                 </Box>
@@ -652,7 +652,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <FormControl fullWidth size="small">
-                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: '#374151', mb: 0.5 }}>
+                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                         Highest Qualification *
                       </FormLabel>
                       <Select
@@ -662,7 +662,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         sx={{ borderRadius: '8px' }}
                       >
                         <MenuItem value="" disabled>
-                          <Typography sx={{ color: '#9CA3AF', fontSize: 13 }}>Select qualification level</Typography>
+                          <Typography sx={{ color: 'text.secondary', fontSize: 13 }}>Select qualification level</Typography>
                         </MenuItem>
                         <MenuItem value="Undergraduate">Undergraduate (B.E. / B.Tech / B.Sc / BCA)</MenuItem>
                         <MenuItem value="Postgraduate">Postgraduate (M.E. / M.Tech / MBA / MCA / M.Sc)</MenuItem>
@@ -744,17 +744,17 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             {activeStep === 2 && (
               <Stack spacing={2.5}>
                 <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                     3. Work Experience
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Select your experience level and fill in your current compensation and notice period.
                   </Typography>
                 </Box>
 
                 {/* Fresher vs Experienced Selection */}
-                <Box sx={{ p: 1.5, borderRadius: '12px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
-                  <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: '#1E293B', display: 'block', mb: 0.5 }}>
+                <Box sx={{ p: 1.5, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
+                  <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', display: 'block', mb: 0.5 }}>
                     Experience Category *
                   </FormLabel>
                   <RadioGroup row value={expType} onChange={(e) => setExpType(e.target.value)}>
@@ -852,7 +852,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                           sx={{ borderRadius: '8px' }}
                         >
                           <MenuItem value="" disabled>
-                            <Typography sx={{ color: '#9CA3AF', fontSize: 13 }}>Select notice period</Typography>
+                            <Typography sx={{ color: 'text.secondary', fontSize: 13 }}>Select notice period</Typography>
                           </MenuItem>
                           <MenuItem value="Immediate">Immediate Joiner</MenuItem>
                           <MenuItem value="15 Days">15 Days</MenuItem>
@@ -898,7 +898,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                           sx={{ borderRadius: '8px' }}
                         >
                           <MenuItem value="" disabled>
-                            <Typography sx={{ color: '#9CA3AF', fontSize: 13 }}>Select availability</Typography>
+                            <Typography sx={{ color: 'text.secondary', fontSize: 13 }}>Select availability</Typography>
                           </MenuItem>
                           <MenuItem value="Immediate">Available Immediately</MenuItem>
                           <MenuItem value="Within 15 Days">Within 15 Days</MenuItem>
@@ -917,16 +917,16 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             {activeStep === 3 && (
               <Stack spacing={2.5}>
                 <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                     4. Skills, Tools &amp; Certifications
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Highlight your technical strengths, design tools, soft skills, and industry certifications.
                   </Typography>
                 </Box>
 
                 {/* Add Skill Bar */}
-                <Box sx={{ p: 1.5, borderRadius: '12px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
+                <Box sx={{ p: 1.5, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
                   <Grid container spacing={1.5} alignItems="center">
                     <Grid size={{ xs: 12, sm: 4 }}>
                       <Select
@@ -934,7 +934,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         size="small"
                         value={skillCategory}
                         onChange={(e) => setSkillCategory(e.target.value)}
-                        sx={{ borderRadius: '8px', bgcolor: '#FFF' }}
+                        sx={{ borderRadius: '8px', bgcolor: 'background.paper' }}
                       >
                         <MenuItem value="technical">Technical Skill</MenuItem>
                         <MenuItem value="soft">Soft Skill</MenuItem>
@@ -955,7 +955,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                             handleAddSkill();
                           }
                         }}
-                        sx={{ bgcolor: '#FFF' }}
+                        sx={{ bgcolor: 'background.paper' }}
                       />
                     </Grid>
                     <Grid size={{ xs: 4, sm: 2 }}>
@@ -975,7 +975,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
 
                 {/* Technical Skills List */}
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#1E293B', mb: 1 }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>
                     ⚡ Technical Skills:
                   </Typography>
                   {skills.technical.length > 0 ? (
@@ -991,7 +991,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                       ))}
                     </Stack>
                   ) : (
-                    <Typography sx={{ fontSize: 12, color: '#9CA3AF', fontStyle: 'italic' }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', fontStyle: 'italic' }}>
                       No technical skills added yet. Use the input above to add your primary skills.
                     </Typography>
                   )}
@@ -999,7 +999,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
 
                 {/* Tools & Frameworks */}
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#1E293B', mb: 1 }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>
                     🛠️ Tools &amp; Technologies:
                   </Typography>
                   {skills.tools.length > 0 ? (
@@ -1015,7 +1015,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                       ))}
                     </Stack>
                   ) : (
-                    <Typography sx={{ fontSize: 12, color: '#9CA3AF', fontStyle: 'italic' }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', fontStyle: 'italic' }}>
                       No tools added yet. (e.g. Git, VS Code, Figma, Postman)
                     </Typography>
                   )}
@@ -1023,7 +1023,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
 
                 {/* Soft Skills */}
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#1E293B', mb: 1 }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>
                     🤝 Soft Skills:
                   </Typography>
                   {skills.soft.length > 0 ? (
@@ -1039,7 +1039,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                       ))}
                     </Stack>
                   ) : (
-                    <Typography sx={{ fontSize: 12, color: '#9CA3AF', fontStyle: 'italic' }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', fontStyle: 'italic' }}>
                       No soft skills added yet. (e.g. Problem Solving, Team Collaboration)
                     </Typography>
                   )}
@@ -1047,7 +1047,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
 
                 {/* Certifications */}
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#1E293B', mb: 1 }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>
                     🏆 Certifications:
                   </Typography>
                   {skills.certifications.length > 0 ? (
@@ -1063,7 +1063,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                       ))}
                     </Stack>
                   ) : (
-                    <Typography sx={{ fontSize: 12, color: '#9CA3AF', fontStyle: 'italic' }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', fontStyle: 'italic' }}>
                       No certifications added yet. (e.g. AWS Certified, Meta Frontend)
                     </Typography>
                   )}
@@ -1077,17 +1077,17 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             {activeStep === 4 && (
               <Stack spacing={2.5}>
                 <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                     5. Resume &amp; Supporting Documents
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Upload your mandatory resume in PDF/DOCX format, along with an optional cover note or certificates.
                   </Typography>
                 </Box>
 
                 {/* Mandatory Resume Dropzone */}
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#1E293B', mb: 1 }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>
                     Mandatory Resume Upload (PDF / DOCX) *
                   </Typography>
 
@@ -1120,10 +1120,10 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                           <FilePdfOutlined />
                         </Box>
                         <Box>
-                          <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>
+                          <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>
                             {resumeFile.name}
                           </Typography>
-                          <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>
+                          <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                             {resumeFile.size} • Uploaded {resumeFile.uploadedAt}
                           </Typography>
                         </Box>
@@ -1151,7 +1151,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         p: 3,
                         borderRadius: '12px',
                         border: '2px dashed #CBD5E1',
-                        bgcolor: '#F8FAFC',
+                        bgcolor: 'background.default',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
@@ -1166,10 +1166,10 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                     >
                       <input type="file" accept=".pdf,.doc,.docx" hidden onChange={handleFileUpload} />
                       <UploadOutlined style={{ fontSize: 28, color: '#530EF0', marginBottom: 8 }} />
-                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary' }}>
                         Click to upload or drag &amp; drop resume
                       </Typography>
-                      <Typography sx={{ fontSize: 11.5, color: '#6B7280', mt: 0.5 }}>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mt: 0.5 }}>
                         Supported formats: PDF, DOCX (Max 10MB)
                       </Typography>
                     </Box>
@@ -1183,7 +1183,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
 
                 {/* Optional Cover Letter */}
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#1E293B', mb: 1 }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>
                     Cover Letter (Optional)
                   </Typography>
                   <TextField
@@ -1237,10 +1237,10 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             {activeStep === 5 && (
               <Stack spacing={2.5}>
                 <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                     6. Job Preferences &amp; Availability
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Specify your preferred working style, location flexibility, and joining timeline.
                   </Typography>
                 </Box>
@@ -1248,7 +1248,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                 <Grid container spacing={2.5}>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <FormControl fullWidth size="small">
-                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: '#374151', mb: 0.5 }}>
+                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                         Preferred Work Location *
                       </FormLabel>
                       <Select
@@ -1258,7 +1258,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         sx={{ borderRadius: '8px' }}
                       >
                         <MenuItem value="" disabled>
-                          <Typography sx={{ color: '#9CA3AF', fontSize: 13 }}>Select preferred location</Typography>
+                          <Typography sx={{ color: 'text.secondary', fontSize: 13 }}>Select preferred location</Typography>
                         </MenuItem>
                         <MenuItem value="Bengaluru">Bengaluru</MenuItem>
                         <MenuItem value="Chennai">Chennai</MenuItem>
@@ -1272,7 +1272,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
 
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <FormControl fullWidth size="small">
-                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: '#374151', mb: 0.5 }}>
+                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                         Preferred Work Mode *
                       </FormLabel>
                       <Select
@@ -1282,7 +1282,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         sx={{ borderRadius: '8px' }}
                       >
                         <MenuItem value="" disabled>
-                          <Typography sx={{ color: '#9CA3AF', fontSize: 13 }}>Select work mode</Typography>
+                          <Typography sx={{ color: 'text.secondary', fontSize: 13 }}>Select work mode</Typography>
                         </MenuItem>
                         <MenuItem value="Hybrid">Hybrid (2-3 days office)</MenuItem>
                         <MenuItem value="Remote">Remote (Full-time from home)</MenuItem>
@@ -1293,7 +1293,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
 
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <FormControl fullWidth size="small">
-                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: '#374151', mb: 0.5 }}>
+                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                         Employment Type *
                       </FormLabel>
                       <Select
@@ -1303,7 +1303,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         sx={{ borderRadius: '8px' }}
                       >
                         <MenuItem value="" disabled>
-                          <Typography sx={{ color: '#9CA3AF', fontSize: 13 }}>Select employment type</Typography>
+                          <Typography sx={{ color: 'text.secondary', fontSize: 13 }}>Select employment type</Typography>
                         </MenuItem>
                         <MenuItem value="Full-time">Full-time Permanent</MenuItem>
                         <MenuItem value="Contract">Contract / C2H</MenuItem>
@@ -1314,7 +1314,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
 
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <FormControl fullWidth size="small">
-                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: '#374151', mb: 0.5 }}>
+                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                         Relocation Preference *
                       </FormLabel>
                       <Select
@@ -1324,7 +1324,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         sx={{ borderRadius: '8px' }}
                       >
                         <MenuItem value="" disabled>
-                          <Typography sx={{ color: '#9CA3AF', fontSize: 13 }}>Select relocation preference</Typography>
+                          <Typography sx={{ color: 'text.secondary', fontSize: 13 }}>Select relocation preference</Typography>
                         </MenuItem>
                         <MenuItem value="Yes, open to relocate">Yes, open to relocate</MenuItem>
                         <MenuItem value="No, looking only locally">No, looking only locally</MenuItem>
@@ -1335,7 +1335,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
 
                   <Grid size={{ xs: 12 }}>
                     <FormControl fullWidth size="small">
-                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: '#374151', mb: 0.5 }}>
+                      <FormLabel sx={{ fontSize: 12, fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                         Earliest Availability to Join *
                       </FormLabel>
                       <Select
@@ -1345,7 +1345,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         sx={{ borderRadius: '8px' }}
                       >
                         <MenuItem value="" disabled>
-                          <Typography sx={{ color: '#9CA3AF', fontSize: 13 }}>Select availability timeline</Typography>
+                          <Typography sx={{ color: 'text.secondary', fontSize: 13 }}>Select availability timeline</Typography>
                         </MenuItem>
                         <MenuItem value="Immediate">Immediate (Serving notice or available)</MenuItem>
                         <MenuItem value="Within 15 Days">Within 15 Days</MenuItem>
@@ -1364,17 +1364,17 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             {activeStep === 6 && (
               <Stack spacing={2.5}>
                 <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                     7. Additional Role-Specific Questions
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     These custom screening questions are configured specifically by the hiring team for this job.
                   </Typography>
                 </Box>
 
                 {/* Q1: Text answer */}
-                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', mb: 1 }}>
+                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>
                     1. Why are you interested in joining our engineering team for this specific role? *
                   </Typography>
                   <TextField
@@ -1385,13 +1385,13 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                     placeholder="Enter your response explaining your interest and motivation for this position..."
                     value={questions.q1Reason}
                     onChange={(e) => setQuestions({ ...questions, q1Reason: e.target.value })}
-                    sx={{ bgcolor: '#FFF' }}
+                    sx={{ bgcolor: 'background.paper' }}
                   />
                 </Box>
 
                 {/* Q2: Dropdown answer */}
-                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', mb: 1 }}>
+                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 1 }}>
                     2. Which primary application architecture style do you have the most production experience with? *
                   </Typography>
                   <Select
@@ -1400,10 +1400,10 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                     size="small"
                     value={questions.q2Architecture}
                     onChange={(e) => setQuestions({ ...questions, q2Architecture: e.target.value })}
-                    sx={{ bgcolor: '#FFF', borderRadius: '8px' }}
+                    sx={{ bgcolor: 'background.paper', borderRadius: '8px' }}
                   >
                     <MenuItem value="" disabled>
-                      <Typography sx={{ color: '#9CA3AF', fontSize: 13 }}>Select architecture experience</Typography>
+                      <Typography sx={{ color: 'text.secondary', fontSize: 13 }}>Select architecture experience</Typography>
                     </MenuItem>
                     <MenuItem value="Microservices">Microservices &amp; Distributed Systems</MenuItem>
                     <MenuItem value="Monolithic">Modular Monolithic Architecture</MenuItem>
@@ -1413,8 +1413,8 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                 </Box>
 
                 {/* Q3: Yes/No Question */}
-                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', mb: 0.5 }}>
+                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 0.5 }}>
                     3. Are you willing to support scheduled on-call rotations or high-priority production releases if required? *
                   </Typography>
                   <RadioGroup row value={questions.q3OnCall} onChange={(e) => setQuestions({ ...questions, q3OnCall: e.target.value })}>
@@ -1432,8 +1432,8 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                 </Box>
 
                 {/* Q4: Yes/No Question */}
-                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
-                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', mb: 0.5 }}>
+                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', mb: 0.5 }}>
                     4. Do you possess valid work authorization for India without requiring employer sponsorship? *
                   </Typography>
                   <RadioGroup row value={questions.q4Authorization} onChange={(e) => setQuestions({ ...questions, q4Authorization: e.target.value })}>
@@ -1458,10 +1458,10 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             {activeStep === 7 && (
               <Stack spacing={2.5}>
                 <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: '#111827', mb: 0.5 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
                     8. Review Application &amp; Final Consent
                   </Typography>
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Review your application summary below, declare accuracy, and confirm submission.
                   </Typography>
                 </Box>
@@ -1470,53 +1470,53 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                 <Paper elevation={0} sx={{ p: 2.5, borderRadius: '12px', bgcolor: '#FAF5FF', border: '1px solid #EDE9FE' }}>
                   <Grid container spacing={2}>
                     <Grid size={{ xs: 12, sm: 6 }}>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                         Candidate Name:
                       </Typography>
                       <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: personal.fullName ? '#111827' : '#9CA3AF' }}>
                         {personal.fullName || 'Not entered yet'}
                       </Typography>
-                      <Typography sx={{ fontSize: 12, color: '#4B5563' }}>
+                      <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                         {personal.email || 'Email not provided'} • {personal.mobile || 'Phone not provided'}
                       </Typography>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6 }}>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                         Applying For:
                       </Typography>
                       <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#530EF0' }}>
                         {job?.title || 'Job Title'} at {job?.company || 'Company'}
                       </Typography>
-                      <Typography sx={{ fontSize: 12, color: '#4B5563' }}>
+                      <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                         Preferred: {preferences.preferredLocation || 'Location open'} ({preferences.workMode || 'Any mode'})
                       </Typography>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6 }}>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                         Education &amp; Score:
                       </Typography>
                       <Typography sx={{ fontWeight: 600, fontSize: 12.5, color: education.degree ? '#111827' : '#9CA3AF' }}>
                         {education.degree || 'Degree not specified'} {education.gradYear ? `(${education.gradYear})` : ''}
                       </Typography>
-                      <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                         {education.college || 'College not entered'} • {education.cgpa || 'Score not entered'}
                       </Typography>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6 }}>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                         Experience &amp; Notice:
                       </Typography>
-                      <Typography sx={{ fontWeight: 600, fontSize: 12.5, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 600, fontSize: 12.5, color: 'text.primary' }}>
                         {expType === 'Experienced'
                           ? experience.company
                             ? `${experience.jobTitle || 'Role'} at ${experience.company} (${experience.years || 'Exp'})`
                             : 'Experienced Professional'
                           : 'Fresher / College Graduate'}
                       </Typography>
-                      <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>
+                      <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                         {expType === 'Experienced'
                           ? `Expected: ${experience.expectedCtc || 'Negotiable'} • Notice: ${experience.noticePeriod || 'Standard'}`
                           : `Expected: ${fresherInfo.expectedCtc || 'Standard'} • Joining: ${fresherInfo.joiningAvailability || 'Immediate'}`}
@@ -1524,7 +1524,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                     </Grid>
 
                     <Grid size={{ xs: 12 }}>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11.5, display: 'block' }}>
                         Verified Resume:
                       </Typography>
                       <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
@@ -1545,7 +1545,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                 </Paper>
 
                 {/* Declarations & Consents */}
-                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
+                <Box sx={{ p: 2, borderRadius: '12px', bgcolor: 'background.default', border: '1px solid', borderColor: 'divider' }}>
                   <Stack spacing={1.5}>
                     <FormControlLabel
                       control={
@@ -1557,7 +1557,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         />
                       }
                       label={
-                        <Typography sx={{ fontSize: 12.5, color: '#1E293B', fontWeight: 600 }}>
+                        <Typography sx={{ fontSize: 12.5, color: 'text.primary', fontWeight: 600 }}>
                           Information Accuracy Declaration: I hereby declare that all details provided in this job
                           application are true, complete, and accurate.
                         </Typography>
@@ -1579,7 +1579,7 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
                         />
                       }
                       label={
-                        <Typography sx={{ fontSize: 12.5, color: '#1E293B', fontWeight: 600 }}>
+                        <Typography sx={{ fontSize: 12.5, color: 'text.primary', fontWeight: 600 }}>
                           Privacy &amp; Data Consent: I authorize TraceU Jobs and the hiring team at {job?.company || 'the hiring organization'} to process my application and contact me regarding this role.
                         </Typography>
                       }
@@ -1614,13 +1614,13 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
             disabled={activeStep === 0}
             onClick={handleBack}
             startIcon={<ArrowLeftOutlined />}
-            sx={{ textTransform: 'none', fontWeight: 600, color: '#4B5563' }}
+            sx={{ textTransform: 'none', fontWeight: 600, color: 'text.secondary' }}
           >
             Back
           </Button>
 
           <Stack direction="row" spacing={1.5}>
-            <Button onClick={handleModalClose} sx={{ textTransform: 'none', color: '#6B7280', fontWeight: 600 }}>
+            <Button onClick={handleModalClose} sx={{ textTransform: 'none', color: 'text.secondary', fontWeight: 600 }}>
               Cancel
             </Button>
 

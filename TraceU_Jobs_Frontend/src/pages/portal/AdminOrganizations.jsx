@@ -196,10 +196,10 @@ export default function AdminOrganizations() {
               Organizations
             </Typography>
           </Stack>
-          <Typography variant="h4" sx={{ fontWeight: 800, color: '#111827' }}>
+          <Typography variant="h4" sx={{ fontWeight: 800, color: 'text.primary' }}>
             Registered Companies & HR Logins
           </Typography>
-          <Typography sx={{ fontSize: 13.5, color: '#6b7280', mt: 0.3 }}>
+          <Typography sx={{ fontSize: 13.5, color: 'text.secondary', mt: 0.3 }}>
             Manage partner companies and HR accounts. Jobs & internships posted under a company are visible to that company&apos;s HR and all candidates.
           </Typography>
         </Box>
@@ -233,8 +233,8 @@ export default function AdminOrganizations() {
             <Card sx={{ p: 2.5, borderRadius: '14px', border: '1px solid #f0f0f5', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
               <Stack direction="row" alignItems="center" justifyContent="space-between">
                 <Box>
-                  <Typography sx={{ fontSize: 12.5, color: '#6b7280', fontWeight: 600 }}>{kpi.label}</Typography>
-                  <Typography sx={{ fontSize: 28, fontWeight: 800, color: '#111827', mt: 0.5 }}>{kpi.value}</Typography>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary', fontWeight: 600 }}>{kpi.label}</Typography>
+                  <Typography sx={{ fontSize: 28, fontWeight: 800, color: 'text.primary', mt: 0.5 }}>{kpi.value}</Typography>
                 </Box>
                 <Box
                   sx={{
@@ -259,7 +259,7 @@ export default function AdminOrganizations() {
 
       {/* Table Card */}
       <Card sx={{ borderRadius: '16px', border: '1px solid #f0f0f5', boxShadow: '0 2px 12px rgba(0,0,0,0.02)' }}>
-        <Box sx={{ p: 2.5, borderBottom: '1px solid #f0f0f5' }}>
+        <Box sx={{ p: 2.5, borderBottom: '1px solid', borderColor: 'divider' }}>
           <TextField
             size="small"
             fullWidth
@@ -269,26 +269,26 @@ export default function AdminOrganizations() {
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchOutlined style={{ color: '#9ca3af' }} />
+                  <SearchOutlined style={{ color: 'text.secondary' }} />
                 </InputAdornment>
               )
             }}
-            sx={{ maxWidth: 420, '& .MuiOutlinedInput-root': { borderRadius: '10px', bgcolor: '#fafafa' } }}
+            sx={{ maxWidth: 420, '& .MuiOutlinedInput-root': { borderRadius: '10px', bgcolor: 'background.default' } }}
           />
         </Box>
 
         <TableContainer>
           <Table>
-            <TableHead sx={{ bgcolor: '#f9fafb' }}>
+            <TableHead sx={{ bgcolor: 'background.default' }}>
               <TableRow>
-                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: '#6b7280' }}>COMPANY / ORGANIZATION</TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: '#6b7280' }}>HR CONTACT</TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: '#6b7280' }}>EMAIL</TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: '#6b7280' }}>JOBS</TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: '#6b7280' }}>INTERNSHIPS</TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: '#6b7280' }}>APPLICATIONS</TableCell>
-                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: '#6b7280' }}>REGISTERED ON</TableCell>
-                <TableCell align="right" sx={{ fontWeight: 700, fontSize: 11.5, color: '#6b7280' }}>ACTIONS</TableCell>
+                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: 'text.secondary' }}>COMPANY / ORGANIZATION</TableCell>
+                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: 'text.secondary' }}>HR CONTACT</TableCell>
+                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: 'text.secondary' }}>EMAIL</TableCell>
+                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: 'text.secondary' }}>JOBS</TableCell>
+                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: 'text.secondary' }}>INTERNSHIPS</TableCell>
+                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: 'text.secondary' }}>APPLICATIONS</TableCell>
+                <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: 'text.secondary' }}>REGISTERED ON</TableCell>
+                <TableCell align="right" sx={{ fontWeight: 700, fontSize: 11.5, color: 'text.secondary' }}>ACTIONS</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -300,7 +300,7 @@ export default function AdminOrganizations() {
                 </TableRow>
               ) : filtered.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={8} align="center" sx={{ py: 6, color: '#6b7280' }}>
+                  <TableCell colSpan={8} align="center" sx={{ py: 6, color: 'text.secondary' }}>
                     No registered organizations found.
                   </TableCell>
                 </TableRow>
@@ -313,21 +313,21 @@ export default function AdminOrganizations() {
                           {(org.company_name || 'O')[0].toUpperCase()}
                         </Avatar>
                         <Box>
-                          <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>{org.company_name}</Typography>
-                          <Typography sx={{ fontSize: 11.5, color: '#6b7280' }}>{org.role || 'HR Manager'}</Typography>
+                          <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>{org.company_name}</Typography>
+                          <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>{org.role || 'HR Manager'}</Typography>
                         </Box>
                       </Stack>
                     </TableCell>
-                    <TableCell sx={{ fontSize: 13, fontWeight: 600, color: '#374151' }}>{org.name}</TableCell>
-                    <TableCell sx={{ fontSize: 13, color: '#4b5563' }}>{org.email}</TableCell>
+                    <TableCell sx={{ fontSize: 13, fontWeight: 600, color: 'text.primary' }}>{org.name}</TableCell>
+                    <TableCell sx={{ fontSize: 13, color: 'text.secondary' }}>{org.email}</TableCell>
                     <TableCell>
                       <Chip label={`${org.jobs_count || 0} Jobs`} size="small" sx={{ bgcolor: '#ecfdf5', color: '#059669', fontWeight: 600, fontSize: 11 }} />
                     </TableCell>
                     <TableCell>
                       <Chip label={`${org.internships_count || 0} Internships`} size="small" sx={{ bgcolor: '#fffbeb', color: '#d97706', fontWeight: 600, fontSize: 11 }} />
                     </TableCell>
-                    <TableCell sx={{ fontSize: 13, fontWeight: 700, color: '#111827' }}>{org.applications_count || 0}</TableCell>
-                    <TableCell sx={{ fontSize: 12.5, color: '#6b7280' }}>{formatDate(org.created_at)}</TableCell>
+                    <TableCell sx={{ fontSize: 13, fontWeight: 700, color: 'text.primary' }}>{org.applications_count || 0}</TableCell>
+                    <TableCell sx={{ fontSize: 12.5, color: 'text.secondary' }}>{formatDate(org.created_at)}</TableCell>
                     <TableCell align="right">
                       <Tooltip title="Edit Organization">
                         <IconButton size="small" onClick={() => openEditDialog(org)} sx={{ color: '#6929e2' }}>
@@ -413,7 +413,7 @@ export default function AdminOrganizations() {
       <Dialog open={Boolean(deleteTarget)} onClose={() => setDeleteTarget(null)} maxWidth="xs" fullWidth>
         <DialogTitle sx={{ fontWeight: 800 }}>Delete Organization HR Account?</DialogTitle>
         <DialogContent>
-          <Typography sx={{ fontSize: 13.5, color: '#4b5563' }}>
+          <Typography sx={{ fontSize: 13.5, color: 'text.secondary' }}>
             This will remove the HR login for <strong>{deleteTarget?.company_name}</strong> ({deleteTarget?.email}).
           </Typography>
         </DialogContent>

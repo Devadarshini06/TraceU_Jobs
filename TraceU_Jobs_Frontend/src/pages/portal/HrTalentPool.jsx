@@ -155,14 +155,14 @@ export default function HrTalentPool() {
           <Typography
             variant="h1"
             sx={{
-              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+              fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
               
               mb: 0.5
             }}
           >
             Talent Pool Management
           </Typography>
-          <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+          <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
             Save and organize potential candidates for future vacancies. Build a strong talent pipeline.
           </Typography>
         </Box>
@@ -194,9 +194,9 @@ export default function HrTalentPool() {
             startIcon={<UploadOutlined />}
             onClick={() => setSnackbar({ open: true, message: 'Opening candidate import...', severity: 'info' })}
             sx={{
-              borderColor: '#E2E8F0',
-              color: '#334155',
-              bgcolor: '#FFFFFF',
+              borderColor: 'divider',
+              color: 'text.primary',
+              bgcolor: 'background.paper',
               fontWeight: 600,
               fontSize: 14,
               borderRadius: '8px',
@@ -205,7 +205,7 @@ export default function HrTalentPool() {
               textTransform: 'none',
               px: 2,
               whiteSpace: 'nowrap',
-              '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+              '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
             }}
           >
             Import Candidates
@@ -225,7 +225,7 @@ export default function HrTalentPool() {
                 borderRadius: '16px',
                 border: '1px solid #F3F4F6',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-                bgcolor: '#FFF',
+                bgcolor: 'background.paper',
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
@@ -259,13 +259,13 @@ export default function HrTalentPool() {
                   }}
                 />
               </Stack>
-              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 13, fontWeight: 500, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 13, fontWeight: 500, display: 'block' }}>
                 {kpi.label}
               </Typography>
-              <Typography variant="h3" sx={{ fontWeight: 700, color: '#111827', fontSize: 28, my: 0.25 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 28, my: 0.25 }}>
                 {kpi.count}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>
                 {kpi.sub}
               </Typography>
             </Card>
@@ -276,7 +276,7 @@ export default function HrTalentPool() {
       {/* ========================================================================= */}
       {/* 3. TOOLBAR                                                               */}
       {/* ========================================================================= */}
-      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: '#FFF', mb: 2.5 }}>
+      <Card sx={{ p: 1.8, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', mb: 2.5 }}>
         <Grid container spacing={1.5} alignItems="center">
           <Grid size={{ xs: 12, md: 4.5 }}>
             <TextField
@@ -288,7 +288,7 @@ export default function HrTalentPool() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchOutlined style={{ color: '#9CA3AF' }} />
+                    <SearchOutlined style={{ color: 'text.secondary' }} />
                   </InputAdornment>
                 )
               }}
@@ -329,7 +329,7 @@ export default function HrTalentPool() {
               variant="outlined"
               startIcon={<FilterOutlined />}
               onClick={() => setSnackbar({ open: true, message: 'Filter criteria updated', severity: 'info' })}
-              sx={{ borderColor: '#E5E7EB', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
+              sx={{ borderColor: 'divider', color: '#530EF0', borderRadius: '10px', textTransform: 'none', px: 1 }}
             >
               More Filters
             </Button>
@@ -343,7 +343,7 @@ export default function HrTalentPool() {
       <Box sx={{ display: 'flex', flexDirection: { xs: 'column', lg: 'row' }, gap: 2.5, alignItems: 'flex-start', width: '100%' }}>
         {/* Table Container */}
         <Box sx={{ flex: 1, minWidth: 0, width: '100%' }}>
-          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
+          <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
             {/* Bulk Actions Toolbar */}
             {selectedRows.length > 0 && (
               <Box
@@ -365,7 +365,7 @@ export default function HrTalentPool() {
                     size="small"
                     sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 700, fontSize: 12, height: 24 }}
                   />
-                  <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+                  <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
                     Bulk Actions:
                   </Typography>
                 </Stack>
@@ -375,7 +375,7 @@ export default function HrTalentPool() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Mapped ${selectedRows.length} candidates to open requisition!`, severity: 'success' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Map to Job ({selectedRows.length})
                   </Button>
@@ -383,7 +383,7 @@ export default function HrTalentPool() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Sending bulk message to ${selectedRows.length} candidates...`, severity: 'info' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Send Message
                   </Button>
@@ -391,7 +391,7 @@ export default function HrTalentPool() {
                     size="small"
                     variant="outlined"
                     onClick={() => setSnackbar({ open: true, message: `Exporting profiles for ${selectedRows.length} candidates...`, severity: 'success' })}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: '#6B7280', borderColor: '#D1D5DB' }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: 12, borderRadius: '6px', height: 30, color: 'text.secondary', borderColor: '#D1D5DB' }}
                   >
                     Export Profiles
                   </Button>
@@ -411,7 +411,7 @@ export default function HrTalentPool() {
                   <Button
                     size="small"
                     onClick={() => setSelectedRows([])}
-                    sx={{ textTransform: 'none', color: '#6B7280', fontSize: 12, fontWeight: 600 }}
+                    sx={{ textTransform: 'none', color: 'text.secondary', fontSize: 12, fontWeight: 600 }}
                   >
                     Deselect All
                   </Button>
@@ -421,7 +421,7 @@ export default function HrTalentPool() {
 
             <TableContainer>
               <Table size="medium">
-                <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                <TableHead sx={{ bgcolor: 'background.default' }}>
                   <TableRow>
                     <TableCell padding="checkbox">
                       <Checkbox
@@ -431,15 +431,15 @@ export default function HrTalentPool() {
                         onChange={handleSelectAll}
                       />
                     </TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Candidate</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Current Role</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Experience</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Key Skills</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Location</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Availability</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Source</TableCell>
-                    <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Added On</TableCell>
-                    <TableCell align="right" sx={{ color: '#6B7280', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Candidate</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Current Role</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Experience</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Key Skills</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Location</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Availability</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Source</TableCell>
+                    <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Added On</TableCell>
+                    <TableCell align="right" sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -466,28 +466,28 @@ export default function HrTalentPool() {
                         <Stack direction="row" spacing={1.2} alignItems="center">
                           <Avatar src={cand.avatar} sx={{ width: 32, height: 32 }} />
                           <Box>
-                            <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5, lineHeight: 1.3 }}>
+                            <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5, lineHeight: 1.3 }}>
                               {cand.name}
                             </Typography>
-                            <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400, lineHeight: 1.2 }}>
+                            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400, lineHeight: 1.2 }}>
                               {cand.email}
                             </Typography>
                           </Box>
                         </Stack>
                       </TableCell>
-                      <TableCell sx={{ fontSize: 13, color: '#1F2937', fontWeight: 600, verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.role}</TableCell>
-                      <TableCell sx={{ fontSize: 13, color: '#6B7280', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.exp}</TableCell>
+                      <TableCell sx={{ fontSize: 13, color: 'text.primary', fontWeight: 600, verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.role}</TableCell>
+                      <TableCell sx={{ fontSize: 13, color: 'text.secondary', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.exp}</TableCell>
                       <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                         <Stack direction="row" spacing={0.5} alignItems="center">
                           {cand.skills.map((sk) => (
-                            <Chip key={sk} label={sk} size="small" sx={{ height: 20, fontSize: 11, bgcolor: '#F3F4F6', color: '#374151' }} />
+                            <Chip key={sk} label={sk} size="small" sx={{ height: 20, fontSize: 11, bgcolor: 'action.hover', color: 'text.primary' }} />
                           ))}
                           {cand.moreSkills && (
-                            <Chip label={`+${cand.moreSkills}`} size="small" sx={{ height: 20, fontSize: 11, bgcolor: '#F3F4F6', color: '#6B7280' }} />
+                            <Chip label={`+${cand.moreSkills}`} size="small" sx={{ height: 20, fontSize: 11, bgcolor: 'action.hover', color: 'text.secondary' }} />
                           )}
                         </Stack>
                       </TableCell>
-                      <TableCell sx={{ fontSize: 13, color: '#4B5563', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.location}</TableCell>
+                      <TableCell sx={{ fontSize: 13, color: 'text.secondary', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.location}</TableCell>
                       <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                         <Chip
                           label={cand.avail}
@@ -508,11 +508,11 @@ export default function HrTalentPool() {
                         />
                       </TableCell>
                       <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                        <Chip label={cand.source} size="small" sx={{ height: 22, fontSize: 11, fontWeight: 600, bgcolor: '#F9FAFB', color: '#4B5563' }} />
+                        <Chip label={cand.source} size="small" sx={{ height: 22, fontSize: 11, fontWeight: 600, bgcolor: 'background.default', color: 'text.secondary' }} />
                       </TableCell>
-                      <TableCell sx={{ fontSize: 12.5, color: '#6B7280', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.addedOn}</TableCell>
+                      <TableCell sx={{ fontSize: 12.5, color: 'text.secondary', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>{cand.addedOn}</TableCell>
                       <TableCell align="right" sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                        <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Candidate options for ${cand.name} opened`, severity: 'info' })}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                        <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Candidate options for ${cand.name} opened`, severity: 'info' })}><MoreOutlined style={{ color: 'text.secondary' }} /></IconButton>
                       </TableCell>
                     </TableRow>
                   );
@@ -522,7 +522,7 @@ export default function HrTalentPool() {
             </TableContainer>
 
             <Box sx={{ p: 2, borderTop: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography variant="caption" sx={{ color: '#6B7280' }}>Showing 1-10 of 482 candidates</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>Showing 1-10 of 482 candidates</Typography>
               <Pagination count={5} size="small" sx={{ '& .Mui-selected': { bgcolor: '#530EF0 !important', color: '#FFF' } }} />
             </Box>
           </Card>
@@ -534,9 +534,9 @@ export default function HrTalentPool() {
         <Box sx={{ width: { xs: '100%', lg: 320 }, flexShrink: 0 }}>
           <Stack spacing={2.5}>
             {/* Filter Controls Card */}
-            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
+            <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#111827', fontSize: 14 }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: 'text.primary', fontSize: 14 }}>
                   Filters
                 </Typography>
                 <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 700, cursor: 'pointer' }}>
@@ -547,7 +547,7 @@ export default function HrTalentPool() {
               <Stack spacing={2.2}>
                 {/* Skills */}
                 <Box>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151', display: 'block', mb: 0.8 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block', mb: 0.8 }}>
                     Skills
                   </Typography>
                   <TextField fullWidth size="small" placeholder="Search skills..." sx={{ mb: 1, '& .MuiOutlinedInput-root': { borderRadius: '8px' } }} />
@@ -555,13 +555,13 @@ export default function HrTalentPool() {
                     {['React', 'Node.js', 'Python', 'JavaScript'].map((sk) => (
                       <Chip key={sk} label={sk} size="small" sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 600, fontSize: 11.5, height: 22 }} />
                     ))}
-                    <Chip label="+5" size="small" sx={{ bgcolor: '#F3F4F6', fontSize: 11.5, height: 22 }} />
+                    <Chip label="+5" size="small" sx={{ bgcolor: 'action.hover', fontSize: 11.5, height: 22 }} />
                   </Stack>
                 </Box>
 
                 {/* Experience Level */}
                 <Box>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151', display: 'block', mb: 0.5 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block', mb: 0.5 }}>
                     Experience Level
                   </Typography>
                   <FormGroup>
@@ -574,10 +574,10 @@ export default function HrTalentPool() {
                       <Stack key={i} direction="row" justifyContent="space-between" alignItems="center">
                         <FormControlLabel
                           control={<Checkbox size="small" defaultChecked={exp.checked} sx={{ p: 0.5, '&.Mui-checked': { color: '#530EF0' } }} />}
-                          label={<Typography sx={{ fontSize: 12.5, color: '#4B5563' }}>{exp.label}</Typography>}
+                          label={<Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>{exp.label}</Typography>}
                           sx={{ m: 0 }}
                         />
-                        <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 12, fontWeight: 400 }}>{exp.count}</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, fontWeight: 400 }}>{exp.count}</Typography>
                       </Stack>
                     ))}
                   </FormGroup>
@@ -585,21 +585,21 @@ export default function HrTalentPool() {
 
                 {/* Location */}
                 <Box>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151', display: 'block', mb: 0.8 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block', mb: 0.8 }}>
                     Location
                   </Typography>
                   <TextField fullWidth size="small" placeholder="Search location..." sx={{ mb: 1, '& .MuiOutlinedInput-root': { borderRadius: '8px' } }} />
                   <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap>
                     {['Bengaluru', 'Chennai', 'Hyderabad', 'Pune'].map((loc) => (
-                      <Chip key={loc} label={loc} size="small" sx={{ bgcolor: '#F3F4F6', color: '#374151', fontSize: 11.5, height: 22 }} />
+                      <Chip key={loc} label={loc} size="small" sx={{ bgcolor: 'action.hover', color: 'text.primary', fontSize: 11.5, height: 22 }} />
                     ))}
-                    <Chip label="+3" size="small" sx={{ bgcolor: '#F3F4F6', fontSize: 11.5, height: 22 }} />
+                    <Chip label="+3" size="small" sx={{ bgcolor: 'action.hover', fontSize: 11.5, height: 22 }} />
                   </Stack>
                 </Box>
 
                 {/* Availability */}
                 <Box>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#374151', display: 'block', mb: 0.8 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block', mb: 0.8 }}>
                     Availability
                   </Typography>
                   <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap>
@@ -612,7 +612,7 @@ export default function HrTalentPool() {
                         sx={{
                           cursor: 'pointer',
                           bgcolor: selectedAvail === av ? 'rgba(83, 14, 240, 0.1)' : '#F3F4F6',
-                          color: selectedAvail === av ? '#530EF0' : '#4B5563',
+                          color: selectedAvail === av ? '#A78BFA' : 'text.primary',
                           fontWeight: selectedAvail === av ? 700 : 500,
                           fontSize: 11.5,
                           height: 22
@@ -635,9 +635,9 @@ export default function HrTalentPool() {
             </Card>
 
             {/* Saved Searches Card */}
-            <Card sx={{ p: 2.2, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
+            <Card sx={{ p: 2.2, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827' }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                   Saved Searches
                 </Typography>
                 <Typography variant="caption" sx={{ color: '#530EF0', fontWeight: 600, cursor: 'pointer' }}>
@@ -650,16 +650,16 @@ export default function HrTalentPool() {
                   { title: 'React Developers - Bengaluru', count: '124 candidates' },
                   { title: 'Data Analysts - Open to Offers', count: '86 candidates' }
                 ].map((s, i) => (
-                  <Box key={i} sx={{ p: 1.2, borderRadius: '10px', bgcolor: '#FAFAFB', border: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Box key={i} sx={{ p: 1.2, borderRadius: '10px', bgcolor: 'background.default', border: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 12.5 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 12.5 }}>
                         {s.title}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                         {s.count}
                       </Typography>
                     </Box>
-                    <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Pool segment options for "${s.title}" opened`, severity: 'info' })}><MoreOutlined style={{ color: '#9CA3AF' }} /></IconButton>
+                    <IconButton size="small" onClick={() => setSnackbar({ open: true, message: `Pool segment options for "${s.title}" opened`, severity: 'info' })}><MoreOutlined style={{ color: 'text.secondary' }} /></IconButton>
                   </Box>
                 ))}
               </Stack>
@@ -678,7 +678,7 @@ export default function HrTalentPool() {
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: 'text.primary' }}>
           Add Candidate to Talent Pool
         </DialogTitle>
         <DialogContent>
@@ -748,7 +748,7 @@ export default function HrTalentPool() {
               setOpenNewDialog(false);
               setPoolErrors({});
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>

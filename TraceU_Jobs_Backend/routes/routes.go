@@ -56,10 +56,14 @@ func SetupRoutes(app *fiber.App) {
 	api.Get("/candidate/notifications", middleware.CandidateAuthMiddleware, controllers.GetCandidateNotifications)
 	api.Patch("/candidate/notifications/:id/read", middleware.CandidateAuthMiddleware, controllers.MarkCandidateNotificationRead)
 	api.Post("/candidate/notifications/read-all", middleware.CandidateAuthMiddleware, controllers.MarkAllCandidateNotificationsRead)
+	api.Get("/candidate/theme", middleware.CandidateAuthMiddleware, controllers.GetCandidateTheme)
+	api.Put("/candidate/theme", middleware.CandidateAuthMiddleware, controllers.UpdateCandidateTheme)
 
 	// Protected HR portal endpoints
 	hr := api.Group("/hr", middleware.EmployerAuthMiddleware)
 	hr.Get("/me", controllers.GetEmployerProfile)
+	hr.Get("/theme", controllers.GetHrTheme)
+	hr.Put("/theme", controllers.UpdateHrTheme)
 	hr.Get("/dashboard", controllers.GetHrDashboard)
 	hr.Post("/todos", controllers.CreateHrTodo)
 	hr.Patch("/todos/:id", controllers.ToggleHrTodo)
@@ -134,6 +138,8 @@ func SetupRoutes(app *fiber.App) {
 	// Protected admin endpoints
 	admin := api.Group("/admin", middleware.AdminAuthMiddleware)
 	admin.Get("/me", controllers.GetAdminProfile)
+	admin.Get("/theme", controllers.GetAdminTheme)
+	admin.Put("/theme", controllers.UpdateAdminTheme)
 	admin.Get("/dashboard", controllers.GetAdminDashboard)
 
 	admin.Get("/organizations", controllers.GetAdminOrganizations)

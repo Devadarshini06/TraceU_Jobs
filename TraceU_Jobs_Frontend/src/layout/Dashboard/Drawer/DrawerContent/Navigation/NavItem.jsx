@@ -90,7 +90,7 @@ export default function NavItem({ item, level, isParents = false, setSelectedID 
             <ListItemIcon
               sx={(theme) => ({
                 minWidth: 28,
-                color: isSelected ? iconSelectedColor : textColor,
+                color: (theme) => (isSelected ? (theme.palette.mode === 'dark' ? '#A78BFA' : iconSelectedColor) : textColor),
                 ...(!drawerOpen && {
                   borderRadius: 1.5,
                   width: 36,
@@ -113,7 +113,7 @@ export default function NavItem({ item, level, isParents = false, setSelectedID 
           {(drawerOpen || (!drawerOpen && level !== 1)) && (
             <ListItemText
               primary={
-                <Typography variant="h6" sx={{ color: isSelected ? iconSelectedColor : textColor }}>
+                <Typography variant="h6" sx={(theme) => ({ color: isSelected ? (theme.palette.mode === 'dark' ? '#A78BFA' : iconSelectedColor) : textColor })}>
                   {item.title}
                 </Typography>
               }

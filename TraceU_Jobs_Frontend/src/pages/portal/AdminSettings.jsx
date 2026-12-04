@@ -77,6 +77,7 @@ export default function AdminSettings() {
     secondaryColor: brandSecondary,
     accentColor: brandAccent,
     themeMode: brandThemeMode,
+    setThemeMode: setBrandThemeMode,
     updateBrand,
     resetBrand
   } = useBrand();
@@ -704,13 +705,12 @@ export default function AdminSettings() {
         setOrgData((prev) => ({ ...prev, ...sections.org }));
       }
       if (sections.branding) {
-        const b = sections.branding;
+        const { themeMode: _ignoredThemeMode, ...b } = sections.branding;
         if (b.companyName) setCompanyName(b.companyName);
         if (b.companyLogo !== undefined) setCompanyLogoState(b.companyLogo);
         if (b.primaryColor) setPrimaryColor(b.primaryColor);
         if (b.secondaryColor) setSecondaryColor(b.secondaryColor);
         if (b.accentColor) setAccentColor(b.accentColor);
-        if (b.themeMode) setThemeModeState(b.themeMode);
         if (b.favicon !== undefined) setFaviconState(b.favicon);
         updateBrand(b);
       }
@@ -955,21 +955,21 @@ export default function AdminSettings() {
     <Box sx={{ width: '100%', minHeight: '100%', pb: 5 }}>
       {/* Page Header */}
       <Box sx={{ mb: 3 }}>
-        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, mb: 0.5, display: 'block' }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, mb: 0.5, display: 'block' }}>
           Settings &gt; <span style={{ color: '#530EF0', fontWeight: 600 }}>{sectionMeta?.breadcrumb}</span>
         </Typography>
 
         <Typography
           variant="h1"
           sx={{
-            fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: '#111827', letterSpacing: '-0.3px',
+            fontWeight: 700, fontSize: { xs: 22, sm: 24 }, color: 'text.primary', letterSpacing: '-0.3px',
             
             mb: 0.5
           }}
         >
           {sectionMeta?.title}
         </Typography>
-        <Typography sx={{ color: '#6B7280', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
+        <Typography sx={{ color: 'text.secondary', fontSize: 14, fontWeight: 400, lineHeight: 1.5, mt: 0.5 }}>
           {sectionMeta?.subtitle}
         </Typography>
       </Box>
@@ -997,7 +997,7 @@ export default function AdminSettings() {
               borderRadius: '16px',
               border: '1px solid #F3F4F6',
               boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-              bgcolor: '#FFF'
+              bgcolor: 'background.paper'
             }}
           >
             <Stack spacing={0.5}>
@@ -1016,13 +1016,13 @@ export default function AdminSettings() {
                       gap: 1.5,
                       cursor: 'pointer',
                       bgcolor: isActive ? '#530EF0' : 'transparent',
-                      color: isActive ? '#FFF' : '#4B5563',
+                      color: isActive ? '#FFF' : 'text.primary',
                       fontWeight: isActive ? 600 : 500,
                       fontSize: 13.5,
                       transition: 'all 0.15s ease',
                       '&:hover': {
-                        bgcolor: isActive ? '#530EF0' : '#F9FAFB',
-                        color: isActive ? '#FFF' : '#111827'
+                        bgcolor: isActive ? '#530EF0' : 'action.hover',
+                        color: isActive ? '#FFF' : 'text.primary'
                       }
                     }}
                   >
@@ -1045,17 +1045,17 @@ export default function AdminSettings() {
           {activeSection === 'org' && (
             <Stack spacing={2.5}>
               {/* Card 1: Organization Information */}
-              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', fontSize: '1rem', mb: 0.5 }}>
+              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1rem', mb: 0.5 }}>
                   Organization Information
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, display: 'block', mb: 2.5 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, display: 'block', mb: 2.5 }}>
                   General details and primary contact information.
                 </Typography>
 
                 <Stack spacing={2}>
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Company Name *
                     </Typography>
                     <TextField
@@ -1067,7 +1067,7 @@ export default function AdminSettings() {
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Industry
                     </Typography>
                     <Select
@@ -1084,7 +1084,7 @@ export default function AdminSettings() {
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Company Size
                     </Typography>
                     <Select
@@ -1101,7 +1101,7 @@ export default function AdminSettings() {
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Website
                     </Typography>
                     <TextField
@@ -1113,7 +1113,7 @@ export default function AdminSettings() {
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Phone
                     </Typography>
                     <TextField
@@ -1125,7 +1125,7 @@ export default function AdminSettings() {
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Email
                     </Typography>
                     <TextField
@@ -1137,7 +1137,7 @@ export default function AdminSettings() {
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Address
                     </Typography>
                     <TextField
@@ -1153,17 +1153,17 @@ export default function AdminSettings() {
               </Card>
 
               {/* Card 2: Time Zone & Regional Settings */}
-              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', fontSize: '1rem', mb: 0.5 }}>
+              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1rem', mb: 0.5 }}>
                   Time Zone & Regional Settings
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, display: 'block', mb: 2.5 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, display: 'block', mb: 2.5 }}>
                   Set time zone, date format and regional preferences.
                 </Typography>
 
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Time Zone
                     </Typography>
                     <Select
@@ -1180,7 +1180,7 @@ export default function AdminSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Date Format
                     </Typography>
                     <Select
@@ -1196,7 +1196,7 @@ export default function AdminSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Time Format
                     </Typography>
                     <Select
@@ -1211,7 +1211,7 @@ export default function AdminSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Default Language
                     </Typography>
                     <Select
@@ -1241,7 +1241,7 @@ export default function AdminSettings() {
                 <Button
                   variant="outlined"
                   onClick={handleReset}
-                  sx={{ borderColor: '#E2E8F0', color: '#334155', bgcolor: '#FFFFFF', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' } }}
+                  sx={{ borderColor: 'divider', color: 'text.primary', bgcolor: 'background.paper', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { borderColor: 'divider', bgcolor: 'background.default' } }}
                 >
                   Discard Changes
                 </Button>
@@ -1271,14 +1271,14 @@ export default function AdminSettings() {
               />
 
               {/* Card 1: Company Identity */}
-              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', fontSize: '1rem', mb: 0.5 }}>
+              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1rem', mb: 0.5 }}>
                   Company Identity
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, display: 'block', mb: 2 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, display: 'block', mb: 2 }}>
                   Update your organization name across the header, logos, and recruitment portals.
                 </Typography>
-                <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                   Company Name *
                 </Typography>
                 <TextField
@@ -1293,26 +1293,26 @@ export default function AdminSettings() {
               </Card>
 
               {/* Card 2: Brand Assets */}
-              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', fontSize: '1rem', mb: 0.5 }}>
+              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1rem', mb: 0.5 }}>
                   Brand Assets & Logo
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, display: 'block', mb: 2 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, display: 'block', mb: 2 }}>
                   Upload custom company logo or choose from verified enterprise presets.
                 </Typography>
 
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Box sx={{ p: 2, border: '1px solid #E5E7EB', borderRadius: '12px', bgcolor: '#F9FAFB' }}>
-                      <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 1 }}>
+                    <Box sx={{ p: 2, border: '1px solid', borderColor: 'divider', borderRadius: '12px', bgcolor: 'background.default' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 1 }}>
                         Company Logo
                       </Typography>
                       <Box
                         sx={{
                           height: 70,
-                          bgcolor: '#FFF',
+                          bgcolor: 'background.paper',
                           borderRadius: '8px',
-                          border: '1px solid #E5E7EB',
+                          border: '1px solid', borderColor: 'divider',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1329,7 +1329,7 @@ export default function AdminSettings() {
                               sx={{ width: 44, height: 44, objectFit: 'contain', borderRadius: '8px' }}
                             />
                             <Box>
-                              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', lineHeight: 1.2 }}>
+                              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', lineHeight: 1.2 }}>
                                 {companyName}
                               </Typography>
                               <Typography variant="caption" sx={{ color: '#10B981', fontWeight: 600, fontSize: 11 }}>
@@ -1356,10 +1356,10 @@ export default function AdminSettings() {
                               {companyName ? companyName.substring(0, 2).toUpperCase() : 'TU'}
                             </Box>
                             <Box>
-                              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827', lineHeight: 1.2 }}>
+                              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', lineHeight: 1.2 }}>
                                 {companyName}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 11 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                                 Brand Monogram
                               </Typography>
                             </Box>
@@ -1391,12 +1391,12 @@ export default function AdminSettings() {
                           </Button>
                         )}
                       </Stack>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block', mb: 1.5 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block', mb: 1.5 }}>
                         PNG, JPG, SVG, WebP (Max 2 MB)
                       </Typography>
 
                       <Divider sx={{ my: 1 }} />
-                      <Typography variant="caption" sx={{ fontWeight: 600, color: '#4B5563', display: 'block', mb: 1 }}>
+                      <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary', display: 'block', mb: 1 }}>
                         Or Choose an Enterprise Preset:
                       </Typography>
                       <Stack direction="row" spacing={0.8} flexWrap="wrap" useFlexGap>
@@ -1411,8 +1411,9 @@ export default function AdminSettings() {
                             variant="outlined"
                             sx={{
                               fontSize: 11.5,
-                              borderColor: companyLogo === preset.dataUri ? primaryColor : '#E5E7EB',
-                              bgcolor: companyLogo === preset.dataUri ? `${primaryColor}15` : '#FFF',
+                              borderColor: companyLogo === preset.dataUri ? primaryColor : 'divider',
+                              bgcolor: companyLogo === preset.dataUri ? `${primaryColor}22` : 'background.paper',
+                              color: 'text.primary',
                               fontWeight: companyLogo === preset.dataUri ? 700 : 500
                             }}
                           />
@@ -1422,16 +1423,16 @@ export default function AdminSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <Box sx={{ p: 2, border: '1px solid #E5E7EB', borderRadius: '12px', bgcolor: '#F9FAFB' }}>
-                      <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 1 }}>
+                    <Box sx={{ p: 2, border: '1px solid', borderColor: 'divider', borderRadius: '12px', bgcolor: 'background.default' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 1 }}>
                         Favicon
                       </Typography>
                       <Box
                         sx={{
                           height: 70,
-                          bgcolor: '#FFF',
+                          bgcolor: 'background.paper',
                           borderRadius: '8px',
-                          border: '1px solid #E5E7EB',
+                          border: '1px solid', borderColor: 'divider',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1484,7 +1485,7 @@ export default function AdminSettings() {
                           </Button>
                         )}
                       </Stack>
-                      <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, display: 'block' }}>
                         ICO, PNG, SVG (Max 512 KB)
                       </Typography>
                     </Box>
@@ -1493,8 +1494,8 @@ export default function AdminSettings() {
               </Card>
 
               {/* Card 3: Theme Colors & Mode */}
-              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', fontSize: '1rem', mb: 1 }}>
+              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1rem', mb: 1 }}>
                   Theme Colors & Appearance
                 </Typography>
 
@@ -1503,16 +1504,16 @@ export default function AdminSettings() {
                   sx={{
                     p: 1.5,
                     mb: 2.5,
-                    bgcolor: '#F8FAFC',
+                    bgcolor: 'background.default',
                     borderRadius: '10px',
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid', borderColor: 'divider',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between'
                   }}
                 >
                   <Stack direction="row" spacing={1.2} alignItems="center">
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827' }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                       Portal Appearance Mode
                     </Typography>
                     <Chip
@@ -1527,13 +1528,13 @@ export default function AdminSettings() {
                     />
                   </Stack>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontWeight: 600 }}>Light</Typography>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>Light</Typography>
                     <Switch
                       checked={themeMode === 'dark'}
                       onChange={(e) => {
                         const newMode = e.target.checked ? 'dark' : 'light';
                         setThemeModeState(newMode);
-                        updateBrand({ themeMode: newMode });
+                        setBrandThemeMode(newMode);
                         setSnackbar({ open: true, message: `Switched to ${newMode} mode!`, severity: 'success' });
                       }}
                       sx={{
@@ -1541,13 +1542,13 @@ export default function AdminSettings() {
                         '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: primaryColor }
                       }}
                     />
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontWeight: 600 }}>Dark</Typography>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>Dark</Typography>
                   </Stack>
                 </Box>
 
                 <Grid container spacing={2} sx={{ mb: 2 }}>
                   <Grid size={{ xs: 12, sm: 4 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Primary Brand Color
                     </Typography>
                     <Stack direction="row" spacing={1} alignItems="center">
@@ -1562,7 +1563,7 @@ export default function AdminSettings() {
                           width: 38,
                           height: 38,
                           borderRadius: 8,
-                          border: '1px solid #E5E7EB',
+                          border: '1px solid', borderColor: 'divider',
                           cursor: 'pointer',
                           padding: 2,
                           backgroundColor: '#FFF'
@@ -1581,7 +1582,7 @@ export default function AdminSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 4 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Secondary Background Tint
                     </Typography>
                     <Stack direction="row" spacing={1} alignItems="center">
@@ -1596,7 +1597,7 @@ export default function AdminSettings() {
                           width: 38,
                           height: 38,
                           borderRadius: 8,
-                          border: '1px solid #E5E7EB',
+                          border: '1px solid', borderColor: 'divider',
                           cursor: 'pointer',
                           padding: 2,
                           backgroundColor: '#FFF'
@@ -1615,7 +1616,7 @@ export default function AdminSettings() {
                   </Grid>
 
                   <Grid size={{ xs: 12, sm: 4 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.75 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.75 }}>
                       Accent Success Color
                     </Typography>
                     <Stack direction="row" spacing={1} alignItems="center">
@@ -1630,7 +1631,7 @@ export default function AdminSettings() {
                           width: 38,
                           height: 38,
                           borderRadius: 8,
-                          border: '1px solid #E5E7EB',
+                          border: '1px solid', borderColor: 'divider',
                           cursor: 'pointer',
                           padding: 2,
                           backgroundColor: '#FFF'
@@ -1650,7 +1651,7 @@ export default function AdminSettings() {
                 </Grid>
 
                 <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap" useFlexGap>
-                  <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, fontWeight: 600 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, fontWeight: 600 }}>
                     Preset Themes:
                   </Typography>
                   {colorPresets.map((p) => (
@@ -1677,21 +1678,21 @@ export default function AdminSettings() {
                       }}
                     />
                   ))}
-                  <Button size="small" onClick={handleReset} sx={{ textTransform: 'none', color: '#6B7280', fontSize: 12.5, ml: 'auto' }}>
+                  <Button size="small" onClick={handleReset} sx={{ textTransform: 'none', color: 'text.secondary', fontSize: 12.5, ml: 'auto' }}>
                     Reset to Default
                   </Button>
                 </Stack>
               </Card>
 
               {/* Card 4: Live Preview */}
-              <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
+              <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
                 <Box sx={{ p: 2, borderBottom: '1px solid #F3F4F6' }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827' }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                     Live System & Header Preview
                   </Typography>
                 </Box>
                 <Box sx={{ p: 3, bgcolor: secondaryColor || '#FAF5FF', transition: 'background-color 0.2s ease' }}>
-                  <Box sx={{ p: 2.5, bgcolor: '#FFF', borderRadius: '12px', border: '1px solid #E5E7EB', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <Box sx={{ p: 2.5, bgcolor: 'background.paper', borderRadius: '12px', border: '1px solid', borderColor: 'divider', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
                     <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
                       <Stack direction="row" spacing={1.2} alignItems="center">
                         {companyLogo ? (
@@ -1714,7 +1715,7 @@ export default function AdminSettings() {
                             {companyName ? companyName.substring(0, 2).toUpperCase() : 'TU'}
                           </Box>
                         )}
-                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#111827' }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                           {companyName}
                         </Typography>
                       </Stack>
@@ -1724,7 +1725,7 @@ export default function AdminSettings() {
                         sx={{ bgcolor: secondaryColor, color: primaryColor, fontWeight: 700, fontSize: 11 }}
                       />
                     </Stack>
-                    <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 14, color: '#111827' }}>
+                    <Typography variant="h6" sx={{ fontWeight: 700, fontSize: 14, color: 'text.primary' }}>
                       {getGreeting()}, Sarah 👋
                     </Typography>
                     <Box sx={{ mt: 1.5, height: 4, borderRadius: 2, bgcolor: primaryColor, width: '40%' }} />
@@ -1756,9 +1757,9 @@ export default function AdminSettings() {
                   variant="outlined"
                   onClick={handleReset}
                   sx={{
-                    borderColor: '#E2E8F0',
-                    color: '#334155',
-                    bgcolor: '#FFFFFF',
+                    borderColor: 'divider',
+                    color: 'text.primary',
+                    bgcolor: 'background.paper',
                     fontWeight: 600,
                     borderRadius: '8px',
                     height: 40,
@@ -1766,7 +1767,7 @@ export default function AdminSettings() {
                     px: 2,
                     whiteSpace: 'nowrap',
                     textTransform: 'none',
-                    '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' }
+                    '&:hover': { borderColor: 'divider', bgcolor: 'background.default' }
                   }}
                 >
                   Discard Changes
@@ -1802,16 +1803,16 @@ export default function AdminSettings() {
                     { label: 'User Roles', count: rolesCount, icon: <LockOutlined />, color: '#3B82F6', bg: 'rgba(59, 130, 246, 0.08)' }
                   ].map((s, idx) => (
                     <Grid size={{ xs: 12, sm: 6, md: 3 }} key={idx}>
-                      <Card sx={{ p: 2.2, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
+                      <Card sx={{ p: 2.2, borderRadius: '14px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
                         <Stack direction="row" justifyContent="space-between" alignItems="center">
                           <Box sx={{ width: 36, height: 36, borderRadius: '8px', bgcolor: s.bg, color: s.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>
                             {s.icon}
                           </Box>
-                          <Typography variant="h4" sx={{ fontWeight: 700, color: '#111827', fontSize: '1.45rem' }}>
+                          <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1.45rem' }}>
                             {s.count}
                           </Typography>
                         </Stack>
-                        <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, mt: 0.75, display: 'block' }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, mt: 0.75, display: 'block' }}>
                           {s.label}
                         </Typography>
                       </Card>
@@ -1820,8 +1821,8 @@ export default function AdminSettings() {
                 </Grid>
 
                 {/* Users Table Card */}
-                <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
-                  <Box sx={{ p: 2.2, bgcolor: '#FAFAFB', borderBottom: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
+                <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
+                  <Box sx={{ p: 2.2, bgcolor: 'background.default', borderBottom: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
                     <TextField
                       size="small"
                       placeholder="Search users by name, email or role..."
@@ -1833,11 +1834,11 @@ export default function AdminSettings() {
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <SearchOutlined style={{ color: '#9CA3AF' }} />
+                            <SearchOutlined style={{ color: 'text.secondary' }} />
                           </InputAdornment>
                         )
                       }}
-                      sx={{ width: { xs: '100%', sm: 320 }, bgcolor: '#FFF', '& .MuiOutlinedInput-root': { borderRadius: '8px' } }}
+                      sx={{ width: { xs: '100%', sm: 320 }, bgcolor: 'background.paper', '& .MuiOutlinedInput-root': { borderRadius: '8px' } }}
                     />
 
                     <Button
@@ -1852,19 +1853,19 @@ export default function AdminSettings() {
 
                   <TableContainer>
                     <Table size="medium">
-                      <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                      <TableHead sx={{ bgcolor: 'background.default' }}>
                         <TableRow>
-                          <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Name</TableCell>
-                          <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Email</TableCell>
-                          <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Role</TableCell>
-                          <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
-                          <TableCell align="right" sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Actions</TableCell>
+                          <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Name</TableCell>
+                          <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Email</TableCell>
+                          <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Role</TableCell>
+                          <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Status</TableCell>
+                          <TableCell align="right" sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Actions</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         {paginatedUsers.length === 0 ? (
                           <TableRow>
-                            <TableCell colSpan={5} align="center" sx={{ py: 5, color: '#6B7280' }}>
+                            <TableCell colSpan={5} align="center" sx={{ py: 5, color: 'text.secondary' }}>
                               No workspace users found. Click Invite User to add a team member.
                             </TableCell>
                           </TableRow>
@@ -1874,16 +1875,16 @@ export default function AdminSettings() {
                               <TableCell>
                                 <Stack direction="row" spacing={1.5} alignItems="center">
                                   <Avatar src={user.avatar} sx={{ width: 34, height: 34 }} />
-                                  <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13.5 }}>
+                                  <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5 }}>
                                     {user.name}
                                   </Typography>
                                 </Stack>
                               </TableCell>
                               <TableCell>
-                                <Typography variant="body2" sx={{ color: '#6B7280', fontSize: 13.5 }}>{user.email}</Typography>
+                                <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13.5 }}>{user.email}</Typography>
                               </TableCell>
                               <TableCell>
-                                <Chip label={user.role} size="small" sx={{ fontSize: 12, height: 24, bgcolor: '#F3F4F6', color: '#374151' }} />
+                                <Chip label={user.role} size="small" sx={{ fontSize: 12, height: 24, bgcolor: 'action.hover', color: 'text.primary' }} />
                               </TableCell>
                               <TableCell>
                                 <Chip
@@ -1906,7 +1907,7 @@ export default function AdminSettings() {
                                     setUserMenuTarget(user);
                                   }}
                                 >
-                                  <MoreOutlined style={{ color: '#9CA3AF' }} />
+                                  <MoreOutlined style={{ color: 'text.secondary' }} />
                                 </IconButton>
                               </TableCell>
                             </TableRow>
@@ -1917,7 +1918,7 @@ export default function AdminSettings() {
                   </TableContainer>
 
                   <Box sx={{ p: 2, borderTop: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                       Showing {filteredUsers.length === 0 ? 0 : (userPage - 1) * usersPerPage + 1}-{Math.min(userPage * usersPerPage, filteredUsers.length)} of {filteredUsers.length} users
                     </Typography>
                     <Pagination
@@ -1974,13 +1975,13 @@ export default function AdminSettings() {
           {activeSection === 'workflow' && (
             <Stack spacing={2.5}>
               {/* Application Workflow Stages */}
-              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
+              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
                   <Box>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', fontSize: '1rem' }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1rem' }}>
                       Application Workflow
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5 }}>
                       Customize the hiring stages for job applications.
                     </Typography>
                   </Box>
@@ -2010,7 +2011,7 @@ export default function AdminSettings() {
                         px: 2,
                         borderRadius: '12px',
                         border: '1px solid #F3F4F6',
-                        bgcolor: '#FAFAFB',
+                        bgcolor: 'background.default',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
@@ -2018,13 +2019,13 @@ export default function AdminSettings() {
                       }}
                     >
                       <Stack direction="row" spacing={1.5} alignItems="center">
-                        <HolderOutlined style={{ color: '#9CA3AF', cursor: 'grab' }} />
+                        <HolderOutlined style={{ color: 'text.secondary', cursor: 'grab' }} />
                         <Box
                           sx={{
                             width: 26,
                             height: 26,
                             borderRadius: '50%',
-                            bgcolor: '#FFF',
+                            bgcolor: 'background.paper',
                             border: `2px solid ${stage.color}`,
                             display: 'flex',
                             alignItems: 'center',
@@ -2037,10 +2038,10 @@ export default function AdminSettings() {
                           {idx + 1}
                         </Box>
                         <Box>
-                          <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                             {stage.name}
                           </Typography>
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                             {stage.desc}
                           </Typography>
                         </Box>
@@ -2052,7 +2053,7 @@ export default function AdminSettings() {
                           setStageMenuTarget({ stage, idx });
                         }}
                       >
-                        <MoreOutlined style={{ color: '#9CA3AF' }} />
+                        <MoreOutlined style={{ color: 'text.secondary' }} />
                       </IconButton>
                     </Box>
                   ))}
@@ -2109,21 +2110,21 @@ export default function AdminSettings() {
               </Card>
 
               {/* Stage Settings */}
-              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF' }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', fontSize: '1rem', mb: 0.5 }}>
+              <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper' }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '1rem', mb: 0.5 }}>
                   Stage Settings
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, display: 'block', mb: 2 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, display: 'block', mb: 2 }}>
                   Automation and notification rules for stages.
                 </Typography>
 
                 <Stack spacing={2}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center">
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', fontSize: 13.5 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5 }}>
                         Auto move to next stage
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                         Automatically promote candidates once evaluations are completed.
                       </Typography>
                     </Box>
@@ -2137,10 +2138,10 @@ export default function AdminSettings() {
 
                   <Stack direction="row" justifyContent="space-between" alignItems="center">
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', fontSize: 13.5 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5 }}>
                         Send email notification to hiring team
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                         Alert recruiters when candidate stage changes.
                       </Typography>
                     </Box>
@@ -2154,10 +2155,10 @@ export default function AdminSettings() {
 
                   <Stack direction="row" justifyContent="space-between" alignItems="center">
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', fontSize: 13.5 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5 }}>
                         Allow stage-wise comments
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                         Enable interviewers to leave stage specific notes.
                       </Typography>
                     </Box>
@@ -2174,7 +2175,7 @@ export default function AdminSettings() {
               {/* Action Buttons */}
               <Stack direction="row" spacing={1.5}>
                 <Button variant="contained" onClick={handleSave} sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2.5, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { bgcolor: '#430bc2' } }}>Save Changes</Button>
-                <Button variant="outlined" onClick={handleReset} sx={{ borderColor: '#E2E8F0', color: '#334155', bgcolor: '#FFFFFF', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' } }}>Discard Changes</Button>
+                <Button variant="outlined" onClick={handleReset} sx={{ borderColor: 'divider', color: 'text.primary', bgcolor: 'background.paper', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { borderColor: 'divider', bgcolor: 'background.default' } }}>Discard Changes</Button>
               </Stack>
             </Stack>
           )}
@@ -2184,7 +2185,7 @@ export default function AdminSettings() {
           {/* ========================================================================= */}
           {activeSection === 'templates' && (
             <Stack spacing={2.5}>
-              <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
+              <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
                 {/* Subtabs */}
                 <Box sx={{ px: 2.5, borderBottom: '1px solid #F3F4F6' }}>
                   <Tabs
@@ -2192,7 +2193,7 @@ export default function AdminSettings() {
                     onChange={(e, v) => setTemplateSubTab(v)}
                     sx={{
                       '& .MuiTabs-indicator': { bgcolor: '#530EF0', height: 3 },
-                      '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 13.5, color: '#6B7280', '&.Mui-selected': { color: '#530EF0' } }
+                      '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: 13.5, color: 'text.secondary', '&.Mui-selected': { color: '#530EF0' } }
                     }}
                   >
                     <Tab label="Email Templates" />
@@ -2226,7 +2227,7 @@ export default function AdminSettings() {
                                 borderRadius: '8px',
                                 cursor: 'pointer',
                                 bgcolor: isSel ? 'rgba(83, 14, 240, 0.08)' : 'transparent',
-                                color: isSel ? '#530EF0' : '#374151',
+                                color: isSel ? 'primary.main' : 'text.primary',
                                 fontWeight: isSel ? 700 : 500,
                                 fontSize: 13.5
                               }}
@@ -2240,15 +2241,15 @@ export default function AdminSettings() {
 
                     {/* Right Editor Area */}
                     <Box sx={{ flex: 1, p: 3 }}>
-                      <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 0.5 }}>
+                      <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 0.5 }}>
                         {templateContent.name}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5, display: 'block', mb: 2 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5, display: 'block', mb: 2 }}>
                         {templateContent.desc}
                       </Typography>
 
                       <Box sx={{ mb: 2 }}>
-                        <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.5 }}>Subject *</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.5 }}>Subject *</Typography>
                         <TextField
                           fullWidth
                           size="small"
@@ -2258,7 +2259,7 @@ export default function AdminSettings() {
                       </Box>
 
                       <Box sx={{ mb: 2 }}>
-                        <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.5 }}>Email Content *</Typography>
+                        <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.5 }}>Email Content *</Typography>
                         <TextField
                           fullWidth
                           size="small"
@@ -2269,7 +2270,7 @@ export default function AdminSettings() {
                         />
                       </Box>
 
-                      <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 1 }}>
+                      <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 1 }}>
                         Available Variables:
                       </Typography>
                       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2.5 }}>
@@ -2279,7 +2280,7 @@ export default function AdminSettings() {
                             label={v}
                             size="small"
                             onClick={() => setTemplateContent({ ...templateContent, body: templateContent.body + ` ${v}` })}
-                            sx={{ cursor: 'pointer', fontSize: 11.5, bgcolor: '#F3F4F6' }}
+                            sx={{ cursor: 'pointer', fontSize: 11.5, bgcolor: 'action.hover' }}
                           />
                         ))}
                       </Stack>
@@ -2299,10 +2300,10 @@ export default function AdminSettings() {
                 {/* Subtab 1: Notification Settings */}
                 {templateSubTab === 1 && (
                   <Box sx={{ p: 3 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                       Notification Delivery Rules
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#6B7280', display: 'block', mb: 2.5 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 2.5 }}>
                       Choose when email notifications are dispatched to recruiters and hiring managers.
                     </Typography>
                     <Stack spacing={2}>
@@ -2314,8 +2315,8 @@ export default function AdminSettings() {
                       ].map((item) => (
                         <Stack key={item.key} direction="row" justifyContent="space-between" alignItems="center" sx={{ py: 0.5 }}>
                           <Box>
-                            <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', fontSize: 13.5 }}>{item.title}</Typography>
-                            <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>{item.desc}</Typography>
+                            <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5 }}>{item.title}</Typography>
+                            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>{item.desc}</Typography>
                           </Box>
                           <Switch
                             size="small"
@@ -2332,10 +2333,10 @@ export default function AdminSettings() {
                 {/* Subtab 2: Application Preferences */}
                 {templateSubTab === 2 && (
                   <Box sx={{ p: 3 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#111827', mb: 0.5 }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
                       Application Intake Preferences
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#6B7280', display: 'block', mb: 2.5 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 2.5 }}>
                       Configure default validation and candidate application rules across jobs and internships.
                     </Typography>
                     <Stack spacing={2.5}>
@@ -2346,8 +2347,8 @@ export default function AdminSettings() {
                       ].map((item) => (
                         <Stack key={item.key} direction="row" justifyContent="space-between" alignItems="center">
                           <Box>
-                            <Typography variant="body2" sx={{ fontWeight: 600, color: '#374151', fontSize: 13.5 }}>{item.title}</Typography>
-                            <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12 }}>{item.desc}</Typography>
+                            <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5 }}>{item.title}</Typography>
+                            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>{item.desc}</Typography>
                           </Box>
                           <Switch
                             size="small"
@@ -2358,7 +2359,7 @@ export default function AdminSettings() {
                         </Stack>
                       ))}
                       <Box sx={{ maxWidth: 260 }}>
-                        <Typography variant="caption" sx={{ fontWeight: 600, color: '#374151', display: 'block', mb: 0.5 }}>
+                        <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.primary', display: 'block', mb: 0.5 }}>
                           Default Review SLA
                         </Typography>
                         <Select
@@ -2380,7 +2381,7 @@ export default function AdminSettings() {
               {/* Action Buttons */}
               <Stack direction="row" spacing={1.5}>
                 <Button variant="contained" onClick={handleSave} sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2.5, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { bgcolor: '#430bc2' } }}>Save Changes</Button>
-                <Button variant="outlined" onClick={handleReset} sx={{ borderColor: '#E2E8F0', color: '#334155', bgcolor: '#FFFFFF', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' } }}>Discard Changes</Button>
+                <Button variant="outlined" onClick={handleReset} sx={{ borderColor: 'divider', color: 'text.primary', bgcolor: 'background.paper', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { borderColor: 'divider', bgcolor: 'background.default' } }}>Discard Changes</Button>
               </Stack>
             </Stack>
           )}
@@ -2399,9 +2400,9 @@ export default function AdminSettings() {
                     onClick={() => setIntegrationFilter(cat)}
                     sx={{
                       cursor: 'pointer',
-                      bgcolor: integrationFilter === cat ? '#530EF0' : '#FFF',
-                      color: integrationFilter === cat ? '#FFF' : '#4B5563',
-                      border: '1px solid #E5E7EB',
+                      bgcolor: integrationFilter === cat ? '#530EF0' : 'background.paper',
+                      color: integrationFilter === cat ? '#FFF' : 'text.primary',
+                      border: '1px solid', borderColor: 'divider',
                       fontWeight: 600,
                       fontSize: 13
                     }}
@@ -2420,7 +2421,7 @@ export default function AdminSettings() {
                         p: 2.2,
                         borderRadius: '14px',
                         border: '1px solid #F3F4F6',
-                        bgcolor: '#FFF',
+                        bgcolor: 'background.paper',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
@@ -2447,10 +2448,10 @@ export default function AdminSettings() {
                           {item.icon !== 'linkedin' && item.icon !== 'slack' && <ApiOutlined />}
                         </Box>
                         <Box>
-                          <Typography variant="body1" sx={{ fontWeight: 700, color: '#111827', fontSize: 13.5 }}>
+                          <Typography variant="body1" sx={{ fontWeight: 700, color: 'text.primary', fontSize: 13.5 }}>
                             {item.name}
                           </Typography>
-                          <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12.5 }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12.5 }}>
                             {item.desc}
                           </Typography>
                         </Box>
@@ -2471,7 +2472,7 @@ export default function AdminSettings() {
                           size="small"
                           variant="outlined"
                           onClick={() => handleOpenIntegrationConfig(item)}
-                          sx={{ textTransform: 'none', borderRadius: '8px', borderColor: '#E5E7EB', color: '#374151', fontSize: 12.5 }}
+                          sx={{ textTransform: 'none', borderRadius: '8px', borderColor: 'divider', color: 'text.primary', fontSize: 12.5 }}
                         >
                           Configure
                         </Button>
@@ -2490,17 +2491,17 @@ export default function AdminSettings() {
               <Grid container spacing={2.5}>
                 {/* Card 1: Password Policy */}
                 <Grid size={{ xs: 12, md: 6 }}>
-                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', height: '100%' }}>
-                    <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 0.5 }}>
+                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', height: '100%' }}>
+                    <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 0.5 }}>
                       Password Policy
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block', mb: 2 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 2 }}>
                       Enforce complex credential standards for employees.
                     </Typography>
 
                     <Stack spacing={1.5}>
                       <Box>
-                        <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, display: 'block', mb: 0.5 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 0.5 }}>
                           Minimum password length
                         </Typography>
                         <Select
@@ -2516,7 +2517,7 @@ export default function AdminSettings() {
                       </Box>
 
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" sx={{ color: '#374151', fontSize: 12.5 }}>Require uppercase letters</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12.5 }}>Require uppercase letters</Typography>
                         <Switch
                           size="small"
                           checked={securitySettings.reqUpper}
@@ -2525,7 +2526,7 @@ export default function AdminSettings() {
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" sx={{ color: '#374151', fontSize: 12.5 }}>Require lowercase letters</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12.5 }}>Require lowercase letters</Typography>
                         <Switch
                           size="small"
                           checked={securitySettings.reqLower}
@@ -2534,7 +2535,7 @@ export default function AdminSettings() {
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" sx={{ color: '#374151', fontSize: 12.5 }}>Require numbers</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12.5 }}>Require numbers</Typography>
                         <Switch
                           size="small"
                           checked={securitySettings.reqNumbers}
@@ -2543,7 +2544,7 @@ export default function AdminSettings() {
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" sx={{ color: '#374151', fontSize: 12.5 }}>Require special characters</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12.5 }}>Require special characters</Typography>
                         <Switch
                           size="small"
                           checked={securitySettings.reqSpecial}
@@ -2557,17 +2558,17 @@ export default function AdminSettings() {
 
                 {/* Card 2: Session Management */}
                 <Grid size={{ xs: 12, md: 6 }}>
-                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', height: '100%' }}>
-                    <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 0.5 }}>
+                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', height: '100%' }}>
+                    <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 0.5 }}>
                       Session Management
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block', mb: 2 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 2 }}>
                       Idle timeout and concurrent access policies.
                     </Typography>
 
                     <Stack spacing={1.5}>
                       <Box>
-                        <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, display: 'block', mb: 0.5 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 0.5 }}>
                           Session timeout
                         </Typography>
                         <Select
@@ -2583,7 +2584,7 @@ export default function AdminSettings() {
                       </Box>
 
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" sx={{ color: '#374151', fontSize: 12.5 }}>Allow multiple active sessions</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12.5 }}>Allow multiple active sessions</Typography>
                         <Switch
                           size="small"
                           checked={securitySettings.multiSession}
@@ -2592,7 +2593,7 @@ export default function AdminSettings() {
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" sx={{ color: '#374151', fontSize: 12.5 }}>Notify on new device login</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12.5 }}>Notify on new device login</Typography>
                         <Switch
                           size="small"
                           checked={securitySettings.newDeviceNotify}
@@ -2606,17 +2607,17 @@ export default function AdminSettings() {
 
                 {/* Card 3: Data Retention */}
                 <Grid size={{ xs: 12, md: 6 }}>
-                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', height: '100%' }}>
-                    <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 0.5 }}>
+                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', height: '100%' }}>
+                    <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 0.5 }}>
                       Data Retention
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block', mb: 2 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 2 }}>
                       Compliance duration for candidate data.
                     </Typography>
 
                     <Stack spacing={1.5}>
                       <Box>
-                        <Typography variant="caption" sx={{ color: '#4B5563', fontSize: 12, display: 'block', mb: 0.5 }}>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 0.5 }}>
                           Retain candidate data for
                         </Typography>
                         <Select
@@ -2631,7 +2632,7 @@ export default function AdminSettings() {
                         </Select>
                       </Box>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" sx={{ color: '#374151', fontSize: 12.5 }}>Anonymize data after retention period</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12.5 }}>Anonymize data after retention period</Typography>
                         <Switch
                           size="small"
                           checked={securitySettings.anonymizeData}
@@ -2645,17 +2646,17 @@ export default function AdminSettings() {
 
                 {/* Card 4: Data Export & Deletion */}
                 <Grid size={{ xs: 12, md: 6 }}>
-                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', height: '100%' }}>
-                    <Typography variant="h3" sx={{ fontWeight: 600, color: '#111827', fontSize: 16, mb: 0.5 }}>
+                  <Card sx={{ p: 3, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', height: '100%' }}>
+                    <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16, mb: 0.5 }}>
                       Data Export & Deletion
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#6B7280', fontSize: 12, display: 'block', mb: 2 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mb: 2 }}>
                       GDPR and privacy export controls.
                     </Typography>
 
                     <Stack spacing={1.5}>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" sx={{ color: '#374151', fontSize: 12.5 }}>Allow data export for admins</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12.5 }}>Allow data export for admins</Typography>
                         <Switch
                           size="small"
                           checked={securitySettings.allowExport}
@@ -2664,7 +2665,7 @@ export default function AdminSettings() {
                         />
                       </Stack>
                       <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" sx={{ color: '#374151', fontSize: 12.5 }}>Allow account deletion</Typography>
+                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12.5 }}>Allow account deletion</Typography>
                         <Switch
                           size="small"
                           checked={securitySettings.allowDeletion}
@@ -2678,7 +2679,7 @@ export default function AdminSettings() {
                           variant="outlined"
                           disabled={!securitySettings.allowExport}
                           onClick={handleExportSecurityData}
-                          sx={{ textTransform: 'none', borderRadius: '8px', borderColor: '#E5E7EB', color: '#374151', fontSize: 12.5 }}
+                          sx={{ textTransform: 'none', borderRadius: '8px', borderColor: 'divider', color: 'text.primary', fontSize: 12.5 }}
                         >
                           Export Workspace Data (JSON)
                         </Button>
@@ -2691,7 +2692,7 @@ export default function AdminSettings() {
               {/* Action Buttons */}
               <Stack direction="row" spacing={1.5}>
                 <Button variant="contained" onClick={handleSave} sx={{ bgcolor: '#530EF0', color: '#FFF', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2.5, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { bgcolor: '#430bc2' } }}>Save Changes</Button>
-                <Button variant="outlined" onClick={handleReset} sx={{ borderColor: '#E2E8F0', color: '#334155', bgcolor: '#FFFFFF', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { borderColor: '#CBD5E1', bgcolor: '#F8FAFC' } }}>Discard Changes</Button>
+                <Button variant="outlined" onClick={handleReset} sx={{ borderColor: 'divider', color: 'text.primary', bgcolor: 'background.paper', fontWeight: 600, borderRadius: '8px', height: 40, minHeight: 40, px: 2, whiteSpace: 'nowrap', textTransform: 'none', '&:hover': { borderColor: 'divider', bgcolor: 'background.default' } }}>Discard Changes</Button>
               </Stack>
             </Stack>
           )}
@@ -2701,9 +2702,9 @@ export default function AdminSettings() {
           {/* ========================================================================= */}
           {activeSection === 'audit' && (
             <Stack spacing={2.5}>
-              <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: '#FFF', overflow: 'hidden' }}>
+              <Card sx={{ borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', overflow: 'hidden' }}>
                 {/* Filter Row */}
-                <Box sx={{ p: 2.2, bgcolor: '#FAFAFB', borderBottom: '1px solid #F3F4F6' }}>
+                <Box sx={{ p: 2.2, bgcolor: 'background.default', borderBottom: '1px solid #F3F4F6' }}>
                   <Grid container spacing={1.5} alignItems="center">
                     <Grid size={{ xs: 12, sm: 4 }}>
                       <Select
@@ -2714,7 +2715,7 @@ export default function AdminSettings() {
                           setAuditDate(e.target.value);
                           setAuditPage(1);
                         }}
-                        sx={{ bgcolor: '#FFF' }}
+                        sx={{ bgcolor: 'background.paper' }}
                       >
                         <MenuItem value="all">All Time</MenuItem>
                         <MenuItem value="7d">Last 7 Days</MenuItem>
@@ -2731,7 +2732,7 @@ export default function AdminSettings() {
                           setAuditActionFilter(e.target.value);
                           setAuditPage(1);
                         }}
-                        sx={{ bgcolor: '#FFF' }}
+                        sx={{ bgcolor: 'background.paper' }}
                       >
                         <MenuItem value="All">All Actions</MenuItem>
                         {auditActions.map((act) => (
@@ -2750,7 +2751,7 @@ export default function AdminSettings() {
                           setAuditUserFilter(e.target.value);
                           setAuditPage(1);
                         }}
-                        sx={{ bgcolor: '#FFF' }}
+                        sx={{ bgcolor: 'background.paper' }}
                       >
                         <MenuItem value="All">All Users</MenuItem>
                         {auditUsers.map((usr) => (
@@ -2773,11 +2774,11 @@ export default function AdminSettings() {
                         InputProps={{
                           startAdornment: (
                             <InputAdornment position="start">
-                              <SearchOutlined style={{ color: '#9CA3AF' }} />
+                              <SearchOutlined style={{ color: 'text.secondary' }} />
                             </InputAdornment>
                           )
                         }}
-                        sx={{ bgcolor: '#FFF' }}
+                        sx={{ bgcolor: 'background.paper' }}
                       />
                     </Grid>
                   </Grid>
@@ -2786,30 +2787,30 @@ export default function AdminSettings() {
                 {/* Audit Logs Table */}
                 <TableContainer>
                   <Table size="medium">
-                    <TableHead sx={{ bgcolor: '#F9FAFB' }}>
+                    <TableHead sx={{ bgcolor: 'background.default' }}>
                       <TableRow>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Date &amp; Time</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>User</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Action</TableCell>
-                        <TableCell sx={{ color: '#6B7280', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Details</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Date &amp; Time</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>User</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Action</TableCell>
+                        <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>Details</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
                       {auditLogs.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={4} align="center" sx={{ py: 4, color: '#6B7280', fontSize: 13.5 }}>
+                          <TableCell colSpan={4} align="center" sx={{ py: 4, color: 'text.secondary', fontSize: 13.5 }}>
                             {auditLoading ? 'Loading audit logs...' : 'No audit logs found matching your filters.'}
                           </TableCell>
                         </TableRow>
                       ) : (
                         auditLogs.map((log, idx) => (
                           <TableRow key={log.id || idx} hover>
-                            <TableCell sx={{ fontSize: 13.5, color: '#6B7280' }}>{log.time}</TableCell>
+                            <TableCell sx={{ fontSize: 13.5, color: 'text.secondary' }}>{log.time}</TableCell>
                             <TableCell>
-                              <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827', fontSize: 13.5 }}>
+                              <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 13.5 }}>
                                 {log.user}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#9CA3AF', fontSize: 11 }}>
+                              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
                                 {log.role}
                               </Typography>
                             </TableCell>
@@ -2826,7 +2827,7 @@ export default function AdminSettings() {
                                 }}
                               />
                             </TableCell>
-                            <TableCell sx={{ fontSize: 13.5, color: '#374151' }}>{log.details}</TableCell>
+                            <TableCell sx={{ fontSize: 13.5, color: 'text.primary' }}>{log.details}</TableCell>
                           </TableRow>
                         ))
                       )}
@@ -2835,7 +2836,7 @@ export default function AdminSettings() {
                 </TableContainer>
 
                 <Box sx={{ p: 2, borderTop: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     {auditTotal === 0
                       ? 'Showing 0 logs'
                       : `Showing ${(auditPage - 1) * 10 + 1}-${Math.min(auditPage * 10, auditTotal)} of ${auditTotal} logs`}
@@ -2867,7 +2868,7 @@ export default function AdminSettings() {
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: 'text.primary' }}>
           Invite Team Member
         </DialogTitle>
         <DialogContent>
@@ -2917,7 +2918,7 @@ export default function AdminSettings() {
               setOpenInviteDialog(false);
               setInviteErrors({});
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>
@@ -2972,7 +2973,7 @@ export default function AdminSettings() {
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: 'text.primary' }}>
           {editingStage ? 'Edit Hiring Stage' : 'Add Hiring Stage'}
         </DialogTitle>
         <DialogContent>
@@ -3007,7 +3008,7 @@ export default function AdminSettings() {
               setOpenAddStageDialog(false);
               setStageError('');
             }}
-            sx={{ textTransform: 'none', color: '#6B7280' }}
+            sx={{ textTransform: 'none', color: 'text.secondary' }}
           >
             Cancel
           </Button>
@@ -3042,22 +3043,22 @@ export default function AdminSettings() {
 
       {/* 3. Email Preview Dialog */}
       <Dialog open={openPreviewDialog} onClose={() => setOpenPreviewDialog(false)} maxWidth="sm" fullWidth>
-        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: 'text.primary' }}>
           Email Preview
         </DialogTitle>
         <DialogContent>
-          <Box sx={{ p: 2.5, bgcolor: '#F9FAFB', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
-            <Typography variant="caption" sx={{ color: '#6B7280', display: 'block', mb: 0.5 }}>
+          <Box sx={{ p: 2.5, bgcolor: 'background.default', borderRadius: '10px', border: '1px solid', borderColor: 'divider' }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
               Subject:
             </Typography>
-            <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827', mb: 2 }}>
+            <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', mb: 2 }}>
               {templateContent.subject.replace('{{job_title}}', 'Senior Software Engineer').replace('{{company_name}}', companyName)}
             </Typography>
 
-            <Typography variant="caption" sx={{ color: '#6B7280', display: 'block', mb: 0.5 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
               Body:
             </Typography>
-            <Typography variant="body2" sx={{ color: '#374151', whiteSpace: 'pre-line', lineHeight: 1.6 }}>
+            <Typography variant="body2" sx={{ color: 'text.primary', whiteSpace: 'pre-line', lineHeight: 1.6 }}>
               {templateContent.body
                 .replace('{{candidate_name}}', 'Alex Morgan')
                 .replace(/\{\{job_title\}\}/g, 'Senior Software Engineer')
@@ -3073,7 +3074,7 @@ export default function AdminSettings() {
 
       {/* 4. Configure Integration Dialog */}
       <Dialog open={openIntegrationDialog} onClose={() => setOpenIntegrationDialog(false)} maxWidth="sm" fullWidth>
-        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#111827', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <DialogTitle sx={{ fontWeight: 700, fontSize: '1.05rem', color: 'text.primary', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Box>{activeIntegration ? `Configure ${activeIntegration.name}` : 'Configure Integration'}</Box>
           {activeIntegration && (
             <Chip
@@ -3091,7 +3092,7 @@ export default function AdminSettings() {
         <DialogContent>
           {activeIntegration && (
             <Stack spacing={2.2} sx={{ mt: 0.5 }}>
-              <Typography variant="body2" sx={{ color: '#6B7280' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 {activeIntegration.desc}
               </Typography>
 
@@ -3099,18 +3100,18 @@ export default function AdminSettings() {
                 sx={{
                   p: 1.5,
                   borderRadius: '10px',
-                  border: '1px solid #E5E7EB',
-                  bgcolor: '#F9FAFB',
+                  border: '1px solid', borderColor: 'divider',
+                  bgcolor: 'background.default',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between'
                 }}
               >
                 <Box>
-                  <Typography variant="body2" sx={{ fontWeight: 600, color: '#111827' }}>
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>
                     Enable Integration
                   </Typography>
-                  <Typography variant="caption" sx={{ color: '#6B7280' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     Toggle active sync and notifications for {activeIntegration.name}
                   </Typography>
                 </Box>
@@ -3392,12 +3393,12 @@ export default function AdminSettings() {
             variant="outlined"
             onClick={handleTestIntegration}
             disabled={testingIntegration || savingIntegration}
-            sx={{ textTransform: 'none', borderRadius: '8px', borderColor: '#E5E7EB', color: '#374151' }}
+            sx={{ textTransform: 'none', borderRadius: '8px', borderColor: 'divider', color: 'text.primary' }}
           >
             {testingIntegration ? 'Testing...' : 'Test Connection'}
           </Button>
           <Stack direction="row" spacing={1}>
-            <Button onClick={() => setOpenIntegrationDialog(false)} sx={{ textTransform: 'none', color: '#6B7280' }}>
+            <Button onClick={() => setOpenIntegrationDialog(false)} sx={{ textTransform: 'none', color: 'text.secondary' }}>
               Cancel
             </Button>
             <Button

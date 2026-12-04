@@ -359,7 +359,7 @@ export default function CandidateSaved() {
   }, [savedJobsList, selectedFilter]);
 
   return (
-    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: '#F8F9FE', color: '#111827' }}>
+    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
       {/* ========================================================================= */}
       {/* 1. TOP NAVBAR HEADER                                                      */}
       {/* ========================================================================= */}
@@ -369,8 +369,8 @@ export default function CandidateSaved() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, md: 5 },
           height: 70,
           display: 'flex',
@@ -404,7 +404,7 @@ export default function CandidateSaved() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -418,7 +418,7 @@ export default function CandidateSaved() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -432,7 +432,7 @@ export default function CandidateSaved() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -446,7 +446,7 @@ export default function CandidateSaved() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -460,7 +460,7 @@ export default function CandidateSaved() {
               sx={{
                 fontWeight: 500,
                 fontSize: 14,
-                color: '#4B5563',
+                color: 'text.secondary',
                 cursor: 'pointer',
                 transition: 'color 0.15s ease',
                 '&:hover': { color: '#530EF0' }
@@ -517,16 +517,16 @@ export default function CandidateSaved() {
               p: 0.5,
               pr: 1.25,
               borderRadius: '24px',
-              border: '1px solid #E5E7EB',
+              border: '1px solid', borderColor: 'divider',
               transition: 'all 0.15s ease',
-              '&:hover': { borderColor: '#530EF0', bgcolor: '#F9FAFB' }
+              '&:hover': { borderColor: '#530EF0', bgcolor: 'background.default' }
             }}
           >
             <Avatar src={avatarCandidate} sx={{ width: 32, height: 32 }} />
-            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: '#111827', display: { xs: 'none', sm: 'block' } }}>
+            <Typography sx={{ fontWeight: 600, fontSize: 13.5, color: 'text.primary', display: { xs: 'none', sm: 'block' } }}>
               {getGreeting()}, Candidate
             </Typography>
-            <DownOutlined style={{ fontSize: 10, color: '#6B7280' }} />
+            <DownOutlined style={{ fontSize: 10, color: 'text.secondary' }} />
           </Stack>
 
           {/* Profile Menu */}
@@ -543,9 +543,9 @@ export default function CandidateSaved() {
               }
             }}
           >
-            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid #F1F5F9' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: '#111827' }}>Candidate</Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>candidate@gmail.com</Typography>
+            <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: 13.5, color: 'text.primary' }}>Candidate</Typography>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>candidate@gmail.com</Typography>
             </Box>
             <MenuItem onClick={() => { setProfileAnchor(null); navigate('/candidate'); }} sx={{ fontSize: 13, py: 1 }}>
               <UserOutlined style={{ marginRight: 10, color: '#530EF0' }} /> My Profile
@@ -569,8 +569,8 @@ export default function CandidateSaved() {
       {/* ========================================================================= */}
       <Box
         sx={{
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #F1F5F9',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid', borderColor: 'divider',
           px: { xs: 2, sm: 4, md: 5 },
           pt: { xs: 4, md: 5 },
           pb: 4,
@@ -606,7 +606,7 @@ export default function CandidateSaved() {
                 fontSize: { xs: 32, sm: 42, md: 48 },
                 fontWeight: 800,
                 lineHeight: 1.15,
-                color: '#111827',
+                color: 'text.primary',
                 letterSpacing: '-0.8px',
                 mb: 1.5
               }}
@@ -617,7 +617,7 @@ export default function CandidateSaved() {
             <Typography
               sx={{
                 fontSize: { xs: 14.5, sm: 16 },
-                color: '#6B7280',
+                color: 'text.secondary',
                 lineHeight: 1.6,
                 maxWidth: 620
               }}
@@ -641,7 +641,7 @@ export default function CandidateSaved() {
                 height: '100%',
                 borderRadius: '20px',
                 overflow: 'hidden',
-                bgcolor: '#ffffff',
+                bgcolor: 'background.paper',
                 boxShadow: '0 16px 36px rgba(83, 14, 240, 0.12)',
                 border: '1px solid #EDE9FE',
                 p: 1,
@@ -683,8 +683,8 @@ export default function CandidateSaved() {
               sx={{
                 p: 2,
                 borderRadius: '16px',
-                border: '1px solid #F1F5F9',
-                bgcolor: '#FFFFFF',
+                border: '1px solid', borderColor: 'divider',
+                bgcolor: 'background.paper',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
               }}
             >
@@ -701,9 +701,9 @@ export default function CandidateSaved() {
                     borderRadius: '10px',
                     cursor: 'pointer',
                     bgcolor: activeSidebarTab === 'saved-jobs' ? '#F3EDFF' : 'transparent',
-                    color: activeSidebarTab === 'saved-jobs' ? '#530EF0' : '#4B5563',
+                    color: activeSidebarTab === 'saved-jobs' ? '#A78BFA' : 'text.primary',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: '#F3EDFF', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
                   }}
                 >
                   <Stack direction="row" alignItems="center" spacing={1.25}>
@@ -716,7 +716,7 @@ export default function CandidateSaved() {
                     label="12"
                     size="small"
                     sx={{
-                      bgcolor: activeSidebarTab === 'saved-jobs' ? '#E9D5FF' : '#F3F4F6',
+                      bgcolor: activeSidebarTab === 'saved-jobs' ? 'rgba(139, 92, 246, 0.2)' : 'action.hover',
                       color: activeSidebarTab === 'saved-jobs' ? '#530EF0' : '#6B7280',
                       fontSize: 11,
                       fontWeight: 700,
@@ -739,9 +739,9 @@ export default function CandidateSaved() {
                     borderRadius: '10px',
                     cursor: 'pointer',
                     bgcolor: activeSidebarTab === 'saved-companies' ? '#F3EDFF' : 'transparent',
-                    color: activeSidebarTab === 'saved-companies' ? '#530EF0' : '#4B5563',
+                    color: activeSidebarTab === 'saved-companies' ? '#A78BFA' : 'text.primary',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: '#F3EDFF', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
                   }}
                 >
                   <Stack direction="row" alignItems="center" spacing={1.25}>
@@ -753,7 +753,7 @@ export default function CandidateSaved() {
                   <Chip
                     label="6"
                     size="small"
-                    sx={{ bgcolor: '#F3F4F6', color: '#6B7280', fontSize: 11, fontWeight: 700, height: 20 }}
+                    sx={{ bgcolor: 'action.hover', color: 'text.secondary', fontSize: 11, fontWeight: 700, height: 20 }}
                   />
                 </Stack>
 
@@ -771,9 +771,9 @@ export default function CandidateSaved() {
                     borderRadius: '10px',
                     cursor: 'pointer',
                     bgcolor: activeSidebarTab === 'saved-searches' ? '#F3EDFF' : 'transparent',
-                    color: activeSidebarTab === 'saved-searches' ? '#530EF0' : '#4B5563',
+                    color: activeSidebarTab === 'saved-searches' ? '#A78BFA' : 'text.primary',
                     transition: 'all 0.15s ease',
-                    '&:hover': { bgcolor: '#F3EDFF', color: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', color: '#530EF0' }
                   }}
                 >
                   <Stack direction="row" alignItems="center" spacing={1.25}>
@@ -785,7 +785,7 @@ export default function CandidateSaved() {
                   <Chip
                     label="4"
                     size="small"
-                    sx={{ bgcolor: '#F3F4F6', color: '#6B7280', fontSize: 11, fontWeight: 700, height: 20 }}
+                    sx={{ bgcolor: 'action.hover', color: 'text.secondary', fontSize: 11, fontWeight: 700, height: 20 }}
                   />
                 </Stack>
               </Stack>
@@ -803,8 +803,8 @@ export default function CandidateSaved() {
                     p: 1.25,
                     borderRadius: '10px',
                     cursor: 'pointer',
-                    color: '#4B5563',
-                    '&:hover': { bgcolor: '#F8F9FE', color: '#530EF0' }
+                    color: 'text.secondary',
+                    '&:hover': { bgcolor: 'background.default', color: '#530EF0' }
                   }}
                 >
                   <BellOutlined style={{ fontSize: 15 }} />
@@ -820,8 +820,8 @@ export default function CandidateSaved() {
                     p: 1.25,
                     borderRadius: '10px',
                     cursor: 'pointer',
-                    color: '#4B5563',
-                    '&:hover': { bgcolor: '#F8F9FE', color: '#530EF0' }
+                    color: 'text.secondary',
+                    '&:hover': { bgcolor: 'background.default', color: '#530EF0' }
                   }}
                 >
                   <FileTextOutlined style={{ fontSize: 15 }} />
@@ -837,8 +837,8 @@ export default function CandidateSaved() {
                     p: 1.25,
                     borderRadius: '10px',
                     cursor: 'pointer',
-                    color: '#4B5563',
-                    '&:hover': { bgcolor: '#F8F9FE', color: '#530EF0' }
+                    color: 'text.secondary',
+                    '&:hover': { bgcolor: 'background.default', color: '#530EF0' }
                   }}
                 >
                   <UserOutlined style={{ fontSize: 15 }} />
@@ -854,8 +854,8 @@ export default function CandidateSaved() {
                     p: 1.25,
                     borderRadius: '10px',
                     cursor: 'pointer',
-                    color: '#4B5563',
-                    '&:hover': { bgcolor: '#F8F9FE', color: '#530EF0' }
+                    color: 'text.secondary',
+                    '&:hover': { bgcolor: 'background.default', color: '#530EF0' }
                   }}
                 >
                   <SettingOutlined style={{ fontSize: 15 }} />
@@ -878,17 +878,17 @@ export default function CandidateSaved() {
               sx={{ mb: 2 }}
             >
               <Box>
-                <Typography sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
                   Saved Jobs (12)
                 </Typography>
-                <Typography sx={{ fontSize: 12.5, color: '#6B7280', mt: 0.25 }}>
+                <Typography sx={{ fontSize: 12.5, color: 'text.secondary', mt: 0.25 }}>
                   Jobs you've saved for later. Don't miss out on these opportunities!
                 </Typography>
               </Box>
 
               {/* Sort by dropdown */}
               <Stack direction="row" alignItems="center" spacing={1}>
-                <Typography sx={{ fontSize: 13, color: '#6B7280', fontWeight: 500 }}>
+                <Typography sx={{ fontSize: 13, color: 'text.secondary', fontWeight: 500 }}>
                   Sort by:
                 </Typography>
                 <Select
@@ -896,12 +896,12 @@ export default function CandidateSaved() {
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                   sx={{
-                    bgcolor: '#FFFFFF',
+                    bgcolor: 'background.paper',
                     borderRadius: '8px',
                     fontSize: 13,
                     fontWeight: 600,
                     height: 36,
-                    '& .MuiOutlinedInput-notchedOutline': { borderColor: '#E5E7EB' }
+                    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' }
                   }}
                 >
                   <MenuItem value="Recently Saved">Recently Saved</MenuItem>
@@ -928,8 +928,8 @@ export default function CandidateSaved() {
                     size="small"
                     onClick={() => setSelectedFilter(pill.key)}
                     sx={{
-                      bgcolor: isActive ? '#530EF0' : '#FFFFFF',
-                      color: isActive ? '#FFF' : '#4B5563',
+                      bgcolor: isActive ? '#530EF0' : 'background.paper',
+                      color: isActive ? '#FFF' : 'text.primary',
                       border: isActive ? 'none' : '1px solid #E5E7EB',
                       fontWeight: 700,
                       fontSize: 12.5,
@@ -956,8 +956,8 @@ export default function CandidateSaved() {
                   sx={{
                     p: 3,
                     borderRadius: '16px',
-                    border: '1px solid #F1F5F9',
-                    bgcolor: '#FFFFFF',
+                    border: '1px solid', borderColor: 'divider',
+                    bgcolor: 'background.paper',
                     boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
                     transition: 'all 0.2s ease',
                     '&:hover': {
@@ -974,11 +974,11 @@ export default function CandidateSaved() {
                         width: 56,
                         height: 56,
                         borderRadius: '14px',
-                        border: '1px solid #F1F5F9',
+                        border: '1px solid', borderColor: 'divider',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        bgcolor: '#FAFAFA',
+                        bgcolor: 'background.default',
                         flexShrink: 0
                       }}
                     >
@@ -995,7 +995,7 @@ export default function CandidateSaved() {
                             sx={{
                               fontSize: 18,
                               fontWeight: 800,
-                              color: '#111827',
+                              color: 'text.primary',
                               cursor: 'pointer',
                               mb: 0.5,
                               '&:hover': { color: '#530EF0' }
@@ -1007,15 +1007,15 @@ export default function CandidateSaved() {
 
                           {/* Company & Rating */}
                           <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.5 }}>
-                            <Typography sx={{ fontWeight: 700, fontSize: 14, color: '#374151' }}>
+                            <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'text.primary' }}>
                               {job.company}
                             </Typography>
                             <Stack direction="row" alignItems="center" spacing={0.4}>
                               <StarFilled style={{ fontSize: 12, color: '#F59E0B' }} />
-                              <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: '#111827' }}>
+                              <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'text.primary' }}>
                                 {job.rating}
                               </Typography>
-                              <Typography sx={{ fontSize: 12, color: '#6B7280' }}>
+                              <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
                                 ({job.reviews})
                               </Typography>
                             </Stack>
@@ -1024,7 +1024,7 @@ export default function CandidateSaved() {
 
                         {/* Saved Date & Active Bookmark Icon */}
                         <Stack direction="row" alignItems="center" spacing={1.5}>
-                          <Typography sx={{ fontSize: 12, color: '#6B7280', display: { xs: 'none', sm: 'block' } }}>
+                          <Typography sx={{ fontSize: 12, color: 'text.secondary', display: { xs: 'none', sm: 'block' } }}>
                             {job.savedDate}
                           </Typography>
                           <IconButton
@@ -1032,7 +1032,7 @@ export default function CandidateSaved() {
                             onClick={() => toggleSaveJob(job.id, job.title)}
                             sx={{
                               color: '#530EF0',
-                              '&:hover': { bgcolor: '#F3EDFF' }
+                              '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)' }
                             }}
                           >
                             <BookFilled style={{ fontSize: 19 }} />
@@ -1047,25 +1047,25 @@ export default function CandidateSaved() {
                         spacing={{ xs: 1.5, sm: 2.5 }}
                         flexWrap="wrap"
                         useFlexGap
-                        sx={{ mb: 2, color: '#4B5563', fontSize: 13 }}
+                        sx={{ mb: 2, color: 'text.secondary', fontSize: 13 }}
                       >
                         <Stack direction="row" alignItems="center" spacing={0.6}>
-                          <EnvironmentOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
+                          <EnvironmentOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
                           <Typography sx={{ fontSize: 13, color: 'inherit' }}>{job.location}</Typography>
                         </Stack>
 
                         <Stack direction="row" alignItems="center" spacing={0.6}>
-                          <CalendarOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
+                          <CalendarOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
                           <Typography sx={{ fontSize: 13, color: 'inherit' }}>{job.exp}</Typography>
                         </Stack>
 
                         <Stack direction="row" alignItems="center" spacing={0.6}>
-                          <DollarOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
-                          <Typography sx={{ fontSize: 13, color: '#111827', fontWeight: 600 }}>{job.salary}</Typography>
+                          <DollarOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
+                          <Typography sx={{ fontSize: 13, color: 'text.primary', fontWeight: 600 }}>{job.salary}</Typography>
                         </Stack>
 
                         <Stack direction="row" alignItems="center" spacing={0.6}>
-                          <ShopOutlined style={{ fontSize: 13, color: '#9CA3AF' }} />
+                          <ShopOutlined style={{ fontSize: 13, color: 'text.secondary' }} />
                           <Typography sx={{ fontSize: 13, color: 'inherit' }}>{job.workMode}</Typography>
                         </Stack>
                       </Stack>
@@ -1087,8 +1087,8 @@ export default function CandidateSaved() {
                               label={tag}
                               size="small"
                               sx={{
-                                bgcolor: '#F3F4F6',
-                                color: '#4B5563',
+                                bgcolor: 'action.hover',
+                                color: 'text.secondary',
                                 fontSize: 11.5,
                                 fontWeight: 500,
                                 borderRadius: '6px'
@@ -1103,8 +1103,8 @@ export default function CandidateSaved() {
                             variant="outlined"
                             onClick={() => setDetailsModalJob(job)}
                             sx={{
-                              borderColor: '#E5E7EB',
-                              color: '#374151',
+                              borderColor: 'divider',
+                              color: 'text.primary',
                               fontWeight: 700,
                               fontSize: 13,
                               px: 2.5,
@@ -1112,7 +1112,7 @@ export default function CandidateSaved() {
                               borderRadius: '8px',
                               textTransform: 'none',
                               '&:hover': {
-                                bgcolor: '#F8F9FE',
+                                bgcolor: 'background.default',
                                 borderColor: '#530EF0',
                                 color: '#530EF0'
                               }
@@ -1159,8 +1159,8 @@ export default function CandidateSaved() {
                 sx={{
                   p: 3,
                   borderRadius: '16px',
-                  border: '1px solid #F1F5F9',
-                  bgcolor: '#FFFFFF',
+                  border: '1px solid', borderColor: 'divider',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                 }}
               >
@@ -1181,10 +1181,10 @@ export default function CandidateSaved() {
                     🔔
                   </Box>
                   <Box>
-                    <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>
                       Create Job Alert
                     </Typography>
-                    <Typography sx={{ fontSize: 12, color: '#6B7280', lineHeight: 1.4 }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', lineHeight: 1.4 }}>
                       Get notified when new jobs match your saved preferences.
                     </Typography>
                   </Box>
@@ -1202,7 +1202,7 @@ export default function CandidateSaved() {
                     py: 1,
                     borderRadius: '8px',
                     textTransform: 'none',
-                    '&:hover': { bgcolor: '#F3EDFF', borderColor: '#530EF0' }
+                    '&:hover': { bgcolor: 'rgba(139, 92, 246, 0.12)', borderColor: '#530EF0' }
                   }}
                 >
                   Create Job Alert
@@ -1215,13 +1215,13 @@ export default function CandidateSaved() {
                 sx={{
                   p: 3,
                   borderRadius: '16px',
-                  border: '1px solid #F1F5F9',
-                  bgcolor: '#FFFFFF',
+                  border: '1px solid', borderColor: 'divider',
+                  bgcolor: 'background.paper',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
                 }}
               >
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: '#111827' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: 14.5, color: 'text.primary' }}>
                     Recommended Jobs
                   </Typography>
                   <Typography
@@ -1259,13 +1259,13 @@ export default function CandidateSaved() {
                             {job.logo}
                           </Box>
                           <Box sx={{ minWidth: 0 }}>
-                            <Typography sx={{ fontWeight: 700, fontSize: 13, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            <Typography sx={{ fontWeight: 700, fontSize: 13, color: 'text.primary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                               {job.title}
                             </Typography>
-                            <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>
+                            <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                               {job.company}
                             </Typography>
-                            <Typography sx={{ fontSize: 11, color: '#9CA3AF' }}>
+                            <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>
                               {job.salary} • {job.location}
                             </Typography>
                           </Box>
@@ -1304,11 +1304,11 @@ export default function CandidateSaved() {
                   <Box>
                     <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 0.5 }}>
                       <CrownOutlined style={{ fontSize: 16, color: '#7C3AED' }} />
-                      <Typography sx={{ fontWeight: 800, fontSize: 15, color: '#111827' }}>
+                      <Typography sx={{ fontWeight: 800, fontSize: 15, color: 'text.primary' }}>
                         Upgrade to TraceU Pro
                       </Typography>
                     </Stack>
-                    <Typography sx={{ fontSize: 12, color: '#6B7280', lineHeight: 1.45 }}>
+                    <Typography sx={{ fontSize: 12, color: 'text.secondary', lineHeight: 1.45 }}>
                       Get early access to jobs, AI insights, and personalized recommendations.
                     </Typography>
                   </Box>
@@ -1319,7 +1319,7 @@ export default function CandidateSaved() {
                       width: 44,
                       height: 44,
                       borderRadius: '50%',
-                      bgcolor: '#FFFFFF',
+                      bgcolor: 'background.paper',
                       boxShadow: '0 4px 12px rgba(83, 14, 240, 0.15)',
                       display: 'flex',
                       alignItems: 'center',
@@ -1372,26 +1372,26 @@ export default function CandidateSaved() {
       >
         {detailsModalJob && (
           <>
-            <DialogTitle sx={{ fontWeight: 800, fontSize: 19, color: '#111827' }}>
+            <DialogTitle sx={{ fontWeight: 800, fontSize: 19, color: 'text.primary' }}>
               {detailsModalJob.title} - {detailsModalJob.company}
             </DialogTitle>
             <DialogContent dividers sx={{ p: 3 }}>
               <Stack spacing={2}>
-                <Box sx={{ p: 2, bgcolor: '#F8F9FE', borderRadius: '10px' }}>
+                <Box sx={{ p: 2, bgcolor: 'background.default', borderRadius: '10px' }}>
                   <Typography sx={{ fontSize: 13, color: '#530EF0', fontWeight: 700 }}>
                     📍 {detailsModalJob.location} • 💼 {detailsModalJob.workMode} • 💰 {detailsModalJob.salary}
                   </Typography>
-                  <Typography sx={{ fontSize: 12, color: '#6B7280', mt: 0.5 }}>
+                  <Typography sx={{ fontSize: 12, color: 'text.secondary', mt: 0.5 }}>
                     Experience: {detailsModalJob.exp} | Rating: ★ {detailsModalJob.rating} ({detailsModalJob.reviews})
                   </Typography>
                 </Box>
-                <Typography sx={{ fontSize: 13, fontWeight: 700, color: '#111827' }}>
+                <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'text.primary' }}>
                   Role Overview
                 </Typography>
-                <Typography sx={{ fontSize: 12.5, color: '#4B5563', lineHeight: 1.6 }}>
+                <Typography sx={{ fontSize: 12.5, color: 'text.secondary', lineHeight: 1.6 }}>
                   You will work with high-performing cross-functional teams to build scalable systems, drive architectural decisions, and deliver world-class software solutions.
                 </Typography>
-                <Typography sx={{ fontSize: 13, fontWeight: 700, color: '#111827' }}>
+                <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'text.primary' }}>
                   Required Skills:
                 </Typography>
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
@@ -1402,7 +1402,7 @@ export default function CandidateSaved() {
               </Stack>
             </DialogContent>
             <DialogActions sx={{ p: 2 }}>
-              <Button onClick={() => setDetailsModalJob(null)} sx={{ textTransform: 'none', color: '#6B7280' }}>Close</Button>
+              <Button onClick={() => setDetailsModalJob(null)} sx={{ textTransform: 'none', color: 'text.secondary' }}>Close</Button>
               <Button
                 variant="contained"
                 onClick={() => {
@@ -1444,12 +1444,12 @@ export default function CandidateSaved() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           🔔 Saved Preference Alerts
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={2}>
-            <Typography sx={{ fontSize: 12.5, color: '#6B7280' }}>
+            <Typography sx={{ fontSize: 12.5, color: 'text.secondary' }}>
               Receive instant alerts when Google, Microsoft, or Amazon post new engineering and product roles matching your saved items.
             </Typography>
             <TextField
@@ -1509,19 +1509,19 @@ export default function CandidateSaved() {
         fullWidth
         PaperProps={{ sx: { borderRadius: '16px', p: 1 } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: '#111827' }}>
+        <DialogTitle sx={{ fontWeight: 800, fontSize: 18, color: 'text.primary' }}>
           👑 TraceU Pro Membership
         </DialogTitle>
         <DialogContent dividers sx={{ p: 3 }}>
           <Stack spacing={1.5}>
-            <Typography sx={{ fontSize: 13, color: '#4B5563' }}>
+            <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
               Enjoy unlimited saved jobs, AI resume scanning, 24-hour early job applications, and recruiter profile spotlights.
             </Typography>
             <Box sx={{ p: 2, bgcolor: '#F3EDFF', borderRadius: '10px', textAlign: 'center' }}>
               <Typography sx={{ fontSize: 18, fontWeight: 900, color: '#530EF0' }}>
                 ₹ 499 / month
               </Typography>
-              <Typography sx={{ fontSize: 11.5, color: '#6B7280' }}>
+              <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>
                 Cancel anytime. 7-day money back guarantee.
               </Typography>
             </Box>
