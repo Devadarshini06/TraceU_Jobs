@@ -99,7 +99,22 @@ export function BrandProvider({ children }) {
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      const mode = brand.themeMode === 'dark' ? 'dark' : 'light';
+      const path = typeof window !== 'undefined' ? window.location.pathname : '';
+      const isLightOnly = [
+        '/',
+        '/landing',
+        '/login',
+        '/candidate-login',
+        '/candidate/login',
+        '/employer-login',
+        '/employer/login',
+        '/hr-login',
+        '/hr/login',
+        '/admin-login',
+        '/admin/login',
+        '/register'
+      ].includes(path);
+      const mode = !isLightOnly && brand.themeMode === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', mode);
       document.documentElement.style.colorScheme = mode;
     }
