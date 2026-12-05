@@ -88,14 +88,67 @@ func CandidateLogin(c *fiber.Ctx) error {
 	})
 }
 
+func upsertCandidateDirectoryRecord(name, email, phone, location, company string) {
+	email = strings.TrimSpace(strings.ToLower(email))
+	if email == "" {
+		return
+	}
+	var existing domain.Candidate
+	err := database.DB.Where("LOWER(email) = ?", email).First(&existing).Error
+	if err == nil {
+		updates := map[string]interface{}{}
+		if strings.TrimSpace(name) != "" && strings.TrimSpace(existing.Name) == "" {
+			updates["name"] = strings.TrimSpace(name)
+		}
+		if strings.TrimSpace(phone) != "" && strings.TrimSpace(existing.Phone) == "" {
+			updates["phone"] = strings.TrimSpace(phone)
+		}
+		if strings.TrimSpace(location) != "" && strings.TrimSpace(existing.Location) == "" {
+			updates["location"] = strings.TrimSpace(location)
+		}
+		if strings.TrimSpace(company) != "" && strings.TrimSpace(existing.Company) == "" {
+			updates["company"] = strings.TrimSpace(company)
+		}
+		if len(updates) > 0 {
+			database.DB.Model(&existing).Updates(updates)
+		}
+		return
+	}
+
+	loc := strings.TrimSpace(location)
+	if loc == "" {
+		loc = "Bengaluru"
+	}
+	comp := strings.TrimSpace(company)
+	if comp == "" {
+		comp = getWorkspaceCompanyName()
+	}
+
+	database.DB.Create(&domain.Candidate{
+		Name:         strings.TrimSpace(name),
+		Email:        email,
+		Phone:        strings.TrimSpace(phone),
+		CurrentRole:  "Job Seeker",
+		Department:   "General",
+		Experience:   "0-2 yrs",
+		Location:     loc,
+		Company:      comp,
+		Source:       "Candidate Portal",
+		Status:       "active",
+		Availability: "Active",
+	})
+}
+
 // CandidateRegister creates a new candidate portal account.
 func CandidateRegister(c *fiber.Ctx) error {
 	var req struct {
-		Name     string `json:"name"`
-		Email    string `json:"email"`
-		Password string `json:"password"`
-		Phone    string `json:"phone"`
-		Location string `json:"location"`
+		Name        string `json:"name"`
+		Email       string `json:"email"`
+		Password    string `json:"password"`
+		Phone       string `json:"phone"`
+		Location    string `json:"location"`
+		Company     string `json:"company"`
+		CompanyName string `json:"company_name"`
 	}
 	if err := c.BodyParser(&req); err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
@@ -130,6 +183,14 @@ func CandidateRegister(c *fiber.Ctx) error {
 		})
 	}
 
+	company := strings.TrimSpace(req.Company)
+	if company == "" {
+		company = strings.TrimSpace(req.CompanyName)
+	}
+	if company == "" {
+		company = getWorkspaceCompanyName()
+	}
+
 	u := domain.CandidatePortalUser{
 		Name:         name,
 		Email:        email,
@@ -145,6 +206,14 @@ func CandidateRegister(c *fiber.Ctx) error {
 			Message: "Failed to create candidate account",
 		})
 	}
+
+	upsertCandidateDirectoryRecord(name, email, u.Phone, u.Location, company)
+	database.DB.Create(&domain.ActivityLog{
+		Title:       "New candidate registered",
+		Description: name + " (" + email + ") registered for " + company,
+		EntityType:  "candidate",
+		EntityID:    u.ID,
+	})
 
 	resp, err := buildCandidateLoginResponse(u, true)
 	if err != nil {

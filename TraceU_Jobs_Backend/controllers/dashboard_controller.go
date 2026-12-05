@@ -1629,6 +1629,16 @@ func GetCandidates(c *fiber.Ctx) error {
 	var candidates []domain.Candidate
 	query := database.DB.Model(&domain.Candidate{})
 
+	if hrCompany, isHR := getEmployerCompany(c); isHR && hrCompany != "" {
+		names := companyMatchNames(hrCompany)
+		if len(names) > 0 {
+			query = query.Where(
+				"LOWER(company) IN ? OR id IN (SELECT DISTINCT applications.candidate_id FROM applications JOIN jobs ON jobs.id = applications.job_id WHERE LOWER(jobs.company) IN ?)",
+				names, names,
+			)
+		}
+	}
+
 	if search := strings.TrimSpace(c.Query("search")); search != "" {
 		like := "%" + strings.ToLower(search) + "%"
 		query = query.Where(

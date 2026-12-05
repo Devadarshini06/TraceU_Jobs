@@ -101,7 +101,7 @@ export async function candidateLogin({ email, password, keepSignedIn = true }) {
   return payload;
 }
 
-export async function candidateRegister({ name, email, password, phone, location }) {
+export async function candidateRegister({ name, email, password, phone, location, company }) {
   const payload = await request('/register', {
     method: 'POST',
     body: JSON.stringify({
@@ -109,7 +109,8 @@ export async function candidateRegister({ name, email, password, phone, location
       email: email.trim(),
       password,
       phone: phone?.trim() || '',
-      location: location?.trim() || ''
+      location: location?.trim() || '',
+      company: company?.trim() || ''
     })
   });
   saveCandidateSession(payload.data);

@@ -82,7 +82,8 @@ export default function AuthRegister() {
             await candidateRegister({
               name: `${values.firstname} ${values.lastname}`.trim(),
               email: values.email,
-              password: values.password
+              password: values.password,
+              company: values.company
             });
             setStatus({ success: true });
             setSubmitting(false);

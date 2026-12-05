@@ -26,6 +26,7 @@ func main() {
 
 	// 3. Static uploads & Routes
 	app.Static("/uploads", "./uploads")
+
 	routes.SetupRoutes(app)
 
 	// 4. Start Server
