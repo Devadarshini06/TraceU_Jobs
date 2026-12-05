@@ -1342,6 +1342,15 @@ export default function CandidatesApplications({ defaultTab }) {
                                   <EditOutlined />
                                 </IconButton>
                               </Tooltip>
+                              <Tooltip title={cand.in_talent_pool ? 'Remove from Talent Pool' : 'Move to Talent Pool'}>
+                                <IconButton
+                                  size="small"
+                                  color={cand.in_talent_pool ? 'warning' : 'default'}
+                                  onClick={() => handleToggleTalentPool(cand)}
+                                >
+                                  {cand.in_talent_pool ? <StarFilled /> : <StarOutlined />}
+                                </IconButton>
+                              </Tooltip>
                               <IconButton
                                 size="small"
                                 onClick={(e) => {

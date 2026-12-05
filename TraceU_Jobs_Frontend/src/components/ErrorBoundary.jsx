@@ -1,4 +1,4 @@
-import React, { Component, useState } from 'react';
+import React, { Component, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useRouteError, useNavigate, useLocation } from 'react-router-dom';
 import Box from '@mui/material/Box';
@@ -23,11 +23,38 @@ import Logo from 'components/logo';
 
 // ==============================|| ERROR FALLBACK VIEW ||============================== //
 
+export function isChunkLoadError(error) {
+  const msg = String(error?.message || error || '').toLowerCase();
+  return (
+    msg.includes('failed to fetch dynamically imported module') ||
+    msg.includes('importing a module script failed') ||
+    msg.includes('loading chunk') ||
+    msg.includes('outdated optimize dep') ||
+    msg.includes('error loading dynamically imported module')
+  );
+}
+
 export function ErrorView({ error, is404 = false, resetError }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [showDetails, setShowDetails] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const chunkError = isChunkLoadError(error);
+
+  useEffect(() => {
+    if (!chunkError) return;
+    try {
+      const key = `traceu_err_reload_${location.pathname}`;
+      const last = Number(sessionStorage.getItem(key) || 0);
+      if (Date.now() - last > 10000) {
+        sessionStorage.setItem(key, String(Date.now()));
+        window.location.reload();
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [chunkError, location.pathname]);
 
   const errorMessage = error?.statusText || error?.message || (is404 ? 'Page not found' : 'An unexpected error occurred.');
   const errorStack = error?.stack || (typeof error === 'string' ? error : JSON.stringify(error, null, 2));

@@ -58,6 +58,7 @@ import ArrowDownOutlined from '@ant-design/icons/ArrowDownOutlined';
 import CalendarOutlined from '@ant-design/icons/CalendarOutlined';
 import DollarOutlined from '@ant-design/icons/DollarOutlined';
 import ThunderboltOutlined from '@ant-design/icons/ThunderboltOutlined';
+import TeamOutlined from '@ant-design/icons/TeamOutlined';
 import CircularProgress from '@mui/material/CircularProgress';
 import {
   getTalentPool,
@@ -71,7 +72,7 @@ import {
 } from 'api/adminTalentPool';
 import { getJobs } from 'api/adminJobs';
 import { createApplication } from 'api/adminApplications';
-import { uploadCandidateResume } from 'api/adminCandidates';
+import { getCandidates, updateCandidateStatus, uploadCandidateResume } from 'api/adminCandidates';
 import { validateEmail } from 'utils/emailValidation';
 import FullScreenResumeDialog from 'components/FullScreenResumeDialog';
 
@@ -424,6 +425,11 @@ export default function AdminTalentPool() {
 
   // Dialogs
   const [openAddDialog, setOpenAddDialog] = useState(false);
+  const [openMoveDialog, setOpenMoveDialog] = useState(false);
+  const [availableCandidates, setAvailableCandidates] = useState([]);
+  const [loadingAvailable, setLoadingAvailable] = useState(false);
+  const [moveSearch, setMoveSearch] = useState('');
+  const [movingCandidateId, setMovingCandidateId] = useState(null);
   const [openImportDialog, setOpenImportDialog] = useState(false);
   const [openContactDialog, setOpenContactDialog] = useState(false);
   const [openApplicationDialog, setOpenApplicationDialog] = useState(false);
@@ -459,6 +465,35 @@ export default function AdminTalentPool() {
     about: ''
   });
   const [addPoolErrors, setAddPoolErrors] = useState({});
+
+  const handleOpenMoveDialog = async () => {
+    setOpenMoveDialog(true);
+    setMoveSearch('');
+    setLoadingAvailable(true);
+    try {
+      const res = await getCandidates();
+      const all = Array.isArray(res?.data) ? res.data : [];
+      setAvailableCandidates(all.filter((c) => !c.in_talent_pool));
+    } catch (err) {
+      setSnackbar({ open: true, message: err.message || 'Failed to load candidates', severity: 'error' });
+    } finally {
+      setLoadingAvailable(false);
+    }
+  };
+
+  const handleMoveCandidateToPool = async (cand) => {
+    setMovingCandidateId(cand.id);
+    try {
+      await updateCandidateStatus(cand.id, { inTalentPool: true });
+      setAvailableCandidates((prev) => prev.filter((c) => c.id !== cand.id));
+      await loadTalentPool();
+      setSnackbar({ open: true, message: `${cand.name} moved to Talent Pool.`, severity: 'success' });
+    } catch (err) {
+      setSnackbar({ open: true, message: err.message || 'Failed to move candidate to Talent Pool', severity: 'error' });
+    } finally {
+      setMovingCandidateId(null);
+    }
+  };
 
   const loadTalentPool = async () => {
     try {
@@ -1038,6 +1073,27 @@ export default function AdminTalentPool() {
               }}
             >
               Add to Talent Pool
+            </Button>
+
+            <Button
+              variant="outlined"
+              startIcon={<TeamOutlined />}
+              onClick={handleOpenMoveDialog}
+              sx={{
+                borderColor: '#530EF0',
+                color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
+                fontWeight: 600,
+                borderRadius: '8px',
+                height: 40,
+                minHeight: 40,
+                px: 2,
+                whiteSpace: 'nowrap',
+                textTransform: 'none',
+                bgcolor: 'background.paper',
+                '&:hover': { borderColor: '#530EF0', bgcolor: 'rgba(83, 14, 240, 0.06)' }
+              }}
+            >
+              Move from Candidates
             </Button>
 
             <Button
@@ -2568,6 +2624,85 @@ export default function AdminTalentPool() {
             sx={{ bgcolor: '#530EF0', textTransform: 'none', fontWeight: 600 }}
           >
             Confirm Mapping
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Dialog: Move Existing Candidate to Talent Pool */}
+      <Dialog open={openMoveDialog} onClose={() => setOpenMoveDialog(false)} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>Move Candidate to Talent Pool</span>
+          <IconButton size="small" onClick={() => setOpenMoveDialog(false)}>
+            <CloseOutlined />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent dividers>
+          <TextField
+            fullWidth
+            size="small"
+            placeholder="Search candidates by name, email, role, or skills..."
+            value={moveSearch}
+            onChange={(e) => setMoveSearch(e.target.value)}
+            sx={{ mb: 2 }}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchOutlined style={{ color: '#94A3B8' }} />
+                </InputAdornment>
+              )
+            }}
+          />
+          {loadingAvailable ? (
+            <Stack alignItems="center" py={4}>
+              <CircularProgress size={28} />
+            </Stack>
+          ) : (
+            <Stack spacing={1.25} sx={{ maxHeight: 360, overflowY: 'auto' }}>
+              {availableCandidates
+                .filter((c) => {
+                  const q = moveSearch.trim().toLowerCase();
+                  if (!q) return true;
+                  return `${c.name || ''} ${c.email || ''} ${c.current_role || ''} ${c.skills || ''}`.toLowerCase().includes(q);
+                })
+                .map((c) => (
+                  <Stack
+                    key={c.id}
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    spacing={1.5}
+                    sx={{ p: 1.25, borderRadius: '10px', border: '1px solid', borderColor: 'divider' }}
+                  >
+                    <Box sx={{ minWidth: 0 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>
+                        {c.name}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>
+                        {c.current_role || 'Candidate'} • {c.email}
+                      </Typography>
+                    </Box>
+                    <Button
+                      size="small"
+                      variant="contained"
+                      disabled={movingCandidateId === c.id}
+                      onClick={() => handleMoveCandidateToPool(c)}
+                      sx={{ bgcolor: '#530EF0', '&:hover': { bgcolor: '#430bc2' }, textTransform: 'none', borderRadius: '8px', flexShrink: 0 }}
+                    >
+                      {movingCandidateId === c.id ? 'Moving...' : 'Move to Pool'}
+                    </Button>
+                  </Stack>
+                ))}
+              {availableCandidates.length === 0 && (
+                <Typography variant="body2" color="text.secondary" align="center" py={3}>
+                  All existing candidates are already in the Talent Pool.
+                </Typography>
+              )}
+            </Stack>
+          )}
+        </DialogContent>
+        <DialogActions sx={{ px: 3, py: 2 }}>
+          <Button onClick={() => setOpenMoveDialog(false)} sx={{ textTransform: 'none' }}>
+            Close
           </Button>
         </DialogActions>
       </Dialog>

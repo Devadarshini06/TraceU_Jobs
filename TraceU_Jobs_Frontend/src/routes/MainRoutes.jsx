@@ -1,8 +1,7 @@
-import { lazy } from 'react';
 import { Navigate } from 'react-router-dom';
 
 // project imports
-import Loadable from 'components/Loadable';
+import Loadable, { lazyWithRetry as lazy } from 'components/Loadable';
 import DashboardLayout from 'layout/Dashboard';
 import AdminGuard from 'components/AdminGuard';
 import { RouteErrorBoundary } from 'components/ErrorBoundary';

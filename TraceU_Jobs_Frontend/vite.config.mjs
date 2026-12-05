@@ -79,7 +79,16 @@ export default defineConfig(({ mode }) => {
       // target: 'baseline-widely-available', // This is now the default
     },
     optimizeDeps: {
-      include: ['@mui/material/Tooltip', 'react', 'react-dom', 'react-router-dom']
+      include: [
+        '@mui/material',
+        '@mui/material/Tooltip',
+        '@mui/x-charts',
+        '@ant-design/icons',
+        'xlsx',
+        'react',
+        'react-dom',
+        'react-router-dom'
+      ]
     }
   };
 });
