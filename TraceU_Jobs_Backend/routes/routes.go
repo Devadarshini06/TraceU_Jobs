@@ -69,6 +69,7 @@ func SetupRoutes(app *fiber.App) {
 	hr.Patch("/todos/:id", controllers.ToggleHrTodo)
 	hr.Delete("/todos/:id", controllers.DeleteHrTodo)
 	hr.Patch("/applications/:id/stage", controllers.UpdateHrApplicationStage)
+	hr.Patch("/applications/:id", controllers.UpdateApplicationDetails)
 
 	hr.Get("/requisitions", controllers.GetRequisitions)
 	hr.Get("/requisitions/status-summary", controllers.GetRequisitionStatusSummary)
@@ -179,6 +180,7 @@ func SetupRoutes(app *fiber.App) {
 	admin.Get("/applications", controllers.GetApplications)
 	admin.Post("/applications", controllers.CreateApplication)
 	admin.Patch("/applications/:id/stage", controllers.UpdateApplicationStage)
+	admin.Patch("/applications/:id", controllers.UpdateApplicationDetails)
 	admin.Post("/applications/:id/resume", controllers.UploadApplicationResume)
 	admin.Delete("/applications/:id", controllers.DeleteApplication)
 

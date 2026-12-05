@@ -722,6 +722,10 @@ func normalizeRequisitionStatus(raw string) (string, bool) {
 		return "converted", true
 	case "rejected":
 		return "rejected", true
+	case "withdrawn":
+		return "withdrawn", true
+	case "on_hold", "on hold", "onhold":
+		return "on_hold", true
 	default:
 		return "", false
 	}
@@ -1150,6 +1154,10 @@ func normalizeApplicationStage(raw string) (string, bool) {
 		return "hired", true
 	case "rejected":
 		return "rejected", true
+	case "withdrawn":
+		return "withdrawn", true
+	case "on_hold", "on hold", "onhold":
+		return "on_hold", true
 	default:
 		return "", false
 	}
@@ -1426,7 +1434,25 @@ func UpdateApplicationStage(c *fiber.Ctx) error {
 		})
 	}
 
-	if result := database.DB.Model(&app).Update("stage", normalized); result.Error != nil {
+	type stageHistoryEntry struct {
+		Stage     string `json:"stage"`
+		Timestamp string `json:"timestamp"`
+		Note      string `json:"note,omitempty"`
+	}
+	var history []stageHistoryEntry
+	if strings.TrimSpace(app.StageHistoryJSON) != "" {
+		_ = json.Unmarshal([]byte(app.StageHistoryJSON), &history)
+	}
+	history = append(history, stageHistoryEntry{
+		Stage:     normalized,
+		Timestamp: time.Now().UTC().Format(time.RFC3339),
+	})
+	historyBytes, _ := json.Marshal(history)
+
+	if result := database.DB.Model(&app).Updates(map[string]interface{}{
+		"stage":              normalized,
+		"stage_history_json": string(historyBytes),
+	}); result.Error != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
 			Success: false,
 			Message: "Failed to update application stage",
@@ -1442,9 +1468,71 @@ func UpdateApplicationStage(c *fiber.Ctx) error {
 	})
 
 	app.Stage = normalized
+	app.StageHistoryJSON = string(historyBytes)
 	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
 		Success: true,
 		Message: "Application stage updated successfully",
+		Data:    app,
+	})
+}
+
+// UpdateApplicationDetails updates assigned recruiter, internal HR notes, and optionally stage on an application.
+func UpdateApplicationDetails(c *fiber.Ctx) error {
+	id := c.Params("id")
+	var req struct {
+		AssignedRecruiter *string `json:"assigned_recruiter"`
+		RecruiterNotes    *string `json:"recruiter_notes"`
+		Stage             *string `json:"stage"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid request payload",
+		})
+	}
+
+	var app domain.Application
+	if result := database.DB.Preload("Candidate").Preload("Job").First(&app, id); result.Error != nil {
+		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
+			Success: false,
+			Message: "Application not found",
+		})
+	}
+
+	updates := map[string]interface{}{}
+	if req.AssignedRecruiter != nil {
+		updates["assigned_recruiter"] = strings.TrimSpace(*req.AssignedRecruiter)
+		app.AssignedRecruiter = strings.TrimSpace(*req.AssignedRecruiter)
+	}
+	if req.RecruiterNotes != nil {
+		updates["recruiter_notes"] = strings.TrimSpace(*req.RecruiterNotes)
+		app.RecruiterNotes = strings.TrimSpace(*req.RecruiterNotes)
+	}
+	if req.Stage != nil && strings.TrimSpace(*req.Stage) != "" {
+		normalized, ok := normalizeApplicationStage(*req.Stage)
+		if !ok {
+			return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+				Success: false,
+				Message: "Invalid stage",
+			})
+		}
+		updates["stage"] = normalized
+		app.Stage = normalized
+	}
+
+	if len(updates) > 0 {
+		if err := database.DB.Model(&app).Updates(updates).Error; err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
+				Success: false,
+				Message: "Failed to update application details",
+				Error:   err.Error(),
+			})
+		}
+	}
+
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Application details updated successfully",
 		Data:    app,
 	})
 }

@@ -65,8 +65,10 @@ type Candidate struct {
 	Company         string    `gorm:"column:company;size:120" json:"company"`
 	EducationDegree string    `gorm:"column:education_degree;size:120" json:"education_degree"`
 	EducationSchool string    `gorm:"column:education_school;size:150" json:"education_school"`
-	EducationPeriod string    `gorm:"column:education_period;size:60" json:"education_period"`
-	InTalentPool bool      `gorm:"column:in_talent_pool;default:false;not null" json:"in_talent_pool"`
+	EducationPeriod    string    `gorm:"column:education_period;size:60" json:"education_period"`
+	Certifications     string    `gorm:"column:certifications;type:text" json:"certifications"`
+	WorkExperienceJSON string    `gorm:"column:work_experience_json;type:longtext" json:"work_experience_json"`
+	InTalentPool       bool      `gorm:"column:in_talent_pool;default:false;not null" json:"in_talent_pool"`
 	GithubURL    string    `gorm:"column:github_url;size:255" json:"github_url"`
 	LinkedInURL  string    `gorm:"column:linkedin_url;size:255" json:"linkedin_url"`
 	PhotoURL     string    `gorm:"column:photo_url;type:longtext" json:"photo_url"`
@@ -86,9 +88,13 @@ type Application struct {
 	ID          uint      `gorm:"primaryKey;autoIncrement" json:"id"`
 	CandidateID uint      `gorm:"column:candidate_id;not null;index" json:"candidate_id"`
 	JobID       uint      `gorm:"column:job_id;not null;index" json:"job_id"`
-	Stage       string    `gorm:"column:stage;size:30;default:applied;not null" json:"stage"` // applied, screening, shortlisted, interview, selected, offered, hired, rejected
-	MatchScore  int       `gorm:"column:match_score;default:80;not null" json:"match_score"`
-	AppliedAt   time.Time `gorm:"column:applied_at" json:"applied_at"`
+	Stage                 string    `gorm:"column:stage;size:30;default:applied;not null" json:"stage"` // applied, screening, shortlisted, interview, selected, offered, hired, rejected, withdrawn, on_hold
+	MatchScore            int       `gorm:"column:match_score;default:80;not null" json:"match_score"`
+	AssignedRecruiter     string    `gorm:"column:assigned_recruiter;size:120" json:"assigned_recruiter"`
+	RecruiterNotes        string    `gorm:"column:recruiter_notes;type:text" json:"recruiter_notes"`
+	StageHistoryJSON      string    `gorm:"column:stage_history_json;type:longtext" json:"stage_history_json"`
+	QuestionResponsesJSON string    `gorm:"column:question_responses_json;type:longtext" json:"question_responses_json"`
+	AppliedAt             time.Time `gorm:"column:applied_at" json:"applied_at"`
 	UpdatedAt   time.Time `gorm:"column:updated_at" json:"updated_at"`
 	Candidate   Candidate `gorm:"foreignKey:CandidateID" json:"candidate,omitempty"`
 	Job         Job       `gorm:"foreignKey:JobID" json:"job,omitempty"`

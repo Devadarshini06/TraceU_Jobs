@@ -86,6 +86,13 @@ export async function updateApplicationStage(id, stage) {
   });
 }
 
+export async function updateApplicationDetails(id, data = {}) {
+  return request(`/applications/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(data)
+  });
+}
+
 export async function uploadApplicationResume(id, file) {
   const formData = new FormData();
   formData.append('resume', file);
