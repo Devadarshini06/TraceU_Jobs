@@ -27,8 +27,7 @@ function PortalDashboardRedirect() {
 const AdminDashboard = Loadable(lazy(() => import('pages/portal/AdminDashboard')));
 const AdminRequisitions = Loadable(lazy(() => import('pages/portal/AdminRequisitions')));
 const AdminJobs = Loadable(lazy(() => import('pages/portal/AdminJobs')));
-const AdminCandidates = Loadable(lazy(() => import('pages/portal/AdminCandidates')));
-const AdminApplications = Loadable(lazy(() => import('pages/portal/AdminApplications')));
+const CandidatesApplications = Loadable(lazy(() => import('pages/portal/CandidatesApplications')));
 const AdminTalentPool = Loadable(lazy(() => import('pages/portal/AdminTalentPool')));
 const AdminInternships = Loadable(lazy(() => import('pages/portal/AdminInternships')));
 const AdminInternshipApplications = Loadable(lazy(() => import('pages/portal/AdminInternshipApplications')));
@@ -105,7 +104,7 @@ const MainRoutes = {
       path: 'admin/candidates',
       element: (
         <AdminGuard>
-          <AdminCandidates />
+          <CandidatesApplications defaultTab="candidates" />
         </AdminGuard>
       )
     },
@@ -113,7 +112,7 @@ const MainRoutes = {
       path: 'admin/applications',
       element: (
         <AdminGuard>
-          <AdminApplications />
+          <CandidatesApplications defaultTab="applications" />
         </AdminGuard>
       )
     },
@@ -193,11 +192,11 @@ const MainRoutes = {
     },
     {
       path: 'hr/candidates',
-      element: <AdminCandidates />
+      element: <CandidatesApplications defaultTab="candidates" />
     },
     {
       path: 'hr/applications',
-      element: <AdminApplications />
+      element: <CandidatesApplications defaultTab="applications" />
     },
     {
       path: 'hr/talent-pool',
@@ -243,11 +242,11 @@ const MainRoutes = {
     },
     {
       path: 'employer/candidates',
-      element: <AdminCandidates />
+      element: <CandidatesApplications defaultTab="candidates" />
     },
     {
       path: 'employer/applications',
-      element: <AdminApplications />
+      element: <CandidatesApplications defaultTab="applications" />
     },
     {
       path: 'employer/talent-pool',

@@ -159,10 +159,12 @@ type CreateCandidateRequest struct {
 	Salary          string `json:"salary"`
 	About           string `json:"about"`
 	Company         string `json:"company"`
-	EducationDegree string `json:"education_degree"`
-	EducationSchool string `json:"education_school"`
-	EducationPeriod string `json:"education_period"`
-	ResumeURL       string `json:"resume_url"`
+	EducationDegree    string `json:"education_degree"`
+	EducationSchool    string `json:"education_school"`
+	EducationPeriod    string `json:"education_period"`
+	Certifications     string `json:"certifications"`
+	WorkExperienceJSON string `json:"work_experience_json"`
+	ResumeURL          string `json:"resume_url"`
 	ResumeName      string `json:"resume_name"`
 	ResumeSize      string `json:"resume_size"`
 	GithubURL    string `json:"github_url"`

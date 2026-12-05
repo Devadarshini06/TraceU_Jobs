@@ -1176,6 +1176,11 @@ func GetApplications(c *fiber.Ctx) error {
 			query = query.Where("stage = ?", normalized)
 		}
 	}
+	if candidateID := strings.TrimSpace(c.Query("candidate_id")); candidateID != "" {
+		if cid, err := strconv.Atoi(candidateID); err == nil && cid > 0 {
+			query = query.Where("candidate_id = ?", cid)
+		}
+	}
 	if result := query.Find(&apps); result.Error != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
 			Success: false,
@@ -1516,6 +1521,24 @@ func UpdateApplicationDetails(c *fiber.Ctx) error {
 				Message: "Invalid stage",
 			})
 		}
+		if app.Stage != normalized {
+			type stageHistoryEntry struct {
+				Stage     string `json:"stage"`
+				Timestamp string `json:"timestamp"`
+				Note      string `json:"note,omitempty"`
+			}
+			var history []stageHistoryEntry
+			if strings.TrimSpace(app.StageHistoryJSON) != "" {
+				_ = json.Unmarshal([]byte(app.StageHistoryJSON), &history)
+			}
+			history = append(history, stageHistoryEntry{
+				Stage:     normalized,
+				Timestamp: time.Now().UTC().Format(time.RFC3339),
+			})
+			historyBytes, _ := json.Marshal(history)
+			updates["stage_history_json"] = string(historyBytes)
+			app.StageHistoryJSON = string(historyBytes)
+		}
 		updates["stage"] = normalized
 		app.Stage = normalized
 	}
@@ -1849,10 +1872,12 @@ func CreateCandidate(c *fiber.Ctx) error {
 		Salary:          strings.TrimSpace(req.Salary),
 		About:           strings.TrimSpace(req.About),
 		Company:         strings.TrimSpace(req.Company),
-		EducationDegree: strings.TrimSpace(req.EducationDegree),
-		EducationSchool: strings.TrimSpace(req.EducationSchool),
-		EducationPeriod: strings.TrimSpace(req.EducationPeriod),
-		GithubURL:       strings.TrimSpace(req.GithubURL),
+		EducationDegree:    strings.TrimSpace(req.EducationDegree),
+		EducationSchool:    strings.TrimSpace(req.EducationSchool),
+		EducationPeriod:    strings.TrimSpace(req.EducationPeriod),
+		Certifications:     strings.TrimSpace(req.Certifications),
+		WorkExperienceJSON: strings.TrimSpace(req.WorkExperienceJSON),
+		GithubURL:          strings.TrimSpace(req.GithubURL),
 		LinkedInURL:     strings.TrimSpace(req.LinkedInURL),
 		PhotoURL:        strings.TrimSpace(req.PhotoURL),
 		ResumeURL:       strings.TrimSpace(req.ResumeURL),
@@ -1967,6 +1992,12 @@ func UpdateCandidate(c *fiber.Ctx) error {
 	}
 	if req.EducationPeriod != "" {
 		cand.EducationPeriod = strings.TrimSpace(req.EducationPeriod)
+	}
+	if req.Certifications != "" {
+		cand.Certifications = strings.TrimSpace(req.Certifications)
+	}
+	if req.WorkExperienceJSON != "" {
+		cand.WorkExperienceJSON = strings.TrimSpace(req.WorkExperienceJSON)
 	}
 	if req.PhotoURL != "" {
 		cand.PhotoURL = strings.TrimSpace(req.PhotoURL)

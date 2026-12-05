@@ -386,45 +386,5 @@ func DeleteHrTodo(c *fiber.Ctx) error {
 
 // UpdateHrApplicationStage updates an application's pipeline stage from the HR dashboard.
 func UpdateHrApplicationStage(c *fiber.Ctx) error {
-	id, err := strconv.Atoi(c.Params("id"))
-	if err != nil || id <= 0 {
-		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
-			Success: false,
-			Message: "Invalid application ID",
-		})
-	}
-	var req struct {
-		Stage string `json:"stage"`
-	}
-	if err := c.BodyParser(&req); err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
-			Success: false,
-			Message: "Invalid request payload",
-		})
-	}
-	stage := strings.ToLower(strings.TrimSpace(req.Stage))
-	allowed := map[string]bool{
-		"applied": true, "screening": true, "shortlisted": true,
-		"interview": true, "selected": true, "offered": true, "hired": true,
-	}
-	if !allowed[stage] {
-		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
-			Success: false,
-			Message: "Unsupported application stage",
-		})
-	}
-	var app domain.Application
-	if err := database.DB.First(&app, id).Error; err != nil {
-		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
-			Success: false,
-			Message: "Application not found",
-		})
-	}
-	app.Stage = stage
-	database.DB.Save(&app)
-	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
-		Success: true,
-		Message: "Application stage updated",
-		Data:    app,
-	})
+	return UpdateApplicationStage(c)
 }
