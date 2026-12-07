@@ -50,6 +50,9 @@ import EditOutlined from '@ant-design/icons/EditOutlined';
 import FilterOutlined from '@ant-design/icons/FilterOutlined';
 import GlobalOutlined from '@ant-design/icons/GlobalOutlined';
 import CheckCircleOutlined from '@ant-design/icons/CheckCircleOutlined';
+import ArrowLeftOutlined from '@ant-design/icons/ArrowLeftOutlined';
+import ArrowRightOutlined from '@ant-design/icons/ArrowRightOutlined';
+import BankOutlined from '@ant-design/icons/BankOutlined';
 import ClockCircleOutlined from '@ant-design/icons/ClockCircleOutlined';
 import PauseCircleOutlined from '@ant-design/icons/PauseCircleOutlined';
 import SendOutlined from '@ant-design/icons/SendOutlined';
@@ -316,6 +319,7 @@ export default function AdminJobs() {
   // state
   const [jobs, setJobs] = useState([]);
   const [orgCompanies, setOrgCompanies] = useState(['TraceU Technologies']);
+  const [selectedOrg, setSelectedOrg] = useState(null);
   const [loadingJobs, setLoadingJobs] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [savingEdit, setSavingEdit] = useState(false);
@@ -394,9 +398,34 @@ export default function AdminJobs() {
   const pausedCount = jobs.filter((j) => j.status === 'Paused').length;
   const closedCount = jobs.filter((j) => j.status === 'Closed').length;
 
+  // organization summaries for Admin portal
+  const orgSummaries = useMemo(() => {
+    const names = Array.from(
+      new Set([
+        ...orgCompanies,
+        ...jobs.map((j) => String(j.company || '').trim()).filter(Boolean)
+      ])
+    ).sort();
+
+    return names.map((orgName) => {
+      const orgJobs = jobs.filter((j) => String(j.company || '').trim().toLowerCase() === orgName.toLowerCase());
+      const published = orgJobs.filter((j) => j.status === 'Published').length;
+      const applied = orgJobs.reduce((sum, j) => sum + (Number(j.apps) || 0), 0);
+      return {
+        name: orgName,
+        totalJobs: orgJobs.length,
+        publishedJobs: published,
+        candidatesApplied: applied
+      };
+    });
+  }, [orgCompanies, jobs]);
+
   // filter logic
   const filteredJobs = useMemo(() => {
     return jobs.filter((j) => {
+      if (!isHr && selectedOrg && String(j.company || '').trim().toLowerCase() !== selectedOrg.toLowerCase()) {
+        return false;
+      }
       const matchTab = statusTab === 'ALL' || j.status === statusTab;
       const matchSearch =
         j.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -408,7 +437,7 @@ export default function AdminJobs() {
       const matchStatus = statusFilter === 'ALL' || j.status === statusFilter;
       return matchTab && matchSearch && matchDept && matchLoc && matchStatus;
     });
-  }, [jobs, statusTab, searchQuery, departmentFilter, locationFilter, statusFilter]);
+  }, [jobs, isHr, selectedOrg, statusTab, searchQuery, departmentFilter, locationFilter, statusFilter]);
 
   // handle row selection
   const handleSelectAll = (e) => {
@@ -919,9 +948,165 @@ export default function AdminJobs() {
       </Grid>
 
       {/* ========================================================================= */}
-      {/* 3. MASTER LAYOUT: JOBS TABLE (FULL WIDTH OR SPLIT WHEN INSPECTING)         */}
+      {/* 3. ADMIN ORGANIZATION BOXES OR SELECTED ORG JOBS TABLE                    */}
       {/* ========================================================================= */}
-      <Grid container spacing={3} alignItems="flex-start">
+      {!isHr && !selectedOrg ? (
+        <Box>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+            <Box>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                Organizations ({orgSummaries.length})
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                Select an organization to view and manage its listed jobs and applicant counts.
+              </Typography>
+            </Box>
+          </Stack>
+          <Grid container spacing={2.25}>
+            {orgSummaries.map((org) => (
+              <Grid key={org.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                <Card
+                  variant="outlined"
+                  onClick={() => {
+                    setSelectedOrg(org.name);
+                    setNewCompany(org.name);
+                    setSelectedJob(null);
+                    setSelectedRows([]);
+                    setPage(1);
+                  }}
+                  sx={{
+                    p: 2.5,
+                    height: '100%',
+                    borderRadius: '16px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    transition: 'all 0.2s ease',
+                    '&:hover': {
+                      borderColor: '#530EF0',
+                      transform: 'translateY(-2px)',
+                      boxShadow: '0 8px 24px rgba(83, 14, 240, 0.1)'
+                    }
+                  }}
+                >
+                  <Box>
+                    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+                      <Box
+                        sx={{
+                          width: 42,
+                          height: 42,
+                          borderRadius: '12px',
+                          bgcolor: 'rgba(83, 14, 240, 0.1)',
+                          color: '#530EF0',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: 18,
+                          flexShrink: 0
+                        }}
+                      >
+                        <BankOutlined />
+                      </Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="subtitle1" sx={{ fontWeight: 700 }} noWrap>
+                          {org.name}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {org.publishedJobs} active posting{org.publishedJobs === 1 ? '' : 's'}
+                        </Typography>
+                      </Box>
+                    </Stack>
+
+                    <Grid container spacing={1.5}>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: '#530EF0' }}>
+                            {org.totalJobs}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            Jobs Listed
+                          </Typography>
+                        </Box>
+                      </Grid>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: '#059669' }}>
+                            {org.candidatesApplied}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            Candidates Applied
+                          </Typography>
+                        </Box>
+                      </Grid>
+                    </Grid>
+                  </Box>
+
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{ mt: 2, pt: 1.5, borderTop: '1px solid', borderColor: 'divider' }}
+                  >
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0' }}>
+                      View Organization Jobs
+                    </Typography>
+                    <ArrowRightOutlined style={{ fontSize: 12, color: '#530EF0' }} />
+                  </Stack>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+      ) : (
+        <>
+          {!isHr && selectedOrg && (
+            <Card
+              variant="outlined"
+              sx={{
+                p: 2,
+                mb: 2.5,
+                borderRadius: '14px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 1.5
+              }}
+            >
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Button
+                  size="small"
+                  variant="outlined"
+                  startIcon={<ArrowLeftOutlined />}
+                  onClick={() => {
+                    setSelectedOrg(null);
+                    setSelectedJob(null);
+                    setSelectedRows([]);
+                  }}
+                  sx={{ textTransform: 'none', borderRadius: '8px', fontWeight: 600 }}
+                >
+                  All Organizations
+                </Button>
+                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                  {selectedOrg}
+                </Typography>
+              </Stack>
+              <Stack direction="row" spacing={1}>
+                <Chip
+                  size="small"
+                  label={`${filteredJobs.length} Jobs Listed`}
+                  sx={{ fontWeight: 700, bgcolor: 'rgba(83, 14, 240, 0.1)', color: '#530EF0' }}
+                />
+                <Chip
+                  size="small"
+                  label={`${filteredJobs.reduce((sum, j) => sum + (Number(j.apps) || 0), 0)} Candidates Applied`}
+                  sx={{ fontWeight: 700, bgcolor: 'rgba(5, 150, 105, 0.1)', color: '#059669' }}
+                />
+              </Stack>
+            </Card>
+          )}
+          <Grid container spacing={3} alignItems="flex-start">
         {/* LEFT COLUMN: TABLE CARD */}
         <Grid size={{ xs: 12, lg: selectedJob ? 7.8 : 12 }}>
           <Card sx={{ borderRadius: '16px', border: '1px solid', borderColor: 'divider', boxShadow: '0 1px 4px rgba(0,0,0,0.04)', overflow: 'hidden' }}>
@@ -1422,6 +1607,8 @@ export default function AdminJobs() {
           </Grid>
         )}
       </Grid>
+        </>
+      )}
 
       {/* Row Menu (•••) */}
       <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)}>

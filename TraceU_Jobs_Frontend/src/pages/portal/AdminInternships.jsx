@@ -57,6 +57,7 @@ import BankOutlined from '@ant-design/icons/BankOutlined';
 import ShoppingOutlined from '@ant-design/icons/ShoppingOutlined';
 import ArrowRightOutlined from '@ant-design/icons/ArrowRightOutlined';
 import ArrowUpOutlined from '@ant-design/icons/ArrowUpOutlined';
+import ArrowLeftOutlined from '@ant-design/icons/ArrowLeftOutlined';
 import ArrowDownOutlined from '@ant-design/icons/ArrowDownOutlined';
 import RightOutlined from '@ant-design/icons/RightOutlined';
 import FileDoneOutlined from '@ant-design/icons/FileDoneOutlined';
@@ -239,6 +240,7 @@ export default function AdminInternships() {
   const storedUser = getStoredAdminUser();
   const hrCompanyName = storedUser?.company_name || 'TraceU Technologies';
   const [orgCompanies, setOrgCompanies] = useState(['TraceU Technologies']);
+  const [selectedOrg, setSelectedOrg] = useState(null);
   const [internships, setInternships] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -314,9 +316,36 @@ export default function AdminInternships() {
     loadInternshipsData();
   }, []);
 
+  // Organization summaries for Admin portal
+  const orgSummaries = useMemo(() => {
+    const names = Array.from(
+      new Set([
+        ...orgCompanies,
+        ...internships.map((i) => String(i.company || '').trim()).filter(Boolean)
+      ])
+    ).sort();
+
+    return names.map((orgName) => {
+      const orgItems = internships.filter(
+        (i) => String(i.company || '').trim().toLowerCase() === orgName.toLowerCase()
+      );
+      const published = orgItems.filter((i) => i.status === 'Published').length;
+      const applied = orgItems.reduce((sum, i) => sum + (Number(i.applications) || 0), 0);
+      return {
+        name: orgName,
+        totalInternships: orgItems.length,
+        publishedInternships: published,
+        candidatesApplied: applied
+      };
+    });
+  }, [orgCompanies, internships]);
+
   // Filtered internships
   const filteredInternships = useMemo(() => {
     const filtered = internships.filter((item) => {
+      if (!isHr && selectedOrg && String(item.company || '').trim().toLowerCase() !== selectedOrg.toLowerCase()) {
+        return false;
+      }
       // Tab filter
       if (activeTab === 1 && item.status !== 'Published') return false;
       if (activeTab === 2 && item.status !== 'Draft') return false;
@@ -350,7 +379,7 @@ export default function AdminInternships() {
       sorted.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
     }
     return sorted;
-  }, [internships, activeTab, statusFilter, locationFilter, workModeFilter, searchQuery, sortBy]);
+  }, [internships, isHr, selectedOrg, activeTab, statusFilter, locationFilter, workModeFilter, searchQuery, sortBy]);
 
   const totalInternshipsCount = internships.length;
   const publishedCount = internships.filter((i) => i.status === 'Published').length;
@@ -688,8 +717,158 @@ export default function AdminInternships() {
         ))}
       </Grid>
 
-      {/* Main Content Layout: Table on left, Widgets on right */}
-      <Grid container spacing={2.5} alignItems="flex-start">
+      {/* Main Content Layout: Organization Boxes (Admin) or Internships Table */}
+      {!isHr && !selectedOrg ? (
+        <Box>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+            <Box>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                Organizations ({orgSummaries.length})
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                Select an organization to view and manage its listed internships and applicant counts.
+              </Typography>
+            </Box>
+          </Stack>
+          <Grid container spacing={2.25}>
+            {orgSummaries.map((org) => (
+              <Grid key={org.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                <Card
+                  variant="outlined"
+                  onClick={() => {
+                    setSelectedOrg(org.name);
+                    setNewInternship((prev) => ({ ...prev, company: org.name }));
+                    setPage(1);
+                  }}
+                  sx={{
+                    p: 2.5,
+                    height: '100%',
+                    borderRadius: '16px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    transition: 'all 0.2s ease',
+                    '&:hover': {
+                      borderColor: '#530EF0',
+                      transform: 'translateY(-2px)',
+                      boxShadow: '0 8px 24px rgba(83, 14, 240, 0.1)'
+                    }
+                  }}
+                >
+                  <Box>
+                    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+                      <Box
+                        sx={{
+                          width: 42,
+                          height: 42,
+                          borderRadius: '12px',
+                          bgcolor: 'rgba(83, 14, 240, 0.1)',
+                          color: '#530EF0',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: 18,
+                          flexShrink: 0
+                        }}
+                      >
+                        <BankOutlined />
+                      </Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="subtitle1" sx={{ fontWeight: 700 }} noWrap>
+                          {org.name}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {org.publishedInternships} active program{org.publishedInternships === 1 ? '' : 's'}
+                        </Typography>
+                      </Box>
+                    </Stack>
+
+                    <Grid container spacing={1.5}>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: '#530EF0' }}>
+                            {org.totalInternships}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            Internships Listed
+                          </Typography>
+                        </Box>
+                      </Grid>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: '#059669' }}>
+                            {org.candidatesApplied}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            Candidates Applied
+                          </Typography>
+                        </Box>
+                      </Grid>
+                    </Grid>
+                  </Box>
+
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{ mt: 2, pt: 1.5, borderTop: '1px solid', borderColor: 'divider' }}
+                  >
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0' }}>
+                      View Organization Internships
+                    </Typography>
+                    <ArrowRightOutlined style={{ fontSize: 12, color: '#530EF0' }} />
+                  </Stack>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+      ) : (
+        <>
+          {!isHr && selectedOrg && (
+            <Card
+              variant="outlined"
+              sx={{
+                p: 2,
+                mb: 2.5,
+                borderRadius: '14px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 1.5
+              }}
+            >
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Button
+                  size="small"
+                  variant="outlined"
+                  startIcon={<ArrowLeftOutlined />}
+                  onClick={() => setSelectedOrg(null)}
+                  sx={{ textTransform: 'none', borderRadius: '8px', fontWeight: 600 }}
+                >
+                  All Organizations
+                </Button>
+                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                  {selectedOrg}
+                </Typography>
+              </Stack>
+              <Stack direction="row" spacing={1}>
+                <Chip
+                  size="small"
+                  label={`${filteredInternships.length} Internships Listed`}
+                  sx={{ fontWeight: 700, bgcolor: 'rgba(83, 14, 240, 0.1)', color: '#530EF0' }}
+                />
+                <Chip
+                  size="small"
+                  label={`${filteredInternships.reduce((sum, i) => sum + (Number(i.applications) || 0), 0)} Candidates Applied`}
+                  sx={{ fontWeight: 700, bgcolor: 'rgba(5, 150, 105, 0.1)', color: '#059669' }}
+                />
+              </Stack>
+            </Card>
+          )}
+          <Grid container spacing={2.5} alignItems="flex-start">
         {/* Left Column: Internships Table */}
         <Grid size={{ xs: 12, lg: 7.8 }}>
           <Card
@@ -1478,6 +1657,8 @@ export default function AdminInternships() {
           </Stack>
         </Grid>
       </Grid>
+        </>
+      )}
 
       {/* Row Actions Menu */}
       <Menu anchorEl={menuAnchorEl} open={Boolean(menuAnchorEl)} onClose={handleCloseMenu}>
