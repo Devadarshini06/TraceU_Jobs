@@ -2057,6 +2057,22 @@ func UpdateCandidateStatus(c *fiber.Ctx) error {
 	}
 	if req.InTalentPool != nil {
 		cand.InTalentPool = *req.InTalentPool
+		if *req.InTalentPool {
+			if hrCompany, isHR := getEmployerCompany(c); isHR && hrCompany != "" && strings.TrimSpace(cand.Company) == "" {
+				cand.Company = hrCompany
+			} else if strings.TrimSpace(cand.Company) == "" {
+				var app domain.Application
+				if err := database.DB.Preload("Job").Where("candidate_id = ?", cand.ID).Order("applied_at DESC").First(&app).Error; err == nil && strings.TrimSpace(app.Job.Company) != "" {
+					cand.Company = app.Job.Company
+				}
+			}
+			database.DB.Create(&domain.ActivityLog{
+				Title:       "Moved to Talent Pool",
+				Description: fmt.Sprintf("%s • %s (%s)", cand.Name, cand.CurrentRole, cand.Company),
+				EntityType:  "talent_pool",
+				EntityID:    cand.ID,
+			})
+		}
 	}
 
 	if result := database.DB.Save(&cand); result.Error != nil {
@@ -2357,6 +2373,24 @@ func GetTalentPool(c *fiber.Ctx) error {
 	var candidates []domain.Candidate
 	query := database.DB.Where("in_talent_pool = ?", true)
 
+	if hrCompany, isHR := getEmployerCompany(c); isHR && hrCompany != "" {
+		names := companyMatchNames(hrCompany)
+		if len(names) > 0 {
+			query = query.Where(
+				"LOWER(company) IN ? OR id IN (SELECT DISTINCT applications.candidate_id FROM applications JOIN jobs ON jobs.id = applications.job_id WHERE LOWER(jobs.company) IN ?)",
+				names, names,
+			)
+		}
+	} else if comp := strings.TrimSpace(c.Query("company")); comp != "" && comp != "All" && comp != "ALL" {
+		names := companyMatchNames(comp)
+		if len(names) > 0 {
+			query = query.Where(
+				"LOWER(company) IN ? OR id IN (SELECT DISTINCT applications.candidate_id FROM applications JOIN jobs ON jobs.id = applications.job_id WHERE LOWER(jobs.company) IN ?)",
+				names, names,
+			)
+		}
+	}
+
 	if search := strings.TrimSpace(c.Query("search")); search != "" {
 		like := "%" + strings.ToLower(search) + "%"
 		query = query.Where(
@@ -2389,6 +2423,16 @@ func GetTalentPool(c *fiber.Ctx) error {
 			Message: "Failed to fetch talent pool",
 			Error:   result.Error.Error(),
 		})
+	}
+
+	// Backfill company from latest job application if missing on the candidate record
+	for i := range candidates {
+		if strings.TrimSpace(candidates[i].Company) == "" {
+			var app domain.Application
+			if err := database.DB.Preload("Job").Where("candidate_id = ?", candidates[i].ID).Order("applied_at DESC").First(&app).Error; err == nil && strings.TrimSpace(app.Job.Company) != "" {
+				candidates[i].Company = app.Job.Company
+			}
+		}
 	}
 
 	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
@@ -2470,6 +2514,8 @@ func AddToTalentPool(c *fiber.Ctx) error {
 		}
 		if req.Company != "" {
 			cand.Company = strings.TrimSpace(req.Company)
+		} else if hrCompany, isHR := getEmployerCompany(c); isHR && hrCompany != "" && strings.TrimSpace(cand.Company) == "" {
+			cand.Company = hrCompany
 		}
 		if req.EducationDegree != "" {
 			cand.EducationDegree = strings.TrimSpace(req.EducationDegree)
@@ -2500,6 +2546,13 @@ func AddToTalentPool(c *fiber.Ctx) error {
 		})
 	}
 
+	compName := strings.TrimSpace(req.Company)
+	if compName == "" {
+		if hrCompany, isHR := getEmployerCompany(c); isHR && hrCompany != "" {
+			compName = hrCompany
+		}
+	}
+
 	cand = domain.Candidate{
 		Name:            name,
 		Email:           email,
@@ -2515,7 +2568,7 @@ func AddToTalentPool(c *fiber.Ctx) error {
 		NoticePeriod:    strings.TrimSpace(req.NoticePeriod),
 		Salary:          salary,
 		About:           strings.TrimSpace(req.About),
-		Company:         strings.TrimSpace(req.Company),
+		Company:         compName,
 		EducationDegree: strings.TrimSpace(req.EducationDegree),
 		EducationSchool: strings.TrimSpace(req.EducationSchool),
 		EducationPeriod: strings.TrimSpace(req.EducationPeriod),

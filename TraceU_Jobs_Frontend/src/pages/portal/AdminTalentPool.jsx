@@ -73,6 +73,7 @@ import {
 import { getJobs } from 'api/adminJobs';
 import { createApplication } from 'api/adminApplications';
 import { getCandidates, updateCandidateStatus, uploadCandidateResume } from 'api/adminCandidates';
+import { getOrganizations } from 'api/adminOrganizations';
 import { validateEmail } from 'utils/emailValidation';
 import FullScreenResumeDialog from 'components/FullScreenResumeDialog';
 
@@ -366,6 +367,7 @@ function mapBackendPoolCandidate(item) {
     extraSkillsCount: Math.max(0, allSkills.length - 2),
     allSkills,
     location: item.location || '—',
+    company: item.company || '',
     source: item.source || 'Talent Pool',
     availability: item.availability || 'Active',
     noticePeriod: item.notice_period || item.availability || 'Active',
@@ -395,9 +397,14 @@ function mapBackendPoolCandidate(item) {
 
 export default function AdminTalentPool() {
   const navigate = useNavigate();
+  const isHrPortal =
+    typeof window !== 'undefined' &&
+    (window.location.pathname.startsWith('/hr') || window.location.pathname.startsWith('/employer'));
 
   // State
   const [candidates, setCandidates] = useState([]);
+  const [organizationFilter, setOrganizationFilter] = useState('All');
+  const [orgOptions, setOrgOptions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [selectedCandidate, setSelectedCandidate] = useState(null);
@@ -528,6 +535,15 @@ export default function AdminTalentPool() {
         }
       })
       .catch(() => {});
+    if (!isHrPortal) {
+      getOrganizations()
+        .then((res) => {
+          const list = Array.isArray(res?.data) ? res.data : [];
+          const names = Array.from(new Set(list.map((o) => String(o.company_name || '').trim()).filter(Boolean))).sort();
+          setOrgOptions(names);
+        })
+        .catch(() => {});
+    }
   }, []);
 
   useEffect(() => {
@@ -553,6 +569,10 @@ export default function AdminTalentPool() {
       if (activeTab === 3 && item.availability !== 'Not Contacted') return false;
 
       // Dropdown filters
+      if (!isHrPortal && organizationFilter !== 'All') {
+        const comp = String(item.company || '').trim().toLowerCase();
+        if (comp !== organizationFilter.toLowerCase()) return false;
+      }
       if (availabilityFilter !== 'All' && item.availability !== availabilityFilter) return false;
       if (locationFilter !== 'All' && item.location !== locationFilter) return false;
       if (experienceFilter !== 'All') {
@@ -588,7 +608,7 @@ export default function AdminTalentPool() {
       sorted.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
     }
     return sorted;
-  }, [candidates, activeTab, availabilityFilter, locationFilter, experienceFilter, skillFilter, searchQuery, sortBy]);
+  }, [candidates, activeTab, availabilityFilter, locationFilter, experienceFilter, skillFilter, organizationFilter, isHrPortal, searchQuery, sortBy]);
 
   // Counts
   const totalCount = candidates.length;
@@ -1410,6 +1430,31 @@ export default function AdminTalentPool() {
                     <MenuItem value="Not Contacted">Not Contacted</MenuItem>
                   </Select>
                 </Grid>
+                {!isHrPortal && (
+                  <Grid size={{ xs: 12, sm: 4, md: 3 }}>
+                    <Select
+                      fullWidth
+                      size="small"
+                      value={organizationFilter}
+                      onChange={(e) => setOrganizationFilter(e.target.value)}
+                      sx={{
+                        bgcolor: 'background.paper',
+                        borderRadius: '8px',
+                        fontSize: 13,
+                        '& fieldset': { borderColor: 'divider' }
+                      }}
+                    >
+                      <MenuItem value="All">All Organizations</MenuItem>
+                      {Array.from(new Set([...orgOptions, ...candidates.map((c) => c.company).filter(Boolean)]))
+                        .sort()
+                        .map((org) => (
+                          <MenuItem key={org} value={org}>
+                            {org}
+                          </MenuItem>
+                        ))}
+                    </Select>
+                  </Grid>
+                )}
               </Grid>
             </Box>
 
@@ -1502,6 +1547,11 @@ export default function AdminTalentPool() {
                     <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Candidate
                     </TableCell>
+                    {!isHrPortal && (
+                      <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
+                        Organization
+                      </TableCell>
+                    )}
                     <TableCell sx={{ color: 'text.secondary', fontWeight: 600, fontSize: 12, textTransform: 'uppercase' }}>
                       Current Role
                     </TableCell>
@@ -1566,6 +1616,22 @@ export default function AdminTalentPool() {
                             </Box>
                           </Stack>
                         </TableCell>
+
+                        {!isHrPortal && (
+                          <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
+                            <Chip
+                              size="small"
+                              label={cand.company || 'Unassigned'}
+                              sx={{
+                                height: 22,
+                                fontSize: 11.5,
+                                fontWeight: 600,
+                                bgcolor: cand.company ? 'rgba(83, 14, 240, 0.08)' : 'action.hover',
+                                color: cand.company ? '#530EF0' : 'text.secondary'
+                              }}
+                            />
+                          </TableCell>
+                        )}
 
                         <TableCell sx={{ verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                           <Typography variant="body2" sx={{ color: 'text.primary', fontSize: 13, whiteSpace: 'nowrap' }}>
