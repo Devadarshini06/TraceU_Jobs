@@ -39,24 +39,26 @@ export async function getRequisitions() {
   return request('/requisitions', { method: 'GET' });
 }
 
-export async function createRequisition({ code, title, department, headcount }) {
+export async function createRequisition({ code, title, department, company, headcount }) {
   return request('/requisitions', {
     method: 'POST',
     body: JSON.stringify({
       code,
       title,
       department,
+      ...(company ? { company } : {}),
       headcount: Number(headcount) || 1
     })
   });
 }
 
-export async function updateRequisition(id, { title, department, headcount, status }) {
+export async function updateRequisition(id, { title, department, company, headcount, status }) {
   return request(`/requisitions/${id}`, {
     method: 'PUT',
     body: JSON.stringify({
       title,
       department,
+      ...(company ? { company } : {}),
       headcount: Number(headcount) || 1,
       ...(status ? { status } : {})
     })

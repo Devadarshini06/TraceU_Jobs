@@ -116,6 +116,30 @@ func GetAdminOrganizations(c *fiber.Ctx) error {
 	})
 }
 
+// validateStrongPassword enforces min 8 chars, uppercase, lowercase, digit, and special character.
+func validateStrongPassword(password string) string {
+	if len(password) < 8 {
+		return "Password must be at least 8 characters long"
+	}
+	var hasUpper, hasLower, hasDigit, hasSpecial bool
+	for _, r := range password {
+		switch {
+		case r >= 'A' && r <= 'Z':
+			hasUpper = true
+		case r >= 'a' && r <= 'z':
+			hasLower = true
+		case r >= '0' && r <= '9':
+			hasDigit = true
+		default:
+			hasSpecial = true
+		}
+	}
+	if !hasUpper || !hasLower || !hasDigit || !hasSpecial {
+		return "Password must include uppercase, lowercase, number, and special character"
+	}
+	return ""
+}
+
 // CreateAdminOrganization registers a new company / HR login from the Admin portal.
 func CreateAdminOrganization(c *fiber.Ctx) error {
 	var req struct {
@@ -136,10 +160,16 @@ func CreateAdminOrganization(c *fiber.Ctx) error {
 	email := strings.TrimSpace(strings.ToLower(req.Email))
 	company := strings.TrimSpace(req.CompanyName)
 	password := req.Password
-	if name == "" || email == "" || company == "" || len(password) < 6 {
+	if name == "" || email == "" || company == "" {
 		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
 			Success: false,
-			Message: "Name, email, company name, and password (min 6 chars) are required",
+			Message: "Name, email, and company name are required",
+		})
+	}
+	if pwErr := validateStrongPassword(password); pwErr != "" {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: pwErr,
 		})
 	}
 
@@ -231,7 +261,13 @@ func UpdateAdminOrganization(c *fiber.Ctx) error {
 	if v := strings.TrimSpace(req.Role); v != "" {
 		emp.Role = v
 	}
-	if len(req.Password) >= 6 {
+	if req.Password != "" {
+		if pwErr := validateStrongPassword(req.Password); pwErr != "" {
+			return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+				Success: false,
+				Message: pwErr,
+			})
+		}
 		if hash, err := middleware.HashPassword(req.Password); err == nil {
 			emp.PasswordHash = hash
 		}

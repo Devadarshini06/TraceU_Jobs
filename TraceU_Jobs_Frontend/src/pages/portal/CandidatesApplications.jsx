@@ -832,6 +832,10 @@ export default function CandidatesApplications({ defaultTab }) {
               onClick={item.onClick}
               sx={{
                 p: 2,
+                height: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
                 borderRadius: '14px',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
@@ -916,7 +920,7 @@ export default function CandidatesApplications({ defaultTab }) {
                 placeholder="Search by name, email, skills or job title..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                sx={{ minWidth: { xs: '100%', sm: 310 }, '& .MuiOutlinedInput-root': { borderRadius: '10px' } }}
+                sx={{ minWidth: { xs: '100%', sm: 310 }, '& .MuiOutlinedInput-root': { borderRadius: '10px', height: 40 } }}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -930,9 +934,11 @@ export default function CandidatesApplications({ defaultTab }) {
                 startIcon={<FilterOutlined />}
                 onClick={() => setShowFilters((v) => !v)}
                 sx={{
+                  height: 40,
                   textTransform: 'none',
                   borderRadius: '10px',
                   fontWeight: 600,
+                  whiteSpace: 'nowrap',
                   ...(showFilters ? { bgcolor: PRIMARY_PURPLE, '&:hover': { bgcolor: '#4309C7' } } : {})
                 }}
               >
@@ -955,7 +961,7 @@ export default function CandidatesApplications({ defaultTab }) {
           <Collapse in={showFilters}>
             <Box sx={{ py: 2, borderTop: '1px dashed', borderColor: 'divider' }}>
               <Grid container spacing={1.5} alignItems="center">
-                <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                   <TextField
                     fullWidth
                     size="small"
@@ -965,7 +971,7 @@ export default function CandidatesApplications({ defaultTab }) {
                     onChange={(e) => setFilterSkill(e.target.value)}
                   />
                 </Grid>
-                <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                   <Select
                     fullWidth
                     size="small"
@@ -979,7 +985,7 @@ export default function CandidatesApplications({ defaultTab }) {
                     <MenuItem value="5+">5+ yrs</MenuItem>
                   </Select>
                 </Grid>
-                <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                   <TextField
                     fullWidth
                     size="small"
@@ -989,7 +995,7 @@ export default function CandidatesApplications({ defaultTab }) {
                     onChange={(e) => setFilterEducation(e.target.value)}
                   />
                 </Grid>
-                <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                   <Select fullWidth size="small" value={filterLocation} onChange={(e) => setFilterLocation(e.target.value)}>
                     <MenuItem value="ALL">All Locations</MenuItem>
                     {locationOptions.map((loc) => (
@@ -1001,7 +1007,7 @@ export default function CandidatesApplications({ defaultTab }) {
                 </Grid>
 
                 {activeTab === 'candidates' ? (
-                  <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                  <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                     <Select
                       fullWidth
                       size="small"
@@ -1018,7 +1024,7 @@ export default function CandidatesApplications({ defaultTab }) {
                   </Grid>
                 ) : (
                   <>
-                    <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                       <Select fullWidth size="small" value={filterAppStatus} onChange={(e) => setFilterAppStatus(e.target.value)}>
                         <MenuItem value="ALL">All Application Statuses</MenuItem>
                         {ALL_APPLICATION_STAGES.map((s) => (
@@ -1028,7 +1034,7 @@ export default function CandidatesApplications({ defaultTab }) {
                         ))}
                       </Select>
                     </Grid>
-                    <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                       <Select fullWidth size="small" value={filterJob} onChange={(e) => setFilterJob(e.target.value)}>
                         <MenuItem value="ALL">All Job Titles</MenuItem>
                         {jobOptions.map((j) => (
@@ -1038,7 +1044,7 @@ export default function CandidatesApplications({ defaultTab }) {
                         ))}
                       </Select>
                     </Grid>
-                    <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                       <Select
                         fullWidth
                         size="small"
@@ -1053,7 +1059,7 @@ export default function CandidatesApplications({ defaultTab }) {
                         ))}
                       </Select>
                     </Grid>
-                    <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                       <Select
                         fullWidth
                         size="small"
@@ -1069,7 +1075,7 @@ export default function CandidatesApplications({ defaultTab }) {
                         ))}
                       </Select>
                     </Grid>
-                    <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                       <Select
                         fullWidth
                         size="small"
@@ -1082,7 +1088,7 @@ export default function CandidatesApplications({ defaultTab }) {
                         <MenuItem value="90">Last 90 Days</MenuItem>
                       </Select>
                     </Grid>
-                    <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                       <Select
                         fullWidth
                         size="small"
@@ -1098,7 +1104,7 @@ export default function CandidatesApplications({ defaultTab }) {
                   </>
                 )}
 
-                <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
+                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                   <Button
                     size="small"
                     variant="text"
@@ -1136,19 +1142,17 @@ export default function CandidatesApplications({ defaultTab }) {
             <TableContainer sx={{ overflowX: 'auto' }}>
               <Table sx={{ minWidth: 1120 }}>
                 <TableHead>
-                  <TableRow sx={{ bgcolor: 'action.hover' }}>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Candidate</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Email Address</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Phone Number</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Skills</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Highest Qualification</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Experience</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Current Location</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Resume</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Status</TableCell>
-                    <TableCell align="right" sx={{ fontWeight: 700, fontSize: 12.5 }}>
-                      Actions
-                    </TableCell>
+                  <TableRow sx={{ bgcolor: 'action.hover', '& th': { whiteSpace: 'nowrap', fontWeight: 700, fontSize: 12.5 } }}>
+                    <TableCell>Candidate</TableCell>
+                    <TableCell>Email Address</TableCell>
+                    <TableCell>Phone Number</TableCell>
+                    <TableCell>Skills</TableCell>
+                    <TableCell>Highest Qualification</TableCell>
+                    <TableCell>Experience</TableCell>
+                    <TableCell>Current Location</TableCell>
+                    <TableCell>Resume</TableCell>
+                    <TableCell>Status</TableCell>
+                    <TableCell align="right">Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -1390,18 +1394,16 @@ export default function CandidatesApplications({ defaultTab }) {
             <TableContainer sx={{ overflowX: 'auto' }}>
               <Table sx={{ minWidth: 1120 }}>
                 <TableHead>
-                  <TableRow sx={{ bgcolor: 'action.hover' }}>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Candidate Name</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Applied Job</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Department</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Experience</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Application Date</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>AI Matching Score</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Application Status</TableCell>
-                    <TableCell sx={{ fontWeight: 700, fontSize: 12.5 }}>Assigned Recruiter</TableCell>
-                    <TableCell align="right" sx={{ fontWeight: 700, fontSize: 12.5 }}>
-                      Actions
-                    </TableCell>
+                  <TableRow sx={{ bgcolor: 'action.hover', '& th': { whiteSpace: 'nowrap', fontWeight: 700, fontSize: 12.5 } }}>
+                    <TableCell>Candidate Name</TableCell>
+                    <TableCell>Applied Job</TableCell>
+                    <TableCell>Department</TableCell>
+                    <TableCell>Experience</TableCell>
+                    <TableCell>Application Date</TableCell>
+                    <TableCell>AI Matching Score</TableCell>
+                    <TableCell>Application Status</TableCell>
+                    <TableCell>Assigned Recruiter</TableCell>
+                    <TableCell align="right">Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>

@@ -46,6 +46,7 @@ import {
   updateCareersSync,
   triggerCareersSync
 } from 'api/adminRequisitions';
+import { getOrganizations } from 'api/adminOrganizations';
 import Snackbar from '@mui/material/Snackbar';
 
 // icons
@@ -231,6 +232,7 @@ function mapBackendRequisition(item, overrides = {}) {
     title,
     type: overrides.type || 'Full-time',
     dept: item?.department || 'Engineering',
+    company: item?.company || 'TraceU Technologies',
     vacancies: item?.headcount || 1,
     manager: overrides.manager || 'Admin',
     managerRole: 'Hiring Manager',
@@ -318,6 +320,8 @@ export default function AdminRequisitions() {
   // new requisition form
   const [newTitle, setNewTitle] = useState('');
   const [newDept, setNewDept] = useState('Engineering');
+  const [newCompany, setNewCompany] = useState('');
+  const [companyOptions, setCompanyOptions] = useState([]);
   const [newVacancies, setNewVacancies] = useState('2');
   const [newType, setNewType] = useState('Full-time • 2+ yrs');
   const [newManager, setNewManager] = useState('Admin');
@@ -347,9 +351,10 @@ export default function AdminRequisitions() {
       getRequisitions(),
       getRequisitionStatusSummary().catch(() => null),
       getRequisitionActivity(6).catch(() => null),
-      getCareersSync().catch(() => null)
+      getCareersSync().catch(() => null),
+      getOrganizations().catch(() => null)
     ])
-      .then(([reqRes, summaryRes, activityRes, syncRes]) => {
+      .then(([reqRes, summaryRes, activityRes, syncRes, orgRes]) => {
         if (cancelled) return;
         const list = Array.isArray(reqRes?.data) ? reqRes.data : [];
         setRequisitions(list.map((item) => mapBackendRequisition(item)));
@@ -358,6 +363,14 @@ export default function AdminRequisitions() {
         if (syncRes?.data) {
           setCareersSync(syncRes.data);
           setAutoSync(Boolean(syncRes.data.auto_sync));
+        }
+        const orgs = Array.isArray(orgRes?.data) ? orgRes.data : [];
+        const uniqueCompanies = Array.from(
+          new Set(orgs.map((o) => String(o.company_name || '').trim()).filter(Boolean))
+        ).sort();
+        setCompanyOptions(uniqueCompanies);
+        if (uniqueCompanies.length > 0) {
+          setNewCompany((prev) => prev || uniqueCompanies[0]);
         }
       })
       .catch((err) => {
@@ -442,6 +455,7 @@ export default function AdminRequisitions() {
     setEditingReq(req);
     setNewTitle(req.title || '');
     setNewDept(req.dept || 'Engineering');
+    setNewCompany(req.company || companyOptions[0] || '');
     setNewVacancies(String(req.vacancies || 1));
     setNewType(req.type || 'Full-time • 2+ yrs');
     setNewManager(req.manager || 'Admin');
@@ -518,6 +532,7 @@ export default function AdminRequisitions() {
         const res = await updateRequisition(editingReq.dbId, {
           title: newTitle.trim(),
           department: newDept,
+          company: newCompany,
           headcount: Number(newVacancies) || 1
         });
         const updated = mapBackendRequisition(res.data, {
@@ -532,6 +547,7 @@ export default function AdminRequisitions() {
           code,
           title: newTitle.trim(),
           department: newDept,
+          company: newCompany,
           headcount: Number(newVacancies) || 1
         });
         const created = mapBackendRequisition(res.data, {
@@ -1976,6 +1992,28 @@ export default function AdminRequisitions() {
                 <TextField
                   fullWidth
                   select
+                  label="Company"
+                  value={newCompany}
+                  onChange={(e) => setNewCompany(e.target.value)}
+                >
+                  {companyOptions.length === 0 ? (
+                    <MenuItem value="TraceU Technologies">TraceU Technologies</MenuItem>
+                  ) : (
+                    companyOptions.map((comp) => (
+                      <MenuItem key={comp} value={comp}>
+                        {comp}
+                      </MenuItem>
+                    ))
+                  )}
+                  {newCompany && companyOptions.length > 0 && !companyOptions.includes(newCompany) && (
+                    <MenuItem value={newCompany}>{newCompany}</MenuItem>
+                  )}
+                </TextField>
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <TextField
+                  fullWidth
+                  select
                   label="Department"
                   value={newDept}
                   onChange={(e) => setNewDept(e.target.value)}
@@ -1988,6 +2026,8 @@ export default function AdminRequisitions() {
                   <MenuItem value="Human Resources">Human Resources</MenuItem>
                 </TextField>
               </Grid>
+            </Grid>
+            <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField
                   fullWidth
@@ -2002,8 +2042,6 @@ export default function AdminRequisitions() {
                   helperText={createErrors.vacancies}
                 />
               </Grid>
-            </Grid>
-            <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField
                   fullWidth
@@ -2013,16 +2051,14 @@ export default function AdminRequisitions() {
                   onChange={(e) => setNewType(e.target.value)}
                 />
               </Grid>
-              <Grid size={{ xs: 12, sm: 6 }}>
-                <TextField
-                  fullWidth
-                  label="Hiring Manager"
-                  placeholder="e.g. Admin or Dept Head"
-                  value={newManager}
-                  onChange={(e) => setNewManager(e.target.value)}
-                />
-              </Grid>
             </Grid>
+            <TextField
+              fullWidth
+              label="Hiring Manager"
+              placeholder="e.g. Admin or Dept Head"
+              value={newManager}
+              onChange={(e) => setNewManager(e.target.value)}
+            />
             <TextField
               fullWidth
               multiline

@@ -53,6 +53,16 @@ const emptyForm = {
   password: ''
 };
 
+const validateStrongPassword = (password) => {
+  if (!password || password.length < 8) {
+    return 'Password must be at least 8 characters long';
+  }
+  if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
+    return 'Password must include uppercase, lowercase, number, and special character';
+  }
+  return '';
+};
+
 export default function AdminOrganizations() {
   const [organizations, setOrganizations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -126,9 +136,18 @@ export default function AdminOrganizations() {
       setSnackbar({ open: true, message: 'Company name, HR name, and email are required', severity: 'warning' });
       return;
     }
-    if (!editingOrg && form.password.length < 6) {
-      setSnackbar({ open: true, message: 'Password must be at least 6 characters', severity: 'warning' });
-      return;
+    if (!editingOrg) {
+      const pwError = validateStrongPassword(form.password);
+      if (pwError) {
+        setSnackbar({ open: true, message: pwError, severity: 'warning' });
+        return;
+      }
+    } else if (form.password.trim() !== '') {
+      const pwError = validateStrongPassword(form.password);
+      if (pwError) {
+        setSnackbar({ open: true, message: pwError, severity: 'warning' });
+        return;
+      }
     }
 
     setSubmitting(true);
@@ -140,8 +159,8 @@ export default function AdminOrganizations() {
           email: form.email.trim(),
           role: form.role.trim() || 'HR Manager'
         };
-        if (form.password.trim().length >= 6) {
-          payload.password = form.password.trim();
+        if (form.password.trim()) {
+          payload.password = form.password;
         }
         await updateOrganization(editingOrg.id, payload);
         setSnackbar({ open: true, message: `Updated ${payload.company_name}!`, severity: 'success' });
@@ -385,12 +404,18 @@ export default function AdminOrganizations() {
               onChange={(e) => setForm((p) => ({ ...p, role: e.target.value }))}
             />
             <TextField
-              label={editingOrg ? 'New Password (optional, min 6 chars)' : 'Password * (min 6 chars)'}
+              label={editingOrg ? 'New Password (optional)' : 'Password *'}
               type="password"
               size="small"
               fullWidth
               value={form.password}
               onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
+              error={Boolean(form.password && validateStrongPassword(form.password))}
+              helperText={
+                form.password
+                  ? validateStrongPassword(form.password) || 'Strong password'
+                  : 'Min 8 chars with uppercase, lowercase, number & special character'
+              }
             />
           </Stack>
         </DialogContent>
