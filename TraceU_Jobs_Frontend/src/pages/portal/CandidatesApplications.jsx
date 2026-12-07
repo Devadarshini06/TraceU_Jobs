@@ -1284,17 +1284,15 @@ export default function CandidatesApplications({ defaultTab, mode }) {
         {/* 3. CANDIDATES TAB */}
         {activeTab === 'candidates' && (
           <>
-            <TableContainer sx={{ overflowX: 'auto' }}>
-              <Table sx={{ minWidth: 1120 }}>
+            <TableContainer>
+              <Table size="medium" sx={{ width: '100%', '& th, & td': { px: 1.25 } }}>
                 <TableHead>
-                  <TableRow sx={{ bgcolor: 'action.hover', '& th': { whiteSpace: 'nowrap', fontWeight: 700, fontSize: 12.5 } }}>
+                  <TableRow sx={{ bgcolor: 'action.hover', '& th': { fontWeight: 700, fontSize: 12.5 } }}>
                     <TableCell>Candidate</TableCell>
-                    <TableCell>Email Address</TableCell>
-                    <TableCell>Phone Number</TableCell>
+                    <TableCell>Contact</TableCell>
                     <TableCell>Skills</TableCell>
-                    <TableCell>Highest Qualification</TableCell>
-                    <TableCell>Experience</TableCell>
-                    <TableCell>Current Location</TableCell>
+                    <TableCell>Qualification &amp; Exp</TableCell>
+                    <TableCell>Location</TableCell>
                     <TableCell>Resume</TableCell>
                     <TableCell>Status</TableCell>
                     <TableCell align="right">Actions</TableCell>
@@ -1304,14 +1302,14 @@ export default function CandidatesApplications({ defaultTab, mode }) {
                   {loading ? (
                     Array.from({ length: 5 }).map((_, idx) => (
                       <TableRow key={idx}>
-                        <TableCell colSpan={10}>
+                        <TableCell colSpan={8}>
                           <Skeleton height={44} />
                         </TableCell>
                       </TableRow>
                     ))
                   ) : paginatedCandidates.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={10} align="center" sx={{ py: 7 }}>
+                      <TableCell colSpan={8} align="center" sx={{ py: 7 }}>
                         <TeamOutlined style={{ fontSize: 36, color: '#94A3B8', marginBottom: 8 }} />
                         <Typography variant="h6" sx={{ fontWeight: 700 }}>
                           No candidates found
@@ -1379,17 +1377,17 @@ export default function CandidatesApplications({ defaultTab, mode }) {
                             </Stack>
                           </TableCell>
                           <TableCell>
-                            <Typography variant="body2" noWrap sx={{ maxWidth: 200 }}>
-                              {cand.email}
-                            </Typography>
+                            <Box sx={{ minWidth: 0, maxWidth: 185 }}>
+                              <Typography variant="body2" noWrap>
+                                {cand.email}
+                              </Typography>
+                              <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>
+                                {cand.phone || '—'}
+                              </Typography>
+                            </Box>
                           </TableCell>
                           <TableCell>
-                            <Typography variant="body2" noWrap>
-                              {cand.phone || '—'}
-                            </Typography>
-                          </TableCell>
-                          <TableCell>
-                            <Stack direction="row" spacing={0.5} flexWrap="wrap" useFlexGap sx={{ maxWidth: 210 }}>
+                            <Stack direction="row" spacing={0.5} flexWrap="wrap" useFlexGap sx={{ maxWidth: 170 }}>
                               {skills.slice(0, 2).map((s) => (
                                 <Chip key={s} size="small" label={s} sx={{ height: 22, fontSize: 11 }} />
                               ))}
@@ -1404,14 +1402,14 @@ export default function CandidatesApplications({ defaultTab, mode }) {
                             </Stack>
                           </TableCell>
                           <TableCell>
-                            <Typography variant="body2" noWrap sx={{ maxWidth: 170 }}>
-                              {cand.education_degree || '—'}
-                            </Typography>
-                          </TableCell>
-                          <TableCell>
-                            <Typography variant="body2" noWrap>
-                              {cand.experience || '—'}
-                            </Typography>
+                            <Box sx={{ minWidth: 0, maxWidth: 155 }}>
+                              <Typography variant="body2" noWrap>
+                                {cand.education_degree || '—'}
+                              </Typography>
+                              <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>
+                                {cand.experience || '—'}
+                              </Typography>
+                            </Box>
                           </TableCell>
                           <TableCell>
                             <Typography variant="body2" noWrap>
@@ -1536,18 +1534,17 @@ export default function CandidatesApplications({ defaultTab, mode }) {
         {/* 4. APPLICATIONS TAB */}
         {activeTab === 'applications' && (
           <>
-            <TableContainer sx={{ overflowX: 'auto' }}>
-              <Table sx={{ minWidth: 1120 }}>
+            <TableContainer>
+              <Table size="medium" sx={{ width: '100%', '& th, & td': { px: 1.25 } }}>
                 <TableHead>
-                  <TableRow sx={{ bgcolor: 'action.hover', '& th': { whiteSpace: 'nowrap', fontWeight: 700, fontSize: 12.5 } }}>
-                    <TableCell>Candidate Name</TableCell>
-                    <TableCell>Applied Job</TableCell>
-                    <TableCell>Department</TableCell>
+                  <TableRow sx={{ bgcolor: 'action.hover', '& th': { fontWeight: 700, fontSize: 12.5 } }}>
+                    <TableCell>Candidate</TableCell>
+                    <TableCell>Applied Job &amp; Dept</TableCell>
                     <TableCell>Experience</TableCell>
-                    <TableCell>Application Date</TableCell>
-                    <TableCell>AI Matching Score</TableCell>
-                    <TableCell>Application Status</TableCell>
-                    <TableCell>Assigned Recruiter</TableCell>
+                    <TableCell>Applied Date</TableCell>
+                    <TableCell>AI Match</TableCell>
+                    <TableCell>Status</TableCell>
+                    <TableCell>Recruiter</TableCell>
                     <TableCell align="right">Actions</TableCell>
                   </TableRow>
                 </TableHead>
@@ -1555,14 +1552,14 @@ export default function CandidatesApplications({ defaultTab, mode }) {
                   {loading ? (
                     Array.from({ length: 5 }).map((_, idx) => (
                       <TableRow key={idx}>
-                        <TableCell colSpan={9}>
+                        <TableCell colSpan={8}>
                           <Skeleton height={44} />
                         </TableCell>
                       </TableRow>
                     ))
                   ) : paginatedApplications.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={9} align="center" sx={{ py: 7 }}>
+                      <TableCell colSpan={8} align="center" sx={{ py: 7 }}>
                         <SolutionOutlined style={{ fontSize: 36, color: '#94A3B8', marginBottom: 8 }} />
                         <Typography variant="h6" sx={{ fontWeight: 700 }}>
                           No applications found
@@ -1606,14 +1603,14 @@ export default function CandidatesApplications({ defaultTab, mode }) {
                             </Stack>
                           </TableCell>
                           <TableCell>
-                            <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
-                              {job.title || `Job #${app.job_id}`}
-                            </Typography>
-                          </TableCell>
-                          <TableCell>
-                            <Typography variant="body2" color="text.secondary" noWrap>
-                              {job.department || '—'}
-                            </Typography>
+                            <Box sx={{ minWidth: 0, maxWidth: 185 }}>
+                              <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
+                                {job.title || `Job #${app.job_id}`}
+                              </Typography>
+                              <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>
+                                {job.department || '—'}
+                              </Typography>
+                            </Box>
                           </TableCell>
                           <TableCell>
                             <Typography variant="body2" noWrap>
