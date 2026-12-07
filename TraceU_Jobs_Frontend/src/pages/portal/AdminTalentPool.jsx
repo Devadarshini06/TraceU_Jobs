@@ -54,6 +54,9 @@ import EnvironmentOutlined from '@ant-design/icons/EnvironmentOutlined';
 import FilePdfOutlined from '@ant-design/icons/FilePdfOutlined';
 import CloseOutlined from '@ant-design/icons/CloseOutlined';
 import ArrowUpOutlined from '@ant-design/icons/ArrowUpOutlined';
+import ArrowLeftOutlined from '@ant-design/icons/ArrowLeftOutlined';
+import ArrowRightOutlined from '@ant-design/icons/ArrowRightOutlined';
+import BankOutlined from '@ant-design/icons/BankOutlined';
 import ArrowDownOutlined from '@ant-design/icons/ArrowDownOutlined';
 import CalendarOutlined from '@ant-design/icons/CalendarOutlined';
 import DollarOutlined from '@ant-design/icons/DollarOutlined';
@@ -405,6 +408,7 @@ export default function AdminTalentPool() {
   const [candidates, setCandidates] = useState([]);
   const [organizationFilter, setOrganizationFilter] = useState('All');
   const [orgOptions, setOrgOptions] = useState([]);
+  const [selectedOrg, setSelectedOrg] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [selectedCandidate, setSelectedCandidate] = useState(null);
@@ -569,6 +573,14 @@ export default function AdminTalentPool() {
       if (activeTab === 3 && item.availability !== 'Not Contacted') return false;
 
       // Dropdown filters
+      if (!isHrPortal && selectedOrg) {
+        const comp = String(item.company || '').trim();
+        if (selectedOrg === 'Unassigned') {
+          if (comp !== '') return false;
+        } else if (comp.toLowerCase() !== selectedOrg.toLowerCase()) {
+          return false;
+        }
+      }
       if (!isHrPortal && organizationFilter !== 'All') {
         const comp = String(item.company || '').trim().toLowerCase();
         if (comp !== organizationFilter.toLowerCase()) return false;
@@ -608,7 +620,36 @@ export default function AdminTalentPool() {
       sorted.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
     }
     return sorted;
-  }, [candidates, activeTab, availabilityFilter, locationFilter, experienceFilter, skillFilter, organizationFilter, isHrPortal, searchQuery, sortBy]);
+  }, [candidates, activeTab, availabilityFilter, locationFilter, experienceFilter, skillFilter, organizationFilter, selectedOrg, isHrPortal, searchQuery, sortBy]);
+
+  // Organization summaries for Admin portal
+  const orgSummaries = useMemo(() => {
+    const hasUnassigned = candidates.some((c) => !String(c.company || '').trim());
+    const names = Array.from(
+      new Set([
+        ...orgOptions,
+        ...candidates.map((c) => String(c.company || '').trim()).filter(Boolean)
+      ])
+    ).sort();
+    if (hasUnassigned) {
+      names.push('Unassigned');
+    }
+
+    return names.map((orgName) => {
+      const orgCands =
+        orgName === 'Unassigned'
+          ? candidates.filter((c) => !String(c.company || '').trim())
+          : candidates.filter((c) => String(c.company || '').trim().toLowerCase() === orgName.toLowerCase());
+      const active = orgCands.filter((c) => c.availability === 'Active').length;
+      const highMatch = orgCands.filter((c) => (c.matchScore || 0) >= 85).length;
+      return {
+        name: orgName,
+        totalPool: orgCands.length,
+        activeCount: active,
+        highMatch
+      };
+    });
+  }, [orgOptions, candidates]);
 
   // Counts
   const totalCount = candidates.length;
@@ -1244,8 +1285,163 @@ export default function AdminTalentPool() {
         ))}
       </Grid>
 
-      {/* Main Content Layout: Table on left, Profile Card on right */}
-      <Grid container spacing={2.5} alignItems="flex-start">
+      {/* Main Content Layout: Organization Boxes (Admin) or Talent Pool Table */}
+      {!isHrPortal && !selectedOrg ? (
+        <Box>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+            <Box>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                Organizations ({orgSummaries.length})
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                Select an organization to view and manage its Talent Pool candidates.
+              </Typography>
+            </Box>
+          </Stack>
+          <Grid container spacing={2.25}>
+            {orgSummaries.map((org) => (
+              <Grid key={org.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                <Card
+                  variant="outlined"
+                  onClick={() => {
+                    setSelectedOrg(org.name);
+                    setSelectedCandidate(null);
+                    setSelectedIds([]);
+                    setPage(1);
+                  }}
+                  sx={{
+                    p: 2.5,
+                    height: '100%',
+                    borderRadius: '16px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    transition: 'all 0.2s ease',
+                    '&:hover': {
+                      borderColor: '#530EF0',
+                      transform: 'translateY(-2px)',
+                      boxShadow: '0 8px 24px rgba(83, 14, 240, 0.1)'
+                    }
+                  }}
+                >
+                  <Box>
+                    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+                      <Box
+                        sx={{
+                          width: 42,
+                          height: 42,
+                          borderRadius: '12px',
+                          bgcolor: 'rgba(83, 14, 240, 0.1)',
+                          color: '#530EF0',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: 18,
+                          flexShrink: 0
+                        }}
+                      >
+                        <BankOutlined />
+                      </Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="subtitle1" sx={{ fontWeight: 700 }} noWrap>
+                          {org.name}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {org.activeCount} active candidate{org.activeCount === 1 ? '' : 's'}
+                        </Typography>
+                      </Box>
+                    </Stack>
+
+                    <Grid container spacing={1.5}>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: '#530EF0' }}>
+                            {org.totalPool}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            In Talent Pool
+                          </Typography>
+                        </Box>
+                      </Grid>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: '#059669' }}>
+                            {org.highMatch}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            High Match
+                          </Typography>
+                        </Box>
+                      </Grid>
+                    </Grid>
+                  </Box>
+
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{ mt: 2, pt: 1.5, borderTop: '1px solid', borderColor: 'divider' }}
+                  >
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0' }}>
+                      View Talent Pool
+                    </Typography>
+                    <ArrowRightOutlined style={{ fontSize: 12, color: '#530EF0' }} />
+                  </Stack>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+      ) : (
+        <>
+          {!isHrPortal && selectedOrg && (
+            <Card
+              variant="outlined"
+              sx={{
+                p: 2,
+                mb: 2.5,
+                borderRadius: '14px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 1.5
+              }}
+            >
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Button
+                  size="small"
+                  variant="outlined"
+                  startIcon={<ArrowLeftOutlined />}
+                  onClick={() => {
+                    setSelectedOrg(null);
+                    setSelectedCandidate(null);
+                    setSelectedIds([]);
+                  }}
+                  sx={{ textTransform: 'none', borderRadius: '8px', fontWeight: 600 }}
+                >
+                  All Organizations
+                </Button>
+                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                  {selectedOrg}
+                </Typography>
+              </Stack>
+              <Stack direction="row" spacing={1}>
+                <Chip
+                  size="small"
+                  label={`${filteredCandidates.length} In Talent Pool`}
+                  sx={{ fontWeight: 700, bgcolor: 'rgba(83, 14, 240, 0.1)', color: '#530EF0' }}
+                />
+                <Chip
+                  size="small"
+                  label={`${filteredCandidates.filter((c) => c.availability === 'Active').length} Active`}
+                  sx={{ fontWeight: 700, bgcolor: 'rgba(5, 150, 105, 0.1)', color: '#059669' }}
+                />
+              </Stack>
+            </Card>
+          )}
+          <Grid container spacing={2.5} alignItems="flex-start">
         {/* Left Column: Talent Pool Table */}
         <Grid size={{ xs: 12, lg: selectedCandidate ? 7.8 : 12 }}>
           <Card
@@ -2196,6 +2392,8 @@ export default function AdminTalentPool() {
           </Grid>
         )}
       </Grid>
+        </>
+      )}
 
       {/* Row Actions Menu */}
       <Menu anchorEl={menuAnchorEl} open={Boolean(menuAnchorEl)} onClose={handleCloseMenu}>
