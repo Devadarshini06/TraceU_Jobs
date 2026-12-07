@@ -1021,7 +1021,7 @@ export default function AdminJobs() {
                     <Grid container spacing={1.5}>
                       <Grid size={{ xs: 6 }}>
                         <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
-                          <Typography variant="h5" sx={{ fontWeight: 800, color: '#530EF0' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                             {org.totalJobs}
                           </Typography>
                           <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
@@ -1031,7 +1031,7 @@ export default function AdminJobs() {
                       </Grid>
                       <Grid size={{ xs: 6 }}>
                         <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
-                          <Typography variant="h5" sx={{ fontWeight: 800, color: '#059669' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: (t) => (t.palette.mode === 'dark' ? '#34D399' : '#059669') }}>
                             {org.candidatesApplied}
                           </Typography>
                           <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
@@ -1048,7 +1048,7 @@ export default function AdminJobs() {
                     alignItems="center"
                     sx={{ mt: 2, pt: 1.5, borderTop: '1px solid', borderColor: 'divider' }}
                   >
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#530EF0' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
                       View Organization Jobs
                     </Typography>
                     <ArrowRightOutlined style={{ fontSize: 12, color: '#530EF0' }} />

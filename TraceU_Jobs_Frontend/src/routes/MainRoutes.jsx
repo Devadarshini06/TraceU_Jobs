@@ -191,7 +191,7 @@ const MainRoutes = {
     },
     {
       path: 'hr/candidates',
-      element: <CandidatesApplications mode="candidates" />
+      element: <Navigate to="/hr/applications" replace />
     },
     {
       path: 'hr/applications',
@@ -241,7 +241,7 @@ const MainRoutes = {
     },
     {
       path: 'employer/candidates',
-      element: <CandidatesApplications mode="candidates" />
+      element: <Navigate to="/employer/applications" replace />
     },
     {
       path: 'employer/applications',

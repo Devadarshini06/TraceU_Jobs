@@ -485,7 +485,7 @@ export default function AdminAiStudio() {
                 </Typography>
                 <Typography
                   variant="caption"
-                  onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/candidates' : '/admin/candidates')}
+                  onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/applications' : '/admin/candidates')}
                   sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}
                 >
                   View all →
@@ -1030,7 +1030,7 @@ export default function AdminAiStudio() {
                 </Typography>
                 <Typography
                   variant="caption"
-                  onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/candidates' : '/admin/candidates')}
+                  onClick={() => navigate(window.location.pathname.startsWith('/hr') ? '/hr/applications' : '/admin/candidates')}
                   sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), fontWeight: 600, cursor: 'pointer' }}
                 >
                   View all →
@@ -1065,7 +1065,7 @@ export default function AdminAiStudio() {
                             setSelectedCandidateId(found.id);
                             syncFromCandidate(found);
                           } else {
-                            navigate(window.location.pathname.startsWith('/hr') ? '/hr/candidates' : '/admin/candidates');
+                            navigate(window.location.pathname.startsWith('/hr') ? '/hr/applications' : '/admin/candidates');
                           }
                         }}
                         sx={{

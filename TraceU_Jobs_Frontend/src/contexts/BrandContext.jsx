@@ -35,7 +35,7 @@ export function BrandProvider({ children }) {
         return {
           ...DEFAULT_BRAND,
           ...parsed,
-          ...(storedMode === 'dark' || storedMode === 'light' ? { themeMode: storedMode } : {})
+          themeMode: storedMode === 'dark' ? 'dark' : 'light'
         };
       }
     } catch (e) {
@@ -74,7 +74,7 @@ export function BrandProvider({ children }) {
       .then((res) => (res.ok ? res.json() : null))
       .then((payload) => {
         if (payload?.success && payload?.data) {
-          const serverBrand = { ...payload.data };
+          const serverBrand = { ...payload.data, themeMode: 'light' };
           try {
             const savedMode = window.localStorage.getItem('traceu_theme_mode');
             if (savedMode === 'dark' || savedMode === 'light') {

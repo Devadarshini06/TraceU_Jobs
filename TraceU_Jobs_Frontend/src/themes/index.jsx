@@ -114,6 +114,34 @@ export default function ThemeCustomization({ children }) {
               'html[data-theme="dark"] .anticon[style*="83, 14, 240"], html[data-theme="dark"] .anticon[style*="105, 41, 226"], html[data-theme="dark"] span[style*="83, 14, 240"], html[data-theme="dark"] span[style*="105, 41, 226"]': {
                 color: '#C4B5FD !important'
               },
+              'html[data-theme="dark"] .MuiTypography-root[style*="rgb(15, 23, 42)"], html[data-theme="dark"] .MuiTypography-root[style*="rgb(30, 41, 59)"], html[data-theme="dark"] .MuiTypography-root[style*="rgb(17, 24, 39)"], html[data-theme="dark"] .MuiTypography-root[style*="rgb(51, 65, 85)"], html[data-theme="dark"] .MuiTypography-root[style*="rgb(55, 65, 81)"], html[data-theme="dark"] .MuiTypography-root[style*="rgb(71, 85, 105)"], html[data-theme="dark"] .MuiTypography-root[style*="rgb(31, 41, 55)"]': {
+                color: '#f1f5f9 !important'
+              },
+              'html[data-theme="dark"] .MuiTypography-root[style*="rgb(100, 116, 139)"], html[data-theme="dark"] .MuiTypography-root[style*="rgb(107, 114, 128)"], html[data-theme="dark"] .MuiTypography-root[style*="rgb(75, 85, 99)"]': {
+                color: '#a1a1aa !important'
+              },
+              'html[data-theme="dark"] .MuiTypography-root[style*="rgb(83, 14, 240)"], html[data-theme="dark"] .MuiTypography-root[style*="rgb(105, 41, 226)"]': {
+                color: '#c4b5fd !important'
+              },
+              'html[data-theme="dark"] .MuiChip-outlined': {
+                color: '#e4e4e7',
+                borderColor: '#3f3f46'
+              },
+              'html[data-theme="dark"] .MuiDialog-paper, html[data-theme="dark"] .MuiMenu-paper, html[data-theme="dark"] .MuiPopover-paper': {
+                backgroundColor: '#141418',
+                color: '#f8fafc',
+                border: '1px solid #27272a'
+              },
+              'html[data-theme="dark"] .MuiMenuItem-root': {
+                color: '#f4f4f5'
+              },
+              'html[data-theme="dark"] .MuiMenuItem-root:hover': {
+                backgroundColor: 'rgba(255, 255, 255, 0.08)'
+              },
+              'html[data-theme="dark"] .MuiButton-outlinedInherit, html[data-theme="dark"] .MuiButton-textInherit': {
+                color: '#e4e4e7',
+                borderColor: '#3f3f46'
+              },
               'html[data-theme="dark"] svg line[stroke="#e5e7eb"], html[data-theme="dark"] svg line[stroke="#E5E7EB"], html[data-theme="dark"] svg line[stroke="#F3F4F6"]': {
                 stroke: '#27272a !important'
               },

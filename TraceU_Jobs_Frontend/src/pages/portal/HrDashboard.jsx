@@ -1100,7 +1100,7 @@ export default function HrDashboard() {
                 {[
                   { label: 'Create Job', icon: <PlusOutlined />, color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'), bg: '#F3EDFF', to: '/hr/jobs' },
                   { label: 'Create Requisition', icon: <FileTextOutlined />, color: '#10B981', bg: '#ECFDF5', to: '/hr/requisitions' },
-                  { label: 'Upload Resume', icon: <UploadOutlined />, color: '#2563EB', bg: '#EFF6FF', to: '/hr/candidates' },
+                  { label: 'Upload Resume', icon: <UploadOutlined />, color: '#2563EB', bg: '#EFF6FF', to: '/hr/applications' },
                   { label: 'Create Internship', icon: <ReadOutlined />, color: '#EC4899', bg: '#FDF2F8', to: '/hr/internships' }
                 ].map((act, i) => (
                   <Grid size={{ xs: 6 }} key={i}>

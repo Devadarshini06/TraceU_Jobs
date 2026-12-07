@@ -141,14 +141,6 @@ export const employerPortalMenu = {
       breadcrumbs: false
     },
     {
-      id: 'hr-candidates',
-      title: 'Candidates',
-      type: 'item',
-      url: '/hr/candidates',
-      icon: TeamOutlined,
-      breadcrumbs: false
-    },
-    {
       id: 'hr-applications',
       title: 'Applications',
       type: 'item',

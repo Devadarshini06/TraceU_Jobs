@@ -71,6 +71,10 @@ export function clearAdminSession() {
   if (portal === 'admin' || portal === 'hr') {
     localStorage.removeItem(PORTAL_KEY);
   }
+  localStorage.setItem('traceu_theme_mode', 'light');
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('traceu_brand_updated', { detail: { themeMode: 'light' } }));
+  }
 }
 
 export function getAdminToken() {

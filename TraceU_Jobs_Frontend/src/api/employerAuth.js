@@ -53,6 +53,10 @@ export function clearEmployerSession() {
       localStorage.removeItem('traceu_current_portal');
       localStorage.removeItem('traceu_auth_user');
     }
+    localStorage.setItem('traceu_theme_mode', 'light');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('traceu_brand_updated', { detail: { themeMode: 'light' } }));
+    }
   } catch {
     // ignore storage errors
   }
