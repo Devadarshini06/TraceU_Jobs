@@ -65,6 +65,9 @@ import CheckOutlined from '@ant-design/icons/CheckOutlined';
 import CloseOutlined from '@ant-design/icons/CloseOutlined';
 import RightOutlined from '@ant-design/icons/RightOutlined';
 import CopyOutlined from '@ant-design/icons/CopyOutlined';
+import ArrowLeftOutlined from '@ant-design/icons/ArrowLeftOutlined';
+import ArrowRightOutlined from '@ant-design/icons/ArrowRightOutlined';
+import BankOutlined from '@ant-design/icons/BankOutlined';
 
 // avatar assets
 import avatar1 from 'assets/images/users/avatar-1.png';
@@ -322,6 +325,7 @@ export default function AdminRequisitions() {
   const [newDept, setNewDept] = useState('Engineering');
   const [newCompany, setNewCompany] = useState('');
   const [companyOptions, setCompanyOptions] = useState([]);
+  const [selectedOrg, setSelectedOrg] = useState(null);
   const [newVacancies, setNewVacancies] = useState('2');
   const [newType, setNewType] = useState('Full-time • 2+ yrs');
   const [newManager, setNewManager] = useState('Admin');
@@ -390,9 +394,36 @@ export default function AdminRequisitions() {
     };
   }, []);
 
+  // organization summaries for Admin portal
+  const orgSummaries = useMemo(() => {
+    const names = Array.from(
+      new Set([
+        ...companyOptions,
+        ...requisitions.map((r) => String(r.company || '').trim()).filter(Boolean)
+      ])
+    ).sort();
+
+    return names.map((orgName) => {
+      const orgReqs = requisitions.filter(
+        (r) => String(r.company || '').trim().toLowerCase() === orgName.toLowerCase()
+      );
+      const pending = orgReqs.filter((r) => r.status === 'Pending Approval').length;
+      const vacancies = orgReqs.reduce((sum, r) => sum + (Number(r.vacancies) || 0), 0);
+      return {
+        name: orgName,
+        totalRequisitions: orgReqs.length,
+        pendingCount: pending,
+        totalVacancies: vacancies
+      };
+    });
+  }, [companyOptions, requisitions]);
+
   // filter logic
   const filteredRequisitions = useMemo(() => {
     return requisitions.filter((item) => {
+      if (selectedOrg && String(item.company || '').trim().toLowerCase() !== selectedOrg.toLowerCase()) {
+        return false;
+      }
       const matchSearch =
         item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -402,7 +433,7 @@ export default function AdminRequisitions() {
       const matchStatus = statusFilter === 'ALL' || item.status === statusFilter;
       return matchSearch && matchDept && matchStatus;
     });
-  }, [requisitions, searchQuery, departmentFilter, statusFilter]);
+  }, [requisitions, selectedOrg, searchQuery, departmentFilter, statusFilter]);
 
   // trigger careers website sync
   const handleSyncNow = async () => {
@@ -905,9 +936,157 @@ export default function AdminRequisitions() {
       </Grid>
 
       {/* ========================================================================= */}
-      {/* 2-COLUMN MASTER LAYOUT: REQUISITIONS TABLE + SIDEBAR CARDS                */}
+      {/* ORGANIZATION BOXES OR SELECTED ORG REQUISITIONS TABLE                     */}
       {/* ========================================================================= */}
-      <Grid container spacing={3} alignItems="flex-start">
+      {!selectedOrg ? (
+        <Box>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+            <Box>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                Organizations ({orgSummaries.length})
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                Select an organization to view and manage its hiring requisitions and vacancies.
+              </Typography>
+            </Box>
+          </Stack>
+          <Grid container spacing={2.25}>
+            {orgSummaries.map((org) => (
+              <Grid key={org.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                <Card
+                  variant="outlined"
+                  onClick={() => {
+                    setSelectedOrg(org.name);
+                    setNewCompany(org.name);
+                    setPage(1);
+                  }}
+                  sx={{
+                    p: 2.5,
+                    height: '100%',
+                    borderRadius: '16px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    transition: 'all 0.2s ease',
+                    '&:hover': {
+                      borderColor: '#530EF0',
+                      transform: 'translateY(-2px)',
+                      boxShadow: '0 8px 24px rgba(83, 14, 240, 0.1)'
+                    }
+                  }}
+                >
+                  <Box>
+                    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+                      <Box
+                        sx={{
+                          width: 42,
+                          height: 42,
+                          borderRadius: '12px',
+                          bgcolor: 'rgba(83, 14, 240, 0.1)',
+                          color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0'),
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: 18,
+                          flexShrink: 0
+                        }}
+                      >
+                        <BankOutlined />
+                      </Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="subtitle1" sx={{ fontWeight: 700 }} noWrap>
+                          {org.name}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {org.pendingCount} pending approval
+                        </Typography>
+                      </Box>
+                    </Stack>
+
+                    <Grid container spacing={1.5}>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
+                            {org.totalRequisitions}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            Requisitions
+                          </Typography>
+                        </Box>
+                      </Grid>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: (t) => (t.palette.mode === 'dark' ? '#34D399' : '#059669') }}>
+                            {org.totalVacancies}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            Vacancies
+                          </Typography>
+                        </Box>
+                      </Grid>
+                    </Grid>
+                  </Box>
+
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{ mt: 2, pt: 1.5, borderTop: '1px solid', borderColor: 'divider' }}
+                  >
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}>
+                      View Requisitions
+                    </Typography>
+                    <ArrowRightOutlined style={{ fontSize: 12, color: '#530EF0' }} />
+                  </Stack>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+      ) : (
+        <>
+          <Card
+            variant="outlined"
+            sx={{
+              p: 2,
+              mb: 2.5,
+              borderRadius: '14px',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 1.5
+            }}
+          >
+            <Stack direction="row" spacing={1.5} alignItems="center">
+              <Button
+                size="small"
+                variant="outlined"
+                startIcon={<ArrowLeftOutlined />}
+                onClick={() => setSelectedOrg(null)}
+                sx={{ textTransform: 'none', borderRadius: '8px', fontWeight: 600 }}
+              >
+                All Organizations
+              </Button>
+              <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                {selectedOrg}
+              </Typography>
+            </Stack>
+            <Stack direction="row" spacing={1}>
+              <Chip
+                size="small"
+                label={`${filteredRequisitions.length} Requisitions`}
+                sx={{ fontWeight: 700, bgcolor: 'rgba(83, 14, 240, 0.1)', color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : '#530EF0') }}
+              />
+              <Chip
+                size="small"
+                label={`${filteredRequisitions.reduce((sum, r) => sum + (Number(r.vacancies) || 0), 0)} Vacancies`}
+                sx={{ fontWeight: 700, bgcolor: 'rgba(5, 150, 105, 0.1)', color: (t) => (t.palette.mode === 'dark' ? '#34D399' : '#059669') }}
+              />
+            </Stack>
+          </Card>
+          <Grid container spacing={3} alignItems="flex-start">
         {/* ======================================================================= */}
         {/* LEFT COLUMN: REQUISITIONS TABLE                                         */}
         {/* ======================================================================= */}
@@ -1876,6 +2055,8 @@ export default function AdminRequisitions() {
           </Stack>
         </Grid>
       </Grid>
+        </>
+      )}
 
       {/* ========================================================================= */}
       {/* 4. ACTION MENU (•••)                                                      */}
