@@ -104,12 +104,14 @@ import {
   parseSkillsList
 } from './candidates-applications/constants';
 
-export default function CandidatesApplications({ defaultTab }) {
+export default function CandidatesApplications({ defaultTab, mode }) {
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const isSingleMode = mode === 'candidates' || mode === 'applications';
 
-  // Determine initial active tab from prop, query param, or URL path
+  // Determine initial active tab from mode, prop, query param, or URL path
   const resolveInitialTab = () => {
+    if (isSingleMode) return mode;
     const qTab = searchParams.get('tab');
     if (qTab === 'applications' || qTab === 'candidates') return qTab;
     if (defaultTab === 'applications' || defaultTab === 'candidates') return defaultTab;
@@ -120,6 +122,10 @@ export default function CandidatesApplications({ defaultTab }) {
   const [activeTab, setActiveTab] = useState(resolveInitialTab);
 
   useEffect(() => {
+    if (isSingleMode) {
+      setActiveTab(mode);
+      return;
+    }
     const qTab = searchParams.get('tab');
     if (qTab === 'applications' || qTab === 'candidates') {
       setActiveTab(qTab);
@@ -130,7 +136,7 @@ export default function CandidatesApplications({ defaultTab }) {
     } else if (location.pathname.includes('/candidates')) {
       setActiveTab('candidates');
     }
-  }, [location.pathname, defaultTab, searchParams]);
+  }, [location.pathname, defaultTab, searchParams, mode, isSingleMode]);
 
   // Core data state (100% backend-driven)
   const [candidates, setCandidates] = useState([]);
@@ -266,6 +272,126 @@ export default function CandidatesApplications({ defaultTab }) {
 
   // Dynamic Dashboard Statistics (from real backend data)
   const stats = useMemo(() => {
+    if (mode === 'candidates') {
+      const totalCandidates = candidates.length;
+      const activeCands = candidates.filter((c) => String(c.status).toLowerCase() === 'active').length;
+      const inProcess = candidates.filter((c) => String(c.status).toLowerCase() === 'in_process').length;
+      const shortlisted = candidates.filter((c) => String(c.status).toLowerCase() === 'shortlisted').length;
+      const inTalentPool = candidates.filter((c) => Boolean(c.in_talent_pool)).length;
+      const hired = candidates.filter((c) => String(c.status).toLowerCase() === 'hired').length;
+
+      return [
+        {
+          label: 'Total Candidates',
+          value: totalCandidates,
+          icon: <TeamOutlined />,
+          color: PRIMARY_PURPLE,
+          bg: 'rgba(83, 14, 240, 0.1)',
+          onClick: () => setFilterCandidateStatus('ALL')
+        },
+        {
+          label: 'Active Profiles',
+          value: activeCands,
+          icon: <CheckCircleOutlined />,
+          color: '#059669',
+          bg: 'rgba(5, 150, 105, 0.1)',
+          onClick: () => setFilterCandidateStatus('active')
+        },
+        {
+          label: 'In Process',
+          value: inProcess,
+          icon: <ThunderboltOutlined />,
+          color: '#2563EB',
+          bg: 'rgba(37, 99, 235, 0.1)',
+          onClick: () => setFilterCandidateStatus('in_process')
+        },
+        {
+          label: 'Shortlisted',
+          value: shortlisted,
+          icon: <SolutionOutlined />,
+          color: '#7C3AED',
+          bg: 'rgba(124, 58, 237, 0.1)',
+          onClick: () => setFilterCandidateStatus('shortlisted')
+        },
+        {
+          label: 'In Talent Pool',
+          value: inTalentPool,
+          icon: <StarFilled />,
+          color: '#D97706',
+          bg: 'rgba(217, 119, 6, 0.1)',
+          onClick: () => setFilterCandidateStatus('ALL')
+        },
+        {
+          label: 'Hired',
+          value: hired,
+          icon: <TrophyOutlined />,
+          color: '#15803D',
+          bg: 'rgba(21, 128, 61, 0.1)',
+          onClick: () => setFilterCandidateStatus('hired')
+        }
+      ];
+    }
+
+    if (mode === 'applications') {
+      const totalApplications = applications.length;
+      const newApplications = applications.filter((a) => String(a.stage).toLowerCase() === 'applied').length;
+      const screening = applications.filter((a) => String(a.stage).toLowerCase() === 'screening').length;
+      const shortlisted = applications.filter((a) => String(a.stage).toLowerCase() === 'shortlisted').length;
+      const inInterview = applications.filter((a) => String(a.stage).toLowerCase() === 'interview').length;
+      const selected = applications.filter((a) => ['selected', 'offered', 'hired'].includes(String(a.stage).toLowerCase())).length;
+
+      return [
+        {
+          label: 'Total Applications',
+          value: totalApplications,
+          icon: <SolutionOutlined />,
+          color: PRIMARY_PURPLE,
+          bg: 'rgba(83, 14, 240, 0.1)',
+          onClick: () => setFilterAppStatus('ALL')
+        },
+        {
+          label: 'New Applications',
+          value: newApplications,
+          icon: <ThunderboltOutlined />,
+          color: '#4F46E5',
+          bg: 'rgba(79, 70, 229, 0.1)',
+          onClick: () => setFilterAppStatus('applied')
+        },
+        {
+          label: 'Screening',
+          value: screening,
+          icon: <TeamOutlined />,
+          color: '#0369A1',
+          bg: 'rgba(3, 105, 161, 0.1)',
+          onClick: () => setFilterAppStatus('screening')
+        },
+        {
+          label: 'Shortlisted',
+          value: shortlisted,
+          icon: <CheckCircleOutlined />,
+          color: '#7C3AED',
+          bg: 'rgba(124, 58, 237, 0.1)',
+          onClick: () => setFilterAppStatus('shortlisted')
+        },
+        {
+          label: 'In Interview',
+          value: inInterview,
+          icon: <CalendarOutlined />,
+          color: '#D97706',
+          bg: 'rgba(217, 119, 6, 0.1)',
+          onClick: () => setFilterAppStatus('interview')
+        },
+        {
+          label: 'Selected / Hired',
+          value: selected,
+          icon: <TrophyOutlined />,
+          color: '#059669',
+          bg: 'rgba(5, 150, 105, 0.1)',
+          onClick: () => setFilterAppStatus('selected')
+        }
+      ];
+    }
+
     const totalCandidates = candidates.length;
     const totalApplications = applications.length;
     const newApplications = applications.filter((a) => String(a.stage).toLowerCase() === 'applied').length;
@@ -343,7 +469,7 @@ export default function CandidatesApplications({ defaultTab }) {
         }
       }
     ];
-  }, [candidates, applications]);
+  }, [candidates, applications, mode]);
 
   // Dynamic filter dropdown options
   const locationOptions = useMemo(() => {
@@ -772,10 +898,14 @@ export default function CandidatesApplications({ defaultTab }) {
       >
         <Box>
           <Typography variant="h4" sx={{ fontWeight: 800, letterSpacing: '-0.02em' }}>
-            Candidates &amp; Applications
+            {mode === 'candidates' ? 'Candidates' : mode === 'applications' ? 'Applications' : 'Candidates & Applications'}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-            Manage candidate profiles, review job applications and track the recruitment process.
+            {mode === 'candidates'
+              ? 'Stores and manages all candidate profiles registered in TraceU Jobs, regardless of whether they have applied for a particular job.'
+              : mode === 'applications'
+                ? 'Manages candidates who have actually applied for specific job openings and tracks their recruitment stages.'
+                : 'Manage candidate profiles, review job applications and track the recruitment process.'}
           </Typography>
         </Box>
 
@@ -788,24 +918,26 @@ export default function CandidatesApplications({ defaultTab }) {
           >
             Export
           </Button>
-          <Button
-            variant="contained"
-            startIcon={<PlusOutlined />}
-            onClick={() => {
-              setEditingCandidate(null);
-              setCandidateFormOpen(true);
-            }}
-            sx={{
-              bgcolor: PRIMARY_PURPLE,
-              '&:hover': { bgcolor: '#4309C7' },
-              textTransform: 'none',
-              borderRadius: '10px',
-              fontWeight: 600,
-              px: 2.25
-            }}
-          >
-            Add Candidate
-          </Button>
+          {mode !== 'applications' && (
+            <Button
+              variant="contained"
+              startIcon={<PlusOutlined />}
+              onClick={() => {
+                setEditingCandidate(null);
+                setCandidateFormOpen(true);
+              }}
+              sx={{
+                bgcolor: PRIMARY_PURPLE,
+                '&:hover': { bgcolor: '#4309C7' },
+                textTransform: 'none',
+                borderRadius: '10px',
+                fontWeight: 600,
+                px: 2.25
+              }}
+            >
+              Add Candidate
+            </Button>
+          )}
         </Stack>
       </Stack>
 
@@ -885,34 +1017,47 @@ export default function CandidatesApplications({ defaultTab }) {
             spacing={2}
             sx={{ pb: 1.5 }}
           >
-            <Tabs
-              value={activeTab}
-              onChange={handleTabChange}
-              sx={{
-                minHeight: 44,
-                '& .MuiTabs-indicator': { bgcolor: PRIMARY_PURPLE, height: 3, borderRadius: '3px 3px 0 0' },
-                '& .MuiTab-root': { textTransform: 'none', fontWeight: 700, fontSize: 14, minHeight: 44 }
-              }}
-            >
-              <Tab
-                value="candidates"
-                label={
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <span>Candidates</span>
-                    <Chip size="small" label={candidates.length} sx={{ height: 20, fontSize: 11, fontWeight: 700 }} />
-                  </Stack>
-                }
-              />
-              <Tab
-                value="applications"
-                label={
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <span>Applications</span>
-                    <Chip size="small" label={applications.length} sx={{ height: 20, fontSize: 11, fontWeight: 700 }} />
-                  </Stack>
-                }
-              />
-            </Tabs>
+            {isSingleMode ? (
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+                  {mode === 'candidates' ? 'All Registered Candidates' : 'Job Applications Pipeline'}
+                </Typography>
+                <Chip
+                  size="small"
+                  label={mode === 'candidates' ? filteredCandidates.length : filteredApplications.length}
+                  sx={{ height: 22, fontSize: 11.5, fontWeight: 700, bgcolor: 'rgba(83, 14, 240, 0.1)', color: PRIMARY_PURPLE }}
+                />
+              </Stack>
+            ) : (
+              <Tabs
+                value={activeTab}
+                onChange={handleTabChange}
+                sx={{
+                  minHeight: 44,
+                  '& .MuiTabs-indicator': { bgcolor: PRIMARY_PURPLE, height: 3, borderRadius: '3px 3px 0 0' },
+                  '& .MuiTab-root': { textTransform: 'none', fontWeight: 700, fontSize: 14, minHeight: 44 }
+                }}
+              >
+                <Tab
+                  value="candidates"
+                  label={
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <span>Candidates</span>
+                      <Chip size="small" label={candidates.length} sx={{ height: 20, fontSize: 11, fontWeight: 700 }} />
+                    </Stack>
+                  }
+                />
+                <Tab
+                  value="applications"
+                  label={
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <span>Applications</span>
+                      <Chip size="small" label={applications.length} sx={{ height: 20, fontSize: 11, fontWeight: 700 }} />
+                    </Stack>
+                  }
+                />
+              </Tabs>
+            )}
 
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} alignItems={{ sm: 'center' }}>
               <TextField

@@ -103,7 +103,7 @@ const MainRoutes = {
       path: 'admin/candidates',
       element: (
         <AdminGuard>
-          <CandidatesApplications defaultTab="candidates" />
+          <CandidatesApplications mode="candidates" />
         </AdminGuard>
       )
     },
@@ -111,7 +111,7 @@ const MainRoutes = {
       path: 'admin/applications',
       element: (
         <AdminGuard>
-          <CandidatesApplications defaultTab="applications" />
+          <CandidatesApplications mode="applications" />
         </AdminGuard>
       )
     },
@@ -191,11 +191,11 @@ const MainRoutes = {
     },
     {
       path: 'hr/candidates',
-      element: <CandidatesApplications defaultTab="candidates" />
+      element: <CandidatesApplications mode="candidates" />
     },
     {
       path: 'hr/applications',
-      element: <CandidatesApplications defaultTab="applications" />
+      element: <CandidatesApplications mode="applications" />
     },
     {
       path: 'hr/talent-pool',
@@ -241,11 +241,11 @@ const MainRoutes = {
     },
     {
       path: 'employer/candidates',
-      element: <CandidatesApplications defaultTab="candidates" />
+      element: <CandidatesApplications mode="candidates" />
     },
     {
       path: 'employer/applications',
-      element: <CandidatesApplications defaultTab="applications" />
+      element: <CandidatesApplications mode="applications" />
     },
     {
       path: 'employer/talent-pool',

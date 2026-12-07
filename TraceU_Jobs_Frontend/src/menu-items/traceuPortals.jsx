@@ -54,10 +54,18 @@ export const adminPortalMenu = {
     },
     {
       id: 'admin-candidates',
-      title: 'Candidates & Applications',
+      title: 'Candidates',
       type: 'item',
       url: '/admin/candidates',
       icon: TeamOutlined,
+      breadcrumbs: false
+    },
+    {
+      id: 'admin-applications',
+      title: 'Applications',
+      type: 'item',
+      url: '/admin/applications',
+      icon: SolutionOutlined,
       breadcrumbs: false
     },
     {
@@ -134,10 +142,18 @@ export const employerPortalMenu = {
     },
     {
       id: 'hr-candidates',
-      title: 'Candidates & Applications',
+      title: 'Candidates',
       type: 'item',
       url: '/hr/candidates',
       icon: TeamOutlined,
+      breadcrumbs: false
+    },
+    {
+      id: 'hr-applications',
+      title: 'Applications',
+      type: 'item',
+      url: '/hr/applications',
+      icon: SolutionOutlined,
       breadcrumbs: false
     },
     {
