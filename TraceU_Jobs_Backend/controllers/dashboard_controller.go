@@ -1560,6 +1560,79 @@ func UpdateApplicationDetails(c *fiber.Ctx) error {
 	})
 }
 
+// MoveApplicationToTalentPool moves an application's candidate into the Talent Pool and links their organization.
+func MoveApplicationToTalentPool(c *fiber.Ctx) error {
+	id, err := strconv.Atoi(c.Params("id"))
+	if err != nil || id <= 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
+			Success: false,
+			Message: "Invalid application ID",
+		})
+	}
+
+	var app domain.Application
+	if err := database.DB.Preload("Candidate").Preload("Job").First(&app, id).Error; err != nil {
+		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
+			Success: false,
+			Message: "Application not found",
+		})
+	}
+
+	cand := app.Candidate
+	cand.InTalentPool = true
+	if hrCompany, isHR := getEmployerCompany(c); isHR && hrCompany != "" {
+		if strings.TrimSpace(cand.Company) == "" {
+			cand.Company = hrCompany
+		}
+	} else if strings.TrimSpace(cand.Company) == "" && strings.TrimSpace(app.Job.Company) != "" {
+		cand.Company = app.Job.Company
+	}
+
+	if err := database.DB.Save(&cand).Error; err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
+			Success: false,
+			Message: "Failed to move candidate to talent pool",
+			Error:   err.Error(),
+		})
+	}
+
+	database.DB.Create(&domain.ActivityLog{
+		Title:       "Moved to Talent Pool",
+		Description: fmt.Sprintf("%s • %s (%s)", cand.Name, app.Job.Title, cand.Company),
+		EntityType:  "talent_pool",
+		EntityID:    cand.ID,
+	})
+
+	app.Candidate = cand
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Candidate moved to Talent Pool successfully",
+		Data:    app,
+	})
+}
+
+// GetAdminSyncSummary returns live organization-wise counts for jobs, internships, and talent pool.
+func GetAdminSyncSummary(c *fiber.Ctx) error {
+	var jobsCount, internshipsCount, talentPoolCount int64
+	database.DB.Model(&domain.Job{}).Where("job_type <> ?", "internship").Count(&jobsCount)
+	database.DB.Model(&domain.Job{}).Where("job_type = ?", "internship").Count(&internshipsCount)
+	database.DB.Model(&domain.Candidate{}).Where("in_talent_pool = ?", true).Count(&talentPoolCount)
+
+	var recent []domain.ActivityLog
+	database.DB.Order("created_at DESC").Limit(10).Find(&recent)
+
+	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
+		Success: true,
+		Message: "Admin sync summary retrieved",
+		Data: fiber.Map{
+			"jobs_count":        jobsCount,
+			"internships_count": internshipsCount,
+			"talent_pool_count": talentPoolCount,
+			"recent_activity":   recent,
+		},
+	})
+}
+
 // DeleteApplication removes an application and its scheduled interviews.
 func DeleteApplication(c *fiber.Ctx) error {
 	id, err := strconv.Atoi(c.Params("id"))

@@ -69,6 +69,7 @@ import {
   createApplication,
   deleteApplication,
   getApplications,
+  moveApplicationToTalentPool,
   scheduleInterview,
   updateApplicationDetails,
   updateApplicationStage,
@@ -714,6 +715,29 @@ export default function CandidatesApplications({ defaultTab, mode }) {
       showToast(nextVal ? `${candidate.name} added to Talent Pool.` : `${candidate.name} removed from Talent Pool.`);
     } catch (err) {
       showToast(err?.message || 'Failed to update Talent Pool status.', 'error');
+    }
+  };
+
+  const handleMoveAppToTalentPool = async (app) => {
+    if (!app?.id) return;
+    if (app.candidate?.in_talent_pool) {
+      await handleToggleTalentPool(app.candidate);
+      return;
+    }
+    try {
+      const res = await moveApplicationToTalentPool(app.id);
+      const updatedApp = res.data;
+      if (updatedApp?.candidate) {
+        setCandidates((prev) => prev.map((c) => (c.id === updatedApp.candidate.id ? updatedApp.candidate : c)));
+        setApplications((prev) =>
+          prev.map((a) =>
+            a.candidate_id === updatedApp.candidate.id ? { ...a, candidate: updatedApp.candidate } : a
+          )
+        );
+      }
+      showToast(`${app.candidate?.name || 'Candidate'} moved to Talent Pool.`);
+    } catch (err) {
+      showToast(err?.message || 'Failed to move candidate to Talent Pool.', 'error');
     }
   };
 
@@ -1681,6 +1705,15 @@ export default function CandidatesApplications({ defaultTab, mode }) {
                                   </IconButton>
                                 </Tooltip>
                               )}
+                              <Tooltip title={cand.in_talent_pool ? 'Remove from Talent Pool' : 'Move to Talent Pool'}>
+                                <IconButton
+                                  size="small"
+                                  color={cand.in_talent_pool ? 'warning' : 'default'}
+                                  onClick={() => handleMoveAppToTalentPool(app)}
+                                >
+                                  {cand.in_talent_pool ? <StarFilled /> : <StarOutlined />}
+                                </IconButton>
+                              </Tooltip>
                               <IconButton
                                 size="small"
                                 onClick={(e) => {

@@ -119,3 +119,9 @@ export async function scheduleInterview({ applicationId, scheduledAt, interviewe
     })
   });
 }
+
+export async function moveApplicationToTalentPool(id) {
+  return request(`/applications/${id}/talent-pool`, {
+    method: 'POST'
+  });
+}

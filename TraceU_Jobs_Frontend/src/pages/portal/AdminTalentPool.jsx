@@ -550,6 +550,25 @@ export default function AdminTalentPool() {
     }
   }, []);
 
+  // Keep Admin Talent Pool synced with HR-moved candidates on focus / periodic poll
+  useEffect(() => {
+    if (isHrPortal) return;
+    const syncPool = () => {
+      getTalentPool()
+        .then((res) => {
+          const rawList = res?.data?.candidates || res?.candidates || (Array.isArray(res?.data) ? res.data : []);
+          setCandidates(rawList.map(mapBackendPoolCandidate));
+        })
+        .catch(() => {});
+    };
+    window.addEventListener('focus', syncPool);
+    const timer = setInterval(syncPool, 15000);
+    return () => {
+      window.removeEventListener('focus', syncPool);
+      clearInterval(timer);
+    };
+  }, [isHrPortal]);
+
   useEffect(() => {
     if (!selectedCandidate?.id) return;
     getTalentPoolNotes(selectedCandidate.id)

@@ -316,6 +316,28 @@ export default function AdminInternships() {
     loadInternshipsData();
   }, []);
 
+  // Keep Admin Internships synced with HR-created internships on focus / periodic poll
+  useEffect(() => {
+    if (isHr) return;
+    const syncInternships = () => {
+      getInternships()
+        .then((res) => {
+          const payload = res?.data || {};
+          setInternships((payload.internships || []).map(mapBackendInternship));
+          if (payload.overview) setOverview(payload.overview);
+          setParticipatingCompanies(Number(payload.participating_companies || 0));
+          if (payload.recent_activity) setRecentActivity(payload.recent_activity);
+        })
+        .catch(() => {});
+    };
+    window.addEventListener('focus', syncInternships);
+    const timer = setInterval(syncInternships, 15000);
+    return () => {
+      window.removeEventListener('focus', syncInternships);
+      clearInterval(timer);
+    };
+  }, [isHr]);
+
   // Organization summaries for Admin portal
   const orgSummaries = useMemo(() => {
     const names = Array.from(

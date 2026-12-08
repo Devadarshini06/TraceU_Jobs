@@ -391,6 +391,25 @@ export default function AdminJobs() {
     };
   }, []);
 
+  // Keep Admin Jobs synced with HR-created jobs on focus / periodic poll
+  useEffect(() => {
+    if (isHr) return;
+    const syncJobs = () => {
+      getJobs()
+        .then((res) => {
+          const list = Array.isArray(res?.data) ? res.data : [];
+          setJobs(list.map(mapBackendJob));
+        })
+        .catch(() => {});
+    };
+    window.addEventListener('focus', syncJobs);
+    const timer = setInterval(syncJobs, 15000);
+    return () => {
+      window.removeEventListener('focus', syncJobs);
+      clearInterval(timer);
+    };
+  }, [isHr]);
+
   // counts
   const totalCount = jobs.length;
   const publishedCount = jobs.filter((j) => j.status === 'Published').length;
