@@ -73,6 +73,8 @@ func CandidateLogin(c *fiber.Ctx) error {
 		})
 	}
 
+	upsertCandidateDirectoryRecord(u.Name, u.Email, u.Phone, u.Location, "")
+
 	resp, err := buildCandidateLoginResponse(u, req.KeepSignedIn)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
@@ -263,6 +265,8 @@ func CandidateOAuthLogin(c *fiber.Ctx) error {
 			Message: "This email is not registered as a candidate account. Please register first.",
 		})
 	}
+
+	upsertCandidateDirectoryRecord(u.Name, u.Email, u.Phone, u.Location, "")
 
 	resp, err := buildCandidateLoginResponse(u, req.KeepSignedIn)
 	if err != nil {
@@ -572,6 +576,13 @@ func UpdateCandidatePortalProfile(c *fiber.Ctx) error {
 			Message: "Failed to update candidate profile",
 		})
 	}
+
+	upsertCandidateDirectoryRecord(u.Name, u.Email, u.Phone, u.Location, "")
+	database.DB.Model(&domain.Candidate{}).Where("LOWER(email) = ?", strings.ToLower(u.Email)).Updates(map[string]interface{}{
+		"name":     u.Name,
+		"phone":    u.Phone,
+		"location": u.Location,
+	})
 
 	return c.Status(fiber.StatusOK).JSON(model.APIResponse{
 		Success: true,

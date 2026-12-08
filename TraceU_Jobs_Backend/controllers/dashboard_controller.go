@@ -1810,6 +1810,16 @@ func normalizeCandidateStatus(raw string) (string, bool) {
 
 // GetCandidates returns candidates with optional search, department, location, status, source, tab, and sort filters.
 func GetCandidates(c *fiber.Ctx) error {
+	// Ensure all registered/logged-in candidate portal users appear in Admin's Candidates directory
+	if _, isHR := getEmployerCompany(c); !isHR {
+		var portalUsers []domain.CandidatePortalUser
+		if err := database.DB.Find(&portalUsers).Error; err == nil {
+			for _, pu := range portalUsers {
+				upsertCandidateDirectoryRecord(pu.Name, pu.Email, pu.Phone, pu.Location, "")
+			}
+		}
+	}
+
 	var candidates []domain.Candidate
 	query := database.DB.Model(&domain.Candidate{})
 

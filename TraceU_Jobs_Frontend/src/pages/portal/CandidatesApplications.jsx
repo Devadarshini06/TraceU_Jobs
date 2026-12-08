@@ -248,6 +248,24 @@ export default function CandidatesApplications({ defaultTab, mode }) {
     fetchAllData();
   }, [fetchAllData]);
 
+  // Keep Candidates & Applications synced on window focus / periodic poll
+  useEffect(() => {
+    const syncLists = () => {
+      Promise.all([getCandidates(), getApplications()])
+        .then(([candRes, appRes]) => {
+          if (Array.isArray(candRes?.data)) setCandidates(candRes.data);
+          if (Array.isArray(appRes?.data)) setApplications(appRes.data);
+        })
+        .catch(() => {});
+    };
+    window.addEventListener('focus', syncLists);
+    const timer = setInterval(syncLists, 15000);
+    return () => {
+      window.removeEventListener('focus', syncLists);
+      clearInterval(timer);
+    };
+  }, []);
+
   // Derived centralized lookups
   const selectedCandidate = useMemo(
     () => candidates.find((c) => c.id === selectedCandidateId) || null,
