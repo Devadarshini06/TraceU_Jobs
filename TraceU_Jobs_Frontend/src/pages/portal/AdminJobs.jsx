@@ -580,7 +580,7 @@ export default function AdminJobs() {
   };
 
   // create job submit
-  const handleCreateSubmit = async () => {
+  const handleCreateSubmit = async (targetStatus = 'published') => {
     const errors = {};
     if (!newTitle.trim()) {
       errors.title = 'Job title is required';
@@ -599,10 +599,10 @@ export default function AdminJobs() {
       const res = await createJob({
         title: newTitle.trim(),
         department: newDept,
-        company: isHr ? hrCompanyName : newCompany,
+        company: isHr ? hrCompanyName : (selectedOrg || newCompany),
         location: newLocation,
         jobType: newType,
-        status: 'draft',
+        status: targetStatus,
         description: newDesc.trim(),
         requirements: newRequirements.trim(),
         source: 'TraceU'
@@ -1745,16 +1745,24 @@ export default function AdminJobs() {
             />
           </Stack>
         </DialogContent>
-        <DialogActions sx={{ p: 2 }}>
+        <DialogActions sx={{ p: 2, gap: 1 }}>
           <Button onClick={() => setCreateDialogOpen(false)} disabled={submitting} sx={{ textTransform: 'none' }}>Cancel</Button>
           <Button
+            variant="outlined"
+            onClick={() => handleCreateSubmit('draft')}
+            disabled={submitting}
+            sx={{ textTransform: 'none', fontWeight: 600, borderRadius: '8px', px: 2.5 }}
+          >
+            Save as Draft
+          </Button>
+          <Button
             variant="contained"
-            onClick={handleCreateSubmit}
+            onClick={() => handleCreateSubmit('published')}
             disabled={submitting}
             startIcon={submitting ? <CircularProgress size={16} color="inherit" /> : null}
-            sx={{ bgcolor: '#6929e2', textTransform: 'none', fontWeight: 700, borderRadius: '8px', px: 3, '&:hover': { bgcolor: '#5b1fd9' } }}
+            sx={{ bgcolor: '#530EF0', textTransform: 'none', fontWeight: 700, borderRadius: '8px', px: 3, '&:hover': { bgcolor: '#430BC2' } }}
           >
-            {submitting ? 'Saving...' : 'Save as Draft'}
+            {submitting ? 'Publishing...' : 'Publish Job'}
           </Button>
         </DialogActions>
       </Dialog>

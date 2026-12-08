@@ -274,7 +274,7 @@ export default function AdminInternships() {
     duration: '3 months',
     stipend: '₹15,000',
     skills: 'React, JavaScript',
-    status: 'Draft'
+    status: 'Published'
   });
   const [createInternErrors, setCreateInternErrors] = useState({});
   const [inviteCompany, setInviteCompany] = useState({ company: '', email: '', program: 'Summer Internship 2026' });
@@ -405,13 +405,13 @@ export default function AdminInternships() {
     setCreateInternErrors({});
     setNewInternship({
       title: '',
-      company: isHr ? hrCompanyName : 'TraceU Technologies',
+      company: isHr ? hrCompanyName : (selectedOrg || 'TraceU Technologies'),
       location: 'Bengaluru',
       mode: 'Hybrid',
       duration: '3 months',
       stipend: '₹15,000',
       skills: 'React, JavaScript',
-      status: 'Draft'
+      status: 'Published'
     });
   };
 
@@ -434,13 +434,13 @@ export default function AdminInternships() {
 
     const payload = {
       title: newInternship.title.trim(),
-      company: newInternship.company.trim(),
+      company: isHr ? hrCompanyName : (selectedOrg || newInternship.company.trim()),
       location: newInternship.location.trim() || 'Bengaluru',
       work_mode: newInternship.mode || 'Hybrid',
       duration: newInternship.duration.trim() || '3 months',
       stipend: newInternship.stipend.trim() || '₹15,000',
       skills: newInternship.skills.trim(),
-      status: editingInternship?.id ? (newInternship.status || 'Draft') : (newInternship.status || 'Draft')
+      status: editingInternship?.id ? (newInternship.status || 'Published') : (newInternship.status || 'Published')
     };
 
     try {
