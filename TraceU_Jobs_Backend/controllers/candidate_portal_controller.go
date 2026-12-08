@@ -490,10 +490,31 @@ func CandidateApplyToJob(c *fiber.Ctx) error {
 			Location:   strings.TrimSpace(req.Location),
 			Experience: strings.TrimSpace(req.Experience),
 			Skills:     strings.TrimSpace(req.Skills),
+			Company:    job.Company,
 			Source:     "Candidate Portal",
-			Status:     "Active",
+			Status:     "active",
 		}
 		database.DB.Create(&cand)
+	} else {
+		updates := map[string]interface{}{}
+		if strings.TrimSpace(cand.Company) == "" && strings.TrimSpace(job.Company) != "" {
+			updates["company"] = job.Company
+		}
+		if strings.TrimSpace(cand.Phone) == "" && strings.TrimSpace(req.Mobile) != "" {
+			updates["phone"] = strings.TrimSpace(req.Mobile)
+		}
+		if strings.TrimSpace(cand.Location) == "" && strings.TrimSpace(req.Location) != "" {
+			updates["location"] = strings.TrimSpace(req.Location)
+		}
+		if strings.TrimSpace(cand.Experience) == "" && strings.TrimSpace(req.Experience) != "" {
+			updates["experience"] = strings.TrimSpace(req.Experience)
+		}
+		if strings.TrimSpace(cand.Skills) == "" && strings.TrimSpace(req.Skills) != "" {
+			updates["skills"] = strings.TrimSpace(req.Skills)
+		}
+		if len(updates) > 0 {
+			database.DB.Model(&cand).Updates(updates)
+		}
 	}
 
 	var existingApp domain.Application
@@ -521,7 +542,7 @@ func CandidateApplyToJob(c *fiber.Ctx) error {
 
 	database.DB.Create(&domain.ActivityLog{
 		Title:       "New application received",
-		Description: fmt.Sprintf("by %s for %s", cand.Name, job.Title),
+		Description: fmt.Sprintf("by %s for %s (%s)", cand.Name, job.Title, job.Company),
 		EntityType:  "application",
 		EntityID:    app.ID,
 	})

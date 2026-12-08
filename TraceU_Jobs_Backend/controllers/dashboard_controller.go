@@ -1166,19 +1166,26 @@ func normalizeApplicationStage(raw string) (string, bool) {
 // GetApplications lists applications with candidate and job details.
 func GetApplications(c *fiber.Ctx) error {
 	var apps []domain.Application
-	query := database.DB.Preload("Candidate").Preload("Job").Order("applied_at DESC")
+	query := database.DB.Preload("Candidate").Preload("Job").Order("applications.applied_at DESC")
+	joinedJobs := false
 	if hrCompany, isHr := getEmployerCompany(c); isHr {
 		query = query.Joins("JOIN jobs ON jobs.id = applications.job_id").
 			Where("LOWER(TRIM(jobs.company)) IN ?", companyMatchNames(hrCompany))
+		joinedJobs = true
+	} else if company := strings.TrimSpace(c.Query("company")); company != "" && strings.ToUpper(company) != "ALL" {
+		query = query.Joins("JOIN jobs ON jobs.id = applications.job_id").
+			Where("LOWER(TRIM(jobs.company)) IN ?", companyMatchNames(company))
+		joinedJobs = true
 	}
+	_ = joinedJobs
 	if stage := c.Query("stage"); stage != "" && stage != "ALL" {
 		if normalized, ok := normalizeApplicationStage(stage); ok {
-			query = query.Where("stage = ?", normalized)
+			query = query.Where("applications.stage = ?", normalized)
 		}
 	}
 	if candidateID := strings.TrimSpace(c.Query("candidate_id")); candidateID != "" {
 		if cid, err := strconv.Atoi(candidateID); err == nil && cid > 0 {
-			query = query.Where("candidate_id = ?", cid)
+			query = query.Where("applications.candidate_id = ?", cid)
 		}
 	}
 	if result := query.Find(&apps); result.Error != nil {
@@ -1438,6 +1445,12 @@ func UpdateApplicationStage(c *fiber.Ctx) error {
 			Message: "Application not found",
 		})
 	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(app.Job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to update another company's application",
+		})
+	}
 
 	type stageHistoryEntry struct {
 		Stage     string `json:"stage"`
@@ -1501,6 +1514,12 @@ func UpdateApplicationDetails(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
 			Success: false,
 			Message: "Application not found",
+		})
+	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(app.Job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to update another company's application",
 		})
 	}
 
@@ -1577,6 +1596,12 @@ func MoveApplicationToTalentPool(c *fiber.Ctx) error {
 			Message: "Application not found",
 		})
 	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(app.Job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to modify another company's application",
+		})
+	}
 
 	cand := app.Candidate
 	cand.InTalentPool = true
@@ -1644,10 +1669,16 @@ func DeleteApplication(c *fiber.Ctx) error {
 	}
 
 	var app domain.Application
-	if result := database.DB.First(&app, id); result.Error != nil {
+	if result := database.DB.Preload("Job").First(&app, id); result.Error != nil {
 		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
 			Success: false,
 			Message: "Application not found",
+		})
+	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(app.Job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to delete another company's application",
 		})
 	}
 
@@ -1681,6 +1712,12 @@ func UploadApplicationResume(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
 			Success: false,
 			Message: "Application not found",
+		})
+	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(app.Job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to update another company's application",
 		})
 	}
 
@@ -1736,8 +1773,14 @@ func UploadApplicationResume(c *fiber.Ctx) error {
 // GetInterviews lists scheduled interviews.
 func GetInterviews(c *fiber.Ctx) error {
 	var interviews []domain.Interview
-	if result := database.DB.Preload("Application.Candidate").Preload("Application.Job").
-		Order("scheduled_at ASC").Find(&interviews); result.Error != nil {
+	query := database.DB.Preload("Application.Candidate").Preload("Application.Job").
+		Order("interviews.scheduled_at ASC")
+	if hrCompany, isHr := getEmployerCompany(c); isHr {
+		query = query.Joins("JOIN applications ON applications.id = interviews.application_id").
+			Joins("JOIN jobs ON jobs.id = applications.job_id").
+			Where("LOWER(TRIM(jobs.company)) IN ?", companyMatchNames(hrCompany))
+	}
+	if result := query.Find(&interviews); result.Error != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(model.APIResponse{
 			Success: false,
 			Message: "Failed to fetch interviews",
@@ -1765,6 +1808,20 @@ func CreateInterview(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
 			Success: false,
 			Message: "application_id and scheduled_at are required",
+		})
+	}
+
+	var app domain.Application
+	if err := database.DB.Preload("Job").First(&app, req.ApplicationID).Error; err != nil {
+		return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
+			Success: false,
+			Message: "Application not found",
+		})
+	}
+	if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(app.Job.Company, hrCompany) {
+		return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+			Success: false,
+			Message: "You do not have permission to schedule an interview for another company's application",
 		})
 	}
 
@@ -1827,7 +1884,7 @@ func GetCandidates(c *fiber.Ctx) error {
 		names := companyMatchNames(hrCompany)
 		if len(names) > 0 {
 			query = query.Where(
-				"LOWER(company) IN ? OR id IN (SELECT DISTINCT applications.candidate_id FROM applications JOIN jobs ON jobs.id = applications.job_id WHERE LOWER(jobs.company) IN ?)",
+				"LOWER(TRIM(company)) IN ? OR id IN (SELECT DISTINCT applications.candidate_id FROM applications JOIN jobs ON jobs.id = applications.job_id WHERE LOWER(TRIM(jobs.company)) IN ?)",
 				names, names,
 			)
 		}
@@ -2460,7 +2517,7 @@ func GetTalentPool(c *fiber.Ctx) error {
 		names := companyMatchNames(hrCompany)
 		if len(names) > 0 {
 			query = query.Where(
-				"LOWER(company) IN ? OR id IN (SELECT DISTINCT applications.candidate_id FROM applications JOIN jobs ON jobs.id = applications.job_id WHERE LOWER(jobs.company) IN ?)",
+				"LOWER(TRIM(company)) IN ? OR id IN (SELECT DISTINCT applications.candidate_id FROM applications JOIN jobs ON jobs.id = applications.job_id WHERE LOWER(TRIM(jobs.company)) IN ?)",
 				names, names,
 			)
 		}

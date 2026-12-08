@@ -67,7 +67,13 @@ func GetHrDashboard(c *fiber.Ctx) error {
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Model(&domain.Interview{}).Where("scheduled_at >= ? AND status = ?", since, "scheduled").Count(&summary.Interviews)
+		q := database.DB.Model(&domain.Interview{}).Where("interviews.scheduled_at >= ? AND interviews.status = ?", since, "scheduled")
+		if isHr {
+			q = q.Joins("JOIN applications ON applications.id = interviews.application_id").
+				Joins("JOIN jobs ON jobs.id = applications.job_id").
+				Where("LOWER(TRIM(jobs.company)) IN ?", companyFilter)
+		}
+		q.Count(&summary.Interviews)
 	}()
 	go func() {
 		defer wg.Done()
@@ -79,18 +85,26 @@ func GetHrDashboard(c *fiber.Ctx) error {
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Model(&domain.Application{}).
-			Select("stage, COUNT(*) as count").
-			Where("applied_at >= ?", since).
-			Group("stage").
+		q := database.DB.Model(&domain.Application{}).
+			Select("applications.stage, COUNT(*) as count").
+			Where("applications.applied_at >= ?", since)
+		if isHr {
+			q = q.Joins("JOIN jobs ON jobs.id = applications.job_id").
+				Where("LOWER(TRIM(jobs.company)) IN ?", companyFilter)
+		}
+		q.Group("applications.stage").
 			Scan(&stageRows)
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Model(&domain.Application{}).
-			Select("DATE(applied_at) as day, COUNT(*) as total, SUM(CASE WHEN stage = 'hired' THEN 1 ELSE 0 END) as hired").
-			Where("applied_at >= ?", since).
-			Group("DATE(applied_at)").
+		q := database.DB.Model(&domain.Application{}).
+			Select("DATE(applications.applied_at) as day, COUNT(*) as total, SUM(CASE WHEN applications.stage = 'hired' THEN 1 ELSE 0 END) as hired").
+			Where("applications.applied_at >= ?", since)
+		if isHr {
+			q = q.Joins("JOIN jobs ON jobs.id = applications.job_id").
+				Where("LOWER(TRIM(jobs.company)) IN ?", companyFilter)
+		}
+		q.Group("DATE(applications.applied_at)").
 			Order("day ASC").
 			Scan(&trendRows)
 	}()
@@ -137,19 +151,28 @@ func GetHrDashboard(c *fiber.Ctx) error {
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Preload("Application.Candidate").Preload("Application.Job").
-			Where("scheduled_at >= ? AND status = ?", time.Now().Add(-24*time.Hour), "scheduled").
-			Order("scheduled_at ASC").
+		q := database.DB.Preload("Application.Candidate").Preload("Application.Job").
+			Where("interviews.scheduled_at >= ? AND interviews.status = ?", time.Now().Add(-24*time.Hour), "scheduled")
+		if isHr {
+			q = q.Joins("JOIN applications ON applications.id = interviews.application_id").
+				Joins("JOIN jobs ON jobs.id = applications.job_id").
+				Where("LOWER(TRIM(jobs.company)) IN ?", companyFilter)
+		}
+		q.Order("interviews.scheduled_at ASC").
 			Limit(5).
 			Find(&upcoming)
 	}()
 	go func() {
 		defer wg.Done()
-		database.DB.Table("applications").
+		q := database.DB.Table("applications").
 			Select("candidates.source as source, COUNT(applications.id) as count").
 			Joins("JOIN candidates ON candidates.id = applications.candidate_id").
-			Where("applications.applied_at >= ?", since).
-			Group("candidates.source").
+			Where("applications.applied_at >= ?", since)
+		if isHr {
+			q = q.Joins("JOIN jobs ON jobs.id = applications.job_id").
+				Where("LOWER(TRIM(jobs.company)) IN ?", companyFilter)
+		}
+		q.Group("candidates.source").
 			Order("count DESC").
 			Scan(&sourceRows)
 	}()

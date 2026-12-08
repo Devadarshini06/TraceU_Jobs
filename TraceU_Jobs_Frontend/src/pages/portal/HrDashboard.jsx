@@ -507,7 +507,7 @@ export default function HrDashboard() {
         {/* 1. Applications Trend */}
         <Grid size={{ xs: 12, md: 6, lg: 3.5 }}>
           <Card sx={{ p: 2.5, borderRadius: '16px', border: '1px solid #F3F4F6', bgcolor: 'background.paper', height: '100%' }}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1} sx={{ mb: 1 }}>
               <Typography variant="h3" sx={{ fontWeight: 600, color: 'text.primary', fontSize: 16 }}>
                 Applications Trend
               </Typography>
@@ -524,8 +524,8 @@ export default function HrDashboard() {
             </Stack>
 
             {/* SVG Smooth Multi-Line Chart */}
-            <Box sx={{ width: '100%', height: 180, mt: 1 }}>
-              <svg viewBox="0 0 320 160" width="100%" height="100%" style={{ overflow: 'visible' }}>
+            <Box sx={{ width: '100%', height: 180, mt: 1, overflow: 'hidden' }}>
+              <svg viewBox="0 0 320 160" width="100%" height="100%" style={{ display: 'block', maxWidth: '100%' }}>
                 <defs>
                   <linearGradient id="purpleGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#530EF0" stopOpacity="0.25" />

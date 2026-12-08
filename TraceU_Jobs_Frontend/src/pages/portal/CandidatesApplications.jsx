@@ -56,6 +56,9 @@ import DeleteOutlined from '@ant-design/icons/DeleteOutlined';
 import ClearOutlined from '@ant-design/icons/ClearOutlined';
 import ArrowRightOutlined from '@ant-design/icons/ArrowRightOutlined';
 
+import ArrowLeftOutlined from '@ant-design/icons/ArrowLeftOutlined';
+import BankOutlined from '@ant-design/icons/BankOutlined';
+
 // APIs & shared components
 import {
   createCandidate,
@@ -76,6 +79,7 @@ import {
   uploadApplicationResume
 } from 'api/adminApplications';
 import { getJobs } from 'api/adminJobs';
+import { getOrganizations } from 'api/adminOrganizations';
 import { getSettings } from 'api/adminSettings';
 import FullScreenResumeDialog from 'components/FullScreenResumeDialog';
 
@@ -105,10 +109,23 @@ import {
   parseSkillsList
 } from './candidates-applications/constants';
 
+const normalizeOrgKey = (name) => {
+  const norm = String(name || '').trim().toLowerCase();
+  if (norm === 'traceu' || norm === 'traceu technologies') {
+    return 'traceu technologies';
+  }
+  return norm;
+};
+
+const orgMatches = (a, b) => normalizeOrgKey(a) !== '' && normalizeOrgKey(a) === normalizeOrgKey(b);
+
 export default function CandidatesApplications({ defaultTab, mode }) {
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const isSingleMode = mode === 'candidates' || mode === 'applications';
+  const isHrPortal =
+    typeof window !== 'undefined' &&
+    (window.location.pathname.startsWith('/hr') || window.location.pathname.startsWith('/employer'));
 
   // Determine initial active tab from mode, prop, query param, or URL path
   const resolveInitialTab = () => {
@@ -143,6 +160,22 @@ export default function CandidatesApplications({ defaultTab, mode }) {
   const [candidates, setCandidates] = useState([]);
   const [applications, setApplications] = useState([]);
   const [jobs, setJobs] = useState([]);
+  const [orgCompanies, setOrgCompanies] = useState([]);
+  const [selectedOrg, setSelectedOrg] = useState(() => {
+    const qOrg = searchParams.get('org');
+    return qOrg ? qOrg.trim() : null;
+  });
+  const [viewAllOrgs, setViewAllOrgs] = useState(false);
+  const [filterOrganization, setFilterOrganization] = useState('ALL');
+
+  useEffect(() => {
+    if (isHrPortal) return;
+    const qOrg = searchParams.get('org');
+    if (qOrg && qOrg.trim()) {
+      setSelectedOrg(qOrg.trim());
+      setViewAllOrgs(false);
+    }
+  }, [searchParams, isHrPortal]);
   const [recruiters, setRecruiters] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -214,20 +247,23 @@ export default function CandidatesApplications({ defaultTab, mode }) {
     setLoading(true);
     setLoadError('');
     try {
-      const [candRes, appRes, jobRes, settingsRes] = await Promise.all([
+      const [candRes, appRes, jobRes, settingsRes, orgRes] = await Promise.all([
         getCandidates(),
         getApplications(),
         getJobs().catch(() => ({ data: [] })),
-        getSettings().catch(() => ({ data: {} }))
+        getSettings().catch(() => ({ data: {} })),
+        !isHrPortal ? getOrganizations().catch(() => ({ data: [] })) : Promise.resolve({ data: [] })
       ]);
 
       const candList = Array.isArray(candRes?.data) ? candRes.data : [];
       const appList = Array.isArray(appRes?.data) ? appRes.data : [];
       const jobList = Array.isArray(jobRes?.data) ? jobRes.data : [];
+      const orgList = Array.isArray(orgRes?.data) ? orgRes.data : [];
 
       setCandidates(candList);
       setApplications(appList);
       setJobs(jobList);
+      setOrgCompanies(Array.from(new Set(orgList.map((o) => String(o.company_name || '').trim()).filter(Boolean))).sort());
 
       // Extract recruiter names from workspace members if available
       const members = settingsRes?.data?.members || settingsRes?.data?.users || [];
@@ -352,12 +388,14 @@ export default function CandidatesApplications({ defaultTab, mode }) {
     }
 
     if (mode === 'applications') {
-      const totalApplications = applications.length;
-      const newApplications = applications.filter((a) => String(a.stage).toLowerCase() === 'applied').length;
-      const screening = applications.filter((a) => String(a.stage).toLowerCase() === 'screening').length;
-      const shortlisted = applications.filter((a) => String(a.stage).toLowerCase() === 'shortlisted').length;
-      const inInterview = applications.filter((a) => String(a.stage).toLowerCase() === 'interview').length;
-      const selected = applications.filter((a) => ['selected', 'offered', 'hired'].includes(String(a.stage).toLowerCase())).length;
+      const scopedApps =
+        !isHrPortal && selectedOrg ? applications.filter((a) => orgMatches(a.job?.company, selectedOrg)) : applications;
+      const totalApplications = scopedApps.length;
+      const newApplications = scopedApps.filter((a) => String(a.stage).toLowerCase() === 'applied').length;
+      const screening = scopedApps.filter((a) => String(a.stage).toLowerCase() === 'screening').length;
+      const shortlisted = scopedApps.filter((a) => String(a.stage).toLowerCase() === 'shortlisted').length;
+      const inInterview = scopedApps.filter((a) => String(a.stage).toLowerCase() === 'interview').length;
+      const selected = scopedApps.filter((a) => ['selected', 'offered', 'hired'].includes(String(a.stage).toLowerCase())).length;
 
       return [
         {
@@ -557,6 +595,39 @@ export default function CandidatesApplications({ defaultTab, mode }) {
     duplicateMap
   ]);
 
+  // Organization summaries for Admin Applications
+  const appOrgSummaries = useMemo(() => {
+    const orgNameByKey = new Map();
+    [...orgCompanies, ...applications.map((a) => String(a.job?.company || '').trim()).filter(Boolean)].forEach((rawName) => {
+      const key = normalizeOrgKey(rawName);
+      if (!key) return;
+      const existing = orgNameByKey.get(key);
+      if (!existing || (key === 'traceu technologies' && rawName.toLowerCase() === 'traceu technologies')) {
+        orgNameByKey.set(key, key === 'traceu technologies' ? 'TraceU Technologies' : rawName);
+      }
+    });
+
+    return Array.from(orgNameByKey.entries())
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([key, orgName]) => {
+        const orgApps = applications.filter((a) => normalizeOrgKey(a.job?.company) === key);
+        const inPipeline = orgApps.filter((a) =>
+          ['shortlisted', 'interview', 'selected', 'offered', 'hired'].includes(String(a.stage || '').toLowerCase())
+        ).length;
+        const newCount = orgApps.filter((a) => String(a.stage || '').toLowerCase() === 'applied').length;
+        const internshipAppsCount = orgApps.filter((a) => String(a.job?.job_type || '').toLowerCase() === 'internship').length;
+        const jobAppsCount = orgApps.length - internshipAppsCount;
+        return {
+          name: orgName,
+          totalApplications: orgApps.length,
+          inPipeline,
+          newCount,
+          jobAppsCount,
+          internshipAppsCount
+        };
+      });
+  }, [orgCompanies, applications]);
+
   // Filtered Applications
   const filteredApplications = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -567,8 +638,14 @@ export default function CandidatesApplications({ defaultTab, mode }) {
     return applications.filter((a) => {
       const c = a.candidate || {};
       const j = a.job || {};
+      if (!isHrPortal && selectedOrg && !orgMatches(j.company, selectedOrg)) {
+        return false;
+      }
+      if (!isHrPortal && filterOrganization !== 'ALL' && !orgMatches(j.company, filterOrganization)) {
+        return false;
+      }
       if (q) {
-        const haystack = `${c.name || ''} ${c.email || ''} ${c.skills || ''} ${j.title || ''} ${j.department || ''}`.toLowerCase();
+        const haystack = `${c.name || ''} ${c.email || ''} ${c.skills || ''} ${j.title || ''} ${j.department || ''} ${j.company || ''}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       if (skillQ && !String(c.skills || '').toLowerCase().includes(skillQ)) return false;
@@ -592,6 +669,9 @@ export default function CandidatesApplications({ defaultTab, mode }) {
     });
   }, [
     applications,
+    isHrPortal,
+    selectedOrg,
+    filterOrganization,
     searchQuery,
     filterSkill,
     filterEducation,
@@ -634,6 +714,7 @@ export default function CandidatesApplications({ defaultTab, mode }) {
     setFilterDuplicatesOnly(false);
     setFilterJob('ALL');
     setFilterDepartment('ALL');
+    setFilterOrganization('ALL');
     setFilterAppStatus('ALL');
     setFilterRecruiter('ALL');
     setFilterDateRange('ALL');
@@ -1048,8 +1129,185 @@ export default function CandidatesApplications({ defaultTab, mode }) {
         ))}
       </Grid>
 
-      {/* Main Card: Tabs, Search, Filters & Table */}
-      <Card variant="outlined" sx={{ borderRadius: '16px', overflow: 'hidden' }}>
+      {/* Organization-wise Summary Boxes for Admin Applications */}
+      {activeTab === 'applications' && !isHrPortal && !selectedOrg && !viewAllOrgs ? (
+        <Box>
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            justifyContent="space-between"
+            alignItems={{ xs: 'flex-start', sm: 'center' }}
+            spacing={1.5}
+            sx={{ mb: 2 }}
+          >
+            <Box>
+              <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                Applications by Organization ({appOrgSummaries.length})
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                Select an organization to view applicants for its jobs &amp; internships, or view all companies together.
+              </Typography>
+            </Box>
+            <Button
+              variant="outlined"
+              onClick={() => setViewAllOrgs(true)}
+              sx={{
+                textTransform: 'none',
+                borderRadius: '10px',
+                fontWeight: 600,
+                borderColor: PRIMARY_PURPLE,
+                color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : PRIMARY_PURPLE)
+              }}
+            >
+              View All Companies ({applications.length})
+            </Button>
+          </Stack>
+
+          <Grid container spacing={2.25}>
+            {appOrgSummaries.map((org) => (
+              <Grid key={org.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                <Card
+                  variant="outlined"
+                  onClick={() => {
+                    setSelectedOrg(org.name);
+                    setAppPage(0);
+                  }}
+                  sx={{
+                    p: 2.5,
+                    height: '100%',
+                    borderRadius: '16px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    transition: 'all 0.2s ease',
+                    '&:hover': {
+                      borderColor: PRIMARY_PURPLE,
+                      transform: 'translateY(-2px)',
+                      boxShadow: '0 8px 24px rgba(83, 14, 240, 0.1)'
+                    }
+                  }}
+                >
+                  <Box>
+                    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+                      <Box
+                        sx={{
+                          width: 42,
+                          height: 42,
+                          borderRadius: '12px',
+                          bgcolor: 'rgba(83, 14, 240, 0.1)',
+                          color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : PRIMARY_PURPLE),
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: 18,
+                          flexShrink: 0
+                        }}
+                      >
+                        <BankOutlined />
+                      </Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="subtitle1" sx={{ fontWeight: 700 }} noWrap>
+                          {org.name}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {org.newCount} new application{org.newCount === 1 ? '' : 's'}
+                        </Typography>
+                      </Box>
+                    </Stack>
+
+                    <Grid container spacing={1.5}>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : PRIMARY_PURPLE) }}>
+                            {org.totalApplications}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            Applications
+                          </Typography>
+                        </Box>
+                      </Grid>
+                      <Grid size={{ xs: 6 }}>
+                        <Box sx={{ p: 1.25, borderRadius: '10px', bgcolor: 'action.hover' }}>
+                          <Typography variant="h5" sx={{ fontWeight: 800, color: (t) => (t.palette.mode === 'dark' ? '#34D399' : '#059669') }}>
+                            {org.inPipeline}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            In Pipeline
+                          </Typography>
+                        </Box>
+                      </Grid>
+                    </Grid>
+                    <Stack direction="row" spacing={1} sx={{ mt: 1.25 }}>
+                      <Chip size="small" label={`${org.jobAppsCount} Jobs`} sx={{ height: 22, fontSize: 11, fontWeight: 600 }} />
+                      <Chip size="small" label={`${org.internshipAppsCount} Internships`} sx={{ height: 22, fontSize: 11, fontWeight: 600 }} />
+                    </Stack>
+                  </Box>
+
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{ mt: 2, pt: 1.5, borderTop: '1px solid', borderColor: 'divider' }}
+                  >
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : PRIMARY_PURPLE) }}>
+                      View Applications
+                    </Typography>
+                    <ArrowRightOutlined style={{ fontSize: 12, color: PRIMARY_PURPLE }} />
+                  </Stack>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+      ) : (
+        <>
+          {activeTab === 'applications' && !isHrPortal && (selectedOrg || viewAllOrgs) && (
+            <Card
+              variant="outlined"
+              sx={{
+                p: 2,
+                mb: 2,
+                borderRadius: '14px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 1.5
+              }}
+            >
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Button
+                  size="small"
+                  variant="outlined"
+                  startIcon={<ArrowLeftOutlined />}
+                  onClick={() => {
+                    setSelectedOrg(null);
+                    setViewAllOrgs(false);
+                    setFilterOrganization('ALL');
+                    if (searchParams.get('org')) {
+                      const next = new URLSearchParams(searchParams);
+                      next.delete('org');
+                      setSearchParams(next, { replace: true });
+                    }
+                  }}
+                  sx={{ textTransform: 'none', borderRadius: '8px', fontWeight: 600 }}
+                >
+                  All Organizations
+                </Button>
+                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                  {selectedOrg || 'All Companies — Overall Applications'}
+                </Typography>
+              </Stack>
+              <Chip
+                size="small"
+                label={`${filteredApplications.length} Applications`}
+                sx={{ fontWeight: 700, bgcolor: 'rgba(83, 14, 240, 0.1)', color: (t) => (t.palette.mode === 'dark' ? '#C4B5FD' : PRIMARY_PURPLE) }}
+              />
+            </Card>
+          )}
+
+          {/* Main Card: Tabs, Search, Filters & Table */}
+          <Card variant="outlined" sx={{ borderRadius: '16px', overflow: 'hidden' }}>
         {/* Tabs + Search + Filter Toggle Bar */}
         <Box sx={{ px: 2.5, pt: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
           <Stack
@@ -1221,6 +1479,18 @@ export default function CandidatesApplications({ defaultTab, mode }) {
                         ))}
                       </Select>
                     </Grid>
+                    {!isHrPortal && !selectedOrg && (
+                      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+                        <Select fullWidth size="small" value={filterOrganization} onChange={(e) => setFilterOrganization(e.target.value)}>
+                          <MenuItem value="ALL">All Organizations</MenuItem>
+                          {appOrgSummaries.map((o) => (
+                            <MenuItem key={o.name} value={o.name}>
+                              {o.name}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </Grid>
+                    )}
                     <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                       <Select fullWidth size="small" value={filterJob} onChange={(e) => setFilterJob(e.target.value)}>
                         <MenuItem value="ALL">All Job Titles</MenuItem>
@@ -1326,8 +1596,8 @@ export default function CandidatesApplications({ defaultTab, mode }) {
         {/* 3. CANDIDATES TAB */}
         {activeTab === 'candidates' && (
           <>
-            <TableContainer>
-              <Table size="medium" sx={{ width: '100%', '& th, & td': { px: 1.25 } }}>
+            <TableContainer sx={{ overflowX: 'auto' }}>
+              <Table size="medium" sx={{ width: '100%', minWidth: 960, '& th, & td': { px: 1.25 } }}>
                 <TableHead>
                   <TableRow sx={{ bgcolor: 'action.hover', '& th': { fontWeight: 700, fontSize: 12.5 } }}>
                     <TableCell>Candidate</TableCell>
@@ -1576,8 +1846,8 @@ export default function CandidatesApplications({ defaultTab, mode }) {
         {/* 4. APPLICATIONS TAB */}
         {activeTab === 'applications' && (
           <>
-            <TableContainer>
-              <Table size="medium" sx={{ width: '100%', '& th, & td': { px: 1.25 } }}>
+            <TableContainer sx={{ overflowX: 'auto' }}>
+              <Table size="medium" sx={{ width: '100%', minWidth: 960, '& th, & td': { px: 1.25 } }}>
                 <TableHead>
                   <TableRow sx={{ bgcolor: 'action.hover', '& th': { fontWeight: 700, fontSize: 12.5 } }}>
                     <TableCell>Candidate</TableCell>
@@ -1645,12 +1915,13 @@ export default function CandidatesApplications({ defaultTab, mode }) {
                             </Stack>
                           </TableCell>
                           <TableCell>
-                            <Box sx={{ minWidth: 0, maxWidth: 185 }}>
+                            <Box sx={{ minWidth: 0, maxWidth: 210 }}>
                               <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
                                 {job.title || `Job #${app.job_id}`}
                               </Typography>
                               <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>
-                                {job.department || '—'}
+                                {job.company ? `${job.company} • ` : ''}
+                                {job.job_type === 'internship' ? 'Internship' : job.department || 'Job'}
                               </Typography>
                             </Box>
                           </TableCell>
@@ -1765,6 +2036,8 @@ export default function CandidatesApplications({ defaultTab, mode }) {
           </>
         )}
       </Card>
+        </>
+      )}
 
       {/* Candidate Row Context Menu */}
       <Menu anchorEl={candMenuAnchor} open={Boolean(candMenuAnchor)} onClose={() => setCandMenuAnchor(null)}>

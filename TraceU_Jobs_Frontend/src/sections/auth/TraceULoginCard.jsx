@@ -374,7 +374,8 @@ export default function TraceULoginCard({ portalType }) {
           p: 0.5,
           borderRadius: '10px',
           mb: 3,
-          minHeight: 42
+          minHeight: 42,
+          overflowX: 'auto'
         }}
       >
         <Button
@@ -580,7 +581,7 @@ export default function TraceULoginCard({ portalType }) {
         </Box>
 
         {/* Remember Me & Forgot Password */}
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2.8 }}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={1} sx={{ mb: 2.8 }}>
           <FormControlLabel
             control={
               <Checkbox
@@ -718,6 +719,7 @@ export default function TraceULoginCard({ portalType }) {
             bgcolor: '#f6f4fe',
             border: '1px solid #ebe5fc',
             display: 'flex',
+            flexWrap: { xs: 'wrap', sm: 'nowrap' },
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 1.5

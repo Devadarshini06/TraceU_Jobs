@@ -250,16 +250,26 @@ export default function CandidateJobApplicationDialog({ open, onClose, job, onAp
     const newAppId = `APP-2026-${Math.floor(1000 + Math.random() * 9000)}`;
     setApplicationId(newAppId);
 
-    if (job?.dbId) {
+    const targetJobId = job?.dbId || (typeof job?.id === 'number' ? job.id : undefined);
+    if (targetJobId) {
+      const expLabel =
+        expType === 'Fresher'
+          ? 'Fresher'
+          : experience.years
+            ? `${experience.years}+ years`
+            : skills.primaryExpYears
+              ? `${skills.primaryExpYears}+ years`
+              : '1+ years';
+      const skillsList = [...(skills.technical || []), ...(skills.tools || [])].filter(Boolean).join(', ');
       try {
         await submitCandidateApplication({
-          jobId: job.dbId,
+          jobId: targetJobId,
           fullName: personal.fullName,
           email: personal.email,
           mobile: personal.mobile,
           location: personal.location,
-          experience: '1+ years',
-          skills: ''
+          experience: expLabel,
+          skills: skillsList
         });
       } catch (e) {
         console.warn('Could not submit application to backend:', e);

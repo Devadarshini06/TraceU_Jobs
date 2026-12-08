@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // material-ui
 import Alert from '@mui/material/Alert';
@@ -31,6 +32,7 @@ import Typography from '@mui/material/Typography';
 import BankOutlined from '@ant-design/icons/BankOutlined';
 import DeleteOutlined from '@ant-design/icons/DeleteOutlined';
 import EditOutlined from '@ant-design/icons/EditOutlined';
+import EyeOutlined from '@ant-design/icons/EyeOutlined';
 import PlusOutlined from '@ant-design/icons/PlusOutlined';
 import ReadOutlined from '@ant-design/icons/ReadOutlined';
 import SearchOutlined from '@ant-design/icons/SearchOutlined';
@@ -64,6 +66,7 @@ const validateStrongPassword = (password) => {
 };
 
 export default function AdminOrganizations() {
+  const navigate = useNavigate();
   const [organizations, setOrganizations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -296,8 +299,8 @@ export default function AdminOrganizations() {
           />
         </Box>
 
-        <TableContainer>
-          <Table>
+        <TableContainer sx={{ overflowX: 'auto' }}>
+          <Table sx={{ minWidth: 880 }}>
             <TableHead sx={{ bgcolor: 'background.default' }}>
               <TableRow>
                 <TableCell sx={{ fontWeight: 700, fontSize: 11.5, color: 'text.secondary' }}>COMPANY / ORGANIZATION</TableCell>
@@ -345,9 +348,31 @@ export default function AdminOrganizations() {
                     <TableCell>
                       <Chip label={`${org.internships_count || 0} Internships`} size="small" sx={{ bgcolor: '#fffbeb', color: '#d97706', fontWeight: 600, fontSize: 11 }} />
                     </TableCell>
-                    <TableCell sx={{ fontSize: 13, fontWeight: 700, color: 'text.primary' }}>{org.applications_count || 0}</TableCell>
+                    <TableCell>
+                      <Chip
+                        label={`${org.applications_count || 0} Applications`}
+                        size="small"
+                        clickable
+                        onClick={() => navigate(`/admin/applications?org=${encodeURIComponent(org.company_name || '')}`)}
+                        sx={{
+                          bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(139, 92, 246, 0.18)' : '#f3edff'),
+                          color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2'),
+                          fontWeight: 700,
+                          fontSize: 11.5
+                        }}
+                      />
+                    </TableCell>
                     <TableCell sx={{ fontSize: 12.5, color: 'text.secondary' }}>{formatDate(org.created_at)}</TableCell>
                     <TableCell align="right">
+                      <Tooltip title="View Organization Applications">
+                        <IconButton
+                          size="small"
+                          onClick={() => navigate(`/admin/applications?org=${encodeURIComponent(org.company_name || '')}`)}
+                          sx={{ color: '#059669' }}
+                        >
+                          <EyeOutlined />
+                        </IconButton>
+                      </Tooltip>
                       <Tooltip title="Edit Organization">
                         <IconButton size="small" onClick={() => openEditDialog(org)} sx={{ color: (theme) => (theme.palette.mode === 'dark' ? '#C4B5FD' : '#6929e2') }}>
                           <EditOutlined />

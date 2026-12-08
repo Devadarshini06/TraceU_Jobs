@@ -90,9 +90,9 @@ export default function TraceULoginLayout({ portalType }) {
         }}
       >
         <Container maxWidth="xl" disableGutters>
-          <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
+          <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2} sx={{ minWidth: 0 }}>
             {/* Logo and Brand */}
-            <Stack direction="row" alignItems="center" spacing={2}>
+            <Stack direction="row" alignItems="center" spacing={2} sx={{ minWidth: 0 }}>
               <Box
                 onClick={() => navigate('/')}
                 sx={{

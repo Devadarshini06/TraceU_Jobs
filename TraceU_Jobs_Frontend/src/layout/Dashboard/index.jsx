@@ -29,7 +29,7 @@ export default function DashboardLayout() {
   if (menuMasterLoading) return <Loader />;
 
   return (
-    <Box sx={{ display: 'flex', width: '100%', minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
+    <Box sx={{ display: 'flex', width: '100%', minHeight: '100vh', overflowX: 'clip', bgcolor: 'background.default', color: 'text.primary' }}>
       <Header />
       <Drawer />
 
@@ -40,6 +40,7 @@ export default function DashboardLayout() {
           flexGrow: 1,
           p: { xs: 2, sm: 3 },
           minWidth: 0,
+          overflowX: 'hidden',
           transition: 'width 0.2s ease-in-out'
         }}
       >
@@ -48,6 +49,7 @@ export default function DashboardLayout() {
           sx={{
             position: 'relative',
             minHeight: 'calc(100vh - 110px)',
+            minWidth: 0,
             display: 'flex',
             flexDirection: 'column'
           }}
