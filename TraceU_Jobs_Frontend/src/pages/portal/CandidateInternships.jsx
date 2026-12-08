@@ -362,47 +362,65 @@ export default function CandidateInternships() {
 
   useEffect(() => {
     let active = true;
-    setInternshipsLoading(true);
-    getCandidateInternships()
-      .then((res) => {
-        if (!active) return;
-        const rows = Array.isArray(res?.data) ? res.data : [];
-        const mapped = rows.map((item) => {
-          const loc = item.location || 'Bengaluru';
-          const workMode = loc.toLowerCase().includes('remote') ? 'Remote' : loc.toLowerCase().includes('hybrid') ? 'Hybrid' : 'On-site';
-          return {
-            id: item.id || `INT-${String(item.db_id).padStart(4, '0')}`,
-            dbId: item.db_id,
-            title: item.title,
-            company: item.company || 'TraceU Technologies',
-            logo: (
-              <Box sx={{ width: 24, height: 24, borderRadius: '6px', bgcolor: '#530EF0', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 11 }}>
-                {(item.company || 'T').slice(0, 2).toUpperCase()}
-              </Box>
-            ),
-            featured: false,
-            rating: 4.5,
-            reviews: 'Open Internship',
-            location: loc,
-            duration: '3 - 6 Months',
-            stipend: 'Paid Internship',
-            stipendVal: 20000,
-            workMode,
-            posted: item.created_at ? new Date(item.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently posted',
-            category: item.department || 'Internship',
-            tags: [item.department || 'Internship', workMode, 'Certificate']
-          };
+    const mapInternshipRow = (item) => {
+      const loc = item.location || 'Bengaluru';
+      const workMode =
+        item.work_mode ||
+        (loc.toLowerCase().includes('remote') ? 'Remote' : loc.toLowerCase().includes('hybrid') ? 'Hybrid' : 'On-site');
+      const stipendStr = item.stipend || 'Paid Internship';
+      const stipendDigits = Number(String(stipendStr).replace(/[^\d]/g, '')) || 20000;
+      const skillTags = typeof item.skills === 'string' && item.skills.trim()
+        ? item.skills.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 3)
+        : [];
+      return {
+        id: item.id || `INT-${String(item.db_id).padStart(4, '0')}`,
+        dbId: item.db_id,
+        title: item.title,
+        company: item.company || 'TraceU Technologies',
+        logo: (
+          <Box sx={{ width: 24, height: 24, borderRadius: '6px', bgcolor: '#530EF0', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 11 }}>
+            {(item.company || 'T').slice(0, 2).toUpperCase()}
+          </Box>
+        ),
+        featured: false,
+        rating: 4.5,
+        reviews: 'Open Internship',
+        location: loc,
+        duration: item.duration || '3 - 6 Months',
+        stipend: stipendStr,
+        stipendVal: stipendDigits,
+        workMode,
+        posted: item.created_at ? new Date(item.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently posted',
+        category: item.department || 'Internship',
+        description: item.description || '',
+        tags: skillTags.length > 0 ? skillTags : [item.department || 'Internship', workMode, 'Certificate']
+      };
+    };
+
+    const fetchInternships = (showLoader = false) => {
+      if (showLoader) setInternshipsLoading(true);
+      getCandidateInternships()
+        .then((res) => {
+          if (!active) return;
+          const rows = Array.isArray(res?.data) ? res.data : [];
+          setInternshipsList(rows.map(mapInternshipRow));
+        })
+        .catch(() => {
+          if (active && showLoader) setInternshipsList([]);
+        })
+        .finally(() => {
+          if (active && showLoader) setInternshipsLoading(false);
         });
-        setInternshipsList(mapped);
-      })
-      .catch(() => {
-        if (active) setInternshipsList([]);
-      })
-      .finally(() => {
-        if (active) setInternshipsLoading(false);
-      });
+    };
+
+    fetchInternships(true);
+    const onFocus = () => fetchInternships(false);
+    window.addEventListener('focus', onFocus);
+    const timer = setInterval(() => fetchInternships(false), 15000);
     return () => {
       active = false;
+      window.removeEventListener('focus', onFocus);
+      clearInterval(timer);
     };
   }, []);
 

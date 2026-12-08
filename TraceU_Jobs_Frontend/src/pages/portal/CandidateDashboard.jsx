@@ -243,52 +243,64 @@ export default function CandidateDashboard() {
 
   useEffect(() => {
     let active = true;
-    setJobsLoading(true);
-    getCandidateJobs()
-      .then((res) => {
-        if (!active) return;
-        const rows = Array.isArray(res?.data) ? res.data : [];
-        const mapped = rows.map((j) => {
-          const loc = j.location || 'Bengaluru';
-          const workMode = loc.toLowerCase().includes('remote') ? 'Remote' : loc.toLowerCase().includes('hybrid') ? 'Hybrid' : 'On-site';
-          const typeLabel =
-            j.job_type === 'part_time' ? 'Part Time' : j.job_type === 'contract' ? 'Contract' : 'Full Time';
-          return {
-            id: j.id || `JOB-${String(j.db_id).padStart(4, '0')}`,
-            dbId: j.db_id,
-            featured: false,
-            title: j.title,
-            company: j.company || 'TraceU Technologies',
-            logo: (
-              <Box sx={{ width: 24, height: 24, borderRadius: '6px', bgcolor: '#530EF0', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 11 }}>
-                {(j.company || 'T').slice(0, 2).toUpperCase()}
-              </Box>
-            ),
-            rating: 4.5,
-            reviews: `${j.views ?? 0} views`,
-            location: loc,
-            experience: '1 - 5 Years',
-            salary: 'Competitive',
-            workMode,
-            tags: [j.department || 'Engineering', typeLabel, workMode].filter(Boolean),
-            extraTagsCount: 0,
-            postedAgo: j.created_at ? new Date(j.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently posted',
-            jobType: typeLabel,
-            salaryRange: 'Competitive',
-            expRange: '1 - 3 Years',
-            description: `${j.title} opening in ${j.department || 'Engineering'} (${loc}).`
-          };
+    const mapJobRow = (j) => {
+      const loc = j.location || 'Bengaluru';
+      const workMode =
+        j.work_mode ||
+        (loc.toLowerCase().includes('remote') ? 'Remote' : loc.toLowerCase().includes('hybrid') ? 'Hybrid' : 'On-site');
+      const typeLabel =
+        j.job_type === 'part_time' ? 'Part Time' : j.job_type === 'contract' ? 'Contract' : 'Full Time';
+      return {
+        id: j.id || `JOB-${String(j.db_id).padStart(4, '0')}`,
+        dbId: j.db_id,
+        featured: false,
+        title: j.title,
+        company: j.company || 'TraceU Technologies',
+        logo: (
+          <Box sx={{ width: 24, height: 24, borderRadius: '6px', bgcolor: '#530EF0', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 11 }}>
+            {(j.company || 'T').slice(0, 2).toUpperCase()}
+          </Box>
+        ),
+        rating: 4.5,
+        reviews: `${j.views ?? 0} views`,
+        location: loc,
+        experience: '1 - 5 Years',
+        salary: 'Competitive',
+        workMode,
+        tags: [j.department || 'Engineering', typeLabel, workMode].filter(Boolean),
+        extraTagsCount: 0,
+        postedAgo: j.created_at ? new Date(j.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently posted',
+        jobType: typeLabel,
+        salaryRange: 'Competitive',
+        expRange: '1 - 3 Years',
+        description: j.description || `${j.title} opening in ${j.department || 'Engineering'} (${loc}).`
+      };
+    };
+
+    const fetchJobs = (showLoader = false) => {
+      if (showLoader) setJobsLoading(true);
+      getCandidateJobs()
+        .then((res) => {
+          if (!active) return;
+          const rows = Array.isArray(res?.data) ? res.data : [];
+          setJobsList(rows.map(mapJobRow));
+        })
+        .catch(() => {
+          if (active && showLoader) setJobsList([]);
+        })
+        .finally(() => {
+          if (active && showLoader) setJobsLoading(false);
         });
-        setJobsList(mapped);
-      })
-      .catch(() => {
-        if (active) setJobsList([]);
-      })
-      .finally(() => {
-        if (active) setJobsLoading(false);
-      });
+    };
+
+    fetchJobs(true);
+    const onFocus = () => fetchJobs(false);
+    window.addEventListener('focus', onFocus);
+    const timer = setInterval(() => fetchJobs(false), 15000);
     return () => {
       active = false;
+      window.removeEventListener('focus', onFocus);
+      clearInterval(timer);
     };
   }, []);
 

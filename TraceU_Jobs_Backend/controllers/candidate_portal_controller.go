@@ -374,16 +374,20 @@ func GetCandidateJobs(c *fiber.Ctx) error {
 			jobCompany = company
 		}
 		items = append(items, fiber.Map{
-			"id":          fmt.Sprintf("JOB-%04d", j.ID),
-			"db_id":       j.ID,
-			"title":       j.Title,
-			"company":     jobCompany,
-			"department":  j.Department,
-			"location":    j.Location,
-			"job_type":    j.JobType,
-			"status":      j.Status,
-			"views":       j.Views,
-			"created_at":  j.CreatedAt,
+			"id":           fmt.Sprintf("JOB-%04d", j.ID),
+			"db_id":        j.ID,
+			"title":        j.Title,
+			"company":      jobCompany,
+			"department":   j.Department,
+			"location":     j.Location,
+			"work_mode":    j.WorkMode,
+			"skills":       j.Skills,
+			"description":  j.Description,
+			"requirements": j.Requirements,
+			"job_type":     j.JobType,
+			"status":       j.Status,
+			"views":        j.Views,
+			"created_at":   j.CreatedAt,
 		})
 	}
 
@@ -415,15 +419,20 @@ func GetCandidateInternships(c *fiber.Ctx) error {
 			jobCompany = company
 		}
 		items = append(items, fiber.Map{
-			"id":         fmt.Sprintf("INT-%04d", j.ID),
-			"db_id":      j.ID,
-			"title":      j.Title,
-			"company":    jobCompany,
-			"department": j.Department,
-			"location":   j.Location,
-			"job_type":   j.JobType,
-			"status":     j.Status,
-			"created_at": j.CreatedAt,
+			"id":          fmt.Sprintf("INT-%04d", j.ID),
+			"db_id":       j.ID,
+			"title":       j.Title,
+			"company":     jobCompany,
+			"department":  j.Department,
+			"location":    j.Location,
+			"work_mode":   j.WorkMode,
+			"duration":    j.Duration,
+			"stipend":     j.Stipend,
+			"skills":      j.Skills,
+			"description": j.Description,
+			"job_type":    j.JobType,
+			"status":      j.Status,
+			"created_at":  j.CreatedAt,
 		})
 	}
 
