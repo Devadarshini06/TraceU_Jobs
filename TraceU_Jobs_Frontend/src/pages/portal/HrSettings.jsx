@@ -10,6 +10,7 @@ import {
   deleteWorkspaceUser,
   testIntegrationConnection
 } from 'api/adminSettings';
+import { getStoredEmployer } from 'api/employerAuth';
 
 // material-ui
 import Box from '@mui/material/Box';
@@ -91,18 +92,18 @@ export default function HrSettings() {
   // Snackbar notifications
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
 
+  const storedEmployer = getStoredEmployer();
+  const defaultHrCompany = storedEmployer?.company_name || brandName || 'TraceU Technologies';
+  const defaultHrEmail = storedEmployer?.email || 'hr@traceu.com';
+
   // Company Profile Form State (persisted)
   const [profile, setProfile] = useState(() => {
-    try {
-      const stored = localStorage.getItem('traceu_hr_profile');
-      if (stored) return JSON.parse(stored);
-    } catch (e) {}
     return {
-      name: brandName || 'TraceU Technologies',
+      name: defaultHrCompany,
       industry: 'Information Technology & Services',
       size: '51 - 200 employees',
       website: 'https://jobs.traceu.com',
-      email: 'hr@traceu.com',
+      email: defaultHrEmail,
       phone: '+91 98765 43210',
       address: '#42, 4th Floor, Tech Park Road, Whitefield, Bengaluru, Karnataka 560100',
       about:
@@ -117,12 +118,12 @@ export default function HrSettings() {
   const [brandColor, setBrandColor] = useState(brandPrimary || '#530EF0');
 
   useEffect(() => {
-    if (brandName && !localStorage.getItem('traceu_hr_profile')) {
+    if (!storedEmployer?.company_name && brandName) {
       setProfile((p) => ({ ...p, name: brandName }));
     }
     setCompanyLogoState(brandLogo);
     if (brandPrimary) setBrandColor(brandPrimary);
-  }, [brandName, brandLogo, brandPrimary]);
+  }, [brandName, brandLogo, brandPrimary, storedEmployer?.company_name]);
 
   // Team Members State (persisted)
   const [teamMembers, setTeamMembers] = useState(() => {

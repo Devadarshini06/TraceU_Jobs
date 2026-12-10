@@ -878,7 +878,7 @@ export default function CandidatesApplications({ defaultTab, mode }) {
       const res = await updateApplicationDetails(appId, payload);
       const updated = res.data;
       setApplications((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
-      showToast('Recruiter assignment and HR notes saved.');
+      showToast('Application details updated.');
     } catch (err) {
       showToast(err?.message || 'Failed to save application details.', 'error');
     } finally {
@@ -2103,7 +2103,7 @@ export default function CandidatesApplications({ defaultTab, mode }) {
             setAppMenuAnchor(null);
           }}
         >
-          <EyeOutlined style={{ marginRight: 8 }} /> View Details &amp; Notes
+          <EyeOutlined style={{ marginRight: 8 }} /> Edit &amp; View Details
         </MenuItem>
         {appMenuTarget && getNextStage(appMenuTarget.stage) && (
           <MenuItem
@@ -2181,6 +2181,7 @@ export default function CandidatesApplications({ defaultTab, mode }) {
         open={Boolean(selectedApplication)}
         onClose={() => setSelectedApplicationId(null)}
         application={selectedApplication}
+        jobs={jobs}
         recruiters={recruiters}
         onStageChange={handleApplicationStageChange}
         onSaveDetails={handleSaveApplicationDetails}

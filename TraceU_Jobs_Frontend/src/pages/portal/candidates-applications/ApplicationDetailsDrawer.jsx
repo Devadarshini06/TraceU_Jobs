@@ -52,6 +52,7 @@ export default function ApplicationDetailsDrawer({
   open,
   onClose,
   application,
+  jobs = [],
   recruiters = [],
   onStageChange,
   onSaveDetails,
@@ -65,12 +66,16 @@ export default function ApplicationDetailsDrawer({
 }) {
   const [notes, setNotes] = useState('');
   const [recruiter, setRecruiter] = useState('');
+  const [selectedJobId, setSelectedJobId] = useState('');
+  const [editMatchScore, setEditMatchScore] = useState('');
   const fileInputRef = useRef(null);
 
   useEffect(() => {
     if (application) {
       setNotes(application.recruiter_notes || '');
       setRecruiter(application.assigned_recruiter || '');
+      setSelectedJobId(application.job_id ? String(application.job_id) : '');
+      setEditMatchScore(application.match_score !== undefined && application.match_score !== null ? String(application.match_score) : '');
     }
   }, [application]);
 
@@ -575,35 +580,74 @@ export default function ApplicationDetailsDrawer({
           )}
         </Paper>
 
-        {/* Assigned Recruiter & Internal HR Notes */}
+        {/* Edit Application, Recruiter Assignment & Internal HR Notes */}
         <Paper variant="outlined" sx={{ p: 2, borderRadius: '12px' }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5 }}>
-            Recruiter Assignment & Internal HR Notes
+            Edit Application Details &amp; HR Notes
           </Typography>
           <Stack spacing={1.5}>
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 0.5 }}>
-                Assigned Recruiter
-              </Typography>
-              <Select
-                fullWidth
-                size="small"
-                displayEmpty
-                value={recruiter}
-                onChange={(e) => setRecruiter(e.target.value)}
-                sx={{ borderRadius: '8px' }}
-              >
-                <MenuItem value="">Unassigned</MenuItem>
-                {recruiters.map((r) => (
-                  <MenuItem key={r} value={r}>
-                    {r}
-                  </MenuItem>
-                ))}
-                {recruiter && !recruiters.includes(recruiter) && (
-                  <MenuItem value={recruiter}>{recruiter}</MenuItem>
-                )}
-              </Select>
-            </Box>
+            {jobs.length > 0 && (
+              <Box>
+                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 0.5 }}>
+                  Applied Role / Job
+                </Typography>
+                <Select
+                  fullWidth
+                  size="small"
+                  value={selectedJobId}
+                  onChange={(e) => setSelectedJobId(e.target.value)}
+                  sx={{ borderRadius: '8px' }}
+                >
+                  {jobs.map((j) => (
+                    <MenuItem key={j.id} value={String(j.id)}>
+                      {j.title} {j.company ? `(${j.company})` : ''}
+                    </MenuItem>
+                  ))}
+                  {selectedJobId && !jobs.some((j) => String(j.id) === selectedJobId) && (
+                    <MenuItem value={selectedJobId}>{job.title || `Job #${selectedJobId}`}</MenuItem>
+                  )}
+                </Select>
+              </Box>
+            )}
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+              <Box sx={{ flex: 1 }}>
+                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 0.5 }}>
+                  Assigned Recruiter
+                </Typography>
+                <Select
+                  fullWidth
+                  size="small"
+                  displayEmpty
+                  value={recruiter}
+                  onChange={(e) => setRecruiter(e.target.value)}
+                  sx={{ borderRadius: '8px' }}
+                >
+                  <MenuItem value="">Unassigned</MenuItem>
+                  {recruiters.map((r) => (
+                    <MenuItem key={r} value={r}>
+                      {r}
+                    </MenuItem>
+                  ))}
+                  {recruiter && !recruiters.includes(recruiter) && (
+                    <MenuItem value={recruiter}>{recruiter}</MenuItem>
+                  )}
+                </Select>
+              </Box>
+              <Box sx={{ width: { xs: '100%', sm: 140 } }}>
+                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 0.5 }}>
+                  Match Score (%)
+                </Typography>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="number"
+                  inputProps={{ min: 0, max: 100 }}
+                  value={editMatchScore}
+                  onChange={(e) => setEditMatchScore(e.target.value)}
+                  sx={{ '& .MuiOutlinedInput-root': { borderRadius: '8px' } }}
+                />
+              </Box>
+            </Stack>
             <Box>
               <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 0.5 }}>
                 Internal HR Notes
@@ -624,10 +668,17 @@ export default function ApplicationDetailsDrawer({
                 variant="contained"
                 startIcon={<SaveOutlined />}
                 disabled={savingDetails}
-                onClick={() => onSaveDetails(application.id, { assigned_recruiter: recruiter, recruiter_notes: notes })}
+                onClick={() =>
+                  onSaveDetails(application.id, {
+                    assigned_recruiter: recruiter,
+                    recruiter_notes: notes,
+                    ...(selectedJobId ? { job_id: Number(selectedJobId) } : {}),
+                    ...(editMatchScore !== '' ? { match_score: Math.min(100, Math.max(0, Number(editMatchScore) || 0)) } : {})
+                  })
+                }
                 sx={{ bgcolor: PRIMARY_PURPLE, '&:hover': { bgcolor: '#4309C7' }, textTransform: 'none', borderRadius: '8px' }}
               >
-                {savingDetails ? 'Saving...' : 'Save Recruiter & Notes'}
+                {savingDetails ? 'Saving...' : 'Save Application Changes'}
               </Button>
             </Stack>
           </Stack>

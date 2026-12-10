@@ -753,7 +753,9 @@ export default function AdminSettings() {
         setAuditLogs(data.audit_logs);
       }
     } catch (e) {
-      // keep existing state if backend fails
+      if (e?.status !== 401) {
+        setSnackbar({ open: true, message: e?.message || 'Failed to load settings from server', severity: 'error' });
+      }
     }
   };
 
@@ -808,6 +810,9 @@ export default function AdminSettings() {
         await saveSettingsSection('templates', templatesPayload);
         localStorage.setItem('traceu_admin_templates', JSON.stringify(templatesPayload));
         setSnackbar({ open: true, message: 'Email templates & preferences saved successfully!', severity: 'success' });
+      } else if (activeSection === 'integrations') {
+        await saveSettingsSection('integrations', { items: integrationsList });
+        setSnackbar({ open: true, message: 'Integration settings saved successfully!', severity: 'success' });
       } else if (activeSection === 'security') {
         await saveSettingsSection('security', securitySettings);
         localStorage.setItem('traceu_admin_security', JSON.stringify(securitySettings));

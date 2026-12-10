@@ -764,6 +764,11 @@ func UpdateRequisition(c *fiber.Ctx) error {
 	if dept := strings.TrimSpace(req.Department); dept != "" {
 		entity.Department = dept
 	}
+	if comp := strings.TrimSpace(req.Company); comp != "" {
+		if _, isHr := getEmployerCompany(c); !isHr {
+			entity.Company = comp
+		}
+	}
 	if req.Headcount > 0 {
 		entity.Headcount = req.Headcount
 	}
@@ -1501,6 +1506,8 @@ func UpdateApplicationDetails(c *fiber.Ctx) error {
 		AssignedRecruiter *string `json:"assigned_recruiter"`
 		RecruiterNotes    *string `json:"recruiter_notes"`
 		Stage             *string `json:"stage"`
+		JobID             *uint   `json:"job_id"`
+		MatchScore        *int    `json:"match_score"`
 	}
 	if err := c.BodyParser(&req); err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(model.APIResponse{
@@ -1524,6 +1531,34 @@ func UpdateApplicationDetails(c *fiber.Ctx) error {
 	}
 
 	updates := map[string]interface{}{}
+	if req.JobID != nil && *req.JobID > 0 && *req.JobID != app.JobID {
+		var targetJob domain.Job
+		if err := database.DB.First(&targetJob, *req.JobID).Error; err != nil {
+			return c.Status(fiber.StatusNotFound).JSON(model.APIResponse{
+				Success: false,
+				Message: "Target job or internship not found",
+			})
+		}
+		if hrCompany, isHr := getEmployerCompany(c); isHr && !companyMatches(targetJob.Company, hrCompany) {
+			return c.Status(fiber.StatusForbidden).JSON(model.APIResponse{
+				Success: false,
+				Message: "You do not have permission to assign an application to another company's role",
+			})
+		}
+		updates["job_id"] = targetJob.ID
+		app.JobID = targetJob.ID
+		app.Job = targetJob
+	}
+	if req.MatchScore != nil {
+		score := *req.MatchScore
+		if score < 0 {
+			score = 0
+		} else if score > 100 {
+			score = 100
+		}
+		updates["match_score"] = score
+		app.MatchScore = score
+	}
 	if req.AssignedRecruiter != nil {
 		updates["assigned_recruiter"] = strings.TrimSpace(*req.AssignedRecruiter)
 		app.AssignedRecruiter = strings.TrimSpace(*req.AssignedRecruiter)
@@ -3875,18 +3910,32 @@ func GetSettings(c *fiber.Ctx) error {
 	}()
 	wg.Wait()
 
+	hrCompany, isHr := getEmployerCompany(c)
 	sections := make(map[string]json.RawMessage)
 	for _, r := range rows {
 		if !strings.HasPrefix(r.SettingKey, "hr:") && json.Valid([]byte(r.Payload)) {
+			if isHr && (r.SettingKey == "org" || r.SettingKey == "branding" || r.SettingKey == "careers") {
+				continue
+			}
 			sections[r.SettingKey] = json.RawMessage(r.Payload)
 		}
 	}
-	if hrCompany, isHr := getEmployerCompany(c); isHr {
+	if isHr {
 		prefix := "hr:" + strings.ToLower(strings.TrimSpace(hrCompany)) + ":"
 		for _, r := range rows {
 			if strings.HasPrefix(r.SettingKey, prefix) && json.Valid([]byte(r.Payload)) {
 				secName := strings.TrimPrefix(r.SettingKey, prefix)
 				sections[secName] = json.RawMessage(r.Payload)
+			}
+		}
+		if _, hasOrg := sections["org"]; !hasOrg && hrCompany != "" {
+			if b, err := json.Marshal(fiber.Map{"name": hrCompany}); err == nil {
+				sections["org"] = json.RawMessage(b)
+			}
+		}
+		if _, hasBrand := sections["branding"]; !hasBrand && hrCompany != "" {
+			if b, err := json.Marshal(fiber.Map{"companyName": hrCompany}); err == nil {
+				sections["branding"] = json.RawMessage(b)
 			}
 		}
 	}
